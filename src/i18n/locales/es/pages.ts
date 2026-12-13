@@ -156,6 +156,120 @@ export const pages = {
       },
     },
   },
+  graph: {
+    title: "Grafo",
+    seoTitle: "Estructura de datos grafo: lista y matriz de adyacencia",
+    description:
+      "Nodos unidos por aristas. Compara cómo los guardan una lista y una matriz de adyacencia y cuánto cuesta cada operación.",
+    complexity: {
+      time: {
+        title: "Depende de la representación",
+        text:
+          "Con lista de adyacencia, añadir un nodo es O(1), consultar o cambiar aristas es O(deg u) y eliminar un nodo es O(V + E). Con matriz, las operaciones de aristas son O(1), listar vecinos o añadir un nodo es O(V) y eliminar un nodo es O(V²).",
+      },
+      space: {
+        title: "Lista: O(V + E), matriz: O(V²)",
+        text:
+          "Una lista solo guarda las aristas que existen. Una matriz reserva una celda para cada pareja posible de nodos, se use o no.",
+      },
+    },
+  },
+  bfs: {
+    title: "Búsqueda en anchura (BFS)",
+    seoTitle: "Visualizador de búsqueda en anchura (BFS)",
+    description:
+      "Recorre un grafo por capas con una cola. BFS encuentra el camino con menos aristas desde el nodo inicial.",
+    complexity: {
+      time: {
+        title: "Lineal en el tamaño del grafo",
+        text: "Cada nodo se encola y desencola una vez, y cada arista se revisa como mucho dos veces en un grafo no dirigido, así que BFS cuesta O(V + E) con listas de adyacencia.",
+      },
+      space: {
+        title: "Espacio auxiliar lineal",
+        text: "El conjunto de visitados y la cola guardan como mucho V nodos: O(V) de espacio extra.",
+      },
+    },
+  },
+  dfs: {
+    title: "Búsqueda en profundidad (DFS)",
+    seoTitle: "Visualizador de búsqueda en profundidad (DFS)",
+    description:
+      "Sigue cada camino tan lejos como pueda y luego retrocede. DFS usa recursión, así que la pila de llamadas guarda el camino actual.",
+    complexity: {
+      time: {
+        title: "Lineal en el tamaño del grafo",
+        text: "Cada nodo se visita una vez y cada arista se revisa como mucho dos veces: O(V + E) con listas de adyacencia.",
+      },
+      space: {
+        title: "Recursión de hasta V niveles",
+        text: "El conjunto de visitados y la pila de llamadas pueden llegar a V entradas en un camino largo: O(V) de espacio extra.",
+      },
+    },
+  },
+  topologicalSort: {
+    title: "Ordenación topológica",
+    seoTitle: "Visualizador de ordenación topológica (algoritmo de Kahn)",
+    description:
+      "Ordena los nodos de un grafo dirigido acíclico para que todas las aristas apunten hacia delante, usando grados de entrada y una cola (algoritmo de Kahn).",
+    complexity: {
+      time: {
+        title: "Lineal en el tamaño del grafo",
+        text: "Contar los grados de entrada recorre cada arista una vez, y cada nodo entra en la cola una vez: O(V + E).",
+      },
+      space: {
+        title: "Espacio auxiliar lineal",
+        text: "La tabla de grados, la cola y el resultado guardan como mucho V entradas cada uno: O(V).",
+      },
+    },
+  },
+  kruskal: {
+    title: "Algoritmo de Kruskal",
+    seoTitle: "Visualizador del árbol de expansión mínima de Kruskal",
+    description:
+      "Construye un árbol de expansión mínima tomando aristas de la más ligera a la más pesada y descartando las que cerrarían un ciclo.",
+    complexity: {
+      time: {
+        title: "Lo domina ordenar las aristas",
+        text: "Ordenar cuesta O(E log E). Con union-find (compresión de caminos y unión por rango) cada find es casi O(1), así que el total es O(E log E).",
+      },
+      space: {
+        title: "Aristas más union-find",
+        text: "La lista ordenada de aristas ocupa O(E) y los padres de union-find O(V): O(V + E).",
+      },
+    },
+  },
+  prim: {
+    title: "Algoritmo de Prim",
+    seoTitle: "Visualizador del árbol de expansión mínima de Prim",
+    description:
+      "Hace crecer un árbol de expansión mínima desde un nodo inicial, añadiendo siempre la arista más barata que sale del árbol.",
+    complexity: {
+      time: {
+        title: "Logarítmico por arista",
+        text: "Con un montículo binario, cada arista entra y sale como mucho una vez: O(E log E), que equivale a O(E log V).",
+      },
+      space: {
+        title: "Montículo de aristas candidatas",
+        text: "La cola de prioridad puede guardar hasta E aristas y el árbol V nodos: O(V + E).",
+      },
+    },
+  },
+  dijkstra: {
+    title: "Algoritmo de Dijkstra",
+    seoTitle: "Visualizador de caminos más cortos de Dijkstra",
+    description:
+      "Encuentra el camino más corto desde un nodo a todos los demás en un grafo con pesos no negativos, usando una cola de prioridad.",
+    complexity: {
+      time: {
+        title: "Logarítmico por relajación",
+        text: "Con un montículo binario, cada nodo se fija una vez y cada relajación con éxito inserta una entrada: O((V + E) log V).",
+      },
+      space: {
+        title: "Distancias más montículo",
+        text: "Las distancias y predecesores ocupan O(V), y el montículo perezoso puede guardar hasta E entradas: O(V + E).",
+      },
+    },
+  },
   stack: {
     title: "Pila",
     description:

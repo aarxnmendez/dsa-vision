@@ -1,4 +1,16 @@
 import type { PivotStrategy } from "../algorithms/quickSort";
+import type {
+  GraphOperationId,
+  GraphOperationParams,
+  GraphRepresentation,
+} from "../types/graphStructure";
+import type {
+  Graph,
+  GraphDirection,
+  GraphEdge,
+  GraphNode,
+  GraphOrderMode,
+} from "../types/graph";
 import type { ArrayOperationId } from "../types/arrayStructure";
 import type {
   LinkedListOperationId,
@@ -239,4 +251,165 @@ export function parseQuickSortSnapshot(raw: unknown): QuickSortSnapshot | null {
   const pivotStrategy = asOneOf(asRecord(raw)?.pivotStrategy, PIVOT_STRATEGIES);
 
   return sort && pivotStrategy ? { ...sort, pivotStrategy } : null;
+}
+
+export interface GraphSnapshot {
+  nodeCount: number;
+  graph: Graph;
+  startNode: string;
+  order: GraphOrderMode;
+  randomRank: Record<string, number> | null;
+}
+
+const GRAPH_ORDER_MODES: readonly GraphOrderMode[] = ["sorted", "random"];
+
+function parseRandomRank(
+  raw: unknown,
+  nodeIds: Set<string>,
+): Record<string, number> | null {
+  const rank = asRecord(raw);
+  if (!rank) {
+    return null;
+  }
+  const entries = Object.entries(rank);
+  return entries.length === nodeIds.size &&
+    entries.every(([id, value]) => nodeIds.has(id) && asNumber(value) !== null)
+    ? (rank as Record<string, number>)
+    : null;
+}
+
+function parseGraphNode(raw: unknown): GraphNode | null {
+  const node = asRecord(raw);
+  const x = asNumber(node?.x);
+  const y = asNumber(node?.y);
+  return typeof node?.id === "string" && x !== null && y !== null
+    ? { id: node.id, x, y }
+    : null;
+}
+
+function parseGraphEdge(raw: unknown, nodeIds: Set<string>): GraphEdge | null {
+  const edge = asRecord(raw);
+  const weight = asNumber(edge?.weight);
+  const from = edge?.from;
+  const to = edge?.to;
+  return typeof edge?.id === "string" &&
+    typeof from === "string" &&
+    typeof to === "string" &&
+    nodeIds.has(from) &&
+    nodeIds.has(to) &&
+    weight !== null
+    ? { id: edge.id, from, to, weight }
+    : null;
+}
+
+function parseGraph(raw: unknown): Graph | null {
+  const graph = asRecord(raw);
+  if (
+    !graph ||
+    typeof graph.directed !== "boolean" ||
+    typeof graph.weighted !== "boolean" ||
+    !Array.isArray(graph.nodes) ||
+    !Array.isArray(graph.edges) ||
+    graph.nodes.length === 0 ||
+    graph.nodes.length > 50 ||
+    graph.edges.length > 400
+  ) {
+    return null;
+  }
+
+  const nodes = graph.nodes.map(parseGraphNode);
+  if (nodes.some((node) => node === null)) {
+    return null;
+  }
+  const nodeIds = new Set((nodes as GraphNode[]).map((node) => node.id));
+  const edges = graph.edges.map((edge) => parseGraphEdge(edge, nodeIds));
+  if (edges.some((edge) => edge === null)) {
+    return null;
+  }
+
+  return {
+    nodes: nodes as GraphNode[],
+    edges: edges as GraphEdge[],
+    directed: graph.directed,
+    weighted: graph.weighted,
+  };
+}
+
+/** Restores a saved graph only when it matches the shape this algorithm needs. */
+export function parseGraphSnapshot(
+  raw: unknown,
+  expected: { directions: readonly GraphDirection[]; weighted: boolean },
+): GraphSnapshot | null {
+  const root = asRecord(raw);
+  const graph = parseGraph(root?.graph);
+  const nodeCount = asNumber(root?.nodeCount);
+  const startNode = root?.startNode;
+  if (
+    !graph ||
+    nodeCount === null ||
+    typeof startNode !== "string" ||
+    !expected.directions.includes(graph.directed ? "directed" : "undirected") ||
+    graph.weighted !== expected.weighted
+  ) {
+    return null;
+  }
+
+  const nodeIds = new Set(graph.nodes.map((node) => node.id));
+  if (!nodeIds.has(startNode)) {
+    return null;
+  }
+
+  return {
+    nodeCount,
+    startNode,
+    graph,
+    order: asOneOf(root?.order, GRAPH_ORDER_MODES) ?? "sorted",
+    randomRank: parseRandomRank(root?.randomRank, nodeIds),
+  };
+}
+
+const GRAPH_OPERATION_IDS: readonly GraphOperationId[] = [
+  "add-node",
+  "remove-node",
+  "add-edge",
+  "remove-edge",
+  "has-edge",
+  "neighbors",
+];
+
+const GRAPH_REPRESENTATIONS: readonly GraphRepresentation[] = ["list", "matrix"];
+
+export interface GraphStructureSnapshot {
+  graph: Graph;
+  operation: GraphOperationId;
+  representation: GraphRepresentation;
+  params: GraphOperationParams;
+}
+
+export function parseGraphStructureSnapshot(
+  raw: unknown,
+): GraphStructureSnapshot | null {
+  const root = asRecord(raw);
+  const graph = parseGraph(root?.graph);
+  const params = asRecord(root?.params);
+  const operation = asOneOf(root?.operation, GRAPH_OPERATION_IDS);
+  const representation = asOneOf(root?.representation, GRAPH_REPRESENTATIONS);
+  const weight = asNumber(params?.weight);
+  if (
+    !graph ||
+    !operation ||
+    !representation ||
+    weight === null ||
+    typeof params?.from !== "string" ||
+    typeof params.to !== "string"
+  ) {
+    return null;
+  }
+
+  return {
+    graph,
+    operation,
+    representation,
+    params: { from: params.from, to: params.to, weight },
+  };
 }

@@ -854,6 +854,399 @@ export const algorithms = {
       },
     },
   },
+  graphStructure: {
+    invalid: {
+      explanation:
+        "The operation is rejected before changing anything, so the graph stays as it was.",
+      selfLoopTitle: "Self-loops are not supported",
+      selfLoopDetail: "Pick two different nodes.",
+    },
+    lookup: {
+      matrix: {
+        title: "Read cell [{{from}}][{{to}}]",
+        found: "The cell is not 0: {{from}} and {{to}} are connected.",
+        missing: "The cell is 0: there is no edge from {{from}} to {{to}}.",
+        explanation:
+          "A matrix answers with a single access, no matter how big the graph is: O(1).",
+      },
+      list: {
+        title: "Check {{neighbor}} in {{from}}'s list",
+        match: "{{neighbor}} is the node we were looking for.",
+        noMatch: "{{neighbor}} is not {{to}}: keep going.",
+        emptyTitle: "{{from}}'s list is empty",
+        emptyDetail: "{{from}} has no neighbors to check.",
+        explanation:
+          "A list has to be read entry by entry, so the cost is the degree of {{from}}: O(deg u).",
+      },
+    },
+    addNode: {
+      intro: {
+        title: "Add node {{id}}",
+        detail: "The new node starts with no edges.",
+        explanation:
+          "The smallest unused label is taken, so names of removed nodes become available again.",
+      },
+      done: {
+        title: "{{id}} added",
+        listDetail: "{{id}} gets an empty list.",
+        matrixDetail: "{{id}} adds a row and a column: {{count}} new cells.",
+        listExplanation:
+          "Adding an empty list costs the same whatever the size of the graph: O(1).",
+        matrixExplanation:
+          "Every existing row grows by one cell and a new row is added: O(V).",
+      },
+      full: {
+        title: "The graph is full",
+        detail: "The visualizer supports up to {{max}} nodes.",
+      },
+    },
+    removeNode: {
+      intro: {
+        title: "Remove node {{id}}",
+        detail: "{{id}} and its {{count}} edge(s) must disappear.",
+        explanation:
+          "Removing a node also removes every edge that touches {{id}}, so other rows have to be updated.",
+      },
+      scan: {
+        title: "Search {{row}}'s list",
+        found: "{{id}} appears in {{row}}'s list: remove it.",
+        missing: "{{id}} is not in {{row}}'s list.",
+        explanation:
+          "Any list could mention {{id}}, so all of them are scanned: O(V + E).",
+      },
+      matrix: {
+        title: "Delete row and column {{id}}",
+        detail: "The remaining cells shift to close the gap.",
+        explanation:
+          "Shifting cells in every row costs up to V × V operations: O(V²).",
+      },
+      done: {
+        title: "{{id}} removed",
+        detail: "{{id}} and {{count}} edge(s) are gone.",
+        listExplanation: "Every list was scanned once: O(V + E).",
+        matrixExplanation:
+          "The matrix was rebuilt without that row and column: O(V²).",
+      },
+      last: {
+        title: "Cannot remove the last node",
+        detail: "The graph needs at least one node.",
+      },
+    },
+    addEdge: {
+      intro: {
+        title: "Add edge {{edge}}",
+        detail: "First check that the edge does not exist.",
+        explanation:
+          "This is a simple graph: at most one edge between two nodes in each direction.",
+      },
+      duplicate: {
+        title: "{{edge}} already exists",
+        detail: "A simple graph does not allow duplicate edges.",
+      },
+      insert: {
+        title: "Store {{neighbor}} in {{row}}'s row",
+        listDetail: "{{neighbor}} is added to {{row}}'s list.",
+        matrixDetail: "Cell [{{row}}][{{neighbor}}] becomes {{value}}.",
+        explanation:
+          "Writing the entry itself takes constant time. Lists are shown sorted to make them easier to read.",
+      },
+      mirror: {
+        title: "Mirror it in {{row}}'s row",
+        detail: "Undirected: {{to}} also has {{from}} as a neighbor.",
+        explanation:
+          "In an undirected graph each edge is stored twice, once per endpoint.",
+      },
+      done: {
+        title: "{{edge}} added",
+        detail: "Done after {{accesses}} access(es).",
+        listExplanation:
+          "The insertion is O(1); checking for duplicates makes it O(deg u).",
+        matrixExplanation:
+          "Both the check and the write are direct accesses: O(1).",
+      },
+    },
+    removeEdge: {
+      intro: {
+        title: "Remove edge {{edge}}",
+        detail: "First find where it is stored.",
+        explanation: "The nodes stay: only the connection disappears.",
+      },
+      missing: {
+        title: "{{edge}} does not exist",
+        detail: "There is nothing to remove.",
+      },
+      drop: {
+        title: "Delete {{neighbor}} from {{row}}'s row",
+        detail: "{{row}} no longer points to {{neighbor}}.",
+        explanation:
+          "In a list the entry is removed; in a matrix its cell goes back to 0.",
+      },
+      mirror: {
+        detail: "Undirected: {{from}} must also leave {{to}}'s row.",
+        explanation: "The edge was stored twice, so it has to be deleted twice.",
+      },
+      done: {
+        title: "{{edge}} removed",
+        detail: "Done after {{accesses}} access(es).",
+        listExplanation:
+          "Finding the entry in each list dominates: O(deg u + deg v).",
+        matrixExplanation: "Each cell is reached directly: O(1).",
+      },
+    },
+    hasEdge: {
+      intro: {
+        title: "Is there an edge from {{from}} to {{to}}?",
+        listDetail: "Read {{from}}'s list.",
+        matrixDetail: "Look at cell [{{from}}][{{to}}].",
+        explanation:
+          "This is the operation where the two representations differ the most.",
+      },
+      yes: {
+        title: "Yes: {{from}} and {{to}} are connected",
+      },
+      no: {
+        title: "No edge from {{from}} to {{to}}",
+      },
+      cost: "Answered after {{accesses}} access(es).",
+      true: "true",
+      false: "false",
+      listExplanation: "In the worst case the whole list is read: O(deg u).",
+      matrixExplanation: "One cell is enough: O(1).",
+    },
+    neighbors: {
+      intro: {
+        title: "Neighbors of {{id}}",
+        listDetail: "Read {{id}}'s list from start to end.",
+        matrixDetail: "Read {{id}}'s whole row.",
+        explanation:
+          "Traversals such as BFS and DFS repeat this operation for every node.",
+      },
+      found: {
+        title: "{{neighbor}} is a neighbor",
+        detail: "There is an edge from {{id}} to {{neighbor}}.",
+      },
+      skip: {
+        title: "Cell [{{row}}][{{column}}] is 0",
+        detail:
+          "{{neighbor}} is not a neighbor of {{id}}, but it had to be checked.",
+      },
+      done: {
+        title: "{{id}} has {{count}} neighbor(s)",
+        detail: "Read after {{accesses}} access(es).",
+      },
+      none: "none",
+      listExplanation:
+        "Only real neighbors are stored, so the cost is the degree: O(deg u).",
+      matrixExplanation: "The row has one cell per node, connected or not: O(V).",
+    },
+  },
+  graphAlgorithms: {
+    bfs: {
+      init: {
+        title: "BFS from {{start}}",
+        detail: "Enqueue {{start}} and mark it as discovered.",
+        explanation:
+          "Breadth-first search explores the graph in layers. It starts by putting {{start}} in a FIFO queue and marking it as discovered, so it is never enqueued twice.",
+      },
+      dequeue: {
+        title: "Dequeue {{node}}",
+        detail: "Take {{node}} from the front of the queue and visit it.",
+        explanation:
+          "{{node}} leaves the front of the queue. Its unvisited neighbors will be enqueued behind every node of the current layer, which is what keeps BFS level by level.",
+      },
+      enqueue: {
+        title: "Discover {{neighbor}}",
+        detail: "{{neighbor}} has not been seen yet: enqueue it.",
+        explanation:
+          "The edge from {{node}} reaches a new node. {{neighbor}} is marked as discovered and joins the back of the queue; the edge becomes part of the BFS tree.",
+      },
+      skip: {
+        title: "Skip {{neighbor}}",
+        detail: "{{neighbor}} was already discovered.",
+        explanation:
+          "{{neighbor}} is already in the queue or visited, so the edge from {{node}} adds nothing new and is ignored.",
+      },
+      done: {
+        title: "BFS complete",
+        detail: "Visited {{count}} nodes in order: {{order}}.",
+        explanation:
+          "The queue is empty. Every reachable node was visited once and every edge checked at most twice, so the total work is O(V + E). The highlighted edges form the BFS tree, which gives the fewest-edges path from the start.",
+      },
+    },
+    dfs: {
+      init: {
+        title: "DFS from {{start}}",
+        detail: "Call dfs({{start}}) to start the recursion.",
+        explanation:
+          "Depth-first search follows one path as deep as possible before backtracking. The recursion keeps the current path on the call stack.",
+      },
+      visit: {
+        title: "Visit {{node}}",
+        detail: "Mark {{node}} as visited and push it onto the call stack.",
+        explanation:
+          "{{node}} is marked as visited the moment the call starts, so a cycle can never lead back into it.",
+      },
+      recurse: {
+        title: "Go deeper into {{neighbor}}",
+        detail: "{{neighbor}} is unvisited: call dfs({{neighbor}}).",
+        explanation:
+          "Instead of finishing {{node}}'s other neighbors first, DFS immediately follows the edge to {{neighbor}}. The edge becomes part of the DFS tree.",
+      },
+      skip: {
+        title: "Skip {{neighbor}}",
+        detail: "{{neighbor}} was already visited.",
+        explanation:
+          "{{neighbor}} has already been visited, so following the edge from {{node}} again would only revisit it.",
+      },
+      backtrack: {
+        title: "Backtrack from {{node}}",
+        detailToParent: "All neighbors of {{node}} are done: return to {{parent}}.",
+        detailToRoot: "All neighbors of {{node}} are done: the first call returns.",
+        explanation:
+          "dfs({{node}}) returns and is popped from the call stack. Execution resumes in the caller, which continues with its next neighbor.",
+      },
+      done: {
+        title: "DFS complete",
+        detail: "Visited {{count}} nodes in order: {{order}}.",
+        explanation:
+          "Every reachable node was visited once and every edge checked at most twice: O(V + E) time, with recursion depth up to O(V).",
+      },
+    },
+    topologicalSort: {
+      indegree: {
+        title: "Count in-degrees",
+        detail: "Count how many edges point into each node.",
+        explanation:
+          "Kahn's algorithm needs the in-degree of every node, shown above each node. A node with in-degree 0 has no unfinished prerequisites.",
+      },
+      seed: {
+        title: "Queue nodes with in-degree 0",
+        detail: "{{nodes}} have no incoming edges.",
+        explanation:
+          "Nodes without prerequisites can go first, so they all start in the queue.",
+      },
+      dequeue: {
+        title: "Take {{node}}",
+        detail: "Append {{node}} to the topological order.",
+        explanation:
+          "All of {{node}}'s prerequisites are already in the order, so it can be placed next. Now its outgoing edges are removed.",
+      },
+      decrement: {
+        title: "Remove edge {{node}}→{{neighbor}}",
+        detail: "The in-degree of {{neighbor}} drops to {{inDegree}}.",
+        explanation:
+          "{{neighbor}} still has {{inDegree}} prerequisite(s) left, so it must wait.",
+      },
+      enqueue: {
+        title: "{{neighbor}} is ready",
+        detail: "Removing {{node}}→{{neighbor}} leaves {{neighbor}} with in-degree 0: enqueue it.",
+        explanation:
+          "All of {{neighbor}}'s prerequisites are done, so it joins the queue.",
+      },
+      done: {
+        title: "Topological order found",
+        detail: "Order: {{order}}.",
+        explanation:
+          "Every node was placed after all of its prerequisites. Each node and edge was processed once: O(V + E).",
+      },
+      cycle: {
+        title: "Cycle detected",
+        detail: "Some nodes never reached in-degree 0, so no topological order exists.",
+        explanation:
+          "A topological order only exists for directed acyclic graphs. The remaining nodes depend on each other in a cycle.",
+      },
+    },
+    kruskal: {
+      sort: {
+        title: "Sort edges by weight",
+        detail: "{{count}} edges, from lightest to heaviest.",
+        explanation:
+          "Kruskal's algorithm greedily tries the cheapest edges first. Each node starts in its own component (union-find).",
+      },
+      add: {
+        title: "Add {{edge}} ({{weight}})",
+        detail: "{{from}} and {{to}} are in different components: no cycle.",
+        explanation:
+          "The edge {{edge}} joins two separate components, so it cannot close a cycle. It enters the tree and the components are merged with union.",
+      },
+      skip: {
+        title: "Skip {{edge}} ({{weight}})",
+        detail: "{{from}} and {{to}} are already connected: it would create a cycle.",
+        explanation:
+          "find({{from}}) and find({{to}}) return the same root, so adding {{edge}} would close a cycle. It is discarded.",
+      },
+      done: {
+        title: "Minimum spanning tree complete",
+        detail: "{{count}} edges, total weight {{total}}.",
+        explanation:
+          "A spanning tree of {{nodes}} nodes has exactly {{count}} edges. Sorting dominates the cost: O(E log E).",
+      },
+    },
+    prim: {
+      init: {
+        title: "Prim from {{start}}",
+        detail: "Add {{start}} to the tree and queue its edges.",
+        explanation:
+          "Prim's algorithm grows one tree. The priority queue holds every edge that leaves the tree, ordered by weight.",
+      },
+      add: {
+        title: "Add {{edge}} ({{weight}})",
+        detail: "Cheapest edge leaving the tree: {{to}} joins it.",
+        explanation:
+          "{{edge}} is the lightest edge crossing from the tree to the rest of the graph, so it is safe to add. The edges of {{to}} enter the queue.",
+      },
+      skip: {
+        title: "Skip {{edge}} ({{weight}})",
+        detail: "{{to}} is already in the tree.",
+        explanation:
+          "Both ends of {{edge}} are already in the tree, so adding it would create a cycle. Stale entries like this are discarded when popped.",
+      },
+      done: {
+        title: "Minimum spanning tree complete",
+        detail: "{{count}} edges, total weight {{total}}.",
+        explanation:
+          "Every node joined the tree. With a binary heap, each edge enters and leaves the queue once: O(E log V).",
+      },
+    },
+    dijkstra: {
+      init: {
+        title: "Dijkstra from {{start}}",
+        detail: "dist[{{start}}] = 0 and every other distance is ∞.",
+        explanation:
+          "The distance above each node is the shortest path found so far. The priority queue always returns the closest unsettled node.",
+      },
+      settle: {
+        title: "Settle {{node}} at {{distance}}",
+        detail: "{{node}} is the closest node in the queue: its distance {{distance}} is final.",
+        explanation:
+          "With non-negative weights, no later path can reach {{node}} more cheaply, so its distance is settled. Now its edges are relaxed.",
+      },
+      relax: {
+        title: "Relax {{node}}→{{neighbor}}",
+        detail: "{{distance}} + {{weight}} = {{candidate}} < {{old}}: update {{neighbor}}.",
+        explanation:
+          "Going through {{node}} gives {{neighbor}} a shorter path ({{candidate}} instead of {{old}}). The distance and predecessor are updated and {{neighbor}} is queued.",
+      },
+      keep: {
+        title: "Keep {{neighbor}}",
+        detail: "{{distance}} + {{weight}} = {{candidate}} ≥ {{old}}: no improvement.",
+        explanation:
+          "The path through {{node}} is not shorter than the one already known for {{neighbor}}, so nothing changes.",
+      },
+      skip: {
+        title: "Skip stale entry {{node}}",
+        detail: "Queued at {{queued}}, but {{node}} already has {{best}}.",
+        explanation:
+          "{{node}} was queued again when a shorter path was found. The old entry is outdated and is ignored.",
+      },
+      done: {
+        title: "Shortest paths found",
+        detail: "Final distances from {{start}}.",
+        explanation:
+          "Every reachable node is settled. The highlighted edges form the shortest-path tree. With a binary heap the cost is O((V + E) log V).",
+      },
+    },
+  },
   linkedListOperations: {
     operations: {
       "insert-at-head": "Insert at Head",

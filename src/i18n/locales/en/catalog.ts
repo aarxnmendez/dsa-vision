@@ -23,6 +23,7 @@ export const catalog = {
     dataStructures: { title: "Data Structures" },
     searching: { title: "Searching Algorithms" },
     sorting: { title: "Sorting Algorithms" },
+    graphs: { title: "Graph Algorithms" },
   },
   resume: {
     ariaLabel: "Resume your last visualizer",
@@ -40,10 +41,6 @@ export const catalog = {
       trees: {
         title: "Trees",
         description: "Binary search trees and traversals.",
-      },
-      graphs: {
-        title: "Graphs",
-        description: "BFS, DFS, and Dijkstra's shortest paths.",
       },
     },
   },
@@ -68,6 +65,27 @@ export const catalog = {
     yes: "Yes",
     no: "No",
     notApplicable: "N/A",
+    representationsTitle: "Graph representations",
+    representations: {
+      list: "Adjacency list",
+      matrix: "Adjacency matrix",
+      addNode: "Add node",
+      removeNode: "Remove node",
+      addEdge: "Add edge",
+      removeEdge: "Remove edge",
+      hasEdge: "Has edge?",
+      neighbors: "Neighbors",
+      space: "Space",
+    },
+    graphsTitle: "Graph algorithms",
+    time: "Time",
+    graph: "Graph",
+    graphKinds: {
+      any: "Directed or undirected",
+      dag: "Directed acyclic (DAG)",
+      weighted: "Weighted, undirected",
+      nonNegative: "Weighted, non-negative (directed or not)",
+    },
     notes: {
       array: "Array: insert and delete at the end are O(1); in the middle they shift elements, O(n).",
       linkedList: "Linked list: insert and delete are O(1) at the head. Reaching any other position is O(n).",
@@ -99,6 +117,12 @@ export const catalog = {
       description:
         "FIFO queue with O(1) enqueue, dequeue, and peek. Foundation for breadth-first search.",
       complexity: "O(1)",
+    },
+    graph: {
+      title: "Graph",
+      description:
+        "Nodes and edges as an adjacency list or matrix: build your own graph and compare costs.",
+      complexity: "O(1)–O(V²)",
     },
     "binary-search": {
       title: "Binary Search",
@@ -135,6 +159,42 @@ export const catalog = {
       description:
         "Partition around a pivot and recursively sort sub-arrays using divide-and-conquer.",
       complexity: "O(n log n)",
+    },
+    bfs: {
+      title: "BFS",
+      description:
+        "Breadth-first search explores a graph layer by layer with a queue and finds fewest-edge paths.",
+      complexity: "O(V + E)",
+    },
+    dfs: {
+      title: "DFS",
+      description:
+        "Depth-first search follows each path as deep as possible, then backtracks using the call stack.",
+      complexity: "O(V + E)",
+    },
+    "topological-sort": {
+      title: "Topological Sort",
+      description:
+        "Orders the nodes of a directed acyclic graph so every edge points forward (Kahn's algorithm).",
+      complexity: "O(V + E)",
+    },
+    kruskal: {
+      title: "Kruskal",
+      description:
+        "Minimum spanning tree built from the cheapest edges that do not close a cycle (union-find).",
+      complexity: "O(E log E)",
+    },
+    prim: {
+      title: "Prim",
+      description:
+        "Minimum spanning tree grown from one node, always taking the cheapest edge leaving the tree.",
+      complexity: "O(E log V)",
+    },
+    dijkstra: {
+      title: "Dijkstra",
+      description:
+        "Shortest paths from one node in a graph with non-negative weights, using a priority queue.",
+      complexity: "O((V + E) log V)",
     },
   },
 } as const;

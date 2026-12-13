@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { APP_ROUTES } from "../../constants/routes";
 import {
   ALGORITHM_COMPLEXITY,
+  GRAPH_COMPLEXITY,
+  GRAPH_REPRESENTATION_COMPLEXITY,
   STRUCTURE_COMPLEXITY,
   complexityTone,
 } from "../../data/complexityTable";
@@ -11,6 +14,16 @@ import { Badge } from "../ui/Badge";
 interface CatalogTableProps {
   algorithms: AlgorithmMeta[];
 }
+
+const REPRESENTATION_COLUMNS = [
+  "addNode",
+  "removeNode",
+  "addEdge",
+  "removeEdge",
+  "hasEdge",
+  "neighbors",
+  "space",
+] as const;
 
 const wrapperClass =
   "overflow-x-auto rounded-2xl border-2 border-surface-variant border-b-4 bg-surface-container-lowest";
@@ -58,7 +71,18 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
     (algorithm) => ALGORITHM_COMPLEXITY[algorithm.id] !== undefined,
   );
 
-  if (structures.length === 0 && procedures.length === 0) {
+  const graphAlgorithms = algorithms.filter(
+    (algorithm) => GRAPH_COMPLEXITY[algorithm.id] !== undefined,
+  );
+
+  const showsGraphStructure = algorithms.some((algorithm) => algorithm.id === "graph");
+
+  if (
+    !showsGraphStructure &&
+    structures.length === 0 &&
+    procedures.length === 0 &&
+    graphAlgorithms.length === 0
+  ) {
     return (
       <div className="mb-12 py-stack-lg text-center">
         <p className="font-body-lg text-body-lg text-on-surface-variant">
@@ -151,6 +175,89 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
                           : row.stable
                             ? t("table.yes")
                             : t("table.no")}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {showsGraphStructure && (
+        <section aria-labelledby="table-graph-representations">
+          <h2
+            id="table-graph-representations"
+            className="mb-4 border-l-4 border-primary pl-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+          >
+            <Link to={APP_ROUTES.graph} className="text-primary hover:underline">
+              {t("table.representationsTitle")}
+            </Link>
+          </h2>
+          <div className={wrapperClass}>
+            <table className="w-full border-collapse text-sm">
+              <thead className="border-b-2 border-surface-variant bg-surface-container-low">
+                <tr>
+                  <th scope="col" className={headCellClass}>{t("table.name")}</th>
+                  {REPRESENTATION_COLUMNS.map((column) => (
+                    <th key={column} scope="col" className={headCellClass}>
+                      {t(`table.representations.${column}`)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-variant">
+                {(["list", "matrix"] as const).map((representation) => (
+                  <tr key={representation} className="hover:bg-surface-bright">
+                    <th
+                      scope="row"
+                      className="px-4 py-3 text-left font-bold whitespace-nowrap"
+                    >
+                      {t(`table.representations.${representation}`)}
+                    </th>
+                    {REPRESENTATION_COLUMNS.map((column) => (
+                      <ComplexityCell
+                        key={column}
+                        value={GRAPH_REPRESENTATION_COMPLEXITY[representation][column]}
+                      />
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {graphAlgorithms.length > 0 && (
+        <section aria-labelledby="table-graphs">
+          <h2
+            id="table-graphs"
+            className="mb-4 border-l-4 border-primary pl-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+          >
+            {t("table.graphsTitle")}
+          </h2>
+          <div className={wrapperClass}>
+            <table className="w-full border-collapse text-sm">
+              <thead className="border-b-2 border-surface-variant bg-surface-container-low">
+                <tr>
+                  <th scope="col" className={headCellClass}>{t("table.name")}</th>
+                  <th scope="col" className={headCellClass}>{t("table.time")}</th>
+                  <th scope="col" className={headCellClass}>{t("table.space")}</th>
+                  <th scope="col" className={headCellClass}>{t("table.graph")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-variant">
+                {graphAlgorithms.map((algorithm) => {
+                  const row = GRAPH_COMPLEXITY[algorithm.id]!;
+                  return (
+                    <tr key={algorithm.id} className="hover:bg-surface-bright">
+                      <NameCell algorithm={algorithm} />
+                      <ComplexityCell value={row.time} />
+                      <ComplexityCell value={row.space} />
+                      <td className={[cellClass, "font-semibold"].join(" ")}>
+                        {t(`table.graphKinds.${row.graph}`)}
                       </td>
                     </tr>
                   );

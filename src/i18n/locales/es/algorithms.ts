@@ -857,6 +857,401 @@ export const algorithms = {
       },
     },
   },
+  graphStructure: {
+    invalid: {
+      explanation:
+        "La operación se rechaza antes de cambiar nada, así que el grafo se queda como estaba.",
+      selfLoopTitle: "No se admiten bucles",
+      selfLoopDetail: "Elige dos nodos distintos.",
+    },
+    lookup: {
+      matrix: {
+        title: "Leer la celda [{{from}}][{{to}}]",
+        found: "La celda no es 0: {{from}} y {{to}} están conectados.",
+        missing: "La celda es 0: no hay arista de {{from}} a {{to}}.",
+        explanation:
+          "Una matriz responde con un único acceso, sea cual sea el tamaño del grafo: O(1).",
+      },
+      list: {
+        title: "Mirar {{neighbor}} en la lista de {{from}}",
+        match: "{{neighbor}} es el nodo que buscábamos.",
+        noMatch: "{{neighbor}} no es {{to}}: se sigue.",
+        emptyTitle: "La lista de {{from}} está vacía",
+        emptyDetail: "{{from}} no tiene vecinos que mirar.",
+        explanation:
+          "Una lista hay que leerla entrada a entrada, así que el coste es el grado de {{from}}: O(deg u).",
+      },
+    },
+    addNode: {
+      intro: {
+        title: "Añadir el nodo {{id}}",
+        detail: "El nodo nuevo empieza sin aristas.",
+        explanation:
+          "Se toma la etiqueta libre más pequeña, así que los nombres de nodos eliminados se reutilizan.",
+      },
+      done: {
+        title: "{{id}} añadido",
+        listDetail: "{{id}} recibe una lista vacía.",
+        matrixDetail:
+          "{{id}} añade una fila y una columna: {{count}} celdas nuevas.",
+        listExplanation:
+          "Añadir una lista vacía cuesta lo mismo sea cual sea el tamaño del grafo: O(1).",
+        matrixExplanation:
+          "Cada fila existente crece una celda y se añade una fila nueva: O(V).",
+      },
+      full: {
+        title: "El grafo está lleno",
+        detail: "El visualizador admite hasta {{max}} nodos.",
+      },
+    },
+    removeNode: {
+      intro: {
+        title: "Eliminar el nodo {{id}}",
+        detail: "{{id}} y sus {{count}} arista(s) deben desaparecer.",
+        explanation:
+          "Eliminar un nodo elimina también toda arista que toque {{id}}, así que hay que actualizar otras filas.",
+      },
+      scan: {
+        title: "Buscar en la lista de {{row}}",
+        found: "{{id}} aparece en la lista de {{row}}: se quita.",
+        missing: "{{id}} no está en la lista de {{row}}.",
+        explanation:
+          "Cualquier lista podría mencionar a {{id}}, así que se recorren todas: O(V + E).",
+      },
+      matrix: {
+        title: "Borrar la fila y la columna {{id}}",
+        detail: "El resto de celdas se desplaza para cerrar el hueco.",
+        explanation:
+          "Desplazar celdas en cada fila cuesta hasta V × V operaciones: O(V²).",
+      },
+      done: {
+        title: "{{id}} eliminado",
+        detail: "{{id}} y {{count}} arista(s) ya no están.",
+        listExplanation: "Se recorrió cada lista una vez: O(V + E).",
+        matrixExplanation:
+          "La matriz se rehízo sin esa fila y esa columna: O(V²).",
+      },
+      last: {
+        title: "No se puede eliminar el último nodo",
+        detail: "El grafo necesita al menos un nodo.",
+      },
+    },
+    addEdge: {
+      intro: {
+        title: "Añadir la arista {{edge}}",
+        detail: "Primero se comprueba que la arista no exista.",
+        explanation:
+          "Es un grafo simple: como mucho una arista entre dos nodos en cada sentido.",
+      },
+      duplicate: {
+        title: "{{edge}} ya existe",
+        detail: "Un grafo simple no admite aristas duplicadas.",
+      },
+      insert: {
+        title: "Guardar {{neighbor}} en la fila de {{row}}",
+        listDetail: "{{neighbor}} se añade a la lista de {{row}}.",
+        matrixDetail: "La celda [{{row}}][{{neighbor}}] pasa a valer {{value}}.",
+        explanation:
+          "Escribir la entrada cuesta tiempo constante. Las listas se muestran ordenadas para leerlas mejor.",
+      },
+      mirror: {
+        title: "Reflejarla en la fila de {{row}}",
+        detail: "No dirigido: {{to}} también tiene a {{from}} como vecino.",
+        explanation:
+          "En un grafo no dirigido cada arista se guarda dos veces, una por extremo.",
+      },
+      done: {
+        title: "{{edge}} añadida",
+        detail: "Hecho tras {{accesses}} acceso(s).",
+        listExplanation:
+          "La inserción es O(1); comprobar duplicados la deja en O(deg u).",
+        matrixExplanation:
+          "Tanto la comprobación como la escritura son accesos directos: O(1).",
+      },
+    },
+    removeEdge: {
+      intro: {
+        title: "Eliminar la arista {{edge}}",
+        detail: "Primero se localiza dónde está guardada.",
+        explanation: "Los nodos se quedan: solo desaparece la conexión.",
+      },
+      missing: {
+        title: "{{edge}} no existe",
+        detail: "No hay nada que eliminar.",
+      },
+      drop: {
+        title: "Borrar {{neighbor}} de la fila de {{row}}",
+        detail: "{{row}} deja de apuntar a {{neighbor}}.",
+        explanation:
+          "En una lista se quita la entrada; en una matriz su celda vuelve a 0.",
+      },
+      mirror: {
+        detail: "No dirigido: {{from}} también debe salir de la fila de {{to}}.",
+        explanation:
+          "La arista estaba guardada dos veces, así que hay que borrarla dos veces.",
+      },
+      done: {
+        title: "{{edge}} eliminada",
+        detail: "Hecho tras {{accesses}} acceso(s).",
+        listExplanation:
+          "Domina encontrar la entrada en cada lista: O(deg u + deg v).",
+        matrixExplanation: "A cada celda se llega directamente: O(1).",
+      },
+    },
+    hasEdge: {
+      intro: {
+        title: "¿Hay arista de {{from}} a {{to}}?",
+        listDetail: "Se lee la lista de {{from}}.",
+        matrixDetail: "Se mira la celda [{{from}}][{{to}}].",
+        explanation:
+          "Es la operación donde más se diferencian las dos representaciones.",
+      },
+      yes: {
+        title: "Sí: {{from}} y {{to}} están conectados",
+      },
+      no: {
+        title: "No hay arista de {{from}} a {{to}}",
+      },
+      cost: "Respondido tras {{accesses}} acceso(s).",
+      true: "verdadero",
+      false: "falso",
+      listExplanation: "En el peor caso se lee la lista entera: O(deg u).",
+      matrixExplanation: "Basta una celda: O(1).",
+    },
+    neighbors: {
+      intro: {
+        title: "Vecinos de {{id}}",
+        listDetail: "Se lee la lista de {{id}} de principio a fin.",
+        matrixDetail: "Se lee la fila entera de {{id}}.",
+        explanation:
+          "Recorridos como BFS y DFS repiten esta operación en cada nodo.",
+      },
+      found: {
+        title: "{{neighbor}} es vecino",
+        detail: "Hay una arista de {{id}} a {{neighbor}}.",
+      },
+      skip: {
+        title: "La celda [{{row}}][{{column}}] es 0",
+        detail: "{{neighbor}} no es vecino de {{id}}, pero había que mirarlo.",
+      },
+      done: {
+        title: "{{id}} tiene {{count}} vecino(s)",
+        detail: "Leídos tras {{accesses}} acceso(s).",
+      },
+      none: "ninguno",
+      listExplanation:
+        "Solo se guardan los vecinos reales, así que el coste es el grado: O(deg u).",
+      matrixExplanation:
+        "La fila tiene una celda por nodo, esté conectado o no: O(V).",
+    },
+  },
+  graphAlgorithms: {
+    bfs: {
+      init: {
+        title: "BFS desde {{start}}",
+        detail: "Encola {{start}} y márcalo como descubierto.",
+        explanation:
+          "La búsqueda en anchura recorre el grafo por capas. Empieza metiendo {{start}} en una cola FIFO y marcándolo como descubierto, para no encolarlo dos veces.",
+      },
+      dequeue: {
+        title: "Desencolar {{node}}",
+        detail: "Saca {{node}} del frente de la cola y visítalo.",
+        explanation:
+          "{{node}} sale del frente de la cola. Sus vecinos no visitados se encolarán detrás de todos los nodos de la capa actual, y eso es lo que mantiene el recorrido nivel a nivel.",
+      },
+      enqueue: {
+        title: "Descubrir {{neighbor}}",
+        detail: "{{neighbor}} aún no se ha visto: se encola.",
+        explanation:
+          "La arista desde {{node}} llega a un nodo nuevo. {{neighbor}} se marca como descubierto y entra al final de la cola; la arista pasa a formar parte del árbol BFS.",
+      },
+      skip: {
+        title: "Saltar {{neighbor}}",
+        detail: "{{neighbor}} ya estaba descubierto.",
+        explanation:
+          "{{neighbor}} ya está en la cola o visitado, así que la arista desde {{node}} no aporta nada y se ignora.",
+      },
+      done: {
+        title: "BFS completado",
+        detail: "Se visitaron {{count}} nodos en este orden: {{order}}.",
+        explanation:
+          "La cola está vacía. Cada nodo alcanzable se visitó una vez y cada arista se revisó como mucho dos veces: O(V + E). Las aristas resaltadas forman el árbol BFS, que da el camino con menos aristas desde el inicio.",
+      },
+    },
+    dfs: {
+      init: {
+        title: "DFS desde {{start}}",
+        detail: "Llama a dfs({{start}}) para empezar la recursión.",
+        explanation:
+          "La búsqueda en profundidad sigue un camino tan lejos como puede antes de retroceder. La recursión guarda el camino actual en la pila de llamadas.",
+      },
+      visit: {
+        title: "Visitar {{node}}",
+        detail: "Marca {{node}} como visitado y apílalo en la pila de llamadas.",
+        explanation:
+          "{{node}} se marca como visitado en cuanto empieza su llamada, así un ciclo nunca puede volver a entrar en él.",
+      },
+      recurse: {
+        title: "Profundizar en {{neighbor}}",
+        detail: "{{neighbor}} no está visitado: llama a dfs({{neighbor}}).",
+        explanation:
+          "En vez de terminar antes los otros vecinos de {{node}}, DFS sigue de inmediato la arista hacia {{neighbor}}. La arista pasa a formar parte del árbol DFS.",
+      },
+      skip: {
+        title: "Saltar {{neighbor}}",
+        detail: "{{neighbor}} ya estaba visitado.",
+        explanation:
+          "{{neighbor}} ya se visitó, así que seguir la arista desde {{node}} solo lo repetiría.",
+      },
+      backtrack: {
+        title: "Retroceder desde {{node}}",
+        detailToParent: "Todos los vecinos de {{node}} están hechos: vuelve a {{parent}}.",
+        detailToRoot: "Todos los vecinos de {{node}} están hechos: termina la primera llamada.",
+        explanation:
+          "dfs({{node}}) termina y sale de la pila de llamadas. La ejecución vuelve a quien la llamó, que sigue con su siguiente vecino.",
+      },
+      done: {
+        title: "DFS completado",
+        detail: "Se visitaron {{count}} nodos en este orden: {{order}}.",
+        explanation:
+          "Cada nodo alcanzable se visitó una vez y cada arista se revisó como mucho dos veces: tiempo O(V + E), con una profundidad de recursión de hasta O(V).",
+      },
+    },
+    topologicalSort: {
+      indegree: {
+        title: "Contar grados de entrada",
+        detail: "Cuenta cuántas aristas llegan a cada nodo.",
+        explanation:
+          "El algoritmo de Kahn necesita el grado de entrada de cada nodo, que se muestra encima de él. Un nodo con grado 0 no tiene requisitos pendientes.",
+      },
+      seed: {
+        title: "Encolar nodos con grado 0",
+        detail: "{{nodes}} no tienen aristas de entrada.",
+        explanation:
+          "Los nodos sin requisitos pueden ir primero, así que todos empiezan en la cola.",
+      },
+      dequeue: {
+        title: "Tomar {{node}}",
+        detail: "Añade {{node}} al orden topológico.",
+        explanation:
+          "Todos los requisitos de {{node}} ya están en el orden, así que puede ir a continuación. Ahora se eliminan sus aristas de salida.",
+      },
+      decrement: {
+        title: "Quitar arista {{node}}→{{neighbor}}",
+        detail: "El grado de entrada de {{neighbor}} baja a {{inDegree}}.",
+        explanation:
+          "A {{neighbor}} todavía le quedan {{inDegree}} requisito(s), así que debe esperar.",
+      },
+      enqueue: {
+        title: "{{neighbor}} está listo",
+        detail: "Al quitar {{node}}→{{neighbor}}, {{neighbor}} queda con grado 0: se encola.",
+        explanation:
+          "Todos los requisitos de {{neighbor}} están hechos, así que entra en la cola.",
+      },
+      done: {
+        title: "Orden topológico encontrado",
+        detail: "Orden: {{order}}.",
+        explanation:
+          "Cada nodo quedó después de todos sus requisitos. Cada nodo y arista se procesó una vez: O(V + E).",
+      },
+      cycle: {
+        title: "Ciclo detectado",
+        detail: "Algunos nodos nunca llegaron a grado 0, así que no existe orden topológico.",
+        explanation:
+          "Solo los grafos dirigidos acíclicos tienen orden topológico. Los nodos restantes dependen unos de otros en un ciclo.",
+      },
+    },
+    kruskal: {
+      sort: {
+        title: "Ordenar aristas por peso",
+        detail: "{{count}} aristas, de la más ligera a la más pesada.",
+        explanation:
+          "Kruskal prueba primero las aristas más baratas (estrategia voraz). Cada nodo empieza en su propio componente (union-find).",
+      },
+      add: {
+        title: "Añadir {{edge}} ({{weight}})",
+        detail: "{{from}} y {{to}} están en componentes distintos: no hay ciclo.",
+        explanation:
+          "La arista {{edge}} une dos componentes separados, así que no puede cerrar un ciclo. Entra en el árbol y los componentes se fusionan con union.",
+      },
+      skip: {
+        title: "Descartar {{edge}} ({{weight}})",
+        detail: "{{from}} y {{to}} ya están conectados: crearía un ciclo.",
+        explanation:
+          "find({{from}}) y find({{to}}) devuelven la misma raíz, así que añadir {{edge}} cerraría un ciclo. Se descarta.",
+      },
+      done: {
+        title: "Árbol de expansión mínima completo",
+        detail: "{{count}} aristas, peso total {{total}}.",
+        explanation:
+          "Un árbol de expansión de {{nodes}} nodos tiene exactamente {{count}} aristas. El coste lo domina la ordenación: O(E log E).",
+      },
+    },
+    prim: {
+      init: {
+        title: "Prim desde {{start}}",
+        detail: "Añade {{start}} al árbol y encola sus aristas.",
+        explanation:
+          "Prim hace crecer un único árbol. La cola de prioridad guarda todas las aristas que salen del árbol, ordenadas por peso.",
+      },
+      add: {
+        title: "Añadir {{edge}} ({{weight}})",
+        detail: "Arista más barata que sale del árbol: {{to}} se une.",
+        explanation:
+          "{{edge}} es la arista más ligera que cruza del árbol al resto del grafo, así que es seguro añadirla. Las aristas de {{to}} entran en la cola.",
+      },
+      skip: {
+        title: "Descartar {{edge}} ({{weight}})",
+        detail: "{{to}} ya está en el árbol.",
+        explanation:
+          "Los dos extremos de {{edge}} ya están en el árbol, así que añadirla crearía un ciclo. Las entradas obsoletas como esta se descartan al sacarlas.",
+      },
+      done: {
+        title: "Árbol de expansión mínima completo",
+        detail: "{{count}} aristas, peso total {{total}}.",
+        explanation:
+          "Todos los nodos se unieron al árbol. Con un montículo binario, cada arista entra y sale de la cola una vez: O(E log V).",
+      },
+    },
+    dijkstra: {
+      init: {
+        title: "Dijkstra desde {{start}}",
+        detail: "dist[{{start}}] = 0 y el resto de distancias es ∞.",
+        explanation:
+          "La distancia encima de cada nodo es el camino más corto encontrado hasta ahora. La cola de prioridad siempre devuelve el nodo sin fijar más cercano.",
+      },
+      settle: {
+        title: "Fijar {{node}} en {{distance}}",
+        detail: "{{node}} es el nodo más cercano de la cola: su distancia {{distance}} es definitiva.",
+        explanation:
+          "Con pesos no negativos, ningún camino posterior puede llegar a {{node}} más barato, así que su distancia queda fijada. Ahora se relajan sus aristas.",
+      },
+      relax: {
+        title: "Relajar {{node}}→{{neighbor}}",
+        detail: "{{distance}} + {{weight}} = {{candidate}} < {{old}}: se actualiza {{neighbor}}.",
+        explanation:
+          "Pasar por {{node}} da a {{neighbor}} un camino más corto ({{candidate}} en vez de {{old}}). Se actualizan la distancia y el predecesor, y {{neighbor}} se encola.",
+      },
+      keep: {
+        title: "Mantener {{neighbor}}",
+        detail: "{{distance}} + {{weight}} = {{candidate}} ≥ {{old}}: no mejora.",
+        explanation:
+          "El camino por {{node}} no es más corto que el que ya se conocía para {{neighbor}}, así que no cambia nada.",
+      },
+      skip: {
+        title: "Saltar entrada obsoleta de {{node}}",
+        detail: "Encolado con {{queued}}, pero {{node}} ya tiene {{best}}.",
+        explanation:
+          "{{node}} se volvió a encolar al encontrar un camino más corto. La entrada antigua está desfasada y se ignora.",
+      },
+      done: {
+        title: "Caminos más cortos encontrados",
+        detail: "Distancias finales desde {{start}}.",
+        explanation:
+          "Todos los nodos alcanzables están fijados. Las aristas resaltadas forman el árbol de caminos más cortos. Con un montículo binario el coste es O((V + E) log V).",
+      },
+    },
+  },
   linkedListOperations: {
     operations: {
       "insert-at-head": "Insertar al inicio",

@@ -220,6 +220,154 @@ export const explanations = {
       "Limitación de tasa, brokers de mensajes y cualquier flujo que deba respetar el orden de llegada.",
     ],
   },
+  graph: {
+    howItWorks:
+      "Un grafo es un conjunto de nodos (vértices) unidos por aristas. Las aristas pueden ser dirigidas (un solo sentido) o no dirigidas (ambos sentidos), y pueden llevar un peso, como una distancia o un coste. Una lista de adyacencia guarda, para cada nodo, la lista de sus vecinos. Una matriz de adyacencia es una cuadrícula V × V donde la celda [u][v] dice si hay arista de u a v, o su peso.",
+    keyConcepts: [
+      "Grado: cuántas aristas tocan un nodo. En un grafo dirigido hay grado de entrada y grado de salida.",
+      "Las aristas no dirigidas se guardan dos veces, por eso la matriz es simétrica.",
+      "Los grafos dispersos tienen pocas aristas (E cercano a V): una lista no desperdicia nada.",
+      "Los grafos densos tienen muchas aristas (E cercano a V²): una matriz es compacta y responde en O(1).",
+      "Con conjuntos hash en vez de listas, comprobar una arista pasa a ser O(1) en promedio.",
+    ],
+    complexityRows: [
+      { label: "Añadir nodo", value: "Lista O(1) · Matriz O(V)" },
+      { label: "Eliminar nodo", value: "Lista O(V + E) · Matriz O(V²)" },
+      { label: "Añadir arista", value: "Lista O(deg u) · Matriz O(1)" },
+      { label: "Eliminar arista", value: "Lista O(deg u + deg v) · Matriz O(1)" },
+      { label: "¿Hay arista?", value: "Lista O(deg u) · Matriz O(1)" },
+      { label: "Vecinos", value: "Lista O(deg u) · Matriz O(V)" },
+      { label: "Espacio", value: "Lista O(V + E) · Matriz O(V²)" },
+    ],
+    whenToUse: [
+      "Lista de adyacencia: la opción por defecto para BFS, DFS, Dijkstra y casi cualquier grafo real (disperso).",
+      "Matriz de adyacencia: grafos pequeños o densos, o cuando preguntas sin parar si dos nodos están conectados.",
+      "Modelar redes sociales, mapas, enlaces web, dependencias o cualquier conjunto de relaciones.",
+    ],
+  },
+  bfs: {
+    howItWorks:
+      "La búsqueda en anchura empieza en un nodo y visita todos sus vecinos antes de avanzar más lejos. Una cola FIFO guarda la frontera: el nodo inicial se marca como descubierto y se encola, y luego el algoritmo desencola un nodo tras otro y encola cada vecino que aún no se haya descubierto. Así, los nodos se visitan por orden de distancia (en aristas) desde el inicio.",
+    keyConcepts: [
+      "Cola (FIFO): los nodos se procesan en el orden en que se descubrieron, capa a capa.",
+      "Marca los nodos al encolarlos, no al desencolarlos, para que ninguno entre dos veces en la cola.",
+      "Las aristas que descubren nodos nuevos forman el árbol BFS: da el camino con menos aristas desde el inicio a cada nodo.",
+      "En grafos ponderados BFS no encuentra el camino más barato; para eso se usa Dijkstra.",
+      "Funciona en grafos dirigidos y no dirigidos: en uno dirigido solo se siguen las aristas de salida, así que algunos nodos pueden ser inalcanzables desde el inicio.",
+    ],
+    complexityRows: [
+      { label: "Tiempo", value: "O(V + E)" },
+      { label: "Espacio", value: "O(V)" },
+      { label: "Camino más corto", value: "Menos aristas (sin pesos)" },
+    ],
+    whenToUse: [
+      "Caminos más cortos en grafos sin pesos: laberintos, cuadrículas, redes sociales (grados de separación).",
+      "Recorrido por niveles de árboles y comprobar si un grafo es conexo o bipartito.",
+      "Rastreadores web y difusión, donde los nodos cercanos deben alcanzarse primero.",
+    ],
+  },
+  dfs: {
+    howItWorks:
+      "La búsqueda en profundidad sigue un camino tan lejos como puede antes de retroceder. La versión recursiva marca el nodo actual como visitado y se llama a sí misma sobre el primer vecino no visitado; cuando a un nodo no le quedan vecinos sin visitar, la llamada termina y la búsqueda continúa desde el nodo anterior. La pila de llamadas siempre contiene el camino actual desde el inicio.",
+    keyConcepts: [
+      "La recursión (o una pila explícita, LIFO) decide el siguiente nodo: siempre el descubierto más recientemente.",
+      "El retroceso ocurre cuando una llamada termina: la búsqueda sigue con el siguiente vecino de quien la llamó.",
+      "Las aristas usadas para profundizar forman el árbol DFS; las demás llevan a nodos ya visitados.",
+      "DFS es la base de la detección de ciclos, la ordenación topológica y las componentes fuertemente conexas.",
+      "Funciona en grafos dirigidos y no dirigidos: en uno dirigido solo se siguen las aristas de salida, así que algunos nodos pueden ser inalcanzables desde el inicio.",
+    ],
+    complexityRows: [
+      { label: "Tiempo", value: "O(V + E)" },
+      { label: "Espacio", value: "O(V) de profundidad de recursión" },
+      { label: "Orden", value: "Primero en profundidad, luego retrocede" },
+    ],
+    whenToUse: [
+      "Explorar todas las opciones: puzles, laberintos, generar permutaciones y problemas de backtracking.",
+      "Detectar ciclos, encontrar componentes conexas y comprobar alcanzabilidad.",
+      "En grafos muy profundos, mejor una versión iterativa con pila explícita para evitar desbordar la pila.",
+    ],
+  },
+  topologicalSort: {
+    howItWorks:
+      "Un orden topológico lista los nodos de un grafo dirigido acíclico (DAG) de forma que cada arista u → v tenga u antes que v. El algoritmo de Kahn cuenta el grado de entrada de cada nodo, mete en una cola todos los de grado 0 y repetidamente saca un nodo, lo añade al orden y elimina sus aristas de salida. Cualquier nodo cuyo grado baje a 0 entra en la cola.",
+    keyConcepts: [
+      "Grado de entrada: cuántas aristas llegan a un nodo, es decir, cuántos requisitos le faltan.",
+      "Solo pueden ir a continuación los nodos con grado 0; puede haber varios órdenes topológicos válidos.",
+      "Si algunos nodos nunca llegan a grado 0, el grafo tiene un ciclo y no existe orden topológico.",
+      "También hay una variante con DFS: listar los nodos en orden inverso al de finalización de sus llamadas.",
+    ],
+    complexityRows: [
+      { label: "Tiempo", value: "O(V + E)" },
+      { label: "Espacio", value: "O(V)" },
+      { label: "Requiere", value: "Grafo dirigido acíclico (DAG)" },
+    ],
+    whenToUse: [
+      "Planificar tareas con dependencias: sistemas de compilación, prerrequisitos de asignaturas, pipelines.",
+      "Resolver dependencias de paquetes o módulos antes de instalarlos o compilarlos.",
+      "Detectar ciclos en grafos de dependencias.",
+    ],
+  },
+  kruskal: {
+    howItWorks:
+      "El algoritmo de Kruskal construye un árbol de expansión mínima (MST): un conjunto de aristas que conecta todos los nodos con el menor peso total posible. Ordena todas las aristas por peso y las recorre de la más ligera a la más pesada, añadiendo una arista solo si sus dos extremos siguen en componentes distintos. Una estructura union-find responde a esa pregunta y fusiona los componentes tras cada añadido.",
+    keyConcepts: [
+      "Elección voraz: la arista más ligera que no crea un ciclo siempre es segura de añadir.",
+      "Union-find: find(x) devuelve el representante de un componente y union(a, b) fusiona dos componentes.",
+      "Un MST de V nodos tiene exactamente V - 1 aristas; el algoritmo puede parar en cuanto las tiene.",
+      "Funciona bien en grafos dispersos y, si el grafo no es conexo, construye un bosque de expansión mínima.",
+    ],
+    complexityRows: [
+      { label: "Tiempo", value: "O(E log E)" },
+      { label: "Espacio", value: "O(V + E)" },
+      { label: "Estrategia", value: "Voraz + union-find" },
+    ],
+    whenToUse: [
+      "Diseñar la red más barata que conecte todos los puntos: cableado, carreteras, tuberías.",
+      "Clustering: quitar las aristas más pesadas del MST separa los nodos en grupos.",
+      "Grafos dispersos donde ya se tiene la lista de aristas.",
+    ],
+  },
+  prim: {
+    howItWorks:
+      "El algoritmo de Prim también construye un árbol de expansión mínima, pero hace crecer un único árbol desde un nodo inicial. Una cola de prioridad guarda todas las aristas que salen del árbol; el algoritmo toma repetidamente la más barata y, si llega a un nodo fuera del árbol, añade ese nodo y la arista y encola las aristas del nodo nuevo. Las aristas con los dos extremos ya en el árbol se descartan al sacarlas.",
+    keyConcepts: [
+      "Propiedad del corte: la arista más barata que cruza del árbol al resto del grafo siempre pertenece a algún MST.",
+      "Cola de prioridad (montículo mínimo) ordenada por el peso de las aristas.",
+      "Versión perezosa: las aristas obsoletas se quedan en el montículo y simplemente se saltan al sacarlas.",
+      "Obtiene el mismo peso total que Kruskal; las aristas elegidas pueden variar si hay empates de peso.",
+    ],
+    complexityRows: [
+      { label: "Tiempo", value: "O(E log V)" },
+      { label: "Espacio", value: "O(V + E)" },
+      { label: "Estrategia", value: "Voraz + cola de prioridad" },
+    ],
+    whenToUse: [
+      "Árboles de expansión mínima en grafos densos, sobre todo con lista o matriz de adyacencia.",
+      "Cuando quieres que el árbol crezca desde un nodo concreto.",
+      "Problemas de diseño de redes, igual que Kruskal.",
+    ],
+  },
+  dijkstra: {
+    howItWorks:
+      "El algoritmo de Dijkstra encuentra el camino más corto desde un nodo inicial a todos los demás cuando todos los pesos son no negativos. Mantiene una distancia provisional para cada nodo (0 para el inicio, ∞ para el resto) y una cola de prioridad de nodos por distancia. Repetidamente fija el nodo más cercano y relaja sus aristas: si pasar por él da a un vecino un camino más corto, se actualizan la distancia y el predecesor del vecino y se vuelve a encolar.",
+    keyConcepts: [
+      "Relajación: si dist[u] + w < dist[v], se actualiza dist[v] y se recuerda u como predecesor de v.",
+      "Cuando un nodo sale de la cola con su distancia actual, esa distancia es definitiva.",
+      "Borrado perezoso: las entradas obsoletas de la cola se saltan en vez de actualizarse.",
+      "Los pesos negativos rompen el algoritmo; para esos grafos se usa Bellman-Ford.",
+      "Funciona en grafos dirigidos y no dirigidos: en uno dirigido solo se siguen las aristas de salida, así que algunos nodos pueden ser inalcanzables desde el inicio.",
+    ],
+    complexityRows: [
+      { label: "Tiempo", value: "O((V + E) log V)" },
+      { label: "Espacio", value: "O(V + E)" },
+      { label: "Requiere", value: "Pesos no negativos" },
+    ],
+    whenToUse: [
+      "Planificación de rutas y navegación: el camino más barato en redes de carreteras o transporte.",
+      "Protocolos de enrutamiento de redes (por ejemplo OSPF) y caminos por latencia.",
+      "Cualquier problema de caminos más cortos con costes no negativos, desde un origen a muchos destinos.",
+    ],
+  },
   stack: {
     howItWorks:
       "Una pila es una estructura lineal LIFO (último en entrar, primero en salir). Los elementos se añaden y eliminan estrictamente desde la cima. Apilar inserta en la cima, desapilar elimina el más reciente y consultar tope accede sin modificar la pila.",

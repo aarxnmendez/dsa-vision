@@ -67,6 +67,86 @@ export const structures = {
       clearDescription: "O(n) - empty queue",
     },
   },
+  graph: {
+    nodeCount: "Number of Nodes",
+    startNode: "Start Node",
+    graphType: "Graph Type",
+    randomize: "Randomize Graph",
+    empty: "Empty",
+    totalWeight: "Total weight: {{total}}",
+    node: "Node",
+    from: "From",
+    to: "To",
+    weight: "Weight",
+    apply: "Apply to graph",
+    applyHint: "Keeps the result so you can build your own graph step by step.",
+    result: "Result: {{value}}",
+    accesses: "Accesses: {{total}}",
+    representation: {
+      title: "Representation",
+      list: "List",
+      matrix: "Matrix",
+    },
+    adjacency: {
+      list: "Adjacency list",
+      matrix: "Adjacency matrix",
+      noNeighbors: "no neighbors",
+      noOutgoing: "no outgoing edges",
+    },
+    operations: {
+      title: "Operation",
+      addNode: "Add node",
+      removeNode: "Remove node",
+      addEdge: "Add edge",
+      removeEdge: "Remove edge",
+      hasEdge: "Has edge?",
+      neighbors: "Neighbors",
+    },
+    weights: {
+      title: "Edge weights",
+      unweighted: "Unweighted",
+      weighted: "Weighted",
+    },
+    labels: {
+      title: "Node Labels",
+      letters: "Letters (A, B…)",
+      numbers: "Numbers (1, 2…)",
+    },
+    order: {
+      title: "Selection Order",
+      sorted: "In order",
+      random: "Random",
+      sortedHintLetters:
+        "When several nodes or edges tie, the one that comes first alphabetically is picked.",
+      sortedHintNumbers:
+        "When several nodes or edges tie, the one with the smallest number is picked.",
+      randomHint:
+        "Ties are broken in a fixed random order, so the same graph can be traversed differently. Randomize to get a new order.",
+    },
+    direction: {
+      undirected: "Undirected",
+      directed: "Directed",
+    },
+    types: {
+      undirected: "Undirected, unweighted",
+      undirectedWeighted: "Undirected, weighted",
+      directedAcyclic: "Directed acyclic (DAG)",
+      directed: "Directed, unweighted",
+      directedWeighted: "Directed, weighted",
+    },
+    structure: {
+      queue: "Queue (front → back)",
+      callStack: "Call stack (top first)",
+      priorityQueue: "Priority queue (min first)",
+      sortedEdges: "Edges by weight",
+    },
+    output: {
+      visitOrder: "Visit order",
+      topologicalOrder: "Topological order",
+      mstEdges: "Spanning tree edges",
+      shortestPaths: "Shortest paths",
+    },
+  },
   stack: {
     initialSize: "Initial Stack Size",
     customInputDescription:
@@ -112,6 +192,18 @@ export const structures = {
       incoming: "Enqueue / Incoming",
       outgoing: "Dequeue / Outgoing",
     },
+    graph: {
+      current: "Current node",
+      frontier: "In queue / stack",
+      visited: "Visited / settled",
+      activeEdge: "Edge being checked",
+      treeEdge: "Selected edge",
+      rejectedEdge: "Discarded edge",
+      structureCurrent: "Current node",
+      structureTarget: "Other node",
+      structureDone: "Found / added",
+      structureRemoved: "Being removed",
+    },
   },
   quickSort: {
     pivotStrategy: "Pivot Strategy",
@@ -147,6 +239,9 @@ export const structures = {
       rearPointer: "rear",
       capacitySummary: "QUEUE · {{size}} / {{max}} elements",
       ariaLabel: "Queue with {{size}} of {{max}} elements",
+    },
+    graph: {
+      ariaLabel: "Graph with {{nodes}} nodes and {{edges}} edges",
     },
     linkedList: {
       singlyTitle: "Singly linked nodes (value + next)",

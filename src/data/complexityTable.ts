@@ -92,13 +92,72 @@ export const ALGORITHM_COMPLEXITY: Record<string, AlgorithmComplexityRow> = {
   },
 };
 
+export type GraphKind = "any" | "dag" | "weighted" | "nonNegative";
+
+export interface GraphComplexityRow {
+  time: string;
+  space: string;
+  graph: GraphKind;
+}
+
+export const GRAPH_COMPLEXITY: Record<string, GraphComplexityRow> = {
+  bfs: { time: "O(V + E)", space: "O(V)", graph: "any" },
+  dfs: { time: "O(V + E)", space: "O(V)", graph: "any" },
+  "topological-sort": { time: "O(V + E)", space: "O(V)", graph: "dag" },
+  kruskal: { time: "O(E log E)", space: "O(V + E)", graph: "weighted" },
+  prim: { time: "O(E log V)", space: "O(V + E)", graph: "weighted" },
+  dijkstra: { time: "O((V + E) log V)", space: "O(V + E)", graph: "nonNegative" },
+};
+
+export interface RepresentationComplexityRow {
+  addNode: string;
+  removeNode: string;
+  addEdge: string;
+  removeEdge: string;
+  hasEdge: string;
+  neighbors: string;
+  space: string;
+}
+
+export const GRAPH_REPRESENTATION_COMPLEXITY: Record<
+  "list" | "matrix",
+  RepresentationComplexityRow
+> = {
+  list: {
+    addNode: "O(1)",
+    removeNode: "O(V + E)",
+    addEdge: "O(deg u)",
+    removeEdge: "O(deg u + deg v)",
+    hasEdge: "O(deg u)",
+    neighbors: "O(deg u)",
+    space: "O(V + E)",
+  },
+  matrix: {
+    addNode: "O(V)",
+    removeNode: "O(V²)",
+    addEdge: "O(1)",
+    removeEdge: "O(1)",
+    hasEdge: "O(1)",
+    neighbors: "O(V)",
+    space: "O(V²)",
+  },
+};
+
 type ComplexityTone = "complexity-success" | "complexity-tertiary" | "complexity-error";
 
 export function complexityTone(value: string): ComplexityTone {
   if (value === "O(1)" || value === "O(log n)") {
     return "complexity-success";
   }
-  if (value === "O(n)" || value === "O(n log n)") {
+  if (value === "O(V²)") {
+    return "complexity-error";
+  }
+  if (
+    value.includes("deg") ||
+    value === "O(n)" ||
+    value === "O(n log n)" ||
+    /\b[VE]\b/.test(value)
+  ) {
     return "complexity-tertiary";
   }
   return "complexity-error";

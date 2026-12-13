@@ -220,6 +220,154 @@ export const explanations = {
       "Rate limiting, message brokers, and any workload that must preserve arrival order.",
     ],
   },
+  graph: {
+    howItWorks:
+      "A graph is a set of nodes (vertices) joined by edges. Edges can be directed (one way) or undirected (both ways), and can carry a weight such as a distance or a cost. An adjacency list keeps, for every node, the list of its neighbors. An adjacency matrix is a V × V grid where the cell [u][v] says whether there is an edge from u to v, or its weight.",
+    keyConcepts: [
+      "Degree: how many edges touch a node. In a directed graph there is an in-degree and an out-degree.",
+      "Undirected edges are stored twice, so the matrix is symmetric.",
+      "Sparse graphs have few edges (E close to V): a list wastes nothing.",
+      "Dense graphs have many edges (E close to V²): a matrix is compact and answers in O(1).",
+      "With hash sets instead of lists, checking an edge becomes O(1) on average.",
+    ],
+    complexityRows: [
+      { label: "Add node", value: "List O(1) · Matrix O(V)" },
+      { label: "Remove node", value: "List O(V + E) · Matrix O(V²)" },
+      { label: "Add edge", value: "List O(deg u) · Matrix O(1)" },
+      { label: "Remove edge", value: "List O(deg u + deg v) · Matrix O(1)" },
+      { label: "Has edge?", value: "List O(deg u) · Matrix O(1)" },
+      { label: "Neighbors", value: "List O(deg u) · Matrix O(V)" },
+      { label: "Space", value: "List O(V + E) · Matrix O(V²)" },
+    ],
+    whenToUse: [
+      "Adjacency list: the default choice for BFS, DFS, Dijkstra and almost any real (sparse) graph.",
+      "Adjacency matrix: small or dense graphs, or when you constantly ask whether two nodes are connected.",
+      "Model social networks, maps, web links, dependencies or any set of relationships.",
+    ],
+  },
+  bfs: {
+    howItWorks:
+      "Breadth-first search starts at one node and visits all its neighbors before going any deeper. A FIFO queue keeps the frontier: the start node is marked as discovered and enqueued, then the algorithm repeatedly dequeues a node and enqueues every neighbor it has not discovered yet. Nodes are therefore visited in order of their distance (in edges) from the start.",
+    keyConcepts: [
+      "Queue (FIFO): nodes are processed in the order they were discovered, layer by layer.",
+      "Mark nodes when they are enqueued, not when they are dequeued, so no node enters the queue twice.",
+      "The edges that discover new nodes form the BFS tree: it gives the fewest-edges path from the start to every node.",
+      "On weighted graphs BFS does not find the cheapest path; use Dijkstra for that.",
+      "Works on directed and undirected graphs: in a directed graph only outgoing edges are followed, so some nodes may be unreachable from the start.",
+    ],
+    complexityRows: [
+      { label: "Time", value: "O(V + E)" },
+      { label: "Space", value: "O(V)" },
+      { label: "Shortest path", value: "Fewest edges (unweighted)" },
+    ],
+    whenToUse: [
+      "Shortest paths in unweighted graphs: mazes, grids, social networks (degrees of separation).",
+      "Level-order traversal of trees and checking whether a graph is connected or bipartite.",
+      "Web crawlers and broadcasting, where closer nodes should be reached first.",
+    ],
+  },
+  dfs: {
+    howItWorks:
+      "Depth-first search follows one path as far as it can before backtracking. The recursive version marks the current node as visited, then calls itself on the first unvisited neighbor; when a node has no unvisited neighbors left, the call returns and the search resumes from the previous node. The call stack always holds the current path from the start.",
+    keyConcepts: [
+      "Recursion (or an explicit stack, LIFO) decides the next node: always the most recently discovered one.",
+      "Backtracking happens when a call returns: the search continues with the caller's next neighbor.",
+      "The edges used to go deeper form the DFS tree; other edges lead to already visited nodes.",
+      "DFS is the basis for cycle detection, topological sorting and strongly connected components.",
+      "Works on directed and undirected graphs: in a directed graph only outgoing edges are followed, so some nodes may be unreachable from the start.",
+    ],
+    complexityRows: [
+      { label: "Time", value: "O(V + E)" },
+      { label: "Space", value: "O(V) recursion depth" },
+      { label: "Order", value: "Deep first, then backtrack" },
+    ],
+    whenToUse: [
+      "Exploring every option: puzzles, mazes, generating permutations and backtracking problems.",
+      "Detecting cycles, finding connected components and checking reachability.",
+      "Prefer an iterative version with an explicit stack on very deep graphs to avoid stack overflow.",
+    ],
+  },
+  topologicalSort: {
+    howItWorks:
+      "A topological order lists the nodes of a directed acyclic graph (DAG) so that every edge u → v has u before v. Kahn's algorithm counts the in-degree of each node, puts every node with in-degree 0 in a queue, and repeatedly removes a node from the queue, appends it to the order and deletes its outgoing edges. Any node whose in-degree drops to 0 joins the queue.",
+    keyConcepts: [
+      "In-degree: how many edges point into a node, that is, how many prerequisites it still waits for.",
+      "Only nodes with in-degree 0 can go next; there can be several valid topological orders.",
+      "If some nodes never reach in-degree 0, the graph has a cycle and no topological order exists.",
+      "A DFS-based variant also works: list nodes in reverse order of when their calls finish.",
+    ],
+    complexityRows: [
+      { label: "Time", value: "O(V + E)" },
+      { label: "Space", value: "O(V)" },
+      { label: "Requires", value: "Directed acyclic graph (DAG)" },
+    ],
+    whenToUse: [
+      "Scheduling tasks with dependencies: build systems, course prerequisites, job pipelines.",
+      "Resolving package or module dependencies before installing or compiling them.",
+      "Detecting cycles in dependency graphs.",
+    ],
+  },
+  kruskal: {
+    howItWorks:
+      "Kruskal's algorithm builds a minimum spanning tree (MST): a set of edges that connects every node with the smallest possible total weight. It sorts all edges by weight and goes through them from lightest to heaviest, adding an edge only if its two ends are still in different components. A union-find structure answers that question and merges the components after each addition.",
+    keyConcepts: [
+      "Greedy choice: the lightest edge that does not create a cycle is always safe to add.",
+      "Union-find: find(x) returns a component's representative, union(a, b) merges two components.",
+      "An MST of V nodes has exactly V - 1 edges; the algorithm can stop as soon as it has them.",
+      "Works well on sparse graphs and also builds a minimum spanning forest when the graph is disconnected.",
+    ],
+    complexityRows: [
+      { label: "Time", value: "O(E log E)" },
+      { label: "Space", value: "O(V + E)" },
+      { label: "Strategy", value: "Greedy + union-find" },
+    ],
+    whenToUse: [
+      "Designing the cheapest network that connects every point: cables, roads, pipelines.",
+      "Clustering: removing the heaviest MST edges splits the nodes into groups.",
+      "Sparse graphs where the edge list is already available.",
+    ],
+  },
+  prim: {
+    howItWorks:
+      "Prim's algorithm also builds a minimum spanning tree, but it grows a single tree from a start node. A priority queue holds every edge that leaves the tree; the algorithm repeatedly takes the cheapest one, and if it reaches a node outside the tree, adds that node and edge and pushes the new node's edges. Edges whose two ends are already in the tree are discarded when popped.",
+    keyConcepts: [
+      "Cut property: the cheapest edge crossing from the tree to the rest of the graph always belongs to some MST.",
+      "Priority queue (min-heap) ordered by edge weight.",
+      "Lazy version: outdated edges stay in the heap and are simply skipped when popped.",
+      "Produces the same total weight as Kruskal; the chosen edges may differ when weights tie.",
+    ],
+    complexityRows: [
+      { label: "Time", value: "O(E log V)" },
+      { label: "Space", value: "O(V + E)" },
+      { label: "Strategy", value: "Greedy + priority queue" },
+    ],
+    whenToUse: [
+      "Minimum spanning trees on dense graphs, especially with an adjacency list or matrix.",
+      "When you want the tree to grow from a specific node.",
+      "Network design problems, like Kruskal.",
+    ],
+  },
+  dijkstra: {
+    howItWorks:
+      "Dijkstra's algorithm finds the shortest path from a start node to every other node when all edge weights are non-negative. It keeps a tentative distance for every node (0 for the start, ∞ for the rest) and a priority queue of nodes by distance. It repeatedly settles the closest node and relaxes its edges: if going through it gives a neighbor a shorter path, the neighbor's distance and predecessor are updated and it is queued again.",
+    keyConcepts: [
+      "Relaxation: if dist[u] + w < dist[v], update dist[v] and remember u as v's predecessor.",
+      "Once a node is popped with its current distance, that distance is final.",
+      "Lazy deletion: outdated queue entries are skipped instead of updated in place.",
+      "Negative weights break the algorithm; use Bellman-Ford for those graphs.",
+      "Works on directed and undirected graphs: in a directed graph only outgoing edges are followed, so some nodes may be unreachable from the start.",
+    ],
+    complexityRows: [
+      { label: "Time", value: "O((V + E) log V)" },
+      { label: "Space", value: "O(V + E)" },
+      { label: "Requires", value: "Non-negative weights" },
+    ],
+    whenToUse: [
+      "Route planning and navigation: the cheapest path in road or transit networks.",
+      "Network routing protocols (for example OSPF) and latency-based paths.",
+      "Any shortest-path problem with non-negative costs, from one source to many targets.",
+    ],
+  },
   stack: {
     howItWorks:
       "A stack is a linear LIFO (Last In, First Out) data structure. Elements are added and removed strictly from the top. Push inserts an element onto the top, pop removes the most recent element, and peek accesses the top element without mutating the stack.",

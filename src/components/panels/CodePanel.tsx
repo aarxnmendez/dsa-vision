@@ -10,6 +10,8 @@ import { CodePanelStepFooter } from "./CodePanelStepFooter";
 interface CodePanelProps {
   codeByLanguage: Record<CodeLanguage, string[]>;
   activeLine: number;
+  /** Per-language override for code whose line layout differs between languages. */
+  activeLineByLanguage?: Partial<Record<CodeLanguage, number>>;
   stepExplanation?: string;
   stepFormula?: string;
   showStepFooter?: boolean;
@@ -17,7 +19,8 @@ interface CodePanelProps {
 
 export function CodePanel({
   codeByLanguage,
-  activeLine,
+  activeLine: defaultActiveLine,
+  activeLineByLanguage,
   stepExplanation,
   stepFormula,
   showStepFooter = true,
@@ -25,6 +28,7 @@ export function CodePanel({
   const { t } = useTranslation("common");
   const [language, setLanguage] = useState<CodeLanguage>("python");
   const lines = codeByLanguage[language];
+  const activeLine = activeLineByLanguage?.[language] ?? defaultActiveLine;
 
   return (
     <div className="flex min-h-[22rem] min-w-0 flex-col overflow-hidden rounded-2xl border-2 border-surface-variant bg-surface-container-lowest shadow-sm">

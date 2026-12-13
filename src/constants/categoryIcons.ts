@@ -10,5 +10,5 @@ export const CATEGORY_ICON_NAMES: Record<
   searching: "search",
   sorting: "sort",
   trees: "sync_alt",
-  graphs: "sync_alt",
+  graphs: "graph",
 };

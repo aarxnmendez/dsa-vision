@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-const UPCOMING_KEYS = ["hashTables", "trees", "graphs"] as const;
+const UPCOMING_KEYS = ["hashTables", "trees"] as const;
 
 export function UpcomingSection() {
   const { t } = useTranslation("catalog");

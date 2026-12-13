@@ -12,7 +12,14 @@ export type ExplanationKey =
   | "array"
   | "linkedList"
   | "stack"
-  | "queue";
+  | "queue"
+  | "graph"
+  | "bfs"
+  | "dfs"
+  | "topologicalSort"
+  | "kruskal"
+  | "prim"
+  | "dijkstra";
 
 export function useAlgorithmExplanation(
   key: ExplanationKey,

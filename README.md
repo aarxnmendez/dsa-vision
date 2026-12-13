@@ -18,9 +18,10 @@ Live site: [dsavision.dev](https://www.dsavision.dev/)
 - **Linked lists**: singly, doubly, circular
 - **LIFO structures**: Stack
 - **FIFO structures**: Queue
+- **Graphs**: adjacency list and matrix, BFS, DFS, Topological Sort, Kruskal, Prim, Dijkstra
 - **Theory**: interactive Big-O reference (time and space)
 
-**Merge Sort** and **Quick Sort** use a **recursion tree** on an **infinite canvas** (pan, zoom, fit-to-view, focus mode) so divide-and-conquer calls stay readable as the array changes in place.
+**Merge Sort** and **Quick Sort** use a **recursion tree** on an **infinite canvas** (pan, zoom, fit-to-view, fullscreen) so divide-and-conquer calls stay readable as the array changes in place. Graphs use the same canvas, and every step can be followed with the ← / → keys.
 
 The catalog also includes a **complexity comparison table**, a global **quick search** (`⌘K` / `Ctrl K` or `/`) available on every page, and a **continue** shortcut that reopens your last visualizer with its saved data (stored locally in the browser).
 
@@ -29,7 +30,6 @@ The catalog also includes a **complexity comparison table**, a global **quick se
 ## Upcoming Algorithms and Structures
 
 - Hash tables
-- Graphs (BFS, DFS, Dijkstra)
 - Trees (BST, traversals)
 
 ---

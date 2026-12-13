@@ -4,6 +4,13 @@ export const APP_ROUTES = {
   linkedList: "/linked-list",
   stack: "/stack",
   queue: "/queue",
+  graph: "/graph",
+  bfs: "/bfs",
+  dfs: "/dfs",
+  topologicalSort: "/topological-sort",
+  kruskal: "/kruskal",
+  prim: "/prim",
+  dijkstra: "/dijkstra",
   binarySearch: "/binary-search",
   selectionSort: "/selection-sort",
   insertionSort: "/insertion-sort",
@@ -20,6 +27,13 @@ export type VisualizerRoute =
   | typeof APP_ROUTES.linkedList
   | typeof APP_ROUTES.stack
   | typeof APP_ROUTES.queue
+  | typeof APP_ROUTES.graph
+  | typeof APP_ROUTES.bfs
+  | typeof APP_ROUTES.dfs
+  | typeof APP_ROUTES.topologicalSort
+  | typeof APP_ROUTES.kruskal
+  | typeof APP_ROUTES.prim
+  | typeof APP_ROUTES.dijkstra
   | typeof APP_ROUTES.binarySearch
   | typeof APP_ROUTES.sequentialSearch
   | typeof APP_ROUTES.selectionSort

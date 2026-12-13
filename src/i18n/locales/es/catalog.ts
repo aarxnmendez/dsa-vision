@@ -23,6 +23,7 @@ export const catalog = {
     dataStructures: { title: "Estructuras de datos" },
     searching: { title: "Algoritmos de búsqueda" },
     sorting: { title: "Algoritmos de ordenación" },
+    graphs: { title: "Algoritmos de grafos" },
   },
   resume: {
     ariaLabel: "Retomar tu último visualizador",
@@ -40,10 +41,6 @@ export const catalog = {
       trees: {
         title: "Árboles",
         description: "Árboles binarios de búsqueda y recorridos.",
-      },
-      graphs: {
-        title: "Grafos",
-        description: "BFS, DFS y caminos mínimos de Dijkstra.",
       },
     },
   },
@@ -68,6 +65,27 @@ export const catalog = {
     yes: "Sí",
     no: "No",
     notApplicable: "N/A",
+    representationsTitle: "Representaciones de un grafo",
+    representations: {
+      list: "Lista de adyacencia",
+      matrix: "Matriz de adyacencia",
+      addNode: "Añadir nodo",
+      removeNode: "Eliminar nodo",
+      addEdge: "Añadir arista",
+      removeEdge: "Eliminar arista",
+      hasEdge: "¿Hay arista?",
+      neighbors: "Vecinos",
+      space: "Espacio",
+    },
+    graphsTitle: "Algoritmos de grafos",
+    time: "Tiempo",
+    graph: "Grafo",
+    graphKinds: {
+      any: "Dirigido o no dirigido",
+      dag: "Dirigido acíclico (DAG)",
+      weighted: "Ponderado, no dirigido",
+      nonNegative: "Ponderado, pesos no negativos (dirigido o no)",
+    },
     notes: {
       array: "Array: insertar y eliminar al final es O(1); en medio hay que desplazar elementos, O(n).",
       linkedList: "Lista enlazada: insertar y eliminar es O(1) en la cabeza. Llegar a cualquier otra posición es O(n).",
@@ -99,6 +117,12 @@ export const catalog = {
       description:
         "Cola FIFO con encolar, desencolar y consultar frente en O(1). Base conceptual para búsqueda en anchura.",
       complexity: "O(1)",
+    },
+    graph: {
+      title: "Grafo",
+      description:
+        "Nodos y aristas como lista o matriz de adyacencia: construye tu grafo y compara costes.",
+      complexity: "O(1)–O(V²)",
     },
     "binary-search": {
       title: "Búsqueda binaria",
@@ -135,6 +159,42 @@ export const catalog = {
       description:
         "Particiona alrededor de un pivote y ordena sub-arrays recursivamente con divide y vencerás.",
       complexity: "O(n log n)",
+    },
+    bfs: {
+      title: "BFS",
+      description:
+        "La búsqueda en anchura recorre un grafo por capas con una cola y encuentra los caminos con menos aristas.",
+      complexity: "O(V + E)",
+    },
+    dfs: {
+      title: "DFS",
+      description:
+        "La búsqueda en profundidad sigue cada camino hasta el fondo y luego retrocede usando la pila de llamadas.",
+      complexity: "O(V + E)",
+    },
+    "topological-sort": {
+      title: "Ordenación topológica",
+      description:
+        "Ordena los nodos de un grafo dirigido acíclico para que todas las aristas apunten hacia delante (algoritmo de Kahn).",
+      complexity: "O(V + E)",
+    },
+    kruskal: {
+      title: "Kruskal",
+      description:
+        "Árbol de expansión mínima formado con las aristas más baratas que no cierran un ciclo (union-find).",
+      complexity: "O(E log E)",
+    },
+    prim: {
+      title: "Prim",
+      description:
+        "Árbol de expansión mínima que crece desde un nodo tomando siempre la arista más barata que sale del árbol.",
+      complexity: "O(E log V)",
+    },
+    dijkstra: {
+      title: "Dijkstra",
+      description:
+        "Caminos más cortos desde un nodo en un grafo con pesos no negativos, usando una cola de prioridad.",
+      complexity: "O((V + E) log V)",
     },
   },
 } as const;

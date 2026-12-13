@@ -1,4 +1,8 @@
-export type CatalogSectionId = "dataStructures" | "searching" | "sorting";
+export type CatalogSectionId =
+  | "dataStructures"
+  | "searching"
+  | "sorting"
+  | "graphs";
 
 export interface CatalogSectionDefinition {
   id: CatalogSectionId;
@@ -8,7 +12,7 @@ export interface CatalogSectionDefinition {
 export const CATALOG_SECTIONS: readonly CatalogSectionDefinition[] = [
   {
     id: "dataStructures",
-    algorithmIds: ["array", "linked-list", "stack", "queue"],
+    algorithmIds: ["array", "linked-list", "stack", "queue", "graph"],
   },
   {
     id: "searching",
@@ -17,5 +21,9 @@ export const CATALOG_SECTIONS: readonly CatalogSectionDefinition[] = [
   {
     id: "sorting",
     algorithmIds: ["selection-sort", "insertion-sort", "merge-sort", "quick-sort"],
+  },
+  {
+    id: "graphs",
+    algorithmIds: ["bfs", "dfs", "topological-sort", "kruskal", "prim", "dijkstra"],
   },
 ] as const;

@@ -152,6 +152,120 @@ export const pages = {
       },
     },
   },
+  graph: {
+    title: "Graph",
+    seoTitle: "Graph Data Structure: Adjacency List vs Matrix",
+    description:
+      "Nodes joined by edges. Compare how an adjacency list and an adjacency matrix store them and what each operation costs.",
+    complexity: {
+      time: {
+        title: "It depends on the representation",
+        text:
+          "With an adjacency list, adding a node is O(1), edge queries and changes are O(deg u) and removing a node is O(V + E). With a matrix, edge operations are O(1), listing neighbors or adding a node is O(V), and removing a node is O(V²).",
+      },
+      space: {
+        title: "List: O(V + E), matrix: O(V²)",
+        text:
+          "A list only stores the edges that exist. A matrix reserves a cell for every possible pair of nodes, used or not.",
+      },
+    },
+  },
+  bfs: {
+    title: "Breadth-First Search (BFS)",
+    seoTitle: "Breadth-First Search (BFS) Visualizer",
+    description:
+      "Explore a graph layer by layer with a queue. BFS finds the path with the fewest edges from the start node.",
+    complexity: {
+      time: {
+        title: "Linear in the graph size",
+        text: "Each node is enqueued and dequeued once, and each edge is checked at most twice in an undirected graph, so BFS runs in O(V + E) with an adjacency list.",
+      },
+      space: {
+        title: "Linear auxiliary space",
+        text: "The visited set and the queue hold at most V nodes: O(V) extra space.",
+      },
+    },
+  },
+  dfs: {
+    title: "Depth-First Search (DFS)",
+    seoTitle: "Depth-First Search (DFS) Visualizer",
+    description:
+      "Follow each path as deep as possible, then backtrack. DFS uses recursion, so the call stack holds the current path.",
+    complexity: {
+      time: {
+        title: "Linear in the graph size",
+        text: "Every node is visited once and every edge checked at most twice: O(V + E) with an adjacency list.",
+      },
+      space: {
+        title: "Recursion depth up to V",
+        text: "The visited set and the call stack can grow to V entries on a long path: O(V) extra space.",
+      },
+    },
+  },
+  topologicalSort: {
+    title: "Topological Sort",
+    seoTitle: "Topological Sort (Kahn's Algorithm) Visualizer",
+    description:
+      "Order the nodes of a directed acyclic graph so every edge points forward, using in-degrees and a queue (Kahn's algorithm).",
+    complexity: {
+      time: {
+        title: "Linear in the graph size",
+        text: "Counting in-degrees touches every edge once, and each node enters the queue once: O(V + E).",
+      },
+      space: {
+        title: "Linear auxiliary space",
+        text: "The in-degree table, the queue and the result each hold at most V entries: O(V).",
+      },
+    },
+  },
+  kruskal: {
+    title: "Kruskal's Algorithm",
+    seoTitle: "Kruskal's Minimum Spanning Tree Visualizer",
+    description:
+      "Build a minimum spanning tree by taking edges from lightest to heaviest and skipping any that would close a cycle.",
+    complexity: {
+      time: {
+        title: "Dominated by sorting the edges",
+        text: "Sorting costs O(E log E). With union-find (path compression and union by rank) each find is almost O(1), so the total is O(E log E).",
+      },
+      space: {
+        title: "Edges plus union-find",
+        text: "The sorted edge list takes O(E) and the union-find parents O(V): O(V + E).",
+      },
+    },
+  },
+  prim: {
+    title: "Prim's Algorithm",
+    seoTitle: "Prim's Minimum Spanning Tree Visualizer",
+    description:
+      "Grow a minimum spanning tree from a start node, always adding the cheapest edge that leaves the tree.",
+    complexity: {
+      time: {
+        title: "Logarithmic per edge",
+        text: "With a binary heap, each edge is pushed and popped at most once: O(E log E), which equals O(E log V).",
+      },
+      space: {
+        title: "Heap of candidate edges",
+        text: "The priority queue can hold up to E edges and the tree set V nodes: O(V + E).",
+      },
+    },
+  },
+  dijkstra: {
+    title: "Dijkstra's Algorithm",
+    seoTitle: "Dijkstra's Shortest Path Visualizer",
+    description:
+      "Find the shortest path from one node to every other node in a graph with non-negative weights, using a priority queue.",
+    complexity: {
+      time: {
+        title: "Logarithmic per relaxation",
+        text: "With a binary heap, every node is settled once and every successful relaxation pushes one entry: O((V + E) log V).",
+      },
+      space: {
+        title: "Distances plus heap",
+        text: "Distances and predecessors take O(V), and the lazy heap can hold up to E entries: O(V + E).",
+      },
+    },
+  },
   stack: {
     title: "Stack",
     description:

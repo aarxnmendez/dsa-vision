@@ -68,6 +68,86 @@ export const structures = {
       clearDescription: "O(n) - vaciar la cola",
     },
   },
+  graph: {
+    nodeCount: "Número de nodos",
+    startNode: "Nodo inicial",
+    graphType: "Tipo de grafo",
+    randomize: "Aleatorizar grafo",
+    empty: "Vacía",
+    totalWeight: "Peso total: {{total}}",
+    node: "Nodo",
+    from: "Desde",
+    to: "Hasta",
+    weight: "Peso",
+    apply: "Aplicar al grafo",
+    applyHint: "Guarda el resultado para construir tu propio grafo paso a paso.",
+    result: "Resultado: {{value}}",
+    accesses: "Accesos: {{total}}",
+    representation: {
+      title: "Representación",
+      list: "Lista",
+      matrix: "Matriz",
+    },
+    adjacency: {
+      list: "Lista de adyacencia",
+      matrix: "Matriz de adyacencia",
+      noNeighbors: "sin vecinos",
+      noOutgoing: "sin aristas de salida",
+    },
+    operations: {
+      title: "Operación",
+      addNode: "Añadir nodo",
+      removeNode: "Eliminar nodo",
+      addEdge: "Añadir arista",
+      removeEdge: "Eliminar arista",
+      hasEdge: "¿Hay arista?",
+      neighbors: "Vecinos",
+    },
+    weights: {
+      title: "Pesos de las aristas",
+      unweighted: "Sin pesos",
+      weighted: "Con pesos",
+    },
+    labels: {
+      title: "Etiquetas de los nodos",
+      letters: "Letras (A, B…)",
+      numbers: "Números (1, 2…)",
+    },
+    order: {
+      title: "Orden de elección",
+      sorted: "Por orden",
+      random: "Aleatorio",
+      sortedHintLetters:
+        "Cuando varios nodos o aristas empatan, se elige el primero en orden alfabético.",
+      sortedHintNumbers:
+        "Cuando varios nodos o aristas empatan, se elige el de número más bajo.",
+      randomHint:
+        "Los empates se deciden en un orden aleatorio fijo, así que el mismo grafo puede recorrerse de otra forma. Aleatoriza para obtener un orden nuevo.",
+    },
+    direction: {
+      undirected: "No dirigido",
+      directed: "Dirigido",
+    },
+    types: {
+      undirected: "No dirigido, sin pesos",
+      undirectedWeighted: "No dirigido, ponderado",
+      directedAcyclic: "Dirigido acíclico (DAG)",
+      directed: "Dirigido, sin pesos",
+      directedWeighted: "Dirigido, ponderado",
+    },
+    structure: {
+      queue: "Cola (frente → final)",
+      callStack: "Pila de llamadas (cima primero)",
+      priorityQueue: "Cola de prioridad (mínimo primero)",
+      sortedEdges: "Aristas por peso",
+    },
+    output: {
+      visitOrder: "Orden de visita",
+      topologicalOrder: "Orden topológico",
+      mstEdges: "Aristas del árbol",
+      shortestPaths: "Caminos más cortos",
+    },
+  },
   stack: {
     initialSize: "Tamaño inicial de la pila",
     customInputDescription:
@@ -113,6 +193,18 @@ export const structures = {
       incoming: "Encolar / Entrante",
       outgoing: "Desencolar / Saliente",
     },
+    graph: {
+      current: "Nodo actual",
+      frontier: "En cola / pila",
+      visited: "Visitado / fijado",
+      activeEdge: "Arista revisada",
+      treeEdge: "Arista elegida",
+      rejectedEdge: "Arista descartada",
+      structureCurrent: "Nodo actual",
+      structureTarget: "Otro nodo",
+      structureDone: "Encontrado / añadido",
+      structureRemoved: "Eliminándose",
+    },
   },
   quickSort: {
     pivotStrategy: "Estrategia de pivote",
@@ -148,6 +240,9 @@ export const structures = {
       rearPointer: "final",
       capacitySummary: "COLA · {{size}} / {{max}} elementos",
       ariaLabel: "Cola con {{size}} de {{max}} elementos",
+    },
+    graph: {
+      ariaLabel: "Grafo con {{nodes}} nodos y {{edges}} aristas",
     },
     linkedList: {
       singlyTitle: "Nodos enlazados simples (valor + next)",

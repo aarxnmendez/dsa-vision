@@ -237,3 +237,63 @@
     animation: palette-backdrop-in 160ms ease-out both;
   }
 }
+
+.graph-edge-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.graph-node-pulse {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.graph-node-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes graph-edge-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes graph-node-pulse {
+  from {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes graph-node-enter {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .graph-edge-draw {
+    animation: graph-edge-draw var(--graph-step-ms, 300ms) ease-out both;
+  }
+
+  .graph-node-pulse {
+    animation: graph-node-pulse 600ms ease-out both;
+    animation-delay: var(--graph-step-ms, 0ms);
+  }
+
+  .graph-node-enter {
+    animation: graph-node-enter 260ms ease-out;
+  }
+}
