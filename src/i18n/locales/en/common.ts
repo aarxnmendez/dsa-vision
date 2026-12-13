@@ -46,6 +46,11 @@ export const common = {
       "Configure the stack parameters in the left panel, then press Play or Forward to step through operations.",
     queue:
       "Choose a queue operation in the left panel, then press Play or Forward to step through enqueue, dequeue, peek, or clear.",
+    graph:
+      "Pick a start node or randomize the graph in the left panel, then press Play or Forward to step through the algorithm.",
+    graphStructure:
+      "Choose an operation and a representation in the left panel, then press Play or Forward.",
+    graphHint: "Randomize builds a new connected graph with the selected number of nodes.",
   },
   player: {
     speed: "Speed",
@@ -97,6 +102,9 @@ export const common = {
     codeAndReference: "Code and algorithm reference",
   },
   infiniteCanvas: {
+    enterFullscreen: "Enter full screen",
+    exitFullscreen: "Exit full screen",
+    zoomHint: "{{key}} + scroll to zoom",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     resetView: "Reset canvas view",

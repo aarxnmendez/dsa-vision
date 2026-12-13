@@ -46,6 +46,11 @@ export const common = {
       "Configura los parámetros de la pila en el panel izquierdo y pulsa Reproducir o Adelante para recorrer las operaciones.",
     queue:
       "Elige una operación de cola en el panel izquierdo y pulsa Reproducir o Adelante para recorrer encolar, desencolar, consultar o vaciar.",
+    graph:
+      "Elige un nodo inicial o genera un grafo aleatorio en el panel izquierdo y pulsa Play o Adelante para recorrer el algoritmo.",
+    graphStructure:
+      "Elige una operación y una representación en el panel izquierdo y pulsa Reproducir o Adelante.",
+    graphHint: "Aleatorizar crea un grafo conexo nuevo con el número de nodos elegido.",
   },
   player: {
     speed: "Velocidad",
@@ -97,6 +102,9 @@ export const common = {
     codeAndReference: "Código y referencia del algoritmo",
   },
   infiniteCanvas: {
+    enterFullscreen: "Ampliar a pantalla completa",
+    exitFullscreen: "Salir de pantalla completa",
+    zoomHint: "{{key}} + scroll para hacer zoom",
     zoomIn: "Acercar",
     zoomOut: "Alejar",
     resetView: "Restablecer vista del lienzo",

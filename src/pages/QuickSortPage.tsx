@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { quickSortCode } from "../data/quickSortCode";
 import { QuickSortSetupPanel } from "../components/controls/QuickSortSetupPanel";
@@ -9,10 +9,12 @@ import { AlgorithmExplanationContent } from "../components/panels/AlgorithmExpla
 import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
+import { CanvasFocusView } from "../components/visualizers/CanvasFocusView";
 import { InfiniteCanvas } from "../components/visualizers/InfiniteCanvas";
 import { QuickSortLegendBar } from "../components/visualizers/QuickSortLegendBar";
 import { QuickSortTreeVisualizer } from "../components/visualizers/QuickSortTreeVisualizer";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
+import { useCanvasFocus } from "../hooks/useCanvasFocus";
 import { useQuickSortVisualizer } from "../hooks/useQuickSortVisualizer";
 import {
   useAlgorithmExplanation,
@@ -26,20 +28,7 @@ export function QuickSortPage() {
   const pageMeta = usePageMeta("quickSort");
   const explanation = useAlgorithmExplanation("quickSort");
   const visualizer = useQuickSortVisualizer();
-  const [isFocused, setIsFocused] = useState(false);
-
-  useEffect(() => {
-    if (!isFocused) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isFocused]);
+  const { isFocused, setIsFocused } = useCanvasFocus();
 
   const treeNodes = useMemo(
     () => visualizer.currentStep?.nodes ?? [],
@@ -109,12 +98,12 @@ export function QuickSortPage() {
 
   if (isFocused) {
     return (
-      <div className="fixed inset-0 z-[120] flex flex-col bg-background">
-        <div className="flex min-h-0 flex-1 flex-col px-3 pb-28 pt-3 sm:px-4">
-          {canvas}
-        </div>
-        {playerControls}
-      </div>
+      <CanvasFocusView
+        canvas={canvas}
+        title={visualizer.currentStep?.statusTitle}
+        detail={visualizer.currentStep?.statusDetail}
+        playerControls={playerControls}
+      />
     );
   }
 

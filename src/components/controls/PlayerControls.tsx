@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { SPEED_MAX_MS, SPEED_MIN_MS } from "../../constants/player";
 import { compactButtonLabelClass } from "../ui/buttonLabel";
+import { isEditableTarget } from "../../utils/keyboard";
 import { Icon } from "../ui/Icon";
 
 interface PlayerControlsProps {
@@ -55,6 +57,33 @@ export function PlayerControls({
 }: PlayerControlsProps) {
   const { t } = useTranslation("common");
   const invertedSpeed = maxSpeedMs + minSpeedMs - speed;
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey ||
+        isEditableTarget(event.target) ||
+        document.querySelector('[role="dialog"], [role="listbox"]')
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowRight" && canGoForward) {
+        event.preventDefault();
+        onNext();
+      } else if (event.key === "ArrowLeft" && canGoBack) {
+        event.preventDefault();
+        onPrev();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [canGoBack, canGoForward, onNext, onPrev]);
 
   return (
     <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-center gap-stack-md items-center px-gutter bg-surface-container text-primary font-label-caps text-label-caps rounded-t-2xl border-t-4 border-surface-container-highest shadow-[0_-8px_30px_rgba(0,0,0,0.1)] py-2">

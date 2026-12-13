@@ -5,9 +5,9 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
-  type WheelEvent as ReactWheelEvent,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { isMacPlatform } from "../../utils/platform";
 import { Icon } from "../ui/Icon";
 
 interface InfiniteCanvasProps {
@@ -16,6 +16,8 @@ interface InfiniteCanvasProps {
   worldHeight: number;
   isFocused: boolean;
   onFocusChange: (focused: boolean) => void;
+  /** Height while embedded in the page. */
+  heightClass?: string;
   className?: string;
 }
 
@@ -45,6 +47,7 @@ export function InfiniteCanvas({
   worldHeight,
   isFocused,
   onFocusChange,
+  heightClass = "h-[min(70vh,520px)]",
   className = "",
 }: InfiniteCanvasProps) {
   const { t } = useTranslation("common");
@@ -74,28 +77,39 @@ export function InfiniteCanvas({
     fitToView();
   }, [fitToView, worldHeight, worldWidth, isFocused]);
 
-  const handleWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
-    event.preventDefault();
+  // React attaches wheel listeners as passive, so preventDefault (which keeps the page
+  // from scrolling while zooming) only works on a native non-passive listener.
+  useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) {
       return;
     }
 
-    const rect = viewport.getBoundingClientRect();
-    const pointerX = event.clientX - rect.left;
-    const pointerY = event.clientY - rect.top;
-    const zoomFactor = event.deltaY > 0 ? 0.92 : 1.08;
+    const handleWheel = (event: WheelEvent) => {
+      // Embedded in the page, a plain wheel scrolls the page; pinching reports ctrlKey.
+      if (!isFocused && !event.ctrlKey && !event.metaKey) {
+        return;
+      }
+      event.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const pointerX = event.clientX - rect.left;
+      const pointerY = event.clientY - rect.top;
+      const zoomFactor = event.deltaY > 0 ? 0.92 : 1.08;
 
-    setTransform((current) => {
-      const nextScale = clampScale(current.scale * zoomFactor);
-      const worldX = (pointerX - current.x) / current.scale;
-      const worldY = (pointerY - current.y) / current.scale;
-      const x = pointerX - worldX * nextScale;
-      const y = pointerY - worldY * nextScale;
+      setTransform((current) => {
+        const nextScale = clampScale(current.scale * zoomFactor);
+        const worldX = (pointerX - current.x) / current.scale;
+        const worldY = (pointerY - current.y) / current.scale;
+        const x = pointerX - worldX * nextScale;
+        const y = pointerY - worldY * nextScale;
 
-      return { x, y, scale: nextScale };
-    });
-  };
+        return { x, y, scale: nextScale };
+      });
+    };
+
+    viewport.addEventListener("wheel", handleWheel, { passive: false });
+    return () => viewport.removeEventListener("wheel", handleWheel);
+  }, [isFocused]);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) {
@@ -160,14 +174,18 @@ export function InfiniteCanvas({
     <div
       className={[
         "relative overflow-hidden rounded-xl border border-surface-variant bg-surface-container-low",
-        isFocused ? "h-full min-h-0 flex-1" : "h-[min(70vh,520px)]",
+        isFocused ? "h-full min-h-0 flex-1" : heightClass,
         className,
       ].join(" ")}
     >
       <button
         type="button"
         onClick={() => onFocusChange(!isFocused)}
-        aria-label={t("aria.algorithmVisualization")}
+        aria-label={
+          isFocused
+            ? t("infiniteCanvas.exitFullscreen")
+            : t("infiniteCanvas.enterFullscreen")
+        }
         className="absolute right-3 top-3 z-20 flex size-10 items-center justify-center rounded-xl border border-surface-variant bg-surface-container-lowest text-on-surface shadow-sm transition hover:bg-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
       >
         <Icon
@@ -175,6 +193,12 @@ export function InfiniteCanvas({
           className="text-xl"
         />
       </button>
+
+      {!isFocused && (
+        <p className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-surface-container-lowest/80 px-2 py-1 text-[11px] font-semibold text-on-surface-variant">
+          {t("infiniteCanvas.zoomHint", { key: isMacPlatform() ? "⌘" : "Ctrl" })}
+        </p>
+      )}
 
       <div className="absolute bottom-3 right-3 z-20 flex flex-col gap-2">
         <button
@@ -207,7 +231,6 @@ export function InfiniteCanvas({
         ref={viewportRef}
         className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
         style={VIEWPORT_DOT_GRID_STYLE}
-        onWheel={handleWheel}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
