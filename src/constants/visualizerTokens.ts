@@ -71,7 +71,7 @@ export const VISUALIZER_CELL_BASE_CLASS =
   "bg-surface-container border-2 border-surface-variant border-b-4 text-on-surface shadow-sm";
 
 export const CODE_ACTIVE_LINE_CLASS =
-  "border-blue-500 bg-blue-500/15 font-semibold text-slate-100";
+  "border-code-accent bg-code-accent/15 font-semibold text-code-text";
 
 export const ARRAY_INDEX_LABEL_CLASS =
   "mt-2 text-xs font-mono tabular-nums text-slate-400";
@@ -81,9 +81,6 @@ export const VISUALIZER_IDLE_STATUS_CLASS =
 
 export const VISUALIZER_IDLE_STATUS_TEXT_CLASS =
   "font-body-md text-body-md leading-snug text-on-surface-variant";
-
-export const CODE_PANEL_TOOLBAR_CONTROL_CLASS =
-  "bg-surface-container-lowest border-2 border-surface-variant rounded-xl px-4 py-2.5 font-body-md transition-colors cursor-pointer hover:border-primary hover:bg-surface-bright";
 
 export const EMBEDDED_PANEL_HEADER_CLASS =
   "flex min-h-[3.75rem] min-w-0 items-end justify-between gap-3 border-b-2 border-surface-variant bg-surface-container px-4 pt-4";

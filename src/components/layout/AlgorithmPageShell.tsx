@@ -21,10 +21,15 @@ export function AlgorithmPageShell({
   bottomColumnsOrder = "code-first",
 }: AlgorithmPageShellProps) {
   const { t } = useTranslation("common");
+  const codeCard = (
+    <div className="tactile-card flex h-[32rem] flex-col overflow-hidden rounded-2xl bg-surface-container-lowest">
+      {codeColumn}
+    </div>
+  );
   const [leftBottomColumn, rightBottomColumn] =
     bottomColumnsOrder === "explanation-first"
-      ? [explanationColumn, codeColumn]
-      : [codeColumn, explanationColumn];
+      ? [explanationColumn, codeCard]
+      : [codeCard, explanationColumn];
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">

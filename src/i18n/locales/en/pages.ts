@@ -282,9 +282,20 @@ export const pages = {
     },
   },
   codeLanguages: {
-    python: "Python",
-    javascript: "JavaScript",
-    java: "Java",
-    pseudocode: "Pseudocode",
+    aria: "Code language",
+    names: {
+      python: "Python",
+      javascript: "JavaScript",
+      java: "Java",
+      c: "C",
+      pseudocode: "Pseudocode",
+    },
+    short: {
+      python: "Python",
+      javascript: "JS",
+      java: "Java",
+      c: "C",
+      pseudocode: "Pseudo",
+    },
   },
 } as const;
