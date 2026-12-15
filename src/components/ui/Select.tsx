@@ -17,10 +17,10 @@ interface SelectProps<T extends string> {
 }
 
 const triggerClass =
-  "w-full flex items-center justify-between gap-2 rounded-xl border-2 border-surface-variant bg-surface px-3 py-2 font-body-md text-sm text-on-surface transition-colors hover:border-primary/40 focus:border-primary focus:outline-none";
+  "w-full flex items-center justify-between gap-2 rounded-xl border-2 border-surface-variant bg-surface-container-lowest px-3 py-2 font-body-md text-sm text-on-surface transition-colors hover:border-edge focus:border-primary focus:outline-none";
 
 const menuClass =
-  "max-h-52 overflow-y-auto overscroll-contain bg-surface-container-lowest border-2 border-surface-variant rounded-xl shadow-[0_4px_0_0_#dfe3e7] py-1 z-50";
+  "max-h-52 overflow-y-auto overscroll-contain bg-surface-container-lowest border-2 border-edge rounded-xl shadow-[0_4px_0_0_var(--color-edge-shadow)] py-1 z-50";
 
 export function Select<T extends string>({
   id,

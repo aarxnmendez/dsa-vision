@@ -22,10 +22,10 @@ export function SegmentedChoice<T extends string>({
             onClick={() => onChange(option)}
             aria-pressed={isActive}
             className={[
-              "cursor-pointer rounded-xl border-2 px-3 py-2 text-left text-sm font-semibold transition-colors",
+              "btn-3d btn-3d-sm cursor-pointer rounded-xl border-2 border-edge px-3 py-2 text-left text-sm font-bold",
               isActive
-                ? "border-primary bg-primary-fixed text-primary"
-                : "border-surface-variant bg-surface text-on-surface-variant hover:border-primary/40",
+                ? "bg-primary-fixed text-on-primary-fixed"
+                : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-low",
             ].join(" ")}
           >
             {getLabel(option)}

@@ -10,13 +10,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-on-primary border-b-4 border-on-primary-fixed-variant hover:bg-primary-container hover:text-on-primary-container",
+    "btn-3d border-2 border-edge bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container",
   secondary:
-    "bg-surface-container-lowest text-on-surface-variant border-2 border-surface-variant border-b-4 hover:bg-surface-container-low",
+    "btn-3d border-2 border-edge bg-surface-container-lowest text-on-surface hover:bg-surface-container-low",
   success:
-    "bg-success text-white border-b-4 border-success-dark hover:brightness-110",
+    "btn-3d border-2 border-edge bg-state-done text-state-ink hover:brightness-105",
   ghost:
-    "bg-transparent text-on-surface-variant border-2 border-transparent hover:bg-surface-container",
+    "border-2 border-transparent bg-transparent text-on-surface-variant transition-colors hover:bg-surface-container",
 };
 
 export function Button({
@@ -29,7 +29,7 @@ export function Button({
   return (
     <button
       className={[
-        "btn-3d font-body-lg text-body-lg font-semibold rounded-2xl px-4 py-3 transition-all duration-300 ease-in-out cursor-pointer disabled:cursor-not-allowed",
+        "font-body-lg text-body-lg font-extrabold rounded-2xl px-4 py-3 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
         variantClasses[variant],
         fullWidth ? "w-full" : "",
         className,

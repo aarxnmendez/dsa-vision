@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* A phone in landscape: below the desktop layout and too short to stack anything. */
+@custom-variant short {
+  @media (max-height: 500px) and (max-width: 1023px) {
+    @slot;
+  }
+}
+
+/* A laptop whose browser leaves little height: the code needs the room of the extras. */
+@custom-variant low {
+  @media (max-height: 720px) and (min-width: 1024px) {
+    @slot;
+  }
+}
+
 @theme {
   --font-display: "Nunito Sans", sans-serif;
   --font-headline-lg: "Nunito Sans", sans-serif;
@@ -8,57 +24,85 @@
   --font-body-md: "Nunito Sans", sans-serif;
   --font-label-caps: "Nunito Sans", sans-serif;
 
-  --color-inverse-surface: #2c3134;
-  --color-surface-container-lowest: #ffffff;
-  --color-on-surface-variant: #414754;
-  --color-surface-dim: #d6dade;
-  --color-on-secondary: #ffffff;
-  --color-surface-tint: #005ac4;
-  --color-surface: #f6fafe;
-  --color-tertiary: #825100;
-  --color-surface-container-highest: #dfe3e7;
-  --color-primary-fixed: #d8e2ff;
-  --color-surface-container: #eaeef2;
-  --color-on-secondary-fixed-variant: #005236;
-  --color-surface-container-high: #e4e9ed;
-  --color-error-container: #ffdad6;
-  --color-secondary-fixed: #6ffbbe;
-  --color-on-primary-container: #fefcff;
-  --color-error: #ba1a1a;
-  --color-surface-variant: #dfe3e7;
-  --color-on-tertiary: #ffffff;
-  --color-background: #f6fafe;
-  --color-primary: #0057bf;
-  --color-primary-container: #026fef;
-  --color-on-primary-fixed-variant: #004396;
-  --color-on-error-container: #93000a;
-  --color-outline-variant: #c1c6d7;
-  --color-outline: #727786;
-  --color-on-error: #ffffff;
-  --color-on-tertiary-container: #fffbff;
-  --color-on-surface: #171c1f;
+  /* Surfaces: warm paper. */
+  --color-background: #fbf7f0;
+  --color-surface: #fbf7f0;
+  --color-surface-bright: #fbf7f0;
+  --color-surface-dim: #ddd2bf;
+  --color-surface-container-lowest: #fffdf9;
+  --color-surface-container-low: #f6f0e6;
+  --color-surface-container: #f1e9dc;
+  --color-surface-container-high: #ebe2d2;
+  --color-surface-container-highest: #e4d9c6;
+  --color-surface-variant: #e6dccb;
+  --color-surface-tint: #2563eb;
+  --color-outline: #7a7466;
+  --color-outline-variant: #d3c7b3;
+  --color-on-background: #1f2430;
+  --color-on-surface: #1f2430;
+  --color-on-surface-variant: #4f5363;
+  --color-inverse-surface: #1f2430;
+  --color-inverse-on-surface: #fbf7f0;
+  --color-inverse-primary: #9dbaff;
+
+  /* Brand blue (same hue as the favicon and OG image). */
+  --color-primary: #2563eb;
   --color-on-primary: #ffffff;
-  --color-on-background: #171c1f;
-  --color-secondary-container: #6cf8bb;
-  --color-surface-bright: #f6fafe;
-  --color-inverse-primary: #aec6ff;
-  --color-tertiary-fixed-dim: #ffb95f;
-  --color-primary-fixed-dim: #aec6ff;
-  --color-on-secondary-fixed: #002113;
-  --color-on-tertiary-fixed-variant: #653e00;
-  --color-on-secondary-container: #00714d;
-  --color-secondary: #006c49;
-  --color-tertiary-container: #a36700;
-  --color-surface-container-low: #f0f4f8;
-  --color-inverse-on-surface: #edf1f5;
-  --color-tertiary-fixed: #ffddb8;
-  --color-on-tertiary-fixed: #2a1700;
-  --color-on-primary-fixed: #001a42;
-  --color-secondary-fixed-dim: #4edea3;
-  --color-success: #58cc02;
-  --color-success-dark: #4aad02;
-  --color-blue-600: #026fef;
+  --color-primary-container: #3b7bff;
+  --color-on-primary-container: #ffffff;
+  --color-primary-fixed: #dbe6ff;
+  --color-primary-fixed-dim: #b4c9ff;
+  --color-on-primary-fixed: #0b2363;
+  --color-on-primary-fixed-variant: #1d4fd0;
+
+  /* Mint (success, "done") and honey (warnings, "comparing"). */
+  --color-secondary: #0f7a52;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #c9f5e2;
+  --color-on-secondary-container: #0b5e40;
+  --color-secondary-fixed: #b6f0d6;
+  --color-secondary-fixed-dim: #34d399;
+  --color-on-secondary-fixed: #052e1f;
+  --color-on-secondary-fixed-variant: #0b5e40;
+  --color-tertiary: #9a5b00;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #b46c00;
+  --color-on-tertiary-container: #fffbff;
+  --color-tertiary-fixed: #fde7b0;
+  --color-tertiary-fixed-dim: #fbbf24;
+  --color-on-tertiary-fixed: #3d2600;
+  --color-on-tertiary-fixed-variant: #6b4000;
+
+  --color-error: #d1344a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffe0e4;
+  --color-on-error-container: #8a1023;
+  --color-success: #12b886;
+  --color-success-dark: #0c8a63;
+  --color-blue-600: #2563eb;
   --color-amber-600: #a36700;
+
+  /* Code panel: a paper editor. */
+  --color-code-bg: #fffdf9;
+  --color-code-text: #1f2430;
+  --color-code-muted: #666255;
+  --color-code-accent: #2563eb;
+  --color-code-keyword: #6d28d9;
+  --color-code-string: #0b6644;
+  --color-code-number: #9a3f08;
+
+  /* Tactile style: ink outlines and hard offset shadows on interactive pieces. */
+  --color-edge: #1f2430;
+  --color-edge-shadow: #1f2430;
+
+  /* Visualizer states: the same meaning in every visualizer. Text on them is always ink. */
+  --color-state-idle: #e9e3d8;
+  --color-state-current: #60a5fa;
+  --color-state-compare: #fbbf24;
+  --color-state-pivot: #fb7185;
+  --color-state-queued: #a78bfa;
+  --color-state-done: #34d399;
+  --color-state-ink: #1f2430;
 
   --spacing-margin-mobile: 16px;
   --spacing-unit: 4px;
@@ -99,6 +143,10 @@
   --radius-3xl: 1.5rem;
 }
 
+:root {
+  color-scheme: light;
+}
+
 @layer base {
   html {
     font-family: "Nunito Sans", system-ui, sans-serif;
@@ -107,24 +155,145 @@
   body {
     @apply bg-background text-on-background font-body-md antialiased;
   }
+
+  /*
+   * Scrollbars: a slim rounded thumb that floats on a clear track and turns
+   * blue while dragged. Browsers without the WebKit pseudo-elements get the
+   * standard thin variant in the same colour.
+   */
+  :root {
+    --scrollbar-thumb: color-mix(in srgb, var(--color-on-surface) 24%, transparent);
+    --scrollbar-thumb-hover: color-mix(in srgb, var(--color-on-surface) 42%, transparent);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 2.5rem;
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background-color: var(--color-primary);
+  }
 }
 
 @layer utilities {
+  /*
+   * Tactile pieces. Interactive elements get an ink outline and a hard offset shadow;
+   * pressing one sinks it into its shadow. Depth is set per element with --press-depth.
+   */
   .btn-3d {
+    --press-depth: 4px;
+    box-shadow: 0 var(--press-depth) 0 var(--color-edge-shadow);
     transition:
-      transform 0.1s ease,
-      border-width 0.1s ease,
-      margin-top 0.1s ease,
-      background-color 0.3s ease-in-out,
-      border-color 0.3s ease-in-out,
-      color 0.3s ease-in-out,
-      box-shadow 0.3s ease-in-out;
+      transform 0.08s ease-out,
+      box-shadow 0.08s ease-out,
+      background-color 0.2s ease-in-out,
+      border-color 0.2s ease-in-out,
+      color 0.2s ease-in-out;
   }
 
-  .btn-3d:active {
-    transform: translateY(2px);
-    border-bottom-width: 2px !important;
-    margin-top: 2px;
+  .btn-3d:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 calc(var(--press-depth) + 1px) 0 var(--color-edge-shadow);
+  }
+
+  .btn-3d:active:not(:disabled) {
+    transform: translateY(var(--press-depth));
+    box-shadow: 0 0 0 var(--color-edge-shadow);
+  }
+
+  /* Selected toggles (aria-pressed) stay sunk into their shadow. */
+  .btn-3d[aria-pressed="true"],
+  .btn-3d[aria-pressed="true"]:hover:not(:disabled) {
+    transform: translateY(var(--press-depth));
+    box-shadow: 0 0 0 var(--color-edge-shadow);
+  }
+
+  .btn-3d:disabled {
+    box-shadow: 0 2px 0 var(--color-edge-shadow);
+  }
+
+  .btn-3d-sm {
+    --press-depth: 3px;
+  }
+
+  /* Raised card: ink outline plus a hard shadow down and to the right. */
+  .tactile-card {
+    border: 2px solid var(--color-edge);
+    box-shadow: 4px 4px 0 var(--color-edge-shadow);
+  }
+
+  /* Clickable card: lifts on hover and presses down on click. */
+  .tactile-card-link {
+    transition:
+      transform 0.12s ease-out,
+      box-shadow 0.12s ease-out,
+      background-color 0.2s ease-in-out;
+  }
+
+  .tactile-card-link:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--color-edge-shadow);
+  }
+
+  .tactile-card-link:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--color-edge-shadow);
+  }
+
+  /* Quiet panel for text: soft outline, no hard shadow. */
+  .quiet-panel {
+    border: 2px solid var(--color-surface-variant);
+  }
+
+  /*
+   * Lit volume for visualizer pieces (bars, nodes, cells): a highlight on the top edge,
+   * a shade on the bottom edge, a tight contact shadow and a soft drop shadow.
+   */
+  .depth {
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.5),
+      inset 0 -3px 0 rgb(0 0 0 / 0.12),
+      0 1px 2px rgb(31 36 48 / 0.25),
+      0 8px 14px -8px rgb(31 36 48 / 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-3d,
+    .btn-3d:hover:not(:disabled),
+    .btn-3d:active:not(:disabled),
+    .tactile-card-link,
+    .tactile-card-link:hover,
+    .tactile-card-link:active {
+      transition: none;
+      transform: none;
+    }
   }
 
   .no-spinner {
@@ -156,26 +325,48 @@
     border-radius: 9999px;
   }
 
+  /* Scrolls without showing a bar, for single-line strips such as the code languages. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Sort bars: state fill, ink outline and lit volume (see .depth). */
+  .sort-bar-default,
+  .sort-bar-active,
+  .sort-bar-comparing,
+  .sort-bar-pivot,
+  .sort-bar-sorted {
+    border: 2px solid var(--color-edge);
+    border-bottom-width: 0;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.5),
+      inset 3px 0 0 rgb(255 255 255 / 0.18),
+      inset -3px 0 0 rgb(0 0 0 / 0.08),
+      0 8px 14px -8px rgb(31 36 48 / 0.45);
+  }
+
   .sort-bar-default {
-    @apply border border-solid border-slate-200 bg-surface-container dark:border-slate-700/60;
+    background-color: var(--color-state-idle);
   }
 
   .sort-bar-active {
-    @apply border border-solid border-blue-500 bg-blue-500/15;
+    background-color: var(--color-state-current);
   }
 
   .sort-bar-comparing {
-    @apply border border-solid border-amber-500 bg-amber-500/15;
+    background-color: var(--color-state-compare);
   }
 
   .sort-bar-pivot {
-    @apply border border-solid border-orange-500 bg-orange-500/20;
+    background-color: var(--color-state-pivot);
   }
 
   .sort-bar-sorted {
-    @apply border border-solid;
-    border-color: var(--color-success);
-    background: color-mix(in oklab, var(--color-success) 15%, transparent);
+    background-color: var(--color-state-done);
   }
 
   .infinite-canvas-world {
@@ -189,6 +380,131 @@
     shape-rendering: geometricPrecision;
     text-rendering: geometricPrecision;
   }
+}
+
+@keyframes drawer-panel-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheet-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popover-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-panel {
+    animation: drawer-panel-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .drawer-backdrop {
+    animation: palette-backdrop-in 200ms ease-out both;
+  }
+
+  .setup-panel {
+    animation: sheet-panel-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @media (min-width: 1024px) {
+    .setup-panel {
+      animation-name: popover-panel-in;
+      animation-duration: 160ms;
+    }
+  }
+
+  /* Big-O lesson: operation blocks and pieces pop in as n grows. */
+  .pop-in {
+    animation: pop-in 280ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  }
+
+  .popover-panel {
+    animation: popover-panel-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Fade only: moving a whole stage would flash its scrollbar. */
+  .stage-in {
+    animation: palette-backdrop-in 260ms ease-out both;
+  }
+
+  .lesson-cta {
+    animation: sheet-panel-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+/* Tactile range input: inked track, filled progress and a raised thumb. */
+.tactile-range {
+  --range-progress: 0%;
+  appearance: none;
+  height: 0.75rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-edge);
+  background: linear-gradient(
+      to right,
+      var(--color-primary) var(--range-progress),
+      var(--color-surface-container) var(--range-progress)
+    );
+  cursor: pointer;
+}
+
+.tactile-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.tactile-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-edge);
+  background: var(--color-surface-container-lowest);
+  box-shadow: 0 2px 0 var(--color-edge-shadow);
+}
+
+.tactile-range::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-edge);
+  background: var(--color-surface-container-lowest);
+  box-shadow: 0 2px 0 var(--color-edge-shadow);
+}
+
+.tactile-range:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 @keyframes resume-toast-in {

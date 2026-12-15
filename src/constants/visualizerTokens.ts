@@ -1,5 +1,71 @@
-import type { SortBarHighlight } from "../types/visualizer";
-import type { CellHighlight } from "../types/visualizer";
+import type { CellHighlight, SortBarHighlight } from "../types/visualizer";
+
+/**
+ * Visual states shared by every visualizer, so a color means the same thing everywhere:
+ * current = where the algorithm is looking, compare = being compared or moved,
+ * pivot = pivot or leaving the structure, queued = waiting (queue, frontier, range bound),
+ * done = finished, found or placed.
+ */
+export type PieceState = "idle" | "current" | "compare" | "pivot" | "queued" | "done";
+
+export const PIECE_STATE_CLASS: Record<PieceState, string> = {
+  idle: "bg-surface-container-lowest text-on-surface",
+  current: "bg-state-current text-state-ink",
+  compare: "bg-state-compare text-state-ink",
+  pivot: "bg-state-pivot text-state-ink",
+  queued: "bg-state-queued text-state-ink",
+  done: "bg-state-done text-state-ink",
+};
+
+/** Solid tactile piece: ink outline plus lit volume. Combine with a PIECE_STATE_CLASS fill. */
+export const PIECE_BASE_CLASS = "border-2 border-edge depth";
+
+/** Placeholder piece: an empty slot or an element that is leaving. */
+export const PIECE_GHOST_CLASS =
+  "border-2 border-dashed border-outline bg-transparent text-on-surface-variant";
+
+/** A highlighted piece rises slightly out of its row. */
+export const PIECE_LIFT_CLASS = "-translate-y-1";
+
+/** Legend swatch for each state (same fill as the pieces). */
+export const STATE_SWATCH_CLASS: Record<PieceState, string> = {
+  idle: "border-2 border-edge bg-state-idle",
+  current: "border-2 border-edge bg-state-current",
+  compare: "border-2 border-edge bg-state-compare",
+  pivot: "border-2 border-edge bg-state-pivot",
+  queued: "border-2 border-edge bg-state-queued",
+  done: "border-2 border-edge bg-state-done",
+};
+
+/** SVG paint per state (CSS variables, so they follow the theme). */
+export const STATE_SVG_FILL: Record<PieceState, string> = {
+  idle: "var(--color-surface-container-lowest)",
+  current: "var(--color-state-current)",
+  compare: "var(--color-state-compare)",
+  pivot: "var(--color-state-pivot)",
+  queued: "var(--color-state-queued)",
+  done: "var(--color-state-done)",
+};
+
+/** Box around a data structure, with its title. */
+export const STRUCTURE_FRAME_CLASS =
+  "w-full rounded-2xl border-2 border-dashed border-outline-variant bg-surface-container-low/60";
+
+export const STRUCTURE_TITLE_CLASS =
+  "mb-3 text-center text-xs font-bold uppercase tracking-wider text-on-surface-variant max-sm:mb-1.5 short:hidden";
+
+/** A full structure that gets one more element, or an empty one that is read. */
+export const STRUCTURE_ERROR_CLASS = "ring-4 ring-error/60";
+
+export const SORT_BAR_FILL_CLASS: Record<SortBarHighlight, string> = {
+  default: "sort-bar-default",
+  active: "sort-bar-active",
+  comparing: "sort-bar-comparing",
+  minimum: "sort-bar-comparing",
+  swapping: "sort-bar-comparing",
+  pivot: "sort-bar-pivot",
+  sorted: "sort-bar-sorted",
+};
 
 export const VISUALIZER_CELL_BASE_CLASS =
   "bg-surface-container border-2 border-surface-variant border-b-4 text-on-surface shadow-sm";
@@ -513,10 +579,14 @@ export const STACK_LEGEND_SWATCH_CLASS: Record<StackLegendToken, string> = {
 };
 
 export const QUEUE_BUCKET_CLASS = STACK_BUCKET_CLASS;
+
 export const QUEUE_BUCKET_ERROR_CLASS = STACK_BUCKET_ERROR_CLASS;
+
 export const QUEUE_CAPACITY_LABEL_CLASS = STACK_CAPACITY_LABEL_CLASS;
+
 export const QUEUE_CAPACITY_LABEL_NEUTRAL_CLASS =
   STACK_CAPACITY_LABEL_NEUTRAL_CLASS;
+
 export const QUEUE_CAPACITY_LABEL_OVERFLOW_CLASS =
   STACK_CAPACITY_LABEL_OVERFLOW_CLASS;
 
