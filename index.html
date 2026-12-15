@@ -6,15 +6,16 @@
     <!-- Static English fallback for crawlers and pre-hydration; DocumentMeta updates title, description, and lang client-side. -->
     <script>
       (function () {
-        var stored = localStorage.getItem("dsavision-locale");
-        if (stored === "es") {
-          document.documentElement.lang = "es";
-        }
+        try {
+          if (localStorage.getItem("dsavision-locale") === "es") {
+            document.documentElement.lang = "es";
+          }
+        } catch (error) {}
       })();
     </script>
-    <title>DSA Vision - Interactive Algorithm & Data Structure Visualizer</title>
-    <meta name="description" content="DSA Vision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more." />
-    <meta name="author" content="DSA Vision" />
+    <title>DSAVision - Interactive Algorithm & Data Structure Visualizer</title>
+    <meta name="description" content="DSAVision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more." />
+    <meta name="author" content="DSAVision" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.dsavision.dev/" />
 
@@ -22,34 +23,37 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="DSA Vision" />
+    <meta name="apple-mobile-web-app-title" content="DSAVision" />
 
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DSA Vision" />
+    <meta property="og:site_name" content="DSAVision" />
     <meta property="og:url" content="https://www.dsavision.dev/" />
-    <meta property="og:title" content="DSA Vision - Interactive Algorithm & Data Structure Visualizer" />
-    <meta property="og:description" content="DSA Vision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more." />
+    <meta property="og:title" content="DSAVision - Interactive Algorithm & Data Structure Visualizer" />
+    <meta property="og:description" content="DSAVision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more." />
     <meta property="og:image" content="https://www.dsavision.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DSAVision. Learn algorithms by watching them run." />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="es_ES" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.dsavision.dev/" />
-    <meta name="twitter:title" content="DSA Vision - Interactive Algorithm & Data Structure Visualizer" />
-    <meta name="twitter:description" content="DSA Vision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more." />
+    <meta name="twitter:title" content="DSAVision - Interactive Algorithm & Data Structure Visualizer" />
+    <meta name="twitter:description" content="DSAVision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more." />
     <meta name="twitter:image" content="https://www.dsavision.dev/og-image.png" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "DSA Vision",
-        "alternateName": ["DSAVision", "DSA Vision Visualizer", "dsavision.dev"],
+        "name": "DSAVision",
+        "alternateName": ["DSA Vision", "DSA Vision Visualizer", "dsavision.dev"],
         "url": "https://www.dsavision.dev/"
       }
     </script>

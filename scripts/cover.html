@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DSAVision cover, 1200 × 630</title>
+    <style>
+      @font-face {
+        font-family: "Nunito Sans";
+        font-weight: 700;
+        src: url("../node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-700-normal.woff2");
+      }
+      @font-face {
+        font-family: "Nunito Sans";
+        font-weight: 900;
+        src: url("../node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-900-normal.woff2");
+      }
+      :root {
+        --blue: #2563eb;
+        --ink: #1f2430;
+        --paper: #fffdf9;
+        --honey: #fbbf24;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background:
+          radial-gradient(rgb(255 255 255 / 0.17) 1.6px, transparent 1.7px) 10px 10px / 26px 26px,
+          var(--blue);
+        color: #fff;
+        font-family: "Nunito Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .brand {
+        position: absolute;
+        left: 56px;
+        top: 52px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 34px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+      .brand img {
+        width: 56px;
+        height: 56px;
+      }
+      h1 {
+        position: absolute;
+        left: 56px;
+        top: 168px;
+        font-size: 69px;
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+      }
+      h1 em {
+        color: var(--honey);
+        font-style: normal;
+      }
+      .url {
+        position: absolute;
+        left: 56px;
+        bottom: 50px;
+        padding: 7px 16px 8px;
+        border: 3px solid var(--ink);
+        border-radius: 14px;
+        background: var(--honey);
+        box-shadow: 0 4px 0 var(--ink);
+        color: var(--ink);
+        font-size: 23px;
+        font-weight: 900;
+      }
+      .card {
+        position: absolute;
+        overflow: hidden;
+        border: 3px solid var(--ink);
+        border-radius: 20px;
+        background: var(--paper);
+        box-shadow: 7px 7px 0 var(--ink);
+      }
+      .card img {
+        display: block;
+        width: 100%;
+      }
+      .graph {
+        left: 520px;
+        top: 52px;
+        width: 624px;
+        background: #f6f0e6;
+      }
+      .bars {
+        left: 520px;
+        top: 352px;
+        width: 330px;
+        height: 222px;
+        padding: 10px 14px 0;
+      }
+      .code {
+        left: 872px;
+        top: 352px;
+        width: 272px;
+        height: 222px;
+        padding-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand"><img src="assets/icon.svg" alt="" />DSAVision</div>
+    <h1>Learn<br />algorithms<br /><em>by watching</em><br /><em>them run</em></h1>
+    <p class="url">dsavision.dev</p>
+    <div class="card graph"><img src="assets/cover/graph.png" alt="" /></div>
+    <div class="card bars"><img src="assets/cover/bars.png" alt="" /></div>
+    <div class="card code"><img src="assets/cover/code.png" alt="" /></div>
+  </body>
+</html>

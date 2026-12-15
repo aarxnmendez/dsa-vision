@@ -1,18 +1,18 @@
 export const seo = {
-  siteName: "DSA Vision",
+  siteName: "DSAVision",
   siteUrl: "https://www.dsavision.dev",
   catalog: {
-    title: "DSA Vision - Interactive Algorithm & Data Structure Visualizer",
+    title: "DSAVision - Interactive Algorithm & Data Structure Visualizer",
     description:
-      "DSA Vision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more.",
-    ogTitle: "DSA Vision - Interactive Algorithm & Data Structure Visualizer",
+      "DSAVision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more.",
+    ogTitle: "DSAVision - Interactive Algorithm & Data Structure Visualizer",
     ogDescription:
-      "DSA Vision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more.",
+      "DSAVision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more.",
   },
   bigO: {
     title: "Big-O Notation",
     description:
       "Reference guide to time and space complexity classes with growth comparisons.",
   },
-  titleSuffix: " | DSA Vision",
+  titleSuffix: " | DSAVision",
 } as const;
