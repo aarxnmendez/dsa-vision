@@ -143,6 +143,19 @@ export const common = {
   comingSoon: "Coming Soon",
   copy: "Copy",
   copied: "Copied!",
+  notFound: {
+    eyebrow: "Error 404",
+    title: "This page does not exist",
+    detail: "The link may be mistyped, or the lesson may have moved to another address.",
+    route: "See all lessons",
+    search: "Search for a lesson",
+  },
+  pageError: {
+    title: "The page could not be loaded",
+    detail: "Check your connection and reload. The data you set up is still saved.",
+    reload: "Reload",
+    home: "Go to the home page",
+  },
   course: {
     route: "Route",
     routeAria: "Learning route",

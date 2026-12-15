@@ -5,7 +5,8 @@ import { APP_ROUTES, type AppRoute } from "../../constants/routes";
 import { resolveAppLocale } from "../../i18n/localePreference";
 import type { ExplanationKey } from "../../hooks/useAlgorithmExplanation";
 
-const PAGE_SEO_KEYS: Partial<Record<AppRoute, ExplanationKey | "bigO">> = {
+/** Pages without an entry here, other than the home page, do not exist. */
+const PAGE_SEO_KEYS: Partial<Record<AppRoute, ExplanationKey | "bigO" | "cheatSheet">> = {
   [APP_ROUTES.array]: "array",
   [APP_ROUTES.linkedList]: "linkedList",
   [APP_ROUTES.stack]: "stack",
@@ -24,6 +25,7 @@ const PAGE_SEO_KEYS: Partial<Record<AppRoute, ExplanationKey | "bigO">> = {
   [APP_ROUTES.mergeSort]: "mergeSort",
   [APP_ROUTES.quickSort]: "quickSort",
   [APP_ROUTES.bigONotation]: "bigO",
+  [APP_ROUTES.cheatSheet]: "cheatSheet",
 };
 
 function upsertMeta(
@@ -78,10 +80,11 @@ export function DocumentMeta() {
     let ogDescription: string = tSeo("catalog.ogDescription");
 
     const pageKey = PAGE_SEO_KEYS[pathname as AppRoute];
+    const isMissingPage = !pageKey && pathname !== APP_ROUTES.catalog;
 
-    if (pageKey === "bigO") {
-      title = `${tSeo("bigO.title")}${tSeo("titleSuffix")}`;
-      description = tSeo("bigO.description");
+    if (pageKey === "bigO" || pageKey === "cheatSheet") {
+      title = `${tSeo(`${pageKey}.title`)}${tSeo("titleSuffix")}`;
+      description = tSeo(`${pageKey}.description`);
       ogTitle = title;
       ogDescription = description;
     } else if (pageKey) {
@@ -92,12 +95,23 @@ export function DocumentMeta() {
       description = tPages(`${pageKey}.description`);
       ogTitle = title;
       ogDescription = description;
+    } else if (isMissingPage) {
+      title = `${tSeo("notFound.title")}${tSeo("titleSuffix")}`;
+      description = tSeo("notFound.description");
+      ogTitle = title;
+      ogDescription = description;
     }
 
     document.title = title;
     document.documentElement.lang = locale;
 
     upsertMeta('meta[name="description"]', { name: "description" }, description);
+    // The host answers every address with the app, so missing pages must say so here.
+    upsertMeta(
+      'meta[name="robots"]',
+      { name: "robots" },
+      isMissingPage ? "noindex" : "index, follow",
+    );
     upsertMeta('meta[property="og:title"]', { property: "og:title" }, ogTitle);
     upsertMeta(
       'meta[property="og:description"]',

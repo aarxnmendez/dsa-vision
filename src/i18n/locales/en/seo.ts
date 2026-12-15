@@ -1,5 +1,4 @@
 export const seo = {
-  siteName: "DSAVision",
   siteUrl: "https://www.dsavision.dev",
   catalog: {
     title: "DSAVision - Interactive Algorithm & Data Structure Visualizer",
@@ -12,7 +11,16 @@ export const seo = {
   bigO: {
     title: "Big-O Notation",
     description:
-      "Reference guide to time and space complexity classes with growth comparisons.",
+      "Learn Big-O notation through interactive chapters: counting operations, growth curves, best and worst cases, extra memory and a final quiz.",
+  },
+  cheatSheet: {
+    title: "Big-O Cheat Sheet",
+    description:
+      "Time and space complexity of arrays, linked lists, stacks, queues, searching, sorting and graph algorithms, linked to each interactive lesson.",
+  },
+  notFound: {
+    title: "Page not found",
+    description: "This address does not match any page of DSAVision.",
   },
   titleSuffix: " | DSAVision",
 } as const;

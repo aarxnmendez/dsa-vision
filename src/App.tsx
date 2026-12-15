@@ -1,14 +1,17 @@
 import { lazy, Suspense } from "react";
-import { useTranslation } from "react-i18next";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { DocumentMeta } from "./components/i18n/DocumentMeta";
-import { LegacyEsRouteRedirect } from "./components/i18n/LegacyEsRouteRedirect";
 import { APP_ROUTES } from "./constants/routes";
 import { CommandPaletteProvider } from "./components/search/CommandPaletteProvider";
+import { ErrorBoundary } from "./components/layout/ErrorBoundary";
 import { MobileNoticeOverlay } from "./components/layout/MobileNoticeOverlay";
+import { ScrollManager } from "./components/layout/ScrollManager";
+import { RouteLoadingFallback } from "./components/layout/RouteLoadingFallback";
 import { CatalogPage } from "./pages/CatalogPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { canonicalPath } from "./utils/canonicalPath";
 
 const ArrayPage = lazy(() =>
   import("./pages/ArrayPage").then((module) => ({ default: module.ArrayPage })),
@@ -68,74 +71,76 @@ const SelectionSortPage = lazy(() =>
   })),
 );
 
-function RouteLoadingFallback() {
-  const { t } = useTranslation("common");
-
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center bg-background text-on-surface-variant"
-      role="status"
-      aria-live="polite"
-    >
-      {t("loadingModule")}
-    </div>
-  );
-}
-
 function App() {
+  const location = useLocation();
+  const canonicalPathname = canonicalPath(location.pathname);
+
+  if (canonicalPathname !== location.pathname) {
+    return (
+      <Navigate
+        replace
+        to={{ ...location, pathname: canonicalPathname }}
+        state={location.state}
+      />
+    );
+  }
+
   return (
     <CommandPaletteProvider>
-      <LegacyEsRouteRedirect />
       <DocumentMeta />
-      <Suspense fallback={<RouteLoadingFallback />}>
-        <Routes>
-          <Route path={APP_ROUTES.catalog} element={<CatalogPage />} />
-          <Route path={APP_ROUTES.array} element={<ArrayPage />} />
-          <Route path={APP_ROUTES.linkedList} element={<LinkedListPage />} />
-          <Route path={APP_ROUTES.stack} element={<StackPage />} />
-          <Route path={APP_ROUTES.queue} element={<QueuePage />} />
-          <Route path={APP_ROUTES.graph} element={<GraphPage />} />
-          <Route
-            path={APP_ROUTES.bfs}
-            element={<GraphAlgorithmPage key="bfs" algorithmId="bfs" />}
-          />
-          <Route
-            path={APP_ROUTES.dfs}
-            element={<GraphAlgorithmPage key="dfs" algorithmId="dfs" />}
-          />
-          <Route
-            path={APP_ROUTES.topologicalSort}
-            element={
-              <GraphAlgorithmPage
-                key="topological-sort"
-                algorithmId="topological-sort"
-              />
-            }
-          />
-          <Route
-            path={APP_ROUTES.kruskal}
-            element={<GraphAlgorithmPage key="kruskal" algorithmId="kruskal" />}
-          />
-          <Route
-            path={APP_ROUTES.prim}
-            element={<GraphAlgorithmPage key="prim" algorithmId="prim" />}
-          />
-          <Route
-            path={APP_ROUTES.dijkstra}
-            element={<GraphAlgorithmPage key="dijkstra" algorithmId="dijkstra" />}
-          />
-          <Route path={APP_ROUTES.binarySearch} element={<BinarySearchPage />} />
-          <Route
-            path={APP_ROUTES.sequentialSearch}
-            element={<SequentialSearchPage />}
-          />
-          <Route path={APP_ROUTES.selectionSort} element={<SelectionSortPage />} />
-          <Route path={APP_ROUTES.insertionSort} element={<InsertionSortPage />} />
-          <Route path={APP_ROUTES.mergeSort} element={<MergeSortPage />} />
-          <Route path={APP_ROUTES.quickSort} element={<QuickSortPage />} />
-          <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
-        </Routes>
-      </Suspense>
+      <ErrorBoundary resetKey={location.pathname}>
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <Routes>
+            <Route path={APP_ROUTES.catalog} element={<CatalogPage />} />
+            <Route path={APP_ROUTES.array} element={<ArrayPage />} />
+            <Route path={APP_ROUTES.linkedList} element={<LinkedListPage />} />
+            <Route path={APP_ROUTES.stack} element={<StackPage />} />
+            <Route path={APP_ROUTES.queue} element={<QueuePage />} />
+            <Route path={APP_ROUTES.graph} element={<GraphPage />} />
+            <Route
+              path={APP_ROUTES.bfs}
+              element={<GraphAlgorithmPage key="bfs" algorithmId="bfs" />}
+            />
+            <Route
+              path={APP_ROUTES.dfs}
+              element={<GraphAlgorithmPage key="dfs" algorithmId="dfs" />}
+            />
+            <Route
+              path={APP_ROUTES.topologicalSort}
+              element={
+                <GraphAlgorithmPage
+                  key="topological-sort"
+                  algorithmId="topological-sort"
+                />
+              }
+            />
+            <Route
+              path={APP_ROUTES.kruskal}
+              element={<GraphAlgorithmPage key="kruskal" algorithmId="kruskal" />}
+            />
+            <Route
+              path={APP_ROUTES.prim}
+              element={<GraphAlgorithmPage key="prim" algorithmId="prim" />}
+            />
+            <Route
+              path={APP_ROUTES.dijkstra}
+              element={<GraphAlgorithmPage key="dijkstra" algorithmId="dijkstra" />}
+            />
+            <Route path={APP_ROUTES.binarySearch} element={<BinarySearchPage />} />
+            <Route
+              path={APP_ROUTES.sequentialSearch}
+              element={<SequentialSearchPage />}
+            />
+            <Route path={APP_ROUTES.selectionSort} element={<SelectionSortPage />} />
+            <Route path={APP_ROUTES.insertionSort} element={<InsertionSortPage />} />
+            <Route path={APP_ROUTES.mergeSort} element={<MergeSortPage />} />
+            <Route path={APP_ROUTES.quickSort} element={<QuickSortPage />} />
+            <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+          <ScrollManager />
+        </Suspense>
+      </ErrorBoundary>
       <MobileNoticeOverlay />
       <Analytics />
       <SpeedInsights />

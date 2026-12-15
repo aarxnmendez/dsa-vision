@@ -22,20 +22,21 @@ export function getBrowserLocale(): AppLocale {
 }
 
 export function getStoredLocalePreference(): AppLocale | null {
-  if (typeof window === "undefined") {
+  try {
+    const stored = window.localStorage.getItem(LOCALE_PREFERENCE_KEY);
+    return stored === "es" || stored === "en" ? stored : null;
+  } catch {
+    // Reading the storage throws when the browser blocks site data.
     return null;
   }
-
-  const stored = window.localStorage.getItem(LOCALE_PREFERENCE_KEY);
-  return stored === "es" || stored === "en" ? stored : null;
 }
 
 export function setStoredLocalePreference(locale: AppLocale): void {
-  if (typeof window === "undefined") {
-    return;
+  try {
+    window.localStorage.setItem(LOCALE_PREFERENCE_KEY, locale);
+  } catch {
+    // The preference is a convenience; ignore blocked storage.
   }
-
-  window.localStorage.setItem(LOCALE_PREFERENCE_KEY, locale);
 }
 
 export function getPreferredLocale(): AppLocale {

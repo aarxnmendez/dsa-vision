@@ -144,6 +144,19 @@ export const common = {
   comingSoon: "Próximamente",
   copy: "Copiar",
   copied: "¡Copiado!",
+  notFound: {
+    eyebrow: "Error 404",
+    title: "Esta página no existe",
+    detail: "Puede que el enlace esté mal escrito o que la lección haya cambiado de dirección.",
+    route: "Ver todas las lecciones",
+    search: "Buscar una lección",
+  },
+  pageError: {
+    title: "No se ha podido cargar la página",
+    detail: "Comprueba tu conexión y recarga. Los datos que hayas configurado siguen guardados.",
+    reload: "Recargar",
+    home: "Ir al inicio",
+  },
   course: {
     route: "Ruta",
     routeAria: "Ruta de aprendizaje",
