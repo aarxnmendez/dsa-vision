@@ -18,6 +18,7 @@ export const APP_ROUTES = {
   quickSort: "/quick-sort",
   sequentialSearch: "/sequential-search",
   bigONotation: "/big-o-notation",
+  cheatSheet: "/big-o-cheat-sheet",
 } as const;
 
 export type AppRoute = (typeof APP_ROUTES)[keyof typeof APP_ROUTES];
@@ -43,3 +44,6 @@ export type VisualizerRoute =
 
 /** @deprecated Use APP_ROUTES */
 export const ROUTE_PATHS = APP_ROUTES;
+
+/** Section of the home page that lists the whole learning route. */
+export const HOME_ROUTE_SECTION_ID = "route";

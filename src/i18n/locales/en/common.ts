@@ -2,9 +2,9 @@ export const common = {
   brand: "DSAVision",
   loadingModule: "Loading module...",
   language: {
+    switchAria: "Select language",
     en: "EN",
     es: "ES",
-    switchAria: "Select language",
   },
   dataSetup: {
     label: "Data Setup",
@@ -77,12 +77,10 @@ export const common = {
     whenToUse: "When to use",
   },
   footer: {
-    livingProject:
-      "🚀 Continuously developed alongside university Algorithms coursework and based on Grokking Algorithms.",
-    madeWith: "Made with",
-    byAaron: "by Aaron",
-    githubAria: "Aaron Mendez on GitHub",
-    linkedinAria: "Aaron Mendez on LinkedIn",
+    madeBy: "made by",
+    portfolioAria: "Portfolio of {{name}}",
+    sourceAria: "DSAVision source code on GitHub",
+    linkedinAria: "{{handle}} on LinkedIn",
   },
   mobileNotice: {
     title: "Large screen required",
@@ -96,6 +94,7 @@ export const common = {
     backToCatalog: "Back to Catalog",
   },
   aria: {
+    skipToContent: "Skip to content",
     colorLegend: "Color legend",
     algorithmVisualization: "Algorithm visualization",
     stepStatus: "Step status",
@@ -144,4 +143,31 @@ export const common = {
   comingSoon: "Coming Soon",
   copy: "Copy",
   copied: "Copied!",
+  course: {
+    route: "Route",
+    routeAria: "Learning route",
+    openRoute: "Open the learning route",
+    closeRoute: "Close the learning route",
+    soon: "Soon",
+    bigOLesson: "Big-O notation",
+    lessonOf: "Lesson {{current}} of {{total}}",
+    previousLesson: "Previous lesson",
+    nextLesson: "Next lesson",
+    nextLessonCta: "Next lesson: {{title}}",
+    routeComplete: "You completed the route! More lessons are on the way.",
+    reviewComplexities: "Review the complexities",
+    backToRoute: "Back to the route",
+    modules: {
+      fundamentals: "Fundamentals",
+      linearStructures: "Linear structures",
+      searching: "Searching",
+      sorting: "Sorting",
+      graphs: "Graphs",
+    },
+    upcoming: {
+      trees: "Trees and heaps",
+      hashing: "Hash tables and sets",
+      techniques: "Greedy and dynamic programming",
+    },
+  },
 } as const;

@@ -2,9 +2,9 @@ export const common = {
   brand: "DSAVision",
   loadingModule: "Cargando módulo...",
   language: {
+    switchAria: "Seleccionar idioma",
     en: "EN",
     es: "ES",
-    switchAria: "Seleccionar idioma",
   },
   dataSetup: {
     label: "Configuración de datos",
@@ -77,12 +77,10 @@ export const common = {
     whenToUse: "Cuándo usarlo",
   },
   footer: {
-    livingProject:
-      "🚀 Proyecto en desarrollo continuo a la par de la asignatura de Algoritmos y basado en Grokking Algorithms.",
-    madeWith: "Hecho con",
-    byAaron: "por Aaron",
-    githubAria: "Aaron Mendez en GitHub",
-    linkedinAria: "Aaron Mendez en LinkedIn",
+    madeBy: "hecho por",
+    portfolioAria: "Portfolio de {{name}}",
+    sourceAria: "Código fuente de DSAVision en GitHub",
+    linkedinAria: "{{handle}} en LinkedIn",
   },
   mobileNotice: {
     title: "Se requiere pantalla grande",
@@ -96,6 +94,7 @@ export const common = {
     backToCatalog: "Volver al catálogo",
   },
   aria: {
+    skipToContent: "Saltar al contenido",
     colorLegend: "Leyenda de colores",
     algorithmVisualization: "Visualización del algoritmo",
     stepStatus: "Estado del paso",
@@ -145,4 +144,31 @@ export const common = {
   comingSoon: "Próximamente",
   copy: "Copiar",
   copied: "¡Copiado!",
+  course: {
+    route: "Ruta",
+    routeAria: "Ruta de aprendizaje",
+    openRoute: "Abrir la ruta de aprendizaje",
+    closeRoute: "Cerrar la ruta de aprendizaje",
+    soon: "Pronto",
+    bigOLesson: "Notación Big-O",
+    lessonOf: "Lección {{current}} de {{total}}",
+    previousLesson: "Lección anterior",
+    nextLesson: "Siguiente lección",
+    nextLessonCta: "Siguiente lección: {{title}}",
+    routeComplete: "¡Has completado la ruta! Pronto habrá más lecciones.",
+    reviewComplexities: "Repasar las complejidades",
+    backToRoute: "Volver a la ruta",
+    modules: {
+      fundamentals: "Fundamentos",
+      linearStructures: "Estructuras lineales",
+      searching: "Búsqueda",
+      sorting: "Ordenación",
+      graphs: "Grafos",
+    },
+    upcoming: {
+      trees: "Árboles y montículos",
+      hashing: "Tablas hash y conjuntos",
+      techniques: "Voraces y programación dinámica",
+    },
+  },
 } as const;
