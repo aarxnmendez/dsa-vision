@@ -30,10 +30,11 @@ export function ComplexityBadges({
   };
 
   return (
-    <div className="flex flex-wrap justify-center gap-3">
+    <div className="flex flex-wrap items-center gap-2">
       {timeInfo && (
         <ComplexityInfoPopover
           label={`${t("complexity.timeLabel")}: ${timeComplexity}`}
+          value={timeComplexity}
           variant="time"
           popoverTitle={timeInfo.title}
           popoverText={timeInfo.text}
@@ -45,6 +46,7 @@ export function ComplexityBadges({
       {spaceInfo && (
         <ComplexityInfoPopover
           label={`${t("complexity.spaceLabel")}: ${spaceComplexity}`}
+          value={spaceComplexity}
           variant="space"
           popoverTitle={spaceInfo.title}
           popoverText={spaceInfo.text}

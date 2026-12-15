@@ -6,6 +6,8 @@ import { Icon } from "../ui/Icon";
 
 interface ComplexityInfoPopoverProps {
   label: string;
+  /** Compact text shown on the chip; the full label stays available to screen readers. */
+  value: string;
   variant: "time" | "space";
   popoverTitle: string;
   popoverText: string;
@@ -15,9 +17,9 @@ interface ComplexityInfoPopoverProps {
 }
 
 const variantClasses = {
-  time: "bg-success text-white border-b-4 border-success-dark hover:brightness-110",
+  time: "bg-secondary-fixed text-on-secondary-fixed hover:brightness-105",
   space:
-    "bg-tertiary-fixed text-on-tertiary-fixed border-b-4 border-tertiary-fixed-dim hover:brightness-105",
+    "bg-tertiary-fixed text-on-tertiary-fixed hover:brightness-105",
 };
 
 const iconNames = {
@@ -27,6 +29,7 @@ const iconNames = {
 
 export function ComplexityInfoPopover({
   label,
+  value,
   variant,
   popoverTitle,
   popoverText,
@@ -73,19 +76,21 @@ export function ComplexityInfoPopover({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={popoverId}
+        aria-label={label}
+        title={label}
         className={[
-          "btn-3d inline-flex items-center gap-2 px-4 py-2 rounded-xl text-body-md font-bold transition-all cursor-pointer",
+          "btn-3d btn-3d-sm inline-flex h-9 items-center gap-1.5 rounded-xl border-2 border-edge px-2.5 text-sm max-sm:gap-1 max-sm:px-2 font-extrabold tabular-nums cursor-pointer",
           variantClasses[variant],
           isOpen ? "ring-2 ring-primary ring-offset-2 ring-offset-surface" : "",
         ].join(" ")}
       >
-        <Icon name={iconNames[variant]} className="text-[18px]" />
-        {label}
+        <Icon name={iconNames[variant]} className="text-[16px] max-[339px]:hidden" />
+        {value}
         <span
           className={[
-            "inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-black border",
+            "inline-flex size-4 items-center justify-center rounded-full border max-sm:hidden short:inline-flex text-[10px] font-black",
             variant === "time"
-              ? "bg-white/20 border-white/40 text-white"
+              ? "bg-on-secondary-fixed/10 border-on-secondary-fixed/30 text-on-secondary-fixed"
               : "bg-on-tertiary-fixed/10 border-on-tertiary-fixed/30 text-on-tertiary-fixed",
           ].join(" ")}
           aria-hidden="true"
@@ -99,13 +104,13 @@ export function ComplexityInfoPopover({
           id={popoverId}
           role="dialog"
           aria-label={popoverTitle}
-          className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-80 max-w-sm z-50 bg-surface-container-lowest border-2 border-surface-variant rounded-2xl shadow-[0_8px_0_0_#dfe3e7] p-5 text-left"
+          className="fixed inset-x-4 z-50 mt-3 rounded-2xl border-2 border-edge bg-surface-container-lowest p-5 text-left shadow-[4px_4px_0_var(--color-edge-shadow)] sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:w-80"
         >
           <div
-            className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-surface-container-lowest border-l-2 border-t-2 border-surface-variant rotate-45"
+            className="absolute -top-2 left-6 hidden h-4 w-4 rotate-45 border-l-2 border-t-2 border-edge bg-surface-container-lowest sm:block"
             aria-hidden="true"
           />
-          <h4 className="font-headline-md text-headline-md text-primary mb-2 relative">
+          <h4 className="font-headline-md text-headline-md font-black text-on-surface mb-2 relative">
             {popoverTitle}
           </h4>
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed relative">

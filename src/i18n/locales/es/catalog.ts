@@ -89,7 +89,7 @@ export const catalog = {
     notes: {
       array: "Array: insertar y eliminar al final es O(1); en medio hay que desplazar elementos, O(n).",
       linkedList: "Lista enlazada: insertar y eliminar es O(1) en la cabeza. Llegar a cualquier otra posición es O(n).",
-      stackQueue: "Pila y cola: solo el tope o el frente son accesibles directamente (consultar es O(1)); leer un elemento cualquiera es O(n).",
+      stackQueue: "Pila y cola: solo la cima o el frente son accesibles directamente (consultar es O(1)); leer un elemento cualquiera es O(n).",
     },
   },
   emptyResults: "Ningún algoritmo coincide con tu búsqueda.",
@@ -196,5 +196,14 @@ export const catalog = {
         "Caminos más cortos desde un nodo en un grafo con pesos no negativos, usando una cola de prioridad.",
       complexity: "O((V + E) log V)",
     },
+  },
+  cheatSheet: {
+    backToLesson: "Volver a {{lesson}}",
+    backToHome: "Volver a la portada",
+    eyebrow: "Chuleta",
+    title: "Complejidades de un vistazo",
+    subtitle:
+      "El tiempo y la memoria de cada estructura y algoritmo de la ruta, en una sola página. Pulsa un nombre para abrir su lección.",
+    bigOLink: "¿Aún no sabes leer O(n)? Empieza por la lección de Big-O",
   },
 } as const;

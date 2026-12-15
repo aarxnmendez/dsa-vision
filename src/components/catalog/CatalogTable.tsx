@@ -26,9 +26,13 @@ const REPRESENTATION_COLUMNS = [
 ] as const;
 
 const wrapperClass =
-  "overflow-x-auto rounded-2xl border-2 border-surface-variant border-b-4 bg-surface-container-lowest";
+  "tactile-card overflow-x-auto rounded-2xl bg-surface-container-lowest";
 const headCellClass =
   "px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-on-surface-variant whitespace-nowrap";
+/** On a phone the names stay in sight while the costs scroll under them. */
+const nameColumnClass =
+  "max-md:sticky max-md:left-0 max-md:z-[1] max-md:border-r-2 max-md:border-surface-variant max-md:bg-inherit";
+const rowClass = "bg-surface-container-lowest hover:bg-surface-container-low";
 const cellClass = "px-4 py-3 whitespace-nowrap";
 
 function ComplexityCell({ value }: { value: string }) {
@@ -46,7 +50,7 @@ function NameCell({ algorithm }: { algorithm: AlgorithmMeta }) {
   });
 
   return (
-    <th scope="row" className="px-4 py-3 text-left font-bold whitespace-nowrap">
+    <th scope="row" className={`${cellClass} ${nameColumnClass} text-left font-bold`}>
       {isAlgorithmAvailable(algorithm) ? (
         <Link
           to={algorithm.route}
@@ -98,15 +102,15 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
         <section aria-labelledby="table-structures">
           <h2
             id="table-structures"
-            className="mb-4 border-l-4 border-primary pl-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+            className="mb-4 border-l-4 border-primary pl-3 text-xl font-black tracking-tight text-on-surface sm:text-2xl"
           >
             {t("table.structuresTitle")}
           </h2>
           <div className={wrapperClass}>
             <table className="w-full border-collapse text-sm">
               <thead className="border-b-2 border-surface-variant bg-surface-container-low">
-                <tr>
-                  <th scope="col" className={headCellClass}>{t("table.name")}</th>
+                <tr className="bg-surface-container-low">
+                  <th scope="col" className={`${headCellClass} ${nameColumnClass}`}>{t("table.name")}</th>
                   <th scope="col" className={headCellClass}>{t("table.access")}</th>
                   <th scope="col" className={headCellClass}>{t("table.search")}</th>
                   <th scope="col" className={headCellClass}>{t("table.insert")}</th>
@@ -118,7 +122,7 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
                 {structures.map((algorithm) => {
                   const row = STRUCTURE_COMPLEXITY[algorithm.id]!;
                   return (
-                    <tr key={algorithm.id} className="hover:bg-surface-bright">
+                    <tr key={algorithm.id} className={rowClass}>
                       <NameCell algorithm={algorithm} />
                       <ComplexityCell value={row.access} />
                       <ComplexityCell value={row.search} />
@@ -143,15 +147,15 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
         <section aria-labelledby="table-algorithms">
           <h2
             id="table-algorithms"
-            className="mb-4 border-l-4 border-primary pl-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+            className="mb-4 border-l-4 border-primary pl-3 text-xl font-black tracking-tight text-on-surface sm:text-2xl"
           >
             {t("table.algorithmsTitle")}
           </h2>
           <div className={wrapperClass}>
             <table className="w-full border-collapse text-sm">
               <thead className="border-b-2 border-surface-variant bg-surface-container-low">
-                <tr>
-                  <th scope="col" className={headCellClass}>{t("table.name")}</th>
+                <tr className="bg-surface-container-low">
+                  <th scope="col" className={`${headCellClass} ${nameColumnClass}`}>{t("table.name")}</th>
                   <th scope="col" className={headCellClass}>{t("table.best")}</th>
                   <th scope="col" className={headCellClass}>{t("table.average")}</th>
                   <th scope="col" className={headCellClass}>{t("table.worst")}</th>
@@ -163,7 +167,7 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
                 {procedures.map((algorithm) => {
                   const row = ALGORITHM_COMPLEXITY[algorithm.id]!;
                   return (
-                    <tr key={algorithm.id} className="hover:bg-surface-bright">
+                    <tr key={algorithm.id} className={rowClass}>
                       <NameCell algorithm={algorithm} />
                       <ComplexityCell value={row.best} />
                       <ComplexityCell value={row.average} />
@@ -189,7 +193,7 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
         <section aria-labelledby="table-graph-representations">
           <h2
             id="table-graph-representations"
-            className="mb-4 border-l-4 border-primary pl-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+            className="mb-4 border-l-4 border-primary pl-3 text-xl font-black tracking-tight text-on-surface sm:text-2xl"
           >
             <Link to={APP_ROUTES.graph} className="text-primary hover:underline">
               {t("table.representationsTitle")}
@@ -198,8 +202,8 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
           <div className={wrapperClass}>
             <table className="w-full border-collapse text-sm">
               <thead className="border-b-2 border-surface-variant bg-surface-container-low">
-                <tr>
-                  <th scope="col" className={headCellClass}>{t("table.name")}</th>
+                <tr className="bg-surface-container-low">
+                  <th scope="col" className={`${headCellClass} ${nameColumnClass}`}>{t("table.name")}</th>
                   {REPRESENTATION_COLUMNS.map((column) => (
                     <th key={column} scope="col" className={headCellClass}>
                       {t(`table.representations.${column}`)}
@@ -209,10 +213,10 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
               </thead>
               <tbody className="divide-y divide-surface-variant">
                 {(["list", "matrix"] as const).map((representation) => (
-                  <tr key={representation} className="hover:bg-surface-bright">
+                  <tr key={representation} className={rowClass}>
                     <th
                       scope="row"
-                      className="px-4 py-3 text-left font-bold whitespace-nowrap"
+                      className={`${cellClass} ${nameColumnClass} text-left font-bold`}
                     >
                       {t(`table.representations.${representation}`)}
                     </th>
@@ -234,15 +238,15 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
         <section aria-labelledby="table-graphs">
           <h2
             id="table-graphs"
-            className="mb-4 border-l-4 border-primary pl-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+            className="mb-4 border-l-4 border-primary pl-3 text-xl font-black tracking-tight text-on-surface sm:text-2xl"
           >
             {t("table.graphsTitle")}
           </h2>
           <div className={wrapperClass}>
             <table className="w-full border-collapse text-sm">
               <thead className="border-b-2 border-surface-variant bg-surface-container-low">
-                <tr>
-                  <th scope="col" className={headCellClass}>{t("table.name")}</th>
+                <tr className="bg-surface-container-low">
+                  <th scope="col" className={`${headCellClass} ${nameColumnClass}`}>{t("table.name")}</th>
                   <th scope="col" className={headCellClass}>{t("table.time")}</th>
                   <th scope="col" className={headCellClass}>{t("table.space")}</th>
                   <th scope="col" className={headCellClass}>{t("table.graph")}</th>
@@ -252,7 +256,7 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
                 {graphAlgorithms.map((algorithm) => {
                   const row = GRAPH_COMPLEXITY[algorithm.id]!;
                   return (
-                    <tr key={algorithm.id} className="hover:bg-surface-bright">
+                    <tr key={algorithm.id} className={rowClass}>
                       <NameCell algorithm={algorithm} />
                       <ComplexityCell value={row.time} />
                       <ComplexityCell value={row.space} />

@@ -197,4 +197,13 @@ export const catalog = {
       complexity: "O((V + E) log V)",
     },
   },
+  cheatSheet: {
+    backToLesson: "Back to {{lesson}}",
+    backToHome: "Back to the home page",
+    eyebrow: "Cheat sheet",
+    title: "Complexity at a glance",
+    subtitle:
+      "Time and memory for every data structure and algorithm on the route, on one page. Click a name to open its lesson.",
+    bigOLink: "Not sure how to read O(n) yet? Start with the Big-O lesson",
+  },
 } as const;

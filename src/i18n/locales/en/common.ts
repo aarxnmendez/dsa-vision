@@ -75,6 +75,7 @@ export const common = {
     keyConcepts: "Key concepts",
     complexityBreakdown: "Complexity breakdown",
     whenToUse: "When to use",
+    cheatSheet: "See every complexity together",
   },
   footer: {
     madeBy: "made by",

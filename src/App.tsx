@@ -21,6 +21,11 @@ const BigONotationPage = lazy(() =>
     default: module.BigONotationPage,
   })),
 );
+const CheatSheetPage = lazy(() =>
+  import("./pages/CheatSheetPage").then((module) => ({
+    default: module.CheatSheetPage,
+  })),
+);
 const BinarySearchPage = lazy(() =>
   import("./pages/BinarySearchPage").then((module) => ({
     default: module.BinarySearchPage,
@@ -92,6 +97,7 @@ function App() {
         <Suspense fallback={<RouteLoadingFallback />}>
           <Routes>
             <Route path={APP_ROUTES.catalog} element={<CatalogPage />} />
+            <Route path={APP_ROUTES.cheatSheet} element={<CheatSheetPage />} />
             <Route path={APP_ROUTES.array} element={<ArrayPage />} />
             <Route path={APP_ROUTES.linkedList} element={<LinkedListPage />} />
             <Route path={APP_ROUTES.stack} element={<StackPage />} />
