@@ -1,27 +1,14 @@
 import { getAlgorithmT } from "../i18n/index";
+import type { RecursionTreeLink, RecursionTreeNode } from "../types/recursionTree";
 import type { SortBarHighlight } from "../types/visualizer";
 import { generateRandomArray } from "../utils/randomArray";
 
 export type PivotStrategy = "first" | "middle" | "last" | "random";
 
-export interface QuickSortTreeNode {
-  id: string;
-  low: number;
-  high: number;
-  values: number[];
-  cellHighlights: SortBarHighlight[];
-  nodeHighlight: "default" | "active" | "done";
-}
-
-export interface QuickSortTreeLink {
-  fromId: string;
-  toId: string;
-}
-
 export interface QuickSortStep {
   array: number[];
-  nodes: QuickSortTreeNode[];
-  links: QuickSortTreeLink[];
+  nodes: RecursionTreeNode[];
+  links: RecursionTreeLink[];
   activeNodeId: string | null;
   subArrayRange: [number, number];
   pivotIndex: number | null;
@@ -30,7 +17,7 @@ export interface QuickSortStep {
   comparingIdx: number | null;
   swapIndices: [number, number] | null;
   sortedIndices: number[];
-  activeLine: number;
+  codeKey: string;
   statusTitle: string;
   statusDetail: string;
   stepExplanation: string;
@@ -40,10 +27,11 @@ export interface QuickSortStep {
 interface StepContext {
   arr: number[];
   sortedIndices: Set<number>;
-  nodes: Map<string, QuickSortTreeNode>;
-  links: QuickSortTreeLink[];
+  nodes: Map<string, RecursionTreeNode>;
+  links: RecursionTreeLink[];
   steps: QuickSortStep[];
   pivotStrategy: PivotStrategy;
+  random: () => number;
 }
 
 function rangeId(low: number, high: number): string {
@@ -54,7 +42,7 @@ function defaultHighlights(length: number): SortBarHighlight[] {
   return Array.from({ length }, () => "default");
 }
 
-function cloneNodes(nodes: Map<string, QuickSortTreeNode>): QuickSortTreeNode[] {
+function cloneNodes(nodes: Map<string, RecursionTreeNode>): RecursionTreeNode[] {
   return [...nodes.values()].map((node) => ({
     ...node,
     values: [...node.values],
@@ -62,7 +50,7 @@ function cloneNodes(nodes: Map<string, QuickSortTreeNode>): QuickSortTreeNode[] 
   }));
 }
 
-function cloneLinks(links: QuickSortTreeLink[]): QuickSortTreeLink[] {
+function cloneLinks(links: RecursionTreeLink[]): RecursionTreeLink[] {
   return links.map((link) => ({ ...link }));
 }
 
@@ -70,7 +58,7 @@ function ensureNode(
   ctx: StepContext,
   low: number,
   high: number,
-): QuickSortTreeNode {
+): RecursionTreeNode {
   const id = rangeId(low, high);
   let node = ctx.nodes.get(id);
 
@@ -113,7 +101,7 @@ function pickStrongerHighlight(
   return highlightRank(next) >= highlightRank(current) ? next : current;
 }
 
-function refreshNodeValuesFromArray(ctx: StepContext, node: QuickSortTreeNode): void {
+function refreshNodeValuesFromArray(ctx: StepContext, node: RecursionTreeNode): void {
   node.values = ctx.arr.slice(node.low, node.high + 1);
   if (node.cellHighlights.length !== node.values.length) {
     node.cellHighlights = defaultHighlights(node.values.length);
@@ -270,6 +258,7 @@ function pickPivotIndex(
   strategy: PivotStrategy,
   low: number,
   high: number,
+  random: () => number,
 ): number {
   switch (strategy) {
     case "first":
@@ -279,7 +268,7 @@ function pickPivotIndex(
     case "middle":
       return Math.floor((low + high) / 2);
     case "random":
-      return Math.floor(Math.random() * (high - low + 1)) + low;
+      return Math.floor(random() * (high - low + 1)) + low;
     default: {
       const _exhaustive: never = strategy;
       return _exhaustive;
@@ -326,10 +315,7 @@ function pivotChoiceCopy(
           pivotPick,
           pivotValue,
         }),
-        stepExplanation: t("quickSort.pivot.middle.stepExplanation", {
-          pivotPick,
-          range,
-        }),
+        stepExplanation: t("quickSort.pivot.middle.stepExplanation", { range }),
       };
     case "random":
       return {
@@ -339,10 +325,7 @@ function pivotChoiceCopy(
           pivotPick,
           pivotValue,
         }),
-        stepExplanation: t("quickSort.pivot.random.stepExplanation", {
-          range,
-          pivotPick,
-        }),
+        stepExplanation: t("quickSort.pivot.random.stepExplanation", { range }),
       };
     default: {
       const _exhaustive: never = strategy;
@@ -351,18 +334,18 @@ function pivotChoiceCopy(
   }
 }
 
-function initStepCopy(strategy: PivotStrategy, size: number): string {
+function initStepCopy(strategy: PivotStrategy): string {
   const t = getAlgorithmT();
 
   switch (strategy) {
     case "first":
-      return t("quickSort.init.first", { size });
+      return t("quickSort.init.first");
     case "last":
-      return t("quickSort.init.last", { size });
+      return t("quickSort.init.last");
     case "middle":
-      return t("quickSort.init.middle", { size });
+      return t("quickSort.init.middle");
     case "random":
-      return t("quickSort.init.random", { size });
+      return t("quickSort.init.random");
     default: {
       const _exhaustive: never = strategy;
       return _exhaustive;
@@ -402,7 +385,7 @@ function swapElements(
   pivotIndex: number | null,
   leftIndex: number | null,
   rightIndex: number | null,
-  activeLine: number,
+  codeKey: string,
   statusTitle: string,
   statusDetail: string,
   stepExplanation: string,
@@ -416,7 +399,7 @@ function swapElements(
     rightIndex,
     comparingIdx: null,
     swapIndices: [i, j],
-    activeLine,
+    codeKey,
     statusTitle,
     statusDetail,
     stepExplanation,
@@ -432,7 +415,7 @@ function partition(
   const nodeId = rangeId(low, high);
   ensureNode(ctx, low, high);
 
-  const pivotPick = pickPivotIndex(ctx.pivotStrategy, low, high);
+  const pivotPick = pickPivotIndex(ctx.pivotStrategy, low, high, ctx.random);
   const pivotChoice = pivotChoiceCopy(
     ctx.pivotStrategy,
     pivotPick,
@@ -448,7 +431,7 @@ function partition(
     rightIndex: null,
     comparingIdx: null,
     swapIndices: null,
-    activeLine: 10,
+    codeKey: "pick",
     ...pivotChoice,
   }, nodeId);
 
@@ -462,7 +445,7 @@ function partition(
       high,
       null,
       null,
-      11,
+      "moveToEnd",
       t("quickSort.movePivotToEnd.statusTitle"),
       t("quickSort.movePivotToEnd.statusDetail", { pivotPick, high }),
       t("quickSort.movePivotToEnd.stepExplanation", { high }),
@@ -478,17 +461,14 @@ function partition(
     rightIndex: null,
     comparingIdx: null,
     swapIndices: null,
-    activeLine: 13,
+    codeKey: "boundary",
     statusTitle: t("quickSort.initPartition.statusTitle"),
     statusDetail: t("quickSort.initPartition.statusDetail", {
       pivotValue,
       high,
       i: low - 1,
     }),
-    stepExplanation: t("quickSort.initPartition.stepExplanation", {
-      pivotValue,
-      i: low - 1,
-    }),
+    stepExplanation: t("quickSort.initPartition.stepExplanation"),
   }, nodeId);
 
   let i = low - 1;
@@ -504,7 +484,7 @@ function partition(
       rightIndex: j,
       comparingIdx: j,
       swapIndices: null,
-      activeLine: 15,
+      codeKey: "compare",
       statusTitle: t("quickSort.compare.statusTitle", { j }),
       statusDetail: belongsLeft
         ? t("quickSort.compare.statusDetail.left", {
@@ -516,16 +496,8 @@ function partition(
             pivotValue,
           }),
       stepExplanation: belongsLeft
-        ? t("quickSort.compare.stepExplanation.left", {
-            j,
-            currentValue,
-            pivotValue,
-          })
-        : t("quickSort.compare.stepExplanation.right", {
-            j,
-            currentValue,
-            pivotValue,
-          }),
+        ? t("quickSort.compare.stepExplanation.left", { j, currentValue })
+        : t("quickSort.compare.stepExplanation.right", { j, currentValue }),
     }, nodeId);
 
     if (belongsLeft) {
@@ -541,7 +513,7 @@ function partition(
           high,
           i,
           j,
-          17,
+          "swap",
           t("quickSort.swapIntoLeft.statusTitle"),
           t("quickSort.swapIntoLeft.statusDetail", { i, j }),
           t("quickSort.swapIntoLeft.stepExplanation", { i, j }),
@@ -554,10 +526,10 @@ function partition(
           rightIndex: j,
           comparingIdx: j,
           swapIndices: null,
-          activeLine: 16,
+          codeKey: "advance",
           statusTitle: t("quickSort.advanceBoundary.statusTitle"),
           statusDetail: t("quickSort.advanceBoundary.statusDetail", { i, j }),
-          stepExplanation: t("quickSort.advanceBoundary.stepExplanation", { i }),
+          stepExplanation: t("quickSort.advanceBoundary.stepExplanation"),
         }, nodeId);
       }
     }
@@ -574,13 +546,10 @@ function partition(
     pivotFinalIndex,
     i,
     high,
-    18,
+    "placePivot",
     t("quickSort.placePivot.statusTitle"),
     t("quickSort.placePivot.statusDetail", { high, pivotIndex: pivotFinalIndex }),
-    t("quickSort.placePivot.stepExplanation", {
-      pivotIndex: pivotFinalIndex,
-      high,
-    }),
+    t("quickSort.placePivot.stepExplanation", { pivotIndex: pivotFinalIndex }),
   );
 
   ctx.sortedIndices.add(pivotFinalIndex);
@@ -593,22 +562,36 @@ function partition(
     rightIndex: null,
     comparingIdx: null,
     swapIndices: null,
-    activeLine: 19,
+    codeKey: "partitioned",
     statusTitle: t("quickSort.partitionComplete.statusTitle"),
-    statusDetail: t("quickSort.partitionComplete.statusDetail", {
-      pivotValue: ctx.arr[pivotFinalIndex],
-      pivotIndex: pivotFinalIndex,
-      low,
-      leftHigh: pivotFinalIndex - 1,
-      rightLow: pivotFinalIndex + 1,
-      high,
-    }),
+    statusDetail: partitionDetail(ctx.arr[pivotFinalIndex]!, pivotFinalIndex, low, high),
     stepExplanation: t("quickSort.partitionComplete.stepExplanation", {
       pivotIndex: pivotFinalIndex,
     }),
   }, nodeId);
 
   return pivotFinalIndex;
+}
+
+/** Names the ranges still to sort; a side with no elements is left out. */
+function partitionDetail(
+  pivotValue: number,
+  pivotIndex: number,
+  low: number,
+  high: number,
+): string {
+  const t = getAlgorithmT();
+  const pivot = { pivotValue, pivotIndex };
+  const left = pivotIndex > low ? `[${low}..${pivotIndex - 1}]` : null;
+  const right = pivotIndex < high ? `[${pivotIndex + 1}..${high}]` : null;
+
+  if (left && right) {
+    return t("quickSort.partitionComplete.statusDetail.both", { ...pivot, left, right });
+  }
+  return t("quickSort.partitionComplete.statusDetail.one", {
+    ...pivot,
+    range: left ?? right ?? "",
+  });
 }
 
 function quickSortRange(
@@ -636,7 +619,7 @@ function quickSortRange(
         rightIndex: null,
         comparingIdx: null,
         swapIndices: null,
-        activeLine: 4,
+        codeKey: "base",
         statusTitle: t("quickSort.baseCase.statusTitle"),
         statusDetail: t("quickSort.baseCase.statusDetail", { low }),
         stepExplanation: t("quickSort.baseCase.stepExplanation"),
@@ -652,14 +635,14 @@ function quickSortRange(
     rightIndex: null,
     comparingIdx: null,
     swapIndices: null,
-    activeLine: 5,
+    codeKey: "partition",
     statusTitle: t("quickSort.recursiveCall.statusTitle"),
     statusDetail: t("quickSort.recursiveCall.statusDetail", {
       low,
       high,
       count: high - low + 1,
     }),
-    stepExplanation: t("quickSort.recursiveCall.stepExplanation", { low, high }),
+    stepExplanation: t("quickSort.recursiveCall.stepExplanation"),
   }, nodeId);
 
   const pivotIndex = partition(ctx, low, high);
@@ -675,16 +658,13 @@ function quickSortRange(
       rightIndex: null,
       comparingIdx: null,
       swapIndices: null,
-      activeLine: 6,
+      codeKey: "left",
       statusTitle: t("quickSort.recurseLeft.statusTitle"),
       statusDetail: t("quickSort.recurseLeft.statusDetail", {
         low,
         high: leftHigh,
       }),
-      stepExplanation: t("quickSort.recurseLeft.stepExplanation", {
-        low,
-        high: leftHigh,
-      }),
+      stepExplanation: t("quickSort.recurseLeft.stepExplanation"),
     }, leftId);
 
     quickSortRange(ctx, low, leftHigh);
@@ -699,16 +679,13 @@ function quickSortRange(
       rightIndex: null,
       comparingIdx: null,
       swapIndices: null,
-      activeLine: 7,
+      codeKey: "right",
       statusTitle: t("quickSort.recurseRight.statusTitle"),
       statusDetail: t("quickSort.recurseRight.statusDetail", {
         low: rightLow,
         high,
       }),
-      stepExplanation: t("quickSort.recurseRight.stepExplanation", {
-        low: rightLow,
-        high,
-      }),
+      stepExplanation: t("quickSort.recurseRight.stepExplanation"),
     }, rightId);
 
     quickSortRange(ctx, rightLow, high);
@@ -718,6 +695,7 @@ function quickSortRange(
 export function generateQuickSortSteps(
   input: number[],
   pivotStrategy: PivotStrategy = "random",
+  random: () => number = Math.random,
 ): QuickSortStep[] {
   const t = getAlgorithmT();
   const arr = [...input];
@@ -729,6 +707,7 @@ export function generateQuickSortSteps(
     links: [],
     steps: [],
     pivotStrategy,
+    random,
   };
 
   if (n === 0) {
@@ -751,7 +730,7 @@ export function generateQuickSortSteps(
       rightIndex: null,
       comparingIdx: null,
       swapIndices: null,
-      activeLine: 4,
+      codeKey: "base",
       statusTitle: t("quickSort.singleElement.statusTitle"),
       statusDetail: t("quickSort.singleElement.statusDetail"),
       stepExplanation: t("quickSort.singleElement.stepExplanation"),
@@ -769,10 +748,10 @@ export function generateQuickSortSteps(
     rightIndex: null,
     comparingIdx: null,
     swapIndices: null,
-    activeLine: 3,
+    codeKey: "start",
     statusTitle: t("quickSort.init.statusTitle"),
-    statusDetail: t("quickSort.init.statusDetail", { n, strategy: pivotStrategy }),
-    stepExplanation: initStepCopy(pivotStrategy, n),
+    statusDetail: t("quickSort.init.statusDetail", { count: n }),
+    stepExplanation: initStepCopy(pivotStrategy),
   }, rangeId(0, n - 1));
 
   quickSortRange(ctx, 0, n - 1);
@@ -793,7 +772,7 @@ export function generateQuickSortSteps(
     rightIndex: null,
     comparingIdx: null,
     swapIndices: null,
-    activeLine: 4,
+    codeKey: "done",
     statusTitle: t("quickSort.complete.statusTitle"),
     statusDetail: t("quickSort.complete.statusDetail"),
     stepExplanation: t("quickSort.complete.stepExplanation"),

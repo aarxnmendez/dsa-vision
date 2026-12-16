@@ -106,12 +106,12 @@ export const explanations = {
   },
   mergeSort: {
     howItWorks:
-      "La Ordenación por Fusión divide repetidamente el array por la mitad hasta que cada segmento tiene un elemento, y luego fusiona pares de hermanos de abajo hacia arriba. Cada fusión compara los frentes de dos listas ordenadas y copia el menor al buffer combinado hasta agotar ambas listas.",
+      "La ordenación por fusión parte el array por la mitad una y otra vez, hasta que cada trozo tiene un solo elemento. Después une los trozos de dos en dos: compara el primer valor de cada uno, copia el menor y repite hasta vaciar los dos. Como los trozos ya están ordenados, el resultado también lo está.",
     keyConcepts: [
-      "Divide: parte rangos por la mitad hasta casos base de longitud uno.",
-      "Conquista: fusiona hermanos ordenados con dos punteros, eligiendo siempre el menor frente.",
-      "Fusión estable: valores iguales conservan el orden relativo del segmento izquierdo.",
-      "Espacio auxiliar: implementaciones típicas copian a buffers temporales durante la fusión.",
+      "Dividir: cada rango se parte por la mitad hasta llegar a un solo elemento.",
+      "Fusionar: dos punteros recorren las dos mitades ordenadas y siempre se copia el menor.",
+      "Es estable: si dos valores son iguales, va primero el de la izquierda.",
+      "Memoria extra: la fusión necesita copiar los valores a un array auxiliar.",
     ],
     complexityRows: [
       { label: "Mejor caso", value: "O(n log n)" },
@@ -121,19 +121,19 @@ export const explanations = {
       { label: "Estabilidad", value: "Estable" },
     ],
     whenToUse: [
-      "Listas enlazadas u ordenación externa cuando se requiere O(n log n) estable.",
-      "Conjuntos grandes donde el rendimiento log-lineal predecible supera ordenaciones cuadráticas.",
-      "Escenarios con estabilidad y memoria auxiliar disponible.",
+      "Listas enlazadas y datos que no caben en memoria (ordenación externa).",
+      "Conjuntos grandes que necesitan un tiempo predecible: siempre es O(n log n).",
+      "Cuando los elementos iguales deben conservar su orden y hay memoria de sobra.",
     ],
   },
   quickSort: {
     howItWorks:
-      "La Ordenación Rápida aplica divide y vencerás sobre un array. En cada sub-array activo se elige un pivote según una estrategia, se particiona para que elementos menores o iguales queden a la izquierda y mayores a la derecha, y luego cada lado se ordena recursivamente hasta sub-arrays de un elemento.",
+      "La ordenación rápida elige un elemento como pivote y reparte los demás: los menores o iguales a su izquierda y los mayores a su derecha. Con eso, el pivote ya está en su posición final. Después repite lo mismo con cada lado, hasta que solo quedan subarrays de un elemento.",
     keyConcepts: [
-      "Divide y vencerás: divide en sub-arrays más pequeños, ordénalos independientemente y combina mediante partición.",
-      "Selección de pivote: pivotes al inicio o al final con entrada ordenada crean profundidad O(n²); medio o aleatorio mantienen O(n log n) promedio.",
-      "Partición: escaneo con índices i y j para reorganizar elementos alrededor del pivote en O(n) por nivel.",
-      "Caso base: sub-arrays de cero o un elemento ya están ordenados.",
+      "Divide y vencerás: todo el trabajo se hace al particionar, así que al final no hay nada que combinar.",
+      "Selección de pivote: con datos ya ordenados, un pivote al inicio o al final lleva a O(n²); el central o uno aleatorio se mantienen en O(n log n) de media.",
+      "Partición: j recorre el subarray e i marca dónde acaban los menores o iguales que el pivote. Cuesta O(n) por nivel.",
+      "Caso base: subarrays de cero o un elemento ya están ordenados.",
     ],
     complexityRows: [
       { label: "Mejor caso", value: "O(n log n)" },
@@ -143,9 +143,9 @@ export const explanations = {
       { label: "Estabilidad", value: "Inestable" },
     ],
     whenToUse: [
-      "Ordenación directa sobre el array cuando se requiere O(n log n) promedio.",
-      "Conjuntos de datos grandes donde pivotes aleatorios o centrales evitan comportamiento O(n²) patológico.",
-      "Sistemas con memoria auxiliar limitada donde una pila de recursión O(log n) es aceptable.",
+      "Ordenar arrays en memoria: suele ser de los más rápidos en la práctica.",
+      "Conjuntos grandes, con un pivote aleatorio o central para evitar el peor caso, O(n²).",
+      "Cuando hay poca memoria extra: de media solo necesita la pila de llamadas, O(log n).",
     ],
   },
   array: {

@@ -233,62 +233,62 @@ export const algorithms = {
   },
   mergeSort: {
     ready: {
-      statusTitle: "Array inicial listo",
+      statusTitle: "Listo para dividir",
       statusDetail:
-        "{{n}} valores cargados. Pulsa Adelante o Reproducir para empezar la división.",
+        "{{n}} valores en la raíz del árbol. Primero se divide y después se fusiona.",
       stepExplanation:
-        "El array de entrada completo está visible en la raíz. Los siguientes pasos lo dividen recursivamente antes de fusionar.",
+        "El array se parte por la mitad una y otra vez, hasta quedarse con trozos de un elemento.",
     },
     divide: {
-      statusTitle: "Dividiendo el sub-array",
+      statusTitle: "Dividir el subarray",
       statusDetail:
-        "Se divide por el índice {{mid}} en dos sub-arrays: {{leftRange}} y {{rightRange}}.",
+        "Se parte por el índice {{mid}} en {{leftRange}} y {{rightRange}}.",
       stepExplanation:
-        "Fase de división: se separa el sub-array [{{low}}..{{high}}] en dos nodos hijos por el índice {{mid}}.",
+        "Cada mitad de [{{low}}..{{high}}] pasa a ser un nodo hijo del árbol.",
     },
     baseCase: {
-      statusTitle: "Caso base alcanzado",
+      statusTitle: "Caso base",
       statusDetail: "Un solo elemento en el índice {{low}} ya está ordenado.",
       stepExplanation:
-        "Un segmento de un elemento en el índice {{index}} no requiere más divisiones.",
+        "Un subarray de un elemento no se puede dividir más.",
     },
     mergeStart: {
       statusTitle: "Comienza la fusión",
-      statusDetail: "Fusiona hijos ordenados en el rango [{{low}}..{{high}}].",
+      statusDetail: "Une las dos mitades ordenadas en el rango [{{low}}..{{high}}].",
       stepExplanation:
-        "Ambos hijos están ordenados. Empieza a fusionarlos en el rango padre [{{low}}..{{high}}].",
+        "Las dos mitades ya están ordenadas, así que basta con comparar el primer valor libre de cada una.",
     },
     mergeCompare: {
-      statusTitle: "Comparando elementos para fusionar",
+      statusTitle: "Comparar {{leftValue}} y {{rightValue}}",
       statusDetail:
-        "Compara el {{leftValue}} y el {{rightValue}} para copiar el valor menor.",
+        "Son los primeros valores sin copiar de cada mitad.",
       stepExplanation:
-        "Comparación de fusión: se selecciona el elemento menor entre {{leftValue}} y {{rightValue}}.",
+        "El menor de los dos es el siguiente en copiarse. Si son iguales, va primero el de la izquierda.",
     },
     mergeCopy: {
-      statusTitle: "Copiando {{value}} al sub-array fusionado",
+      statusTitle: "Copiar {{value}}",
       statusDetail:
-        "Coloca el {{value}} en la posición {{position}} del rango combinado.",
+        "{{value}} va a la posición {{position}} del rango combinado.",
       stepExplanation:
-        "Copia {{value}} al segmento padre fusionado en el índice {{position}} (resaltado en verde).",
+        "El valor copiado aparece en verde en el nodo padre.",
     },
     mergeComplete: {
       statusTitle: "Fusión completada",
       statusDetail: "El rango [{{low}}..{{high}}] está completamente ordenado.",
       stepExplanation:
-        "Fusión terminada para [{{low}}..{{high}}]. El nodo padre contiene un segmento ordenado.",
+        "El nodo padre ya tiene su parte ordenada.",
     },
     complete: {
       statusTitle: "Ordenación completada",
-      statusDetail: "El array está completamente ordenado en orden ascendente.",
-      stepExplanation: "Todos los niveles de fusión terminaron. La raíz contiene el array ordenado.",
+      statusDetail: "El array está ordenado de menor a mayor.",
+      stepExplanation: "Ya no quedan niveles por fusionar: la raíz tiene el array ordenado.",
     },
   },
   quickSort: {
     complete: {
       statusTitle: "Ordenación completada",
-      statusDetail: "El array está completamente ordenado en orden ascendente.",
-      stepExplanation: "Todas las particiones resueltas. El array está completamente ordenado.",
+      statusDetail: "El array está ordenado de menor a mayor.",
+      stepExplanation: "Cada pivote quedó en su posición final, así que no queda nada por combinar.",
     },
     singleElement: {
       statusTitle: "Ordenación completada",
@@ -298,127 +298,131 @@ export const algorithms = {
     init: {
       statusTitle: "Listo para ordenar",
       statusDetail:
-        "Array de {{n}} elementos. La Ordenación Rápida particionará de forma recursiva con la estrategia de pivote {{strategy}}.",
+        "Array de {{count}} elementos. Cada partición coloca un pivote en su sitio y deja dos lados más pequeños por ordenar.",
       first:
-        "Inicia la Ordenación Rápida con pivote en el primer elemento ({{size}} valores). En entrada ya ordenada la recursión se profundiza mucho.",
+        "El pivote será siempre el primer elemento. Con datos ya ordenados, la recursión tiene muchos niveles.",
       last:
-        "Inicia la Ordenación Rápida con pivote en el último elemento ({{size}} valores). En entrada inversa las particiones pueden sesgarse.",
+        "El pivote será siempre el último elemento. Con datos ya ordenados, las particiones quedan muy desiguales.",
       middle:
-        "Inicia la Ordenación Rápida con pivote central ({{size}} valores). Suele producir particiones equilibradas.",
+        "El pivote será siempre el elemento central. Con datos ya ordenados, las particiones quedan equilibradas.",
       random:
-        "Inicia la Ordenación Rápida aleatorizada ({{size}} valores). Cada partición elige un pivote al azar en el sub-array activo.",
+        "Cada partición elige un pivote al azar dentro de su subarray.",
     },
     pivot: {
       first: {
         statusTitle: "Pivote: primer elemento",
         statusDetail:
-          "Sub-array {{range}}. En el índice {{pivotPick}} (primer elemento) el pivote es {{pivotValue}}.",
+          "Subarray {{range}}. En el índice {{pivotPick}} (primer elemento) el pivote es {{pivotValue}}.",
         stepExplanation:
-          "El pivote del primer elemento siempre usa el índice {{low}}. En datos ya ordenados esto crea particiones máximamente desequilibradas y profundidad de recursión O(n²).",
+          "El pivote del primer elemento siempre usa el índice {{low}}. Con datos ya ordenados, un lado siempre queda vacío: la recursión llega a O(n) niveles y el tiempo, a O(n²).",
       },
       last: {
         statusTitle: "Pivote: último elemento",
         statusDetail:
-          "Sub-array {{range}}. En el índice {{pivotPick}} (último elemento) el pivote es {{pivotValue}}.",
+          "Subarray {{range}}. En el índice {{pivotPick}} (último elemento) el pivote es {{pivotValue}}.",
         stepExplanation:
-          "El pivote del último elemento siempre usa el índice {{high}}. En datos ordenados en reversa esto sesga las particiones y puede degradarse a O(n²).",
+          "El pivote del último elemento siempre usa el índice {{high}}. Con datos ya ordenados, del derecho o del revés, un lado siempre queda vacío y el tiempo llega a O(n²).",
       },
       middle: {
         statusTitle: "Pivote: elemento central",
         statusDetail:
-          "Sub-array {{range}}. En el índice central {{pivotPick}} el pivote es {{pivotValue}}.",
+          "Subarray {{range}}. En el índice central {{pivotPick}} el pivote es {{pivotValue}}.",
         stepExplanation:
-          "El pivote del medio en el índice {{pivotPick}} tiende a dividir {{range}} por la mitad en entrada ordenada o uniforme, manteniendo la profundidad media cerca de O(log n).",
+          "Con datos ya ordenados, el elemento central parte {{range}} por la mitad, y la recursión se queda en unos O(log n) niveles.",
       },
       random: {
         statusTitle: "Pivote aleatorio",
         statusDetail:
-          "Sub-array {{range}}. En el índice aleatorio {{pivotPick}} el pivote es {{pivotValue}}.",
+          "Subarray {{range}}. En el índice aleatorio {{pivotPick}} el pivote es {{pivotValue}}.",
         stepExplanation:
-          "Un pivote aleatorio en {{range}} (aquí: índice {{pivotPick}}) hace improbables los cortes muy desequilibrados en promedio, preservando un tiempo esperado de O(n log n).",
+          "Elegir al azar dentro de {{range}} hace muy poco probable que los cortes salgan siempre desiguales: el tiempo esperado es O(n log n).",
       },
     },
     movePivotToEnd: {
-      statusTitle: "Mover pivote al final",
+      statusTitle: "Mover el pivote al final",
       statusDetail:
-        "Intercambia el índice {{pivotPick}} con {{high}} para que el pivote quede en el límite de la partición.",
+        "Intercambia los índices {{pivotPick}} y {{high}}.",
       stepExplanation:
-        "Mueve el candidato a pivote al índice {{high}} antes de escanear el sub-array.",
+        "El pivote espera en el índice {{high}} mientras se recorre el resto del subarray.",
     },
     initPartition: {
-      statusTitle: "Inicializar partición",
+      statusTitle: "Empezar la partición",
       statusDetail:
-        "Pivote = {{pivotValue}} en el índice {{high}}. Establece i = {{i}}.",
+        "El pivote es {{pivotValue}}, en el índice {{high}}. Empieza con i = {{i}}.",
       stepExplanation:
-        "El valor del pivote es {{pivotValue}}. Inicializa i = {{i}} para marcar el final de la región \"menor o igual\".",
+        "i marca dónde acaba el grupo de valores menores o iguales que el pivote. Todavía no hay ninguno.",
     },
     compare: {
-      statusTitle: "Comparar índice {{j}}",
+      statusTitle: "Comparar el índice {{j}}",
       statusDetail: {
         left:
-          "{{currentValue}} <= {{pivotValue}}. El elemento pertenece al lado izquierdo del pivote.",
+          "{{currentValue}} <= {{pivotValue}}. Va en el lado izquierdo.",
         right:
-          "{{currentValue}} > {{pivotValue}}. El elemento permanece al lado derecho del pivote.",
+          "{{currentValue}} > {{pivotValue}}. Se queda en el lado derecho.",
       },
       stepExplanation: {
         left:
-          "Escanea el índice j = {{j}} (valor {{currentValue}}). Es menor o igual que el pivote {{pivotValue}}, así que pertenece a la partición izquierda.",
+          "j = {{j}}. El valor {{currentValue}} es menor o igual que el pivote, así que el grupo de la izquierda crece.",
         right:
-          "Escanea el índice j = {{j}} (valor {{currentValue}}). Es mayor que el pivote {{pivotValue}}, así que i no avanza.",
+          "j = {{j}}. El valor {{currentValue}} es mayor que el pivote, así que i no avanza.",
       },
     },
     swapIntoLeft: {
-      statusTitle: "Intercambiar a la partición izquierda",
-      statusDetail: "Incrementa i a {{i}}, luego intercambia el índice {{i}} con {{j}}.",
+      statusTitle: "Pasar al lado izquierdo",
+      statusDetail: "i avanza a {{i}} y se intercambian los índices {{i}} y {{j}}.",
       stepExplanation:
-        "Avanza i a {{i}} e intercambia arr[{{i}}] con arr[{{j}}] para ampliar la partición izquierda.",
+        "El intercambio de arr[{{i}}] y arr[{{j}}] añade un valor al grupo de la izquierda.",
     },
     advanceBoundary: {
-      statusTitle: "Avanzar límite de partición",
+      statusTitle: "Avanzar i",
       statusDetail:
-        "Incrementa i a {{i}}. El índice {{j}} ya está en la partición izquierda.",
-      stepExplanation: "i avanza a {{i}}. No se necesita intercambio porque j ya es igual a i.",
+        "i avanza a {{i}}. El índice {{j}} ya está en el lado izquierdo.",
+      stepExplanation: "No hace falta intercambiar nada, porque i y j son el mismo índice.",
     },
     placePivot: {
-      statusTitle: "Colocar pivote",
+      statusTitle: "Colocar el pivote",
       statusDetail:
-        "Intercambia el pivote en el índice {{high}} con el índice {{pivotIndex}}. El pivote queda fijado en su posición final.",
+        "Intercambia los índices {{high}} y {{pivotIndex}}. El pivote queda en su posición final.",
       stepExplanation:
-        "Intercambia arr[{{pivotIndex}}] con arr[{{high}}] para que el pivote quede en su índice ordenado {{pivotIndex}}.",
+        "El pivote entra justo después del grupo de la izquierda: en el índice {{pivotIndex}}.",
     },
     partitionComplete: {
       statusTitle: "Partición completada",
-      statusDetail:
-        "El pivote {{pivotValue}} queda fijado en el índice {{pivotIndex}}. Recurre en [{{low}}..{{leftHigh}}] y [{{rightLow}}..{{high}}].",
+      statusDetail: {
+        both:
+          "El pivote {{pivotValue}} queda fijo en el índice {{pivotIndex}}. Faltan por ordenar {{left}} y {{right}}.",
+        one:
+          "El pivote {{pivotValue}} queda fijo en el índice {{pivotIndex}}. Falta por ordenar {{range}}.",
+      },
       stepExplanation:
-        "Partición completada. El índice {{pivotIndex}} está en su posición final ordenada. Los elementos a su izquierda son <= pivote; los de la derecha son > pivote.",
+        "A la izquierda del índice {{pivotIndex}} todo es menor o igual que el pivote; a la derecha, todo es mayor.",
     },
     baseCase: {
       statusTitle: "Caso base",
       statusDetail: "Un solo elemento en el índice {{low}} ya está ordenado.",
       stepExplanation:
-        "Caso base: un sub-array de un elemento no requiere más particiones.",
+        "Un subarray de un elemento no necesita más particiones.",
     },
     recursiveCall: {
       statusTitle: "Nueva llamada recursiva",
       statusDetail:
-        "Ordena el sub-array [{{low}}..{{high}}] ({{count}} elementos).",
+        "Ordena el subarray [{{low}}..{{high}}], de {{count}} elementos.",
       stepExplanation:
-        "Se particionará el rango de índices {{low}} a {{high}} en el árbol de recursión.",
+        "Cada llamada es un nodo nuevo del árbol, con su propio subarray.",
     },
     recurseLeft: {
       statusTitle: "Recursión en la izquierda",
       statusDetail:
-        "El sub-array izquierdo [{{low}}..{{high}}] contiene elementos menores o iguales al pivote.",
+        "El lado izquierdo, [{{low}}..{{high}}], solo tiene valores menores o iguales que el pivote.",
       stepExplanation:
-        "Ordena recursivamente los índices {{low}} a {{high}} (rama izquierda del árbol).",
+        "Se repite todo el proceso con ese lado: es la rama izquierda del árbol.",
     },
     recurseRight: {
       statusTitle: "Recursión en la derecha",
       statusDetail:
-        "El sub-array derecho [{{low}}..{{high}}] contiene elementos mayores que el pivote.",
+        "El lado derecho, [{{low}}..{{high}}], solo tiene valores mayores que el pivote.",
       stepExplanation:
-        "Ordena recursivamente los índices {{low}} a {{high}} (rama derecha del árbol).",
+        "Se repite todo el proceso con ese lado: es la rama derecha del árbol.",
     },
   },
   arrayOperations: {

@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { mergeSortCode } from "../data/mergeSortCode";
 import { DatasetSetupPanel } from "../components/controls/DatasetSetupPanel";
@@ -10,45 +9,25 @@ import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
 import { CanvasFocusView } from "../components/visualizers/CanvasFocusView";
-import { InfiniteCanvas } from "../components/visualizers/InfiniteCanvas";
-import { MergeSortTreeVisualizer } from "../components/visualizers/MergeSortTreeVisualizer";
-import { MergeSortLegendBar } from "../components/visualizers/MergeSortLegendBar";
+import { RecursionTreeStage } from "../components/visualizers/RecursionTreeStage";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useCanvasFocus } from "../hooks/useCanvasFocus";
 import { useMergeSortVisualizer } from "../hooks/useMergeSortVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
 } from "../hooks/useAlgorithmExplanation";
 import { DATA_SETUP_ICON } from "../constants/copy";
-import { layoutMergeSortTree } from "../utils/mergeSortTreeLayout";
 
 export function MergeSortPage() {
   const { t } = useTranslation("common");
   const pageMeta = usePageMeta("mergeSort");
   const explanation = useAlgorithmExplanation("mergeSort");
   const visualizer = useMergeSortVisualizer();
-  const { isFocused, setIsFocused } = useCanvasFocus();
-
-  const treeNodes = useMemo(
-    () => visualizer.currentStep?.nodes ?? [],
-    [visualizer.currentStep?.nodes],
-  );
-  const treeLinks = useMemo(
-    () => visualizer.currentStep?.links ?? [],
-    [visualizer.currentStep?.links],
-  );
-  const layout = useMemo(
-    () => layoutMergeSortTree(treeNodes, treeLinks),
-    [treeLinks, treeNodes],
-  );
-
-  const treeView = useMemo(
-    () => (
-      <MergeSortTreeVisualizer nodes={treeNodes} links={treeLinks} />
-    ),
-    [treeLinks, treeNodes],
-  );
+  const legend = <Legend items={useLegend("mergeSort")} />;
+  const { isFocused, onFocusChange } = useCanvasFocus();
 
   const playerControls = (
     <PlayerControls
@@ -79,20 +58,21 @@ export function MergeSortPage() {
   );
 
   const canvas = (
-    <InfiniteCanvas
-      worldWidth={layout.width}
-      worldHeight={layout.height}
+    <RecursionTreeStage
+      nodes={visualizer.stageStep?.nodes ?? []}
+      links={visualizer.stageStep?.links ?? []}
+      activeNodeId={visualizer.currentStep?.activeNodeId ?? null}
+      sceneKey={visualizer.array.join()}
       isFocused={isFocused}
-      onFocusChange={setIsFocused}
-    >
-      {treeView}
-    </InfiniteCanvas>
+      onFocusChange={onFocusChange}
+    />
   );
 
   if (isFocused) {
     return (
       <CanvasFocusView
         canvas={canvas}
+        legend={legend}
         title={visualizer.currentStep?.statusTitle}
         detail={visualizer.currentStep?.statusDetail}
         playerControls={playerControls}
@@ -127,13 +107,13 @@ export function MergeSortPage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<MergeSortLegendBar />}
+        heroLegend={legend}
         hero={canvas}
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={mergeSortCode}
-            activeLine={visualizer.currentStep?.activeLine ?? 1}
+            code={mergeSortCode}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

@@ -36,10 +36,10 @@ const PIVOT_DESCRIPTION_KEYS = {
 
 function strategyButtonClass(isActive: boolean): string {
   return [
-    "flex min-h-[4.25rem] flex-col justify-center rounded-xl border-2 px-3.5 py-3 text-left transition-colors cursor-pointer",
+    "flex min-h-[4.25rem] flex-col justify-center rounded-xl btn-3d btn-3d-sm border-2 border-edge px-3.5 py-3 text-left cursor-pointer",
     isActive
-      ? "border-primary bg-primary-fixed text-primary"
-      : "border-surface-variant bg-surface text-on-surface-variant hover:border-primary/40",
+      ? "bg-primary-fixed text-on-primary-fixed"
+      : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-low",
   ].join(" ");
 }
 

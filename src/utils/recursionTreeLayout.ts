@@ -1,14 +1,6 @@
-import type {
-  MergeSortTreeLink,
-  MergeSortTreeNode,
-} from "../algorithms/mergeSort";
+import type { RecursionTreeLink, RecursionTreeNode } from "../types/recursionTree";
 
-export type RecursionTreeLayoutInput = Pick<
-  MergeSortTreeNode,
-  "id" | "low" | "high" | "values"
->;
-
-export interface MergeSortLayoutNode {
+export interface RecursionLayoutNode {
   id: string;
   x: number;
   y: number;
@@ -18,8 +10,8 @@ export interface MergeSortLayoutNode {
   centerY: number;
 }
 
-export interface MergeSortTreeLayout {
-  nodes: Map<string, MergeSortLayoutNode>;
+export interface RecursionTreeLayout {
+  nodes: Map<string, RecursionLayoutNode>;
   width: number;
   height: number;
 }
@@ -31,11 +23,13 @@ export const HORIZONTAL_GAP = 32;
 
 const ROW_HEIGHT = 112;
 const LEVEL_GAP = 32;
-export const MERGE_NODE_LABEL_HEIGHT = 20;
-export const MERGE_NODE_CELL_HEIGHT = 36;
-export const MERGE_NODE_VERTICAL_PADDING = 16;
-export const MERGE_NODE_BOX_HEIGHT =
-  MERGE_NODE_LABEL_HEIGHT + MERGE_NODE_CELL_HEIGHT + MERGE_NODE_VERTICAL_PADDING;
+/** Hard shadow of each box, down and to the right. */
+export const NODE_SHADOW_OFFSET = 4;
+export const NODE_LABEL_HEIGHT = 20;
+export const NODE_CELL_HEIGHT = 36;
+export const NODE_VERTICAL_PADDING = 16;
+export const NODE_BOX_HEIGHT =
+  NODE_LABEL_HEIGHT + NODE_CELL_HEIGHT + NODE_VERTICAL_PADDING;
 
 export function nodeBoxWidth(valuesLength: number): number {
   if (valuesLength <= 0) {
@@ -49,10 +43,10 @@ export function nodeBoxWidth(valuesLength: number): number {
   );
 }
 
-export function layoutMergeSortTree(
-  nodes: RecursionTreeLayoutInput[],
-  links: MergeSortTreeLink[],
-): MergeSortTreeLayout {
+export function layoutRecursionTree(
+  nodes: RecursionTreeNode[],
+  links: RecursionTreeLink[],
+): RecursionTreeLayout {
   const nodeById = new Map(nodes.map((node) => [node.id, node]));
   const childrenByParent = new Map<string, string[]>();
 
@@ -70,7 +64,7 @@ export function layoutMergeSortTree(
     });
   }
 
-  const positions = new Map<string, MergeSortLayoutNode>();
+  const positions = new Map<string, RecursionLayoutNode>();
 
   const measureSubtreeWidth = (id: string): number => {
     const node = nodeById.get(id);
@@ -106,14 +100,14 @@ export function layoutMergeSortTree(
     const x = leftX + (subtreeWidth - boxWidth) / 2;
     const y = depth * (ROW_HEIGHT + LEVEL_GAP);
     const centerX = x + boxWidth / 2;
-    const centerY = y + MERGE_NODE_BOX_HEIGHT / 2;
+    const centerY = y + NODE_BOX_HEIGHT / 2;
 
     positions.set(id, {
       id,
       x,
       y,
       width: boxWidth,
-      height: MERGE_NODE_BOX_HEIGHT,
+      height: NODE_BOX_HEIGHT,
       centerX,
       centerY,
     });
@@ -155,7 +149,26 @@ export function layoutMergeSortTree(
 
   return {
     nodes: positions,
-    width: Math.max(maxX + 48, 320),
-    height: Math.max(maxY + 48, 280),
+    width: maxX + NODE_SHADOW_OFFSET,
+    height: maxY + NODE_SHADOW_OFFSET,
+  };
+}
+
+const ARROW_INSET = 7;
+const START_INSET = 2;
+
+/** Arrow from the bottom of a call to the top of the one it makes. */
+export function recursionLinkPoints(from: RecursionLayoutNode, to: RecursionLayoutNode) {
+  const startX = from.centerX;
+  const startY = from.y + from.height;
+  const dx = to.centerX - startX;
+  const dy = to.y - startY;
+  const length = Math.hypot(dx, dy) || 1;
+
+  return {
+    x1: startX + (dx / length) * START_INSET,
+    y1: startY + (dy / length) * START_INSET,
+    x2: to.centerX - (dx / length) * ARROW_INSET,
+    y2: to.y - (dy / length) * ARROW_INSET,
   };
 }

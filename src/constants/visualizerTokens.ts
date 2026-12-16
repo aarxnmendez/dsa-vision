@@ -80,53 +80,6 @@ export const CODE_ACTIVE_LINE_CLASS =
 export const ARRAY_INDEX_LABEL_CLASS =
   "mt-2 text-xs font-mono tabular-nums text-on-surface-variant";
 
-export const VISUALIZER_BAR_STYLES: Record<
-  SortBarHighlight,
-  { fill: string; label: string; badge?: string; badgeClass?: string }
-> = {
-  default: {
-    fill: "sort-bar-default",
-    label: "text-slate-700",
-  },
-  active: {
-    fill: "sort-bar-active",
-    label: "text-blue-600",
-  },
-  sorted: {
-    fill: "sort-bar-sorted",
-    label: "text-[var(--color-success)]",
-  },
-  minimum: {
-    fill: "sort-bar-comparing",
-    label: "text-amber-600",
-    badge: "Min",
-    badgeClass:
-      "border border-solid border-amber-500 bg-amber-500/15 text-amber-600",
-  },
-  comparing: {
-    fill: "sort-bar-comparing",
-    label: "text-amber-600",
-  },
-  pivot: {
-    fill: "sort-bar-pivot",
-    label: "text-orange-600",
-  },
-  swapping: {
-    fill: "sort-bar-comparing",
-    label: "text-amber-600",
-  },
-};
-
-export const VISUALIZER_LEGEND_ITEMS: {
-  highlight: SortBarHighlight;
-  label: string;
-}[] = [
-  { highlight: "default", label: "Unsorted" },
-  { highlight: "active", label: "Outer index (i)" },
-  { highlight: "comparing", label: "Comparing / Min" },
-  { highlight: "sorted", label: "Sorted" },
-];
-
 export const BINARY_SEARCH_CELL_STYLES: Record<CellHighlight, string> = {
   default: PIECE_STATE_CLASS.idle,
   eliminated: [PIECE_STATE_CLASS.idle, "opacity-50"].join(" "),
@@ -142,36 +95,6 @@ export const ARRAY_STRUCTURE_SHIFT_GLOW = PIECE_LIFT_CLASS;
 
 /** Slot an element is moving out of. */
 export const ARRAY_STRUCTURE_SHIFT_SOURCE_GLOW = "opacity-80";
-
-export const SELECTION_SORT_TIME_INFO = {
-  title: "Quadratic Time",
-  text: "Selection Sort compares elements across nested loops, resulting in O(n²) time in typical cases.",
-};
-
-export const SELECTION_SORT_SPACE_INFO = {
-  title: "Constant Space",
-  text: "The algorithm sorts in place using only a constant amount of extra memory for indices and swaps.",
-};
-
-export const INSERTION_SORT_TIME_INFO = {
-  title: "Adaptive Quadratic Time",
-  text: "Insertion Sort runs in O(n) time on already sorted input and O(n²) in average and worst cases due to nested comparisons and shifts.",
-};
-
-export const INSERTION_SORT_SPACE_INFO = {
-  title: "Constant Space",
-  text: "The algorithm sorts in place using only a constant amount of extra memory for the key and loop indices.",
-};
-
-export const QUICKSORT_TIME_INFO = {
-  title: "Logarithmic Average Time",
-  text: "Randomized Quicksort picks a random pivot each partition, keeping expected recursion depth at O(log n). Average and best cases run in O(n log n) time; a rare unlucky pivot sequence can still reach O(n²).",
-};
-
-export const QUICKSORT_SPACE_INFO = {
-  title: "Logarithmic Recursion Stack",
-  text: "The in-place partition uses O(1) auxiliary memory, but recursive calls consume O(log n) stack space on average and O(n) in the worst case.",
-};
 
 export const ARRAY_STRUCTURE_CELL_APPEARANCE: Record<
   import("../types/arrayStructure").ArrayStructureHighlight,

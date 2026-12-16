@@ -42,7 +42,7 @@ export function GraphPage() {
       stepIndex={visualizer.currentIndex}
       stepTransitionMs={getStepTransitionMs(visualizer.speed)}
       isFocused={canvas.isFocused}
-      onFocusChange={canvas.setIsFocused}
+      onFocusChange={canvas.onFocusChange}
     />
   );
 
@@ -68,6 +68,7 @@ export function GraphPage() {
     return (
       <CanvasFocusView
         canvas={stage}
+        legend={<GraphStructureLegendBar />}
         title={currentStep?.statusTitle}
         detail={currentStep?.statusDetail}
         playerControls={playerControls}

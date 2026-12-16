@@ -128,12 +128,12 @@ export const explanations = {
   },
   quickSort: {
     howItWorks:
-      "Quicksort applies divide-and-conquer on an array. On each active sub-array, a pivot index is chosen according to a strategy, the array is partitioned so elements less than or equal to the pivot sit on the left and greater elements on the right, then each side is sorted recursively until sub-arrays contain at most one element.",
+      "Quicksort applies divide-and-conquer on an array. On each active subarray, a pivot index is chosen according to a strategy, the array is partitioned so elements less than or equal to the pivot sit on the left and greater elements on the right, then each side is sorted recursively until subarrays contain at most one element.",
     keyConcepts: [
-      "Divide and conquer: split into smaller sub-arrays, sort them independently, and combine through partitioning.",
-      "Pivot selection: first/last pivots on sorted input create O(n²) depth; middle or random pivots keep the expected O(n log n) average.",
+      "Divide and conquer: all the work happens while partitioning, so there is nothing to combine at the end.",
+      "Pivot selection: on sorted input, a first or last pivot leads to O(n²); a middle or random one keeps the O(n log n) average.",
       "Partitioning: scan with indices i and j to rearrange elements around the pivot in O(n) time per level.",
-      "Base case: sub-arrays with zero or one element are already sorted.",
+      "Base case: subarrays with zero or one element are already sorted.",
     ],
     complexityRows: [
       { label: "Best Case", value: "O(n log n)" },

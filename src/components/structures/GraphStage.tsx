@@ -297,19 +297,23 @@ export function GraphStage({
   );
 
   return (
-    <InfiniteCanvas
-      worldWidth={view.width}
-      worldHeight={view.height}
-      isFocused={isFocused}
-      onFocusChange={onFocusChange}
-      heightClass="h-[min(52vh,420px)]"
+    <div
+      className={`flex min-h-0 flex-col ${isFocused ? "flex-1" : "h-[min(52vh,420px)] shrink-0"}`}
     >
-      <GraphScene
-        graph={graph}
-        visuals={visuals}
-        stepIndex={stepIndex}
-        stepTransitionMs={stepTransitionMs}
-      />
-    </InfiniteCanvas>
+      <InfiniteCanvas
+        worldWidth={view.width}
+        worldHeight={view.height}
+        sceneKey={JSON.stringify(graph)}
+        isFocused={isFocused}
+        onFocusChange={onFocusChange}
+      >
+        <GraphScene
+          graph={graph}
+          visuals={visuals}
+          stepIndex={stepIndex}
+          stepTransitionMs={stepTransitionMs}
+        />
+      </InfiniteCanvas>
+    </div>
   );
 }

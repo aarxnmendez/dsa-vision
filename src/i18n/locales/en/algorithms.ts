@@ -220,190 +220,185 @@ export const algorithms = {
   },
   mergeSort: {
     ready: {
-      statusTitle: "Input array at root",
+      statusTitle: "Ready to divide",
       statusDetail:
-        "{{n}} values loaded at the root node. Press Forward or Play to begin dividing.",
+        "{{n}} values at the root of the tree. First divide, then merge.",
       stepExplanation:
-        "The full input array is visible at the root. The next steps split it recursively before merging.",
+        "The array is split in half again and again, down to pieces of one element.",
     },
     divide: {
-      statusTitle: "Dividing sub-array",
+      statusTitle: "Divide the subarray",
       statusDetail:
-        "Split at mid index {{mid}} into {{leftRange}} and {{rightRange}}.",
+        "Split at index {{mid}} into {{leftRange}} and {{rightRange}}.",
       stepExplanation:
-        "Divide step: break range [{{low}}..{{high}}] into two child nodes at index {{mid}}.",
+        "Each half of [{{low}}..{{high}}] becomes a child node of the tree.",
     },
     baseCase: {
-      statusTitle: "Base case reached",
-      statusDetail: "Single element at index {{low}} is already sorted.",
-      stepExplanation:
-        "Segment of one element at index {{index}} needs no further division.",
+      statusTitle: "Base case",
+      statusDetail: "A single element at index {{low}} is already sorted.",
+      stepExplanation: "A subarray of one element cannot be divided any further.",
     },
     mergeStart: {
-      statusTitle: "Begin merge",
-      statusDetail: "Merge sorted children back into range [{{low}}..{{high}}].",
+      statusTitle: "Start merging",
+      statusDetail: "Join the two sorted halves into range [{{low}}..{{high}}].",
       stepExplanation:
-        "Both child segments are sorted. Start merging them into the parent range [{{low}}..{{high}}].",
+        "Both halves are already sorted, so comparing the first remaining value of each one is enough.",
     },
     mergeCompare: {
-      statusTitle: "Compare merge fronts",
-      statusDetail: "Compare {{leftValue}} with {{rightValue}} before copying the smaller value.",
+      statusTitle: "Compare {{leftValue}} and {{rightValue}}",
+      statusDetail: "They are the first values of each half not copied yet.",
       stepExplanation:
-        "Merge compare: pick the smaller front value between {{leftValue}} and {{rightValue}}.",
+        "The smaller one is copied next. If they are equal, the left one goes first.",
     },
     mergeCopy: {
-      statusTitle: "Copy {{value}} into merged segment",
-      statusDetail: "Place {{value}} at index {{position}} of the combined range.",
-      stepExplanation:
-        "Copy {{value}} into the merged parent segment at index {{position}} (highlighted in green).",
+      statusTitle: "Copy {{value}}",
+      statusDetail: "{{value}} goes to position {{position}} of the merged range.",
+      stepExplanation: "The copied value shows in green in the parent node.",
     },
     mergeComplete: {
       statusTitle: "Merge complete",
       statusDetail: "Range [{{low}}..{{high}}] is fully sorted.",
-      stepExplanation:
-        "Merge finished for range [{{low}}..{{high}}]. The parent node now holds a sorted segment.",
+      stepExplanation: "The parent node now has its part in order.",
     },
     complete: {
       statusTitle: "Sorting complete",
-      statusDetail: "The array is fully sorted in ascending order.",
-      stepExplanation: "All merge levels finished. The root node contains the sorted array.",
+      statusDetail: "The array is sorted from smallest to largest.",
+      stepExplanation: "There are no levels left to merge: the root holds the sorted array.",
     },
   },
   quickSort: {
     complete: {
       statusTitle: "Sorting complete",
-      statusDetail: "The array is fully sorted in ascending order.",
-      stepExplanation: "All partitions resolved. The array is completely sorted.",
+      statusDetail: "The array is sorted from smallest to largest.",
+      stepExplanation: "Every pivot ended in its final position, so there is nothing to combine.",
     },
     singleElement: {
       statusTitle: "Sorting complete",
-      statusDetail: "Single-element array is already sorted.",
+      statusDetail: "An array of one element is already sorted.",
       stepExplanation: "Base case: arrays with one element are already sorted.",
     },
     init: {
-      statusTitle: "Initializing",
+      statusTitle: "Ready to sort",
       statusDetail:
-        "{{n}}-element array. Quicksort will partition recursively using the {{strategy}} pivot strategy.",
+        "Array of {{count}} elements. Each partition puts a pivot in its place and leaves two smaller sides to sort.",
       first:
-        "Initialize quicksort with first-element pivots on a {{size}}-element array. Watch recursion deepen on sorted input.",
+        "The pivot will always be the first element. On sorted data, the recursion goes many levels deep.",
       last:
-        "Initialize quicksort with last-element pivots on a {{size}}-element array. Partitions may skew on reverse-sorted input.",
+        "The pivot will always be the last element. On sorted data, the partitions are very uneven.",
       middle:
-        "Initialize quicksort with middle pivots on a {{size}}-element array. Expect relatively balanced partitions.",
-      random:
-        "Initialize randomized quicksort on a {{size}}-element array. Each partition picks a random pivot within the active sub-array.",
+        "The pivot will always be the middle element. On sorted data, the partitions are balanced.",
+      random: "Each partition picks a random pivot within its subarray.",
     },
     pivot: {
       first: {
-        statusTitle: "Choose first pivot",
+        statusTitle: "Pivot: first element",
         statusDetail:
-          "Sub-array {{range}}. Index {{pivotPick}} (first element) selects pivot {{pivotValue}}.",
+          "Subarray {{range}}. At index {{pivotPick}} (first element) the pivot is {{pivotValue}}.",
         stepExplanation:
-          "First-element pivot always uses index {{low}}. On already sorted data this creates maximally unbalanced partitions and O(n²) recursion depth.",
+          "A first-element pivot always uses index {{low}}. On sorted data one side is always empty: the recursion goes O(n) levels deep and the time reaches O(n²).",
       },
       last: {
-        statusTitle: "Choose last pivot",
+        statusTitle: "Pivot: last element",
         statusDetail:
-          "Sub-array {{range}}. Index {{pivotPick}} (last element) selects pivot {{pivotValue}}.",
+          "Subarray {{range}}. At index {{pivotPick}} (last element) the pivot is {{pivotValue}}.",
         stepExplanation:
-          "Last-element pivot always uses index {{high}}. On reverse-sorted data this skews partitions and can degrade to O(n²).",
+          "A last-element pivot always uses index {{high}}. On data sorted forward or backward, one side is always empty and the time reaches O(n²).",
       },
       middle: {
-        statusTitle: "Choose middle pivot",
+        statusTitle: "Pivot: middle element",
         statusDetail:
-          "Sub-array {{range}}. Middle index {{pivotPick}} selects pivot {{pivotValue}}.",
+          "Subarray {{range}}. At middle index {{pivotPick}} the pivot is {{pivotValue}}.",
         stepExplanation:
-          "Middle pivot at index {{pivotPick}} tends to split {{range}} evenly on sorted or uniform input, keeping average depth near O(log n).",
+          "On sorted data, the middle element splits {{range}} in half, and the recursion stays at about O(log n) levels.",
       },
       random: {
-        statusTitle: "Choose random pivot",
+        statusTitle: "Random pivot",
         statusDetail:
-          "Sub-array {{range}}. Random index {{pivotPick}} selects pivot {{pivotValue}}.",
+          "Subarray {{range}}. At random index {{pivotPick}} the pivot is {{pivotValue}}.",
         stepExplanation:
-          "Random pivot in {{range}} (here: index {{pivotPick}}) makes highly unbalanced splits unlikely on average, preserving expected O(n log n) time.",
+          "Picking at random within {{range}} makes it very unlikely that every split is uneven: the expected time is O(n log n).",
       },
     },
     movePivotToEnd: {
-      statusTitle: "Move pivot to end",
-      statusDetail:
-        "Swap index {{pivotPick}} with {{high}} so the pivot sits at the partition boundary.",
+      statusTitle: "Move the pivot to the end",
+      statusDetail: "Swap indices {{pivotPick}} and {{high}}.",
       stepExplanation:
-        "Move the pivot candidate to index {{high}} before scanning the sub-array.",
+        "The pivot waits at index {{high}} while the rest of the subarray is checked.",
     },
     initPartition: {
-      statusTitle: "Initialize partition",
+      statusTitle: "Start the partition",
       statusDetail:
-        "Pivot = {{pivotValue}} at index {{high}}. Set i = {{i}}.",
+        "The pivot is {{pivotValue}}, at index {{high}}. Start with i = {{i}}.",
       stepExplanation:
-        "Pivot value is {{pivotValue}}. Initialize i = {{i}} to mark the end of the \"less than or equal\" region.",
+        "i marks where the group of values less than or equal to the pivot ends. There are none yet.",
     },
     compare: {
       statusTitle: "Compare index {{j}}",
       statusDetail: {
-        left:
-          "{{currentValue}} <= {{pivotValue}}. Element belongs on the left side of the pivot.",
-        right:
-          "{{currentValue}} > {{pivotValue}}. Element stays on the right side of the pivot.",
+        left: "{{currentValue}} <= {{pivotValue}}. It goes on the left side.",
+        right: "{{currentValue}} > {{pivotValue}}. It stays on the right side.",
       },
       stepExplanation: {
         left:
-          "Scan index j = {{j}} (value {{currentValue}}). It is less than or equal to pivot {{pivotValue}}, so it belongs in the left partition.",
+          "j = {{j}}. The value {{currentValue}} is less than or equal to the pivot, so the left group grows.",
         right:
-          "Scan index j = {{j}} (value {{currentValue}}). It is greater than pivot {{pivotValue}}, so i does not advance.",
+          "j = {{j}}. The value {{currentValue}} is greater than the pivot, so i does not move.",
       },
     },
     swapIntoLeft: {
-      statusTitle: "Swap into left partition",
-      statusDetail: "Increment i to {{i}}, then swap index {{i}} with {{j}}.",
+      statusTitle: "Move to the left side",
+      statusDetail: "i moves to {{i}}, and indices {{i}} and {{j}} are swapped.",
       stepExplanation:
-        "Advance i to {{i}} and swap arr[{{i}}] with arr[{{j}}] to grow the left partition.",
+        "Swapping arr[{{i}}] and arr[{{j}}] adds a value to the left group.",
     },
     advanceBoundary: {
-      statusTitle: "Advance partition boundary",
-      statusDetail:
-        "Increment i to {{i}}. Index {{j}} is already in the left partition.",
-      stepExplanation: "i advances to {{i}}. No swap needed because j already equals i.",
+      statusTitle: "Advance i",
+      statusDetail: "i moves to {{i}}. Index {{j}} is already on the left side.",
+      stepExplanation: "No swap is needed, because i and j are the same index.",
     },
     placePivot: {
-      statusTitle: "Place pivot",
+      statusTitle: "Place the pivot",
       statusDetail:
-        "Swap pivot at index {{high}} with index {{pivotIndex}}. Pivot locks into final position.",
+        "Swap indices {{high}} and {{pivotIndex}}. The pivot is now in its final position.",
       stepExplanation:
-        "Swap arr[{{pivotIndex}}] with arr[{{high}}] so the pivot rests at its sorted index {{pivotIndex}}.",
+        "The pivot goes right after the left group: at index {{pivotIndex}}.",
     },
     partitionComplete: {
       statusTitle: "Partition complete",
-      statusDetail:
-        "Pivot {{pivotValue}} is fixed at index {{pivotIndex}}. Recurse on [{{low}}..{{leftHigh}}] and [{{rightLow}}..{{high}}].",
+      statusDetail: {
+        both:
+          "Pivot {{pivotValue}} is settled at index {{pivotIndex}}. Still to sort: {{left}} and {{right}}.",
+        one:
+          "Pivot {{pivotValue}} is settled at index {{pivotIndex}}. Still to sort: {{range}}.",
+      },
       stepExplanation:
-        "Partition complete. Index {{pivotIndex}} is in its final sorted position. Elements left of it are <= pivot; elements right are > pivot.",
+        "Everything to the left of index {{pivotIndex}} is less than or equal to the pivot; everything to the right is greater.",
     },
     baseCase: {
       statusTitle: "Base case",
-      statusDetail: "Single element at index {{low}} is already sorted.",
-      stepExplanation:
-        "Recursive base case: a sub-array of one element requires no further partitioning.",
+      statusDetail: "A single element at index {{low}} is already sorted.",
+      stepExplanation: "A subarray of one element needs no more partitions.",
     },
     recursiveCall: {
-      statusTitle: "Recursive call",
+      statusTitle: "New recursive call",
       statusDetail:
-        "Sort sub-array [{{low}}..{{high}}] ({{count}} elements) in the recursion tree.",
+        "Sort subarray [{{low}}..{{high}}], which has {{count}} elements.",
       stepExplanation:
-        "Partition indices {{low}} through {{high}} before recursing into child ranges.",
+        "Each call is a new node of the tree, with its own subarray.",
     },
     recurseLeft: {
-      statusTitle: "Recurse left",
+      statusTitle: "Recurse on the left",
       statusDetail:
-        "Left partition [{{low}}..{{high}}] contains elements <= pivot.",
+        "The left side, [{{low}}..{{high}}], only has values less than or equal to the pivot.",
       stepExplanation:
-        "Conquer left: recursively sort indices {{low}} to {{high}}.",
+        "The whole process repeats on that side: it is the left branch of the tree.",
     },
     recurseRight: {
-      statusTitle: "Recurse right",
+      statusTitle: "Recurse on the right",
       statusDetail:
-        "Right partition [{{low}}..{{high}}] contains elements > pivot.",
+        "The right side, [{{low}}..{{high}}], only has values greater than the pivot.",
       stepExplanation:
-        "Conquer right: recursively sort indices {{low}} to {{high}}.",
+        "The whole process repeats on that side: it is the right branch of the tree.",
     },
   },
   arrayOperations: {

@@ -72,7 +72,7 @@ export function GraphAlgorithmPage({ algorithmId }: GraphAlgorithmPageProps) {
       stepIndex={visualizer.currentIndex}
       stepTransitionMs={transitionMs}
       isFocused={canvas.isFocused}
-      onFocusChange={canvas.setIsFocused}
+      onFocusChange={canvas.onFocusChange}
     />
   );
 
@@ -98,6 +98,7 @@ export function GraphAlgorithmPage({ algorithmId }: GraphAlgorithmPageProps) {
     return (
       <CanvasFocusView
         canvas={stage}
+        legend={<GraphLegendBar />}
         title={currentStep?.statusTitle}
         detail={currentStep?.statusDetail}
         playerControls={playerControls}

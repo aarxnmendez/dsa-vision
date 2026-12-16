@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   generateQuickSortSteps,
@@ -6,8 +6,9 @@ import {
   type PivotStrategy,
   type QuickSortStep,
 } from "../algorithms/quickSort";
-import { IDLE_STEP_INDEX, usePlayerControls } from "./usePlayerControls";
+import { usePlayerControls } from "./usePlayerControls";
 import { usePersistSnapshot, useRestoredSnapshot } from "./useVisualizerSnapshot";
+import { createSeed, createSeededRandom } from "../utils/seededRandom";
 import { parseQuickSortSnapshot } from "../utils/visualizerSnapshotParsers";
 
 const DEFAULT_SIZE = 10;
@@ -24,54 +25,54 @@ export function useQuickSortVisualizer() {
   );
   usePersistSnapshot("quick-sort", { arraySize, array, pivotStrategy });
 
+  /** Random pivots repeat for the same seed, so rebuilding the steps keeps the lesson. */
+  const [pivotSeed, setPivotSeed] = useState(createSeed);
+
   const steps = useMemo(
-    () => generateQuickSortSteps(array, pivotStrategy),
+    () => generateQuickSortSteps(array, pivotStrategy, createSeededRandom(pivotSeed)),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- locale drives getAlgorithmT()
-    [array, pivotStrategy, i18n.language],
+    [array, pivotStrategy, pivotSeed, i18n.language],
   );
 
   const player = usePlayerControls({
     totalSteps: steps.length,
+    dataKey: JSON.stringify([array, pivotStrategy, pivotSeed]),
   });
-  const { onReset: playerReset, setCurrentIndex, onPause } = player;
-
-  useEffect(() => {
-    if (steps.length === 0) {
-      setCurrentIndex(IDLE_STEP_INDEX);
-      return;
-    }
-
-    setCurrentIndex(0);
-  }, [array, i18n.language, pivotStrategy, setCurrentIndex, steps]);
+  const { onReset } = player;
 
   const currentStep: QuickSortStep | undefined =
-    player.currentIndex >= 0 ? steps[player.currentIndex] : steps[0];
+    player.currentIndex >= 0 ? steps[player.currentIndex] : undefined;
+  /** Before starting, the stage already shows the data of the first step. */
+  const stageStep = currentStep ?? steps[0];
 
-  const randomizeData = useCallback(() => {
-    setArray(generateUnsortedArray(arraySize));
-  }, [arraySize]);
+  const replaceArray = useCallback(
+    (nextArray: number[]) => {
+      setArraySize(nextArray.length);
+      setArray(nextArray);
+      setPivotSeed(createSeed());
+      onReset();
+    },
+    [onReset],
+  );
 
-  const handleArraySizeChange = useCallback((size: number) => {
-    setArraySize(size);
-    setArray(generateUnsortedArray(size));
-  }, []);
+  const randomizeData = useCallback(
+    () => replaceArray(generateUnsortedArray(arraySize)),
+    [arraySize, replaceArray],
+  );
 
-  const applyCustomDataset = useCallback((nextArray: number[]) => {
-    setArraySize(nextArray.length);
-    setArray(nextArray);
-  }, []);
+  const handleArraySizeChange = useCallback(
+    (size: number) => replaceArray(generateUnsortedArray(size)),
+    [replaceArray],
+  );
 
-  const handlePivotStrategyChange = useCallback((strategy: PivotStrategy) => {
-    setPivotStrategy(strategy);
-  }, []);
-
-  const onReset = useCallback(() => {
-    onPause();
-    playerReset();
-    if (steps.length > 0) {
-      setCurrentIndex(0);
-    }
-  }, [onPause, playerReset, setCurrentIndex, steps.length]);
+  const handlePivotStrategyChange = useCallback(
+    (strategy: PivotStrategy) => {
+      setPivotStrategy(strategy);
+      setPivotSeed(createSeed());
+      onReset();
+    },
+    [onReset],
+  );
 
   return {
     array,
@@ -79,11 +80,11 @@ export function useQuickSortVisualizer() {
     pivotStrategy,
     steps,
     currentStep,
+    stageStep,
     randomizeData,
-    applyCustomDataset,
+    applyCustomDataset: replaceArray,
     setArraySize: handleArraySizeChange,
     setPivotStrategy: handlePivotStrategyChange,
     ...player,
-    onReset,
   };
 }

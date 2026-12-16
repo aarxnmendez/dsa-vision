@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { quickSortCode } from "../data/quickSortCode";
 import { QuickSortSetupPanel } from "../components/controls/QuickSortSetupPanel";
@@ -10,45 +9,25 @@ import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
 import { CanvasFocusView } from "../components/visualizers/CanvasFocusView";
-import { InfiniteCanvas } from "../components/visualizers/InfiniteCanvas";
-import { QuickSortLegendBar } from "../components/visualizers/QuickSortLegendBar";
-import { QuickSortTreeVisualizer } from "../components/visualizers/QuickSortTreeVisualizer";
+import { RecursionTreeStage } from "../components/visualizers/RecursionTreeStage";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useCanvasFocus } from "../hooks/useCanvasFocus";
 import { useQuickSortVisualizer } from "../hooks/useQuickSortVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
 } from "../hooks/useAlgorithmExplanation";
 import { DATA_SETUP_ICON } from "../constants/copy";
-import { layoutMergeSortTree } from "../utils/mergeSortTreeLayout";
 
 export function QuickSortPage() {
   const { t } = useTranslation("common");
   const pageMeta = usePageMeta("quickSort");
   const explanation = useAlgorithmExplanation("quickSort");
   const visualizer = useQuickSortVisualizer();
-  const { isFocused, setIsFocused } = useCanvasFocus();
-
-  const treeNodes = useMemo(
-    () => visualizer.currentStep?.nodes ?? [],
-    [visualizer.currentStep?.nodes],
-  );
-  const treeLinks = useMemo(
-    () => visualizer.currentStep?.links ?? [],
-    [visualizer.currentStep?.links],
-  );
-  const layout = useMemo(
-    () => layoutMergeSortTree(treeNodes, treeLinks),
-    [treeLinks, treeNodes],
-  );
-
-  const treeView = useMemo(
-    () => (
-      <QuickSortTreeVisualizer nodes={treeNodes} links={treeLinks} />
-    ),
-    [treeLinks, treeNodes],
-  );
+  const legend = <Legend items={useLegend("quickSort")} />;
+  const { isFocused, onFocusChange } = useCanvasFocus();
 
   const playerControls = (
     <PlayerControls
@@ -87,20 +66,21 @@ export function QuickSortPage() {
   );
 
   const canvas = (
-    <InfiniteCanvas
-      worldWidth={layout.width}
-      worldHeight={layout.height}
+    <RecursionTreeStage
+      nodes={visualizer.stageStep?.nodes ?? []}
+      links={visualizer.stageStep?.links ?? []}
+      activeNodeId={visualizer.currentStep?.activeNodeId ?? null}
+      sceneKey={visualizer.array.join()}
       isFocused={isFocused}
-      onFocusChange={setIsFocused}
-    >
-      {treeView}
-    </InfiniteCanvas>
+      onFocusChange={onFocusChange}
+    />
   );
 
   if (isFocused) {
     return (
       <CanvasFocusView
         canvas={canvas}
+        legend={legend}
         title={visualizer.currentStep?.statusTitle}
         detail={visualizer.currentStep?.statusDetail}
         playerControls={playerControls}
@@ -131,13 +111,13 @@ export function QuickSortPage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<QuickSortLegendBar />}
+        heroLegend={legend}
         hero={canvas}
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={quickSortCode}
-            activeLine={visualizer.currentStep?.activeLine ?? 1}
+            code={quickSortCode[visualizer.pivotStrategy]}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

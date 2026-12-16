@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   generateMergeSortSteps,
@@ -8,7 +8,7 @@ import {
   MERGE_SORT_MIN_SIZE,
   type MergeSortStep,
 } from "../algorithms/mergeSort";
-import { IDLE_STEP_INDEX, usePlayerControls } from "./usePlayerControls";
+import { usePlayerControls } from "./usePlayerControls";
 import { usePersistSnapshot, useRestoredSnapshot } from "./useVisualizerSnapshot";
 import { parseSortSnapshot } from "../utils/visualizerSnapshotParsers";
 
@@ -31,26 +31,19 @@ export function useMergeSortVisualizer() {
 
   const player = usePlayerControls({
     totalSteps: steps.length,
+    dataKey: JSON.stringify(array),
   });
-  const { onReset: playerReset, setCurrentIndex, onPause } = player;
-
-  useEffect(() => {
-    if (steps.length === 0) {
-      setCurrentIndex(IDLE_STEP_INDEX);
-      return;
-    }
-
-    setCurrentIndex(0);
-  }, [array, i18n.language, setCurrentIndex, steps]);
+  const { onReset } = player;
 
   const currentStep: MergeSortStep | undefined =
-    player.currentIndex >= 0
-      ? steps[player.currentIndex]
-      : steps[0];
+    player.currentIndex >= 0 ? steps[player.currentIndex] : undefined;
+  /** Before starting, the stage already shows the data of the first step. */
+  const stageStep = currentStep ?? steps[0];
 
   const randomizeData = useCallback(() => {
     setArray(generateUnsortedArray(arraySize));
-  }, [arraySize]);
+    onReset();
+  }, [arraySize, onReset]);
 
   const handleArraySizeChange = useCallback(
     (size: number) => {
@@ -60,8 +53,9 @@ export function useMergeSortVisualizer() {
       );
       setArraySize(clamped);
       setArray(generateUnsortedArray(clamped));
+      onReset();
     },
-    [],
+    [onReset],
   );
 
   const applyCustomDataset = useCallback(
@@ -72,17 +66,10 @@ export function useMergeSortVisualizer() {
       );
       setArraySize(clampedSize);
       setArray(nextArray.slice(0, clampedSize));
+      onReset();
     },
-    [],
+    [onReset],
   );
-
-  const onReset = useCallback(() => {
-    onPause();
-    playerReset();
-    if (steps.length > 0) {
-      setCurrentIndex(0);
-    }
-  }, [onPause, playerReset, setCurrentIndex, steps.length]);
 
   return {
     array,
@@ -91,10 +78,10 @@ export function useMergeSortVisualizer() {
     maxArraySize: MERGE_SORT_MAX_SIZE,
     steps,
     currentStep,
+    stageStep,
     randomizeData,
     applyCustomDataset,
     setArraySize: handleArraySizeChange,
     ...player,
-    onReset,
   };
 }

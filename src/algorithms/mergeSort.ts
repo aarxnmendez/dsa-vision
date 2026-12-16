@@ -1,4 +1,5 @@
 import { getAlgorithmT } from "../i18n/index";
+import type { RecursionTreeLink, RecursionTreeNode } from "../types/recursionTree";
 import type { SortBarHighlight } from "../types/visualizer";
 import { generateRandomArray } from "../utils/randomArray";
 
@@ -16,24 +17,10 @@ export type MergeSortPhase =
   | "merge-complete"
   | "complete";
 
-export interface MergeSortTreeNode {
-  id: string;
-  low: number;
-  high: number;
-  values: number[];
-  cellHighlights: SortBarHighlight[];
-  nodeHighlight: "default" | "active" | "merged";
-}
-
-export interface MergeSortTreeLink {
-  fromId: string;
-  toId: string;
-}
-
 export interface MergeSortStep {
   phase: MergeSortPhase;
-  nodes: MergeSortTreeNode[];
-  links: MergeSortTreeLink[];
+  nodes: RecursionTreeNode[];
+  links: RecursionTreeLink[];
   activeNodeId: string | null;
   compareLeftNodeId: string | null;
   compareLeftIndex: number | null;
@@ -41,7 +28,7 @@ export interface MergeSortStep {
   compareRightIndex: number | null;
   comparisons: number;
   merges: number;
-  activeLine: number;
+  codeKey: string;
   statusTitle: string;
   statusDetail: string;
   stepExplanation: string;
@@ -56,7 +43,7 @@ function defaultHighlights(length: number): SortBarHighlight[] {
   return Array.from({ length }, () => "default");
 }
 
-function cloneNodes(nodes: Map<string, MergeSortTreeNode>): MergeSortTreeNode[] {
+function cloneNodes(nodes: Map<string, RecursionTreeNode>): RecursionTreeNode[] {
   return [...nodes.values()].map((node) => ({
     ...node,
     values: [...node.values],
@@ -64,12 +51,12 @@ function cloneNodes(nodes: Map<string, MergeSortTreeNode>): MergeSortTreeNode[] 
   }));
 }
 
-function cloneLinks(links: MergeSortTreeLink[]): MergeSortTreeLink[] {
+function cloneLinks(links: RecursionTreeLink[]): RecursionTreeLink[] {
   return links.map((link) => ({ ...link }));
 }
 
-function buildLinks(nodes: Map<string, MergeSortTreeNode>): MergeSortTreeLink[] {
-  const links: MergeSortTreeLink[] = [];
+function buildLinks(nodes: Map<string, RecursionTreeNode>): RecursionTreeLink[] {
+  const links: RecursionTreeLink[] = [];
 
   for (const node of nodes.values()) {
     if (node.low === node.high) {
@@ -97,9 +84,9 @@ export function generateUnsortedArray(size: number): number[] {
   return generateRandomArray(size);
 }
 
-function applyAllNodesSorted(nodes: Map<string, MergeSortTreeNode>): void {
+function applyAllNodesSorted(nodes: Map<string, RecursionTreeNode>): void {
   for (const node of nodes.values()) {
-    node.nodeHighlight = "merged";
+    node.nodeHighlight = "done";
     node.cellHighlights = node.values.map(() => "sorted");
   }
 }
@@ -109,7 +96,7 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
   const n = input.length;
   const steps: MergeSortStep[] = [];
   const work = [...input];
-  const nodes = new Map<string, MergeSortTreeNode>();
+  const nodes = new Map<string, RecursionTreeNode>();
   let comparisons = 0;
   let merges = 0;
 
@@ -154,10 +141,10 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
     compareLeftIndex: null,
     compareRightNodeId: null,
     compareRightIndex: null,
-    activeLine: 1,
+    codeKey: "start",
     statusTitle: t("mergeSort.ready.statusTitle"),
     statusDetail: t("mergeSort.ready.statusDetail", { n }),
-    stepExplanation: t("mergeSort.ready.stepExplanation", { n }),
+    stepExplanation: t("mergeSort.ready.stepExplanation"),
   });
 
   if (n <= 1) {
@@ -169,7 +156,7 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
       compareLeftIndex: null,
       compareRightNodeId: null,
       compareRightIndex: null,
-      activeLine: 3,
+      codeKey: "base",
       isComplete: true,
       statusTitle: t("mergeSort.complete.statusTitle"),
       statusDetail: t("mergeSort.complete.statusDetail"),
@@ -183,7 +170,7 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
       const id = rangeId(low, high);
       const leaf = nodes.get(id);
       if (leaf) {
-        leaf.nodeHighlight = "merged";
+        leaf.nodeHighlight = "done";
         leaf.cellHighlights = leaf.values.map(() => "sorted");
       }
 
@@ -194,10 +181,10 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
         compareLeftIndex: null,
         compareRightNodeId: null,
         compareRightIndex: null,
-        activeLine: 3,
+        codeKey: "base",
         statusTitle: t("mergeSort.baseCase.statusTitle"),
-        statusDetail: t("mergeSort.baseCase.statusDetail", { low, high }),
-        stepExplanation: t("mergeSort.baseCase.stepExplanation", { index: low }),
+        statusDetail: t("mergeSort.baseCase.statusDetail", { low }),
+        stepExplanation: t("mergeSort.baseCase.stepExplanation"),
       });
       return;
     }
@@ -238,7 +225,7 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
       compareLeftIndex: null,
       compareRightNodeId: null,
       compareRightIndex: null,
-      activeLine: 5,
+      codeKey: "divide",
       statusTitle: t("mergeSort.divide.statusTitle"),
       statusDetail: t("mergeSort.divide.statusDetail", {
         low,
@@ -247,11 +234,7 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
         leftRange: `[${low}..${mid}]`,
         rightRange: `[${mid + 1}..${high}]`,
       }),
-      stepExplanation: t("mergeSort.divide.stepExplanation", {
-        low,
-        high,
-        mid,
-      }),
+      stepExplanation: t("mergeSort.divide.stepExplanation", { low, high }),
     });
 
     divide(low, mid);
@@ -286,16 +269,13 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
       compareLeftIndex: 0,
       compareRightNodeId: rightId,
       compareRightIndex: 0,
-      activeLine: 9,
+      codeKey: "mergeStart",
       statusTitle: t("mergeSort.mergeStart.statusTitle"),
       statusDetail: t("mergeSort.mergeStart.statusDetail", {
         low,
         high,
       }),
-      stepExplanation: t("mergeSort.mergeStart.stepExplanation", {
-        low,
-        high,
-      }),
+      stepExplanation: t("mergeSort.mergeStart.stepExplanation"),
     });
 
     while (leftIndex < leftNode.values.length && rightIndex < rightNode.values.length) {
@@ -322,16 +302,10 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
         compareLeftIndex: leftIndex,
         compareRightNodeId: rightId,
         compareRightIndex: rightIndex,
-        activeLine: 13,
-        statusTitle: t("mergeSort.mergeCompare.statusTitle"),
-        statusDetail: t("mergeSort.mergeCompare.statusDetail", {
-          leftValue,
-          rightValue,
-        }),
-        stepExplanation: t("mergeSort.mergeCompare.stepExplanation", {
-          leftValue,
-          rightValue,
-        }),
+        codeKey: "compare",
+        statusTitle: t("mergeSort.mergeCompare.statusTitle", { leftValue, rightValue }),
+        statusDetail: t("mergeSort.mergeCompare.statusDetail"),
+        stepExplanation: t("mergeSort.mergeCompare.stepExplanation"),
       });
 
       const takeLeft = leftValue <= rightValue;
@@ -358,16 +332,13 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
         compareLeftIndex: takeLeft ? leftIndex - 1 : rightIndex - 1,
         compareRightNodeId: null,
         compareRightIndex: null,
-        activeLine: takeLeft ? 14 : 16,
+        codeKey: takeLeft ? "takeLeft" : "takeRight",
         statusTitle: t("mergeSort.mergeCopy.statusTitle", { value: chosen }),
         statusDetail: t("mergeSort.mergeCopy.statusDetail", {
           value: chosen,
           position: writeIndex - 1,
         }),
-        stepExplanation: t("mergeSort.mergeCopy.stepExplanation", {
-          value: chosen,
-          position: writeIndex - 1,
-        }),
+        stepExplanation: t("mergeSort.mergeCopy.stepExplanation"),
       });
 
       leftNode.cellHighlights = leftNode.values.map((_, index) =>
@@ -396,16 +367,13 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
         compareLeftIndex: leftIndex - 1,
         compareRightNodeId: null,
         compareRightIndex: null,
-        activeLine: 14,
+        codeKey: "restLeft",
         statusTitle: t("mergeSort.mergeCopy.statusTitle", { value }),
         statusDetail: t("mergeSort.mergeCopy.statusDetail", {
           value,
           position: writeIndex - 1,
         }),
-        stepExplanation: t("mergeSort.mergeCopy.stepExplanation", {
-          value,
-          position: writeIndex - 1,
-        }),
+        stepExplanation: t("mergeSort.mergeCopy.stepExplanation"),
       });
 
       leftNode.cellHighlights = leftNode.values.map((_, index) =>
@@ -431,16 +399,13 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
         compareLeftIndex: rightIndex - 1,
         compareRightNodeId: null,
         compareRightIndex: null,
-        activeLine: 16,
+        codeKey: "restRight",
         statusTitle: t("mergeSort.mergeCopy.statusTitle", { value }),
         statusDetail: t("mergeSort.mergeCopy.statusDetail", {
           value,
           position: writeIndex - 1,
         }),
-        stepExplanation: t("mergeSort.mergeCopy.stepExplanation", {
-          value,
-          position: writeIndex - 1,
-        }),
+        stepExplanation: t("mergeSort.mergeCopy.stepExplanation"),
       });
 
       rightNode.cellHighlights = rightNode.values.map((_, index) =>
@@ -449,11 +414,11 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
     }
 
     parent.values = work.slice(low, high + 1);
-    parent.nodeHighlight = "merged";
+    parent.nodeHighlight = "done";
     parent.cellHighlights = parent.values.map(() => "sorted");
-    leftNode.nodeHighlight = "merged";
+    leftNode.nodeHighlight = "done";
     leftNode.cellHighlights = leftNode.values.map(() => "sorted");
-    rightNode.nodeHighlight = "merged";
+    rightNode.nodeHighlight = "done";
     rightNode.cellHighlights = rightNode.values.map(() => "sorted");
 
     pushStep({
@@ -463,13 +428,10 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
       compareLeftIndex: null,
       compareRightNodeId: null,
       compareRightIndex: null,
-      activeLine: 17,
+      codeKey: "mergeDone",
       statusTitle: t("mergeSort.mergeComplete.statusTitle"),
       statusDetail: t("mergeSort.mergeComplete.statusDetail", { low, high }),
-      stepExplanation: t("mergeSort.mergeComplete.stepExplanation", {
-        low,
-        high,
-      }),
+      stepExplanation: t("mergeSort.mergeComplete.stepExplanation"),
     });
   };
 
@@ -484,7 +446,7 @@ export function generateMergeSortSteps(input: number[]): MergeSortStep[] {
     compareLeftIndex: null,
     compareRightNodeId: null,
     compareRightIndex: null,
-    activeLine: 17,
+    codeKey: "done",
     isComplete: true,
     statusTitle: t("mergeSort.complete.statusTitle"),
     statusDetail: t("mergeSort.complete.statusDetail"),

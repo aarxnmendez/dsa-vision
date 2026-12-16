@@ -67,7 +67,7 @@ export const pages = {
   mergeSort: {
     title: "Merge Sort",
     description:
-      "Stable divide-and-conquer sort that merges sorted sub-arrays with auxiliary buffer space.",
+      "Stable divide-and-conquer sort that merges sorted subarrays with auxiliary buffer space.",
     customInputHint:
       "Enter 4 to 20 values in any order. Merge Sort uses extra space while merging levels of the recursion tree.",
     headerComplexity: {
@@ -88,7 +88,7 @@ export const pages = {
   quickSort: {
     title: "Quicksort",
     description:
-      "Divide-and-conquer sort that partitions around a pivot and recursively sorts sub-arrays.",
+      "Divide-and-conquer sort that partitions around a pivot and recursively sorts subarrays.",
     customInputHint: "Enter values in any order. Quicksort will sort them in place.",
     headerComplexity: {
       time: "O(n log n)",
@@ -96,7 +96,7 @@ export const pages = {
     },
     complexity: {
       time: {
-        title: "Logarithmic Average Time",
+        title: "Log-linear Average Time",
         text: "Randomized Quicksort picks a random pivot each partition, keeping expected recursion depth at O(log n). Average and best cases run in O(n log n) time; a rare unlucky pivot sequence can still reach O(n²).",
       },
       space: {

@@ -68,11 +68,11 @@ export const pages = {
     },
   },
   mergeSort: {
-    title: "Ordenación por Fusión",
+    title: "Ordenación por fusión",
     description:
-      "Ordenación estable de tipo divide y vencerás que fusiona sub-arrays ordenados con memoria auxiliar.",
+      "Parte el array por la mitad hasta tener trozos de un elemento y los fusiona ya ordenados.",
     customInputHint:
-      "Introduce entre 4 y 20 valores en cualquier orden. La Ordenación por Fusión usa espacio extra al fusionar niveles del árbol.",
+      "Introduce entre 4 y 20 valores en cualquier orden. La ordenación por fusión usa espacio extra al fusionar niveles del árbol.",
     headerComplexity: {
       time: "O(n log n)",
       space: "O(n)",
@@ -80,32 +80,32 @@ export const pages = {
     complexity: {
       time: {
         title: "Tiempo log-lineal",
-        text: "La Ordenación por Fusión siempre ejecuta en O(n log n) porque cada nivel procesa los n elementos una vez en log n niveles de división.",
+        text: "Siempre cuesta O(n log n): hay unos log n niveles de división y en cada uno se copian los n elementos.",
       },
       space: {
         title: "Espacio auxiliar lineal",
-        text: "La fase de fusión copia elementos en buffers auxiliares, requiriendo O(n) de espacio extra en implementaciones recursivas habituales.",
+        text: "Para fusionar hay que copiar los elementos a un array auxiliar: O(n) de espacio extra.",
       },
     },
   },
   quickSort: {
-    title: "Ordenación Rápida",
+    title: "Ordenación rápida",
     description:
-      "Algoritmo de ordenación de tipo divide y vencerás que particiona alrededor de un pivote y ordena los sub-arrays de forma recursiva.",
+      "Elige un pivote, deja los menores a un lado y los mayores al otro, y repite con cada lado.",
     customInputHint:
-      "Introduce valores en cualquier orden. Quicksort los ordenará en el propio array.",
+      "Introduce valores en cualquier orden. La ordenación rápida los ordenará en el propio array.",
     headerComplexity: {
       time: "O(n log n)",
       space: "O(log n)",
     },
     complexity: {
       time: {
-        title: "Tiempo logarítmico promedio",
-        text: "Quicksort con pivote aleatorio elige un pivote aleatorio en cada partición, manteniendo profundidad de recursión esperada O(log n). Los casos promedio y mejor se ejecutan en O(n log n); una secuencia de pivotes desafortunada puede llegar a O(n²).",
+        title: "Tiempo log-lineal de media",
+        text: "Si los pivotes parten bien el array, hay unos log n niveles y cada uno cuesta O(n): O(n log n) en total. Con pivotes muy malos, un lado siempre queda vacío y el tiempo llega a O(n²).",
       },
       space: {
         title: "Pila de recursión logarítmica",
-        text: "La partición trabaja sobre el propio array con memoria auxiliar O(1), pero las llamadas recursivas consumen espacio de pila O(log n) en promedio y O(n) en el peor caso.",
+        text: "La partición trabaja sobre el propio array, pero las llamadas recursivas ocupan la pila: O(log n) de media y O(n) en el peor caso.",
       },
     },
   },
