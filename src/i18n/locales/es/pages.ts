@@ -2,34 +2,34 @@ export const pages = {
   binarySearch: {
     title: "Búsqueda binaria",
     description:
-      "Búsqueda divide y vencerás en un array ordenado que divide el intervalo activo a cada paso.",
+      "Encuentra un valor en un array ordenado descartando la mitad de los elementos en cada paso.",
     customInputHint:
       "Los valores se ordenan automáticamente para la búsqueda binaria.",
     complexity: {
       time: {
         title: "Tiempo logarítmico",
-        text: "El tiempo de ejecución crece logarítmicamente respecto al tamaño de entrada. Al dividir el espacio de búsqueda a cada paso, sigue siendo extremadamente rápido incluso con conjuntos de datos masivos.",
+        text: "Cada paso descarta la mitad de lo que queda, así que duplicar los datos solo añade un paso más. En un millón de elementos bastan unas 20 comparaciones.",
       },
       space: {
         title: "Espacio constante",
-        text: "El algoritmo usa una cantidad fija de memoria adicional (solo punteros), independientemente del tamaño del array.",
+        text: "Solo se guardan tres índices (low, mid y high), sea cual sea el tamaño del array.",
       },
     },
   },
   sequentialSearch: {
     title: "Búsqueda secuencial",
     description:
-      "Recorre el array desde el primer índice hasta el último comparando cada elemento con el objetivo.",
+      "Recorre el array de izquierda a derecha y compara cada elemento con el objetivo.",
     customInputHint:
       "Introduce valores en cualquier orden. El array no se ordena para la búsqueda lineal.",
     complexity: {
       time: {
         title: "Tiempo lineal",
-        text: "En el peor caso se inspecciona cada elemento una vez, así que el tiempo crece proporcionalmente a la longitud: O(n).",
+        text: "En el peor caso se mira cada elemento una vez, así que el tiempo crece igual que el array: O(n).",
       },
       space: {
         title: "Espacio constante",
-        text: "Solo hace falta el índice del bucle y unas pocas variables: O(1) de espacio auxiliar.",
+        text: "Solo hace falta el índice del bucle: O(1) de espacio extra.",
       },
     },
   },
@@ -112,15 +112,15 @@ export const pages = {
   array: {
     title: "Array",
     description:
-      "Estructura de memoria contigua con acceso O(1) por índice y desplazamientos O(n) en inserciones y eliminaciones.",
+      "Elementos seguidos en memoria: leer por índice es O(1); insertar o eliminar lejos del final, O(n).",
     complexity: {
       time: {
-        title: "Complejidad mixta",
-        text: "El acceso por índice es O(1), pero inserciones y eliminaciones lejos del final pueden desplazar hasta n elementos, costando O(n).",
+        title: "Depende de la operación",
+        text: "Leer por índice es O(1). Insertar o eliminar lejos del final puede mover hasta n elementos: O(n).",
       },
       space: {
-        title: "Almacenamiento contiguo",
-        text: "Los elementos se guardan en ranuras de memoria adyacentes. La estructura usa espacio O(n) para n valores más capacidad reservada.",
+        title: "Espacio lineal",
+        text: "Guardar n valores ocupa O(n), más el sitio que se reserve para crecer.",
       },
     },
   },

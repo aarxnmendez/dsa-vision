@@ -23,7 +23,7 @@ export interface BinarySearchStep {
   pointerMovement?: string;
   stepExplanation: string;
   stepFormula?: string;
-  codeLine: number;
+  codeKey: string;
   movedPointer?: "low" | "high";
 }
 
@@ -52,7 +52,7 @@ function createNotFoundStep(
     statusTitle: t("binarySearch.notFound.statusTitle", { target }),
     statusDetail: t("binarySearch.notFound.statusDetail"),
     stepExplanation: t("binarySearch.notFound.stepExplanation"),
-    codeLine: 17,
+    codeKey: "notFound",
   });
 }
 
@@ -83,7 +83,7 @@ export function binarySearch(
       statusTitle: t("binarySearch.initial.statusTitle"),
       statusDetail: t("binarySearch.initial.statusDetail", { low, high }),
       stepExplanation: t("binarySearch.initial.stepExplanation"),
-      codeLine: 2,
+      codeKey: "init",
     }),
   );
 
@@ -113,7 +113,7 @@ export function binarySearch(
           high,
           mid,
         }),
-        codeLine: 6,
+        codeKey: "mid",
       }),
     );
 
@@ -147,7 +147,7 @@ export function binarySearch(
                   target,
                 }),
         stepExplanation: t("binarySearch.compare.stepExplanation"),
-        codeLine: 7,
+        codeKey: "compare",
       }),
     );
 
@@ -163,15 +163,11 @@ export function binarySearch(
           found: true,
           target,
           arrayValue,
-          statusTitle: t("binarySearch.found.statusTitle", {
-            arrayValue,
-            target,
-          }),
+          statusTitle: t("binarySearch.found.statusTitle", { target }),
           statusDetail: t("binarySearch.found.statusDetail", { target, mid }),
-          pointerMovement: t("binarySearch.found.pointerMovement", { mid }),
           stepExplanation: t("binarySearch.found.stepExplanation"),
           stepFormula: t("binarySearch.found.stepFormula", { mid }),
-          codeLine: 8,
+          codeKey: "found",
         }),
       );
       return steps;
@@ -207,7 +203,7 @@ export function binarySearch(
           }),
           stepExplanation: t("binarySearch.moveLowPointer.stepExplanation"),
           movedPointer: "low",
-          codeLine: 10,
+          codeKey: "goRight",
         }),
       );
     } else {
@@ -240,7 +236,7 @@ export function binarySearch(
           }),
           stepExplanation: t("binarySearch.moveHighPointer.stepExplanation"),
           movedPointer: "high",
-          codeLine: 12,
+          codeKey: "goLeft",
         }),
       );
     }

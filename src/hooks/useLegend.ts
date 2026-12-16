@@ -1,0 +1,115 @@
+import { useTranslation } from "react-i18next";
+import type { LegendItem } from "../components/ui/Legend";
+
+/** States each visualizer paints, in the order a learner meets them. */
+const LEGENDS = {
+  selectionSort: [
+    { key: "unsorted", state: "idle" },
+    { key: "slotToFill", state: "current" },
+    { key: "comparingOrMin", state: "compare" },
+    { key: "sorted", state: "done" },
+  ],
+  insertionSort: [
+    { key: "unsorted", state: "idle" },
+    { key: "key", state: "current" },
+    { key: "comparingOrShifting", state: "compare" },
+    { key: "sorted", state: "done" },
+  ],
+  mergeSort: [
+    { key: "unsorted", state: "idle" },
+    { key: "comparing", state: "compare" },
+    { key: "merged", state: "done" },
+  ],
+  quickSort: [
+    { key: "unsorted", state: "idle" },
+    { key: "pivot", state: "pivot" },
+    { key: "comparing", state: "compare" },
+    { key: "inPlace", state: "done" },
+  ],
+  sequentialSearch: [
+    { key: "comparing", state: "compare" },
+    { key: "discarded", state: "faded" },
+    { key: "found", state: "done" },
+  ],
+  binarySearch: [
+    { key: "rangeEnds", state: "queued" },
+    { key: "comparing", state: "compare" },
+    { key: "discarded", state: "faded" },
+    { key: "found", state: "done" },
+  ],
+  array: [
+    { key: "reading", state: "current" },
+    { key: "shifting", state: "compare" },
+    { key: "insertedOrFound", state: "done" },
+    { key: "freeSlot", state: "ghost" },
+  ],
+  linkedList: [
+    { key: "walking", state: "current" },
+    { key: "newNode", state: "queued" },
+    { key: "linkedOrFound", state: "done" },
+    { key: "unlinking", state: "pivot" },
+  ],
+  stack: [
+    { key: "top", state: "current" },
+    { key: "entering", state: "queued" },
+    { key: "leaving", state: "pivot" },
+  ],
+  queue: [
+    { key: "front", state: "current" },
+    { key: "rear", state: "done" },
+    { key: "entering", state: "queued" },
+    { key: "leaving", state: "pivot" },
+  ],
+  graph: [
+    { key: "currentNode", state: "current", shape: "node" },
+    { key: "otherEnd", state: "queued", shape: "node" },
+    { key: "addedOrFound", state: "done", shape: "node" },
+    { key: "removed", state: "pivot", shape: "node" },
+  ],
+  bfs: [
+    { key: "currentNode", state: "current", shape: "node" },
+    { key: "inQueue", state: "queued", shape: "node" },
+    { key: "visited", state: "done", shape: "node" },
+    { key: "usedEdge", state: "done", shape: "edge" },
+    { key: "discardedEdge", state: "ghost", shape: "edge" },
+  ],
+  dfs: [
+    { key: "currentNode", state: "current", shape: "node" },
+    { key: "inStack", state: "queued", shape: "node" },
+    { key: "finished", state: "done", shape: "node" },
+    { key: "usedEdge", state: "done", shape: "edge" },
+    { key: "discardedEdge", state: "ghost", shape: "edge" },
+  ],
+  "topological-sort": [
+    { key: "currentNode", state: "current", shape: "node" },
+    { key: "inQueue", state: "queued", shape: "node" },
+    { key: "ordered", state: "done", shape: "node" },
+    { key: "processedEdge", state: "done", shape: "edge" },
+  ],
+  kruskal: [
+    { key: "connected", state: "done", shape: "node" },
+    { key: "chosenEdge", state: "done", shape: "edge" },
+    { key: "discardedEdge", state: "ghost", shape: "edge" },
+  ],
+  prim: [
+    { key: "inTree", state: "done", shape: "node" },
+    { key: "reachable", state: "queued", shape: "node" },
+    { key: "chosenEdge", state: "done", shape: "edge" },
+    { key: "discardedEdge", state: "ghost", shape: "edge" },
+  ],
+  dijkstra: [
+    { key: "currentNode", state: "current", shape: "node" },
+    { key: "inQueue", state: "queued", shape: "node" },
+    { key: "finalDistance", state: "done", shape: "node" },
+    { key: "shortestPath", state: "done", shape: "edge" },
+    { key: "discardedEdge", state: "ghost", shape: "edge" },
+  ],
+} as const;
+
+export type LegendId = keyof typeof LEGENDS;
+
+export function useLegend(id: LegendId): LegendItem[] {
+  const { t } = useTranslation("common");
+
+  return LEGENDS[id].map(({ key, ...item }) => ({ ...item, label: t(`legend.${key}`) }));
+}

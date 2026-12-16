@@ -9,14 +9,14 @@ export const structures = {
     valueToInsert: "Valor a insertar",
     searchTarget: "Objetivo de búsqueda",
     operations: {
-      access: "Acceso por índice — O(1)",
-      linearSearch: "Búsqueda lineal — O(n)",
-      insertStart: "Insertar al inicio — O(n)",
-      insertMiddle: "Insertar en el medio — O(n)",
-      insertEnd: "Insertar al final — O(1) amortizado",
-      deleteStart: "Eliminar al inicio — O(n)",
-      deleteMiddle: "Eliminar en el medio — O(n)",
-      deleteEnd: "Eliminar al final — O(1)",
+      access: "Acceso por índice · O(1)",
+      linearSearch: "Búsqueda lineal · O(n)",
+      insertStart: "Insertar al inicio · O(n)",
+      insertMiddle: "Insertar en el medio · O(n)",
+      insertEnd: "Insertar al final · O(1) amortizado",
+      deleteStart: "Eliminar al inicio · O(n)",
+      deleteMiddle: "Eliminar en el medio · O(n)",
+      deleteEnd: "Eliminar al final · O(1)",
     },
   },
   linkedList: {
@@ -221,6 +221,8 @@ export const structures = {
   },
   visualizer: {
     array: {
+      memoryTitle_one: "Memoria contigua · {{count}} posición",
+      memoryTitle_other: "Memoria contigua · {{count}} posiciones",
       memoryBlockTitle: "Bloque de memoria contigua",
       capacityHint_one:
         "Capacidad: {{count}} ranura — los índices son direcciones fijas en el bloque",
@@ -228,34 +230,34 @@ export const structures = {
         "Capacidad: {{count}} ranuras — los índices son direcciones fijas en el bloque",
     },
     stack: {
-      topBadge: "CIMA",
+      topBadge: "cima",
       capacitySummary: "PILA · {{size}} / {{max}} elementos",
       ariaLabel: "Pila con {{size}} de {{max}} elementos",
     },
     queue: {
-      frontBadge: "FRENTE",
-      rearBadge: "FINAL",
-      frontRearBadge: "FRENTE",
       frontPointer: "frente",
       rearPointer: "final",
       capacitySummary: "COLA · {{size}} / {{max}} elementos",
       ariaLabel: "Cola con {{size}} de {{max}} elementos",
+      frontBadge: "FRENTE",
+      rearBadge: "FINAL",
+      frontRearBadge: "FRENTE",
     },
     graph: {
       ariaLabel: "Grafo con {{nodes}} nodos y {{edges}} aristas",
     },
     linkedList: {
-      singlyTitle: "Nodos enlazados simples (valor + next)",
-      doublyTitle: "Nodos enlazados dobles (prev + valor + next)",
-      circularTitle: "Lista circular (cola → cabeza)",
-      circularBackEdgeHint:
-        "El arco ortogonal exterior reconecta cola.next de vuelta a cabeza",
-      nodeHead: "cabeza",
-      nodeTail: "cola",
-      nodeNew: "NUEVO",
+      singlyTitle: "Lista simple: valor + next",
+      doublyTitle: "Lista doble: prev + valor + next",
+      circularTitle: "Lista circular: el último nodo apunta al primero",
+      nodeHead: "Cabeza",
+      nodeTail: "Cola",
+      nodeNew: "Nuevo",
       portNull: "null",
       portPrev: "prev",
       portNext: "next",
+      circularBackEdgeHint:
+        "El arco ortogonal exterior reconecta cola.next de vuelta a cabeza",
     },
   },
 } as const;

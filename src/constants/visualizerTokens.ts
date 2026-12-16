@@ -67,14 +67,18 @@ export const SORT_BAR_FILL_CLASS: Record<SortBarHighlight, string> = {
   sorted: "sort-bar-sorted",
 };
 
-export const VISUALIZER_CELL_BASE_CLASS =
-  "bg-surface-container border-2 border-surface-variant border-b-4 text-on-surface shadow-sm";
+const ARRAY_STRUCTURE_CELL_LAYOUT =
+  "relative flex size-11 items-center justify-center rounded-xl transition-all sm:size-14 short:size-11";
+
+const ARRAY_STRUCTURE_PIECE = [ARRAY_STRUCTURE_CELL_LAYOUT, PIECE_BASE_CLASS].join(" ");
+
+export const VISUALIZER_CELL_BASE_CLASS = PIECE_BASE_CLASS;
 
 export const CODE_ACTIVE_LINE_CLASS =
   "border-code-accent bg-code-accent/15 font-semibold text-code-text";
 
 export const ARRAY_INDEX_LABEL_CLASS =
-  "mt-2 text-xs font-mono tabular-nums text-slate-400";
+  "mt-2 text-xs font-mono tabular-nums text-on-surface-variant";
 
 export const VISUALIZER_BAR_STYLES: Record<
   SortBarHighlight,
@@ -124,26 +128,20 @@ export const VISUALIZER_LEGEND_ITEMS: {
 ];
 
 export const BINARY_SEARCH_CELL_STYLES: Record<CellHighlight, string> = {
-  default: "",
-  eliminated: "opacity-40",
-  comparing:
-    "scale-105 shadow-[0_0_15px_rgba(59,130,246,0.5)] ring-4 ring-blue-400/40",
-  found:
-    "scale-105 shadow-[0_0_24px_rgba(88,204,2,0.25)] ring-2 ring-success/30",
-  sorted: "",
-  minimum: "",
-  swapping: "",
+  default: PIECE_STATE_CLASS.idle,
+  eliminated: [PIECE_STATE_CLASS.idle, "opacity-50"].join(" "),
+  comparing: [PIECE_STATE_CLASS.compare, PIECE_LIFT_CLASS].join(" "),
+  found: [PIECE_STATE_CLASS.done, PIECE_LIFT_CLASS].join(" "),
+  sorted: PIECE_STATE_CLASS.done,
+  minimum: PIECE_STATE_CLASS.compare,
+  swapping: PIECE_STATE_CLASS.compare,
 };
 
-/** Amber glow mirroring BINARY_SEARCH_CELL_STYLES.comparing intensity. */
-export const ARRAY_STRUCTURE_SHIFT_GLOW =
-  "scale-105 shadow-[0_0_15px_rgba(245,158,11,0.5)] ring-4 ring-amber-400/40";
+/** Element being moved during a shift. */
+export const ARRAY_STRUCTURE_SHIFT_GLOW = PIECE_LIFT_CLASS;
 
-export const ARRAY_STRUCTURE_SHIFT_SOURCE_GLOW =
-  "shadow-[0_0_15px_rgba(245,158,11,0.35)] ring-4 ring-amber-400/30";
-
-/** @deprecated Use BINARY_SEARCH_CELL_STYLES or sort-bar tokens per visualizer. */
-export const VISUALIZER_CELL_STYLES = BINARY_SEARCH_CELL_STYLES;
+/** Slot an element is moving out of. */
+export const ARRAY_STRUCTURE_SHIFT_SOURCE_GLOW = "opacity-80";
 
 export const SELECTION_SORT_TIME_INFO = {
   title: "Quadratic Time",
@@ -175,152 +173,28 @@ export const QUICKSORT_SPACE_INFO = {
   text: "The in-place partition uses O(1) auxiliary memory, but recursive calls consume O(log n) stack space on average and O(n) in the worst case.",
 };
 
-export const BINARY_SEARCH_TIME_INFO = {
-  title: "Logarithmic Time",
-  text: "Execution time grows logarithmically relative to the input size. By halving the search space at each step, it remains exceptionally fast even for massive datasets.",
-};
-
-export const BINARY_SEARCH_SPACE_INFO = {
-  title: "Constant Space",
-  text: "The algorithm uses a fixed amount of additional memory (pointers only), regardless of the array size.",
-};
-
-export const ARRAY_STRUCTURE_TIME_INFO = {
-  title: "Mixed Complexity",
-  text: "Index access is O(1), but insertions and deletions away from the end may shift up to n elements, costing O(n) time.",
-};
-
-export const ARRAY_STRUCTURE_SPACE_INFO = {
-  title: "Contiguous Storage",
-  text: "Elements are stored in adjacent memory slots. The structure uses O(n) space for n values plus any reserved capacity.",
-};
-
-export type ArrayStructureLegendToken =
-  | "active"
-  | "shift"
-  | "success"
-  | "vacant";
-
-export const ARRAY_STRUCTURE_LEGEND_ITEMS: {
-  token: ArrayStructureLegendToken;
-}[] = [
-  { token: "active" },
-  { token: "shift" },
-  { token: "success" },
-  { token: "vacant" },
-];
-
-export const ARRAY_STRUCTURE_LEGEND_SWATCH_CLASS: Record<
-  ArrayStructureLegendToken,
-  string
-> = {
-  active: "border border-solid border-blue-500 bg-blue-50",
-  shift: "border border-solid border-amber-500 bg-amber-50",
-  success: "border border-solid border-emerald-500 bg-emerald-50",
-  vacant: "border border-dashed border-surface-variant bg-slate-50",
-};
-
-const ARRAY_STRUCTURE_HIGHLIGHT_TOKEN: Record<
-  import("../types/arrayStructure").ArrayStructureHighlight,
-  ArrayStructureLegendToken | null
-> = {
-  default: null,
-  accessed: "active",
-  comparing: "active",
-  shifting: "shift",
-  "shift-source": "shift",
-  "shift-target": "shift",
-  deleted: "shift",
-  inserted: "success",
-  found: "success",
-  vacant: "vacant",
-};
-
-export function getArrayStructureLegendToken(
-  highlight: import("../types/arrayStructure").ArrayStructureHighlight,
-): ArrayStructureLegendToken | null {
-  return ARRAY_STRUCTURE_HIGHLIGHT_TOKEN[highlight];
-}
-
-const ARRAY_STRUCTURE_CELL_LAYOUT =
-  "relative flex h-14 w-14 items-center justify-center rounded-xl border-2 transition-all";
-
 export const ARRAY_STRUCTURE_CELL_APPEARANCE: Record<
   import("../types/arrayStructure").ArrayStructureHighlight,
   string
 > = {
-  default: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-slate-200 bg-white shadow-sm shadow-slate-200/50",
-  ].join(" "),
-  accessed: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-blue-500 bg-blue-50/60",
-    BINARY_SEARCH_CELL_STYLES.comparing,
-  ].join(" "),
-  comparing: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-blue-500 bg-blue-50/60",
-    BINARY_SEARCH_CELL_STYLES.comparing,
-  ].join(" "),
-  shifting: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-solid border-amber-500 bg-amber-50/60",
-    ARRAY_STRUCTURE_SHIFT_GLOW,
-  ].join(" "),
-  "shift-source": [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-dashed border-amber-500 bg-amber-50/30 opacity-80",
-    ARRAY_STRUCTURE_SHIFT_SOURCE_GLOW,
-  ].join(" "),
-  "shift-target": [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-solid border-amber-500 bg-amber-50/60",
-    ARRAY_STRUCTURE_SHIFT_GLOW,
-  ].join(" "),
-  deleted: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-dashed border-amber-500 bg-amber-50/30 opacity-80",
-    ARRAY_STRUCTURE_SHIFT_SOURCE_GLOW,
-  ].join(" "),
-  inserted: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-emerald-500 bg-emerald-50/60",
-    BINARY_SEARCH_CELL_STYLES.found,
-  ].join(" "),
-  found: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-emerald-500 bg-emerald-50/60",
-    BINARY_SEARCH_CELL_STYLES.found,
-  ].join(" "),
-  vacant: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-dashed border-slate-200 bg-slate-50 shadow-sm shadow-slate-200/50",
-  ].join(" "),
+  default: [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.idle].join(" "),
+  accessed: [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.current, PIECE_LIFT_CLASS].join(" "),
+  comparing: [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.current, PIECE_LIFT_CLASS].join(" "),
+  shifting: [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.compare, PIECE_LIFT_CLASS].join(" "),
+  "shift-source": [ARRAY_STRUCTURE_CELL_LAYOUT, PIECE_GHOST_CLASS, ARRAY_STRUCTURE_SHIFT_SOURCE_GLOW].join(" "),
+  "shift-target": [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.compare, PIECE_LIFT_CLASS].join(" "),
+  deleted: [ARRAY_STRUCTURE_CELL_LAYOUT, "border-2 border-dashed border-edge bg-state-pivot/70 text-state-ink opacity-80"].join(" "),
+  inserted: [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.done, PIECE_LIFT_CLASS].join(" "),
+  found: [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.done, PIECE_LIFT_CLASS].join(" "),
+  vacant: [ARRAY_STRUCTURE_CELL_LAYOUT, PIECE_GHOST_CLASS].join(" "),
 };
 
-/** @deprecated Use ARRAY_STRUCTURE_CELL_APPEARANCE */
-export const ARRAY_STRUCTURE_CELL_STYLES = ARRAY_STRUCTURE_CELL_APPEARANCE;
-
 export const ARRAY_STRUCTURE_POINTER_CELL_APPEARANCE: Record<
-  "active" | "shift" | "success",
+  "active" | "shift",
   string
 > = {
-  active: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-blue-500 bg-blue-50/60",
-    BINARY_SEARCH_CELL_STYLES.comparing,
-  ].join(" "),
-  shift: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-solid border-amber-500 bg-amber-50/60",
-    ARRAY_STRUCTURE_SHIFT_GLOW,
-  ].join(" "),
-  success: [
-    ARRAY_STRUCTURE_CELL_LAYOUT,
-    "border-emerald-500 bg-emerald-50/60",
-    BINARY_SEARCH_CELL_STYLES.found,
-  ].join(" "),
+  active: [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.current, PIECE_LIFT_CLASS].join(" "),
+  shift: [ARRAY_STRUCTURE_PIECE, PIECE_STATE_CLASS.compare, PIECE_LIFT_CLASS].join(" "),
 };
 
 export const LINKED_LIST_TIME_INFO = {

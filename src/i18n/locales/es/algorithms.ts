@@ -1,65 +1,64 @@
 export const algorithms = {
   binarySearch: {
     notFound: {
-      statusTitle: "Objetivo {{target}} no encontrado en el array",
-      statusDetail: "El elemento no existe en este array ordenado.",
+      statusTitle: "{{target}} no está en el array",
+      statusDetail: "Se descartaron todos los elementos.",
       stepExplanation:
-        "El espacio de búsqueda está vacío. Ningún elemento coincide con el objetivo.",
+        "low ha pasado a high: ya no queda nada por mirar y la búsqueda devuelve -1.",
     },
     initial: {
-      statusTitle: "Inicializando rango de búsqueda",
+      statusTitle: "Preparar el rango de búsqueda",
       statusDetail: "low = {{low}}, high = {{high}}",
       stepExplanation:
-        "Establece low en el primer índice y high en el último índice del array.",
+        "low empieza en el primer índice y high en el último: el objetivo puede estar en cualquier sitio.",
     },
     calculateMid: {
-      statusTitle: "Calcular mid",
+      statusTitle: "Calcular el punto medio (mid)",
       statusDetail: "mid = ({{low}} + {{high}}) // 2 = {{mid}}",
       stepExplanation:
-        "Calcula el índice medio para dividir el espacio de búsqueda en dos.",
+        "El índice central divide en dos lo que queda por buscar.",
       stepFormula: "mid = ({{low}} + {{high}}) // 2 = {{mid}}",
     },
     compare: {
-      statusTitle: "{{arrayValue}} == {{target}}?",
+      statusTitle: "¿{{arrayValue}} == {{target}}?",
       statusDetail: {
         equal: "¡Sí! {{arrayValue}} es igual a {{target}}.",
         less: "No. {{arrayValue}} es menor que {{target}}.",
         greater: "No. {{arrayValue}} es mayor que {{target}}.",
       },
-      stepExplanation: "Compara el elemento del medio con el valor objetivo.",
+      stepExplanation: "El elemento central decide en qué mitad hay que seguir.",
     },
     found: {
-      statusTitle: "{{arrayValue}} == {{target}}?",
+      statusTitle: "{{target}} encontrado",
       statusDetail: "Se encontró {{target}} en el índice {{mid}}.",
-      pointerMovement: "Objetivo confirmado en el índice {{mid}}.",
       stepExplanation:
-        "El elemento del medio coincide con el objetivo. Búsqueda completada.",
+        "El elemento central es el objetivo, así que la búsqueda termina.",
       stepFormula: "return {{mid}}",
     },
     moveLowPointer: {
-      statusTitle: "Mover puntero low",
+      statusTitle: "Mover low",
       statusDetail:
-        "Descarta la mitad izquierda. La búsqueda continúa desde el índice {{low}} hasta {{high}}.",
+        "Se descarta la mitad izquierda. Queda por buscar entre los índices {{low}} y {{high}}.",
       pointerMovement:
-        "low se mueve del índice {{previousLow}} al índice {{low}}.",
+        "low pasa de {{previousLow}} a {{low}}.",
       stepExplanation:
-        "El valor del medio es menor que el objetivo, así que busca en la mitad derecha.",
+        "El valor central es menor que el objetivo. Como el array está ordenado, el objetivo solo puede estar a su derecha.",
     },
     moveHighPointer: {
-      statusTitle: "Mover puntero high",
+      statusTitle: "Mover high",
       statusDetail:
-        "Descarta la mitad derecha. La búsqueda continúa desde el índice {{low}} hasta {{high}}.",
+        "Se descarta la mitad derecha. Queda por buscar entre los índices {{low}} y {{high}}.",
       pointerMovement:
-        "high se mueve del índice {{previousHigh}} al índice {{high}}.",
+        "high pasa de {{previousHigh}} a {{high}}.",
       stepExplanation:
-        "El valor del medio es mayor que el objetivo, así que busca en la mitad izquierda.",
+        "El valor central es mayor que el objetivo. Como el array está ordenado, el objetivo solo puede estar a su izquierda.",
     },
   },
   sequentialSearch: {
     intro: {
-      statusTitle: "Buscar objetivo {{target}}",
+      statusTitle: "Buscar {{target}}",
       statusDetail:
-        "Recorrer {{length}} elementos del índice 0 al {{length}} - 1 de izquierda a derecha.",
+        "Recorre los {{length}} elementos de izquierda a derecha.",
       stepExplanation:
         "La búsqueda lineal comprueba cada posición en orden hasta encontrar el objetivo o terminar el recorrido.",
     },
@@ -68,29 +67,28 @@ export const algorithms = {
       statusDetail: {
         match: "{{arrayValue}} es igual a {{target}}.",
         noMatch:
-          "{{arrayValue}} no es igual a {{target}}. Avanzar al siguiente índice.",
+          "{{arrayValue}} no es igual a {{target}}.",
       },
       stepExplanation:
-        "En el índice {{index}}, compara arr[{{index}}] ({{arrayValue}}) con el objetivo {{target}}.",
+        "La búsqueda lineal no necesita que los datos estén ordenados: los mira uno a uno.",
     },
     found: {
-      statusTitle: "Encontrado {{target}} en el índice {{index}}",
+      statusTitle: "{{target}} encontrado en el índice {{index}}",
       statusDetail: "arr[{{index}}] = {{arrayValue}} coincide con el objetivo.",
-      pointerMovement: "Objetivo localizado en el índice {{index}}.",
       stepExplanation:
-        "Una coincidencia en el índice {{index}} finaliza la búsqueda con éxito.",
+        "Con la primera coincidencia basta: el resto del array no se mira.",
     },
     complete: {
       statusTitle: "Búsqueda completada",
-      statusDetail: "Devuelto índice {{index}} para el objetivo {{target}}.",
+      statusDetail: "La función devuelve {{index}}, el índice de {{target}}.",
       stepExplanation:
-        "Búsqueda lineal finalizada: objetivo {{target}} encontrado en el índice {{index}}.",
+        "En el peor caso, el objetivo está al final y hay que mirar los n elementos: O(n).",
     },
     notFound: {
-      statusTitle: "Objetivo {{target}} no encontrado",
-      statusDetail: "El valor {{target}} no está en el array.",
+      statusTitle: "{{target}} no está en el array",
+      statusDetail: "Se revisaron todos los elementos.",
       stepExplanation:
-        "Se revisó cada índice y ninguno coincide con {{target}}. La búsqueda devuelve -1.",
+        "Ninguno coincide con {{target}}, así que la búsqueda devuelve -1.",
     },
   },
   selectionSort: {
@@ -435,140 +433,141 @@ export const algorithms = {
       empty: {
         statusTitle: "Array vacío",
         statusDetail: "No hay elementos a los que acceder.",
-        stepExplanation: "El acceso por índice requiere al menos un elemento almacenado.",
+        stepExplanation: "Para acceder por índice tiene que haber al menos un elemento.",
       },
       intro: {
         statusTitle: "Acceso directo por índice",
-        statusDetail: "Solicitando elemento en el índice {{index}}.",
+        statusDetail: "Se pide el elemento del índice {{index}}.",
         stepExplanation:
-          "Los arrays almacenan elementos en memoria contigua. La CPU salta directamente a base + índice.",
+          "Los elementos están seguidos en memoria, así que la posición de cualquiera se calcula con su índice.",
       },
       read: {
         statusTitle: "arr[{{index}}] = {{value}}",
-        statusDetail: "Tiempo O(1) — no requiere escaneo ni desplazamiento.",
-        pointerMovement: "Dirección de memoria = base + {{index}}",
+        statusDetail: "Es O(1): no hay que recorrer ni mover nada.",
+        pointerMovement: "dirección = base + {{index}} × tamaño",
         stepExplanation:
-          "Leer arr[{{index}}] toma tiempo constante porque el desplazamiento se calcula en un paso.",
+          "Cuesta lo mismo leer el primer elemento que el último: una sola operación.",
       },
       complete: {
         statusTitle: "Acceso completado",
-        statusDetail: "Valor {{value}} obtenido del índice {{index}}.",
+        statusDetail: "El índice {{index}} contiene el valor {{value}}.",
         stepExplanation:
-          "El acceso por índice es la razón principal por la que los arrays son rápidos para búsquedas por posición.",
+          "El acceso directo por índice es la gran ventaja de los arrays.",
       },
     },
     linearSearch: {
       empty: {
-        statusTitle: "Objetivo {{target}} no encontrado",
+        statusTitle: "{{target}} no está en el array",
         statusDetail: "El array está vacío.",
         stepExplanation:
-          "La búsqueda lineal comprueba cada índice hasta encontrar una coincidencia o llegar al final del array.",
+          "No hay elementos que mirar.",
       },
       intro: {
-        statusTitle: "Comienza la búsqueda lineal",
-        statusDetail: "Buscando el valor objetivo {{target}}.",
+        statusTitle: "Buscar {{target}}",
+        statusDetail: "Se recorre el array de izquierda a derecha.",
         stepExplanation:
-          "A diferencia del acceso por índice, la búsqueda debe inspeccionar los elementos uno por uno de izquierda a derecha.",
+          "Aquí no se conoce el índice, así que hay que mirar los elementos uno a uno.",
       },
       compare: {
         statusTitle: "Comparar arr[{{index}}] con el objetivo",
         statusDetail: "arr[{{index}}] = {{value}}{{matchSuffix}}",
-        matchSuffix: " — ¡coincidencia!",
+        matchSuffix: ", ¡coincide!",
         pointerMovement: "i = {{index}}",
         stepExplanation: {
-          match: "Coincidencia encontrada en el índice {{index}}.",
-          noMatch: "Aún no hay coincidencia. Avanza i al siguiente índice.",
+          match: "Es el valor que se buscaba.",
+          noMatch: "No coincide, así que i avanza al siguiente índice.",
         },
       },
       found: {
-        statusTitle: "Objetivo encontrado en el índice {{index}}",
-        statusDetail:
-          "Se encontró {{target}} en el índice {{index}} tras {{comparisons}} comparación{{comparisonSuffix}}.",
-        comparisonSuffix: "es",
+        statusTitle: "Encontrado en el índice {{index}}",
+        statusDetail_one:
+          "Se encontró {{target}} en el índice {{index}} tras {{count}} comparación.",
+        statusDetail_other:
+          "Se encontró {{target}} en el índice {{index}} tras {{count}} comparaciones.",
         stepExplanation:
-          "La búsqueda lineal es simple pero escala linealmente porque puede ser necesario revisar cada elemento.",
+          "En el peor caso hay que mirar todos los elementos: O(n).",
       },
       notFound: {
-        statusTitle: "Objetivo {{target}} no encontrado",
-        statusDetail: "Se inspeccionó cada índice.",
+        statusTitle: "{{target}} no está en el array",
+        statusDetail: "Se revisaron todos los índices.",
         stepExplanation:
-          "Cuando el objetivo está ausente, la búsqueda lineal siempre visita los n elementos.",
+          "Cuando el valor no está, siempre se miran los n elementos: O(n).",
       },
     },
     insert: {
       intro: {
-        statusDetail: "Insertar {{value}} en el índice {{index}}.",
+        statusDetail: "{{value}} irá en el índice {{index}}.",
         stepExplanation: {
-          end: "Añadir al final evita desplazar los elementos existentes.",
+          end: "Detrás del último no hay nada, así que no hay que mover ningún elemento.",
           middle:
-            "Los elementos desde el índice {{index}} en adelante deben desplazarse un espacio a la derecha.",
+            "Para abrir hueco, los elementos desde el índice {{index}} se mueven una posición a la derecha.",
         },
       },
       writeEnd: {
-        statusTitle: "Insertado {{value}} en el índice {{index}}",
-        statusDetail: "O(1) cuando el array tiene capacidad libre al final.",
+        statusTitle: "Escribir {{value}} en el índice {{index}}",
+        statusDetail: "Es O(1) si el array tiene sitio libre al final.",
         stepExplanation:
-          "El nuevo valor se escribe directamente en la siguiente ranura contigua.",
+          "El valor se escribe directamente en la primera posición libre.",
       },
       completeEnd: {
         statusTitle: "Inserción completada",
         statusDetail: "La longitud del array es ahora {{length}}.",
-        stepExplanation: "La inserción al final es rápida porque ningún elemento necesita moverse.",
+        stepExplanation: "Insertar al final es rápido porque no se mueve ningún elemento.",
       },
       shift: {
-        statusTitle: "Desplazar elemento a la derecha",
+        statusTitle: "Desplazar {{value}} a la derecha",
         statusDetail:
-          "Mueve arr[{{sourceIndex}}] ({{value}}) al índice {{targetIndex}}.",
-        pointerMovement: "j = {{sourceIndex}}",
+          "Pasa del índice {{sourceIndex}} al {{targetIndex}}.",
+        pointerMovement: "j = {{targetIndex}}",
         stepExplanation:
-          "Cada desplazamiento copia un valor una ranura a la derecha para liberar espacio en la posición de inserción.",
+          "Se empieza por el último para no pisar ningún valor.",
       },
       write: {
         statusTitle: "Escribir {{value}} en el índice {{index}}",
-        statusDetail: "La ranura vacante queda ocupada.",
+        statusDetail: "El valor nuevo ocupa el hueco.",
         stepExplanation:
-          "Tras el desplazamiento, el nuevo valor se coloca en el índice objetivo.",
+          "Los demás elementos conservan su orden.",
       },
       complete: {
         statusTitle: "Inserción completada",
         statusDetail: "La longitud del array es ahora {{length}}.",
         stepExplanation:
-          "Insertar lejos del final cuesta O(n) porque hasta n elementos pueden tener que desplazarse.",
+          "Cuanto más cerca del inicio, más elementos se mueven: hasta n, O(n).",
       },
     },
     delete: {
       empty: {
         statusTitle: "Nada que eliminar",
         statusDetail: "El array ya está vacío.",
-        stepExplanation: "La eliminación requiere al menos un elemento.",
+        stepExplanation: "Para eliminar tiene que haber al menos un elemento.",
       },
       intro: {
-        statusDetail: "Eliminar el valor {{value}} en el índice {{index}}.",
+        statusDetail: "Se elimina el {{value}} del índice {{index}}.",
         stepExplanation: {
-          end: "Eliminar el último elemento evita desplazamientos.",
+          end: "Detrás del último no hay nada, así que no hay que mover ningún elemento.",
           middle:
-            "Los elementos a la derecha deben desplazarse un espacio a la izquierda para cerrar el hueco.",
+            "Para cerrar el hueco, los elementos de su derecha se mueven una posición a la izquierda.",
         },
       },
       completeEnd: {
         statusTitle: "Eliminación completada",
         statusDetail: "La longitud del array es ahora {{length}}.",
         stepExplanation:
-          "Eliminar el último elemento es O(1) porque no se requiere desplazamiento.",
+          "Eliminar al final es O(1), porque no se mueve ningún elemento.",
       },
       shift: {
-        statusTitle: "Desplazar elemento a la izquierda",
+        statusTitle: "Desplazar {{value}} a la izquierda",
         statusDetail:
-          "Mueve arr[{{sourceIndex}}] ({{value}}) al índice {{targetIndex}}.",
-        pointerMovement: "j = {{sourceIndex}}",
+          "Pasa del índice {{sourceIndex}} al {{targetIndex}}.",
+        pointerMovement: "j = {{targetIndex}}",
         stepExplanation:
-          "Cada desplazamiento a la izquierda cierra el hueco copiando el siguiente elemento una ranura a la izquierda.",
+          "Cada elemento ocupa el sitio del anterior y el hueco avanza hacia el final.",
       },
       complete: {
         statusTitle: "Eliminación completada",
-        statusDetail: "Eliminado {{value}}. La longitud es ahora {{length}}.",
+        statusDetail: "Se eliminó el {{value}}. La longitud del array es ahora {{length}}.",
         stepExplanation:
-          "Eliminar lejos del final cuesta O(n) porque los elementos restantes deben desplazarse a la izquierda.",
+          "Cuanto más cerca del inicio, más elementos se mueven: hasta n, O(n).",
       },
     },
   },

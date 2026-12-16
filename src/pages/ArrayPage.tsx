@@ -10,11 +10,12 @@ import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
 import {
-  ArrayStructureLegendBar,
   ArrayStructureVisualizer,
 } from "../components/visualizers/ArrayStructureVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useArrayStructureVisualizer } from "../hooks/useArrayStructureVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -26,6 +27,7 @@ export function ArrayPage() {
   const pageMeta = usePageMeta("array");
   const explanation = useAlgorithmExplanation("array");
   const visualizer = useArrayStructureVisualizer();
+  const legend = <Legend items={useLegend("array")} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
 
   const displayCells =
@@ -43,10 +45,7 @@ export function ArrayPage() {
       title={visualizer.currentStep.statusTitle}
       detail={visualizer.currentStep.statusDetail}
       pointerMovement={visualizer.currentStep.pointerMovement}
-      isSuccess={
-        visualizer.currentStep.found ||
-        visualizer.currentStep.phase === "complete"
-      }
+      isSuccess={visualizer.currentStep.phase === "complete"}
       isError={visualizer.currentStep.phase === "not-found"}
     />
   ) : (
@@ -85,22 +84,20 @@ export function ArrayPage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<ArrayStructureLegendBar />}
+        heroLegend={legend}
         hero={
-          <div className="flex min-h-[14rem] w-full items-center justify-center py-2">
-            <ArrayStructureVisualizer
-              cells={displayCells}
-              capacity={displayCapacity}
-              pointers={visualizer.currentStep?.pointers ?? []}
-              stepTransitionMs={transitionMs}
-            />
-          </div>
+          <ArrayStructureVisualizer
+            cells={displayCells}
+            capacity={displayCapacity}
+            pointers={visualizer.currentStep?.pointers ?? []}
+            stepTransitionMs={transitionMs}
+          />
         }
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={arrayCode}
-            activeLine={visualizer.currentStep?.codeLine ?? 1}
+            code={arrayCode[visualizer.operation]}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

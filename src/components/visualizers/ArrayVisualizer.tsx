@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type {
   ArrayCellState,
   ArrayPointer,
@@ -9,139 +10,54 @@ import {
   VISUALIZER_CELL_BASE_CLASS,
 } from "../../constants/visualizerTokens";
 import { ChevronIcon } from "../ui/ChevronIcon";
+import { Icon } from "../ui/Icon";
 
 interface ArrayVisualizerProps {
   cells: ArrayCellState[];
   pointers: ArrayPointer[];
+  /** Value being searched for, shown over the array. */
+  target?: number;
+  /** Most pointers that can meet at one cell; their room is always kept. */
+  pointerSlots?: number;
   stepTransitionMs?: number;
 }
 
 export const FIRST_ROW_CAPACITY = 10;
-const POINTER_ORDER: PointerId[] = ["low", "mid", "high", "i", "j", "min"];
 
-const pointerColors: Record<
-  PointerId,
-  { label: string; arrow: string; border: string }
-> = {
-  low: {
-    label: "text-amber-600 bg-orange-50 border border-orange-200",
-    arrow: "text-orange-500",
-    border: "border-orange-500 border-[3px]",
-  },
-  mid: {
-    label: "text-blue-600 bg-blue-50 border border-blue-200",
-    arrow: "text-blue-500",
-    border: "border-blue-500 border-[3px]",
-  },
-  high: {
-    label: "text-success bg-success/10 border-success/30",
-    arrow: "text-success",
-    border: "border-success border-[3px]",
-  },
-  i: {
-    label: "text-violet-700 bg-violet-50 border border-violet-200",
-    arrow: "text-violet-500",
-    border: "border-violet-500 border-[3px]",
-  },
-  j: {
-    label: "text-blue-700 bg-blue-50 border border-blue-200",
-    arrow: "text-blue-500",
-    border: "border-blue-500 border-[3px]",
-  },
-  min: {
-    label: "text-amber-700 bg-amber-50 border border-amber-200",
-    arrow: "text-amber-500",
-    border: "border-amber-500 border-[3px]",
-  },
+/** Top to bottom over a shared cell; the nearest one to the cell also rings it. */
+const POINTER_ORDER: PointerId[] = ["low", "high", "mid", "min", "i", "j"];
+
+/** Pointer colors follow the shared states: range bounds wait, the probe is current. */
+const POINTER_STYLE: Record<PointerId, { chip: string; ring: string }> = {
+  low: { chip: "bg-state-queued", ring: "outline-state-queued" },
+  high: { chip: "bg-state-queued", ring: "outline-state-queued" },
+  mid: { chip: "bg-state-current", ring: "outline-state-current" },
+  i: { chip: "bg-state-current", ring: "outline-state-current" },
+  j: { chip: "bg-state-compare", ring: "outline-state-compare" },
+  min: { chip: "bg-state-pivot", ring: "outline-state-pivot" },
 };
 
-const cellBase = VISUALIZER_CELL_BASE_CLASS;
+const POINTER_CHIP_REM = 1.5;
+const POINTER_ARROW_REM = 1.25;
 
-const cellHighlightStyles = BINARY_SEARCH_CELL_STYLES;
-
-function getPointerBorder(pointerIds: PointerId[]): string {
-  if (pointerIds.includes("min")) return pointerColors.min.border;
-  if (pointerIds.includes("j")) return pointerColors.j.border;
-  if (pointerIds.includes("i")) return pointerColors.i.border;
-  if (pointerIds.includes("mid")) return pointerColors.mid.border;
-  if (pointerIds.includes("low")) return pointerColors.low.border;
-  if (pointerIds.includes("high")) return pointerColors.high.border;
-  return "border-surface-variant border-2 border-b-4";
+function splitRows(cells: ArrayCellState[]): ArrayCellState[][] {
+  return cells.length <= FIRST_ROW_CAPACITY
+    ? [cells]
+    : [cells.slice(0, FIRST_ROW_CAPACITY), cells.slice(FIRST_ROW_CAPACITY)];
 }
 
-function getPrimaryPointerId(pointerIds: PointerId[]): PointerId {
-  if (pointerIds.includes("min")) return "min";
-  if (pointerIds.includes("j")) return "j";
-  if (pointerIds.includes("i")) return "i";
-  if (pointerIds.includes("mid")) return "mid";
-  if (pointerIds.includes("low")) return "low";
-  return "high";
-}
-
-function splitRowIndices(count: number): number[][] {
-  if (count <= FIRST_ROW_CAPACITY) {
-    return [Array.from({ length: count }, (_, index) => index)];
-  }
-
-  const firstRow = Array.from(
-    { length: FIRST_ROW_CAPACITY },
-    (_, index) => index,
-  );
-  const secondRow = Array.from(
-    { length: count - FIRST_ROW_CAPACITY },
-    (_, index) => index + FIRST_ROW_CAPACITY,
-  );
-
-  return [firstRow, secondRow];
-}
-
-function PointerLabels({ pointers }: { pointers: ArrayPointer[] }) {
-  const sortedIds = POINTER_ORDER.filter((id) =>
-    pointers.some((pointer) => pointer.id === id),
-  );
-
-  if (sortedIds.length === 0) {
-    return null;
-  }
-
-  const primaryId = getPrimaryPointerId(sortedIds);
-  const badgeTextClass = "text-xs font-semibold px-2 py-0.5 whitespace-nowrap";
-
+function PointerStack({ ids }: { ids: PointerId[] }) {
   return (
-    <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1 flex flex-col items-center whitespace-nowrap z-10 pointer-events-none">
-      {sortedIds.length === 1 ? (
+    <div className="pointer-events-none absolute bottom-full left-1/2 z-10 flex -translate-x-1/2 flex-col items-center">
+      {ids.map((id) => (
         <span
-          className={[
-            badgeTextClass,
-            "rounded-lg border",
-            pointerColors[sortedIds[0]].label,
-          ].join(" ")}
+          key={id}
+          className={`whitespace-nowrap rounded-lg border-2 border-edge px-1 text-[11px] font-extrabold leading-5 sm:px-1.5 sm:text-xs text-state-ink ${POINTER_STYLE[id].chip}`}
         >
-          {sortedIds[0]}
+          {id}
         </span>
-      ) : (
-        <div className="inline-flex items-center rounded-lg border border-surface-variant bg-surface-container-lowest overflow-hidden shadow-sm">
-          {sortedIds.map((id, index) => (
-            <span key={id} className="inline-flex items-center">
-              {index > 0 && (
-                <span className="text-xs font-semibold whitespace-nowrap text-outline opacity-50 px-0 select-none">
-                  |
-                </span>
-              )}
-              <span className={[badgeTextClass, pointerColors[id].label].join(" ")}>
-                {id}
-              </span>
-            </span>
-          ))}
-        </div>
-      )}
-      <ChevronIcon
-        direction="left"
-        className={[
-          "w-4 h-4 rotate-[-90deg]",
-          pointerColors[primaryId].arrow,
-        ].join(" ")}
-      />
+      ))}
+      <ChevronIcon direction="left" className="my-0.5 size-4 -rotate-90 text-on-surface" />
     </div>
   );
 }
@@ -149,63 +65,61 @@ function PointerLabels({ pointers }: { pointers: ArrayPointer[] }) {
 export function ArrayVisualizer({
   cells,
   pointers,
+  target,
+  pointerSlots = 1,
   stepTransitionMs = 200,
 }: ArrayVisualizerProps) {
-  const pointersByIndex = pointers.reduce<Record<number, ArrayPointer[]>>(
-    (acc, pointer) => {
-      acc[pointer.index] = [...(acc[pointer.index] ?? []), pointer];
-      return acc;
-    },
-    {},
-  );
-
-  const rows = splitRowIndices(cells.length);
-  const isMultiRow = rows.length > 1;
+  const { t } = useTranslation("common");
+  const rows = splitRows(cells);
+  const hasLongValues = cells.some((cell) => String(cell.value).length > 3);
+  const valueSize = hasLongValues ? "text-[11px] sm:text-sm" : "text-sm sm:text-base";
+  const pointerRoom = `${pointerSlots * POINTER_CHIP_REM + POINTER_ARROW_REM}rem`;
 
   return (
-    <div
-      className={[
-        "w-full max-w-full min-w-0 flex flex-col items-center overflow-x-hidden overflow-y-visible",
-        isMultiRow ? "gap-y-8" : "",
-      ].join(" ")}
-    >
-      {rows.map((rowIndices, rowIndex) => (
+    <div className="flex w-full min-w-0 flex-col items-center gap-2 sm:gap-4 short:gap-1">
+      {target !== undefined && (
+        <p className="inline-flex items-center gap-2 rounded-full border-2 border-edge bg-surface-container-lowest py-0.5 pl-2.5 pr-3 text-sm font-bold text-on-surface-variant">
+          <Icon name="my_location" className="text-base text-primary" filled={false} />
+          {t("lesson.target")}
+          <span className="font-black tabular-nums text-on-surface">{target}</span>
+        </p>
+      )}
+
+      {rows.map((row, rowIndex) => (
         <div
           key={rowIndex}
-          className="flex flex-nowrap justify-center gap-3 md:gap-4 w-full min-w-0 overflow-x-hidden overflow-y-visible pt-12"
+          className="flex w-full min-w-0 justify-center gap-1 px-1 sm:gap-3 md:gap-4"
+          style={{ paddingTop: pointerRoom }}
         >
-          {rowIndices.map((index) => {
-            const cell = cells[index];
-            const columnPointers = pointersByIndex[index] ?? [];
-            const pointerIds = columnPointers.map((pointer) => pointer.id);
-            const hasPointers = columnPointers.length > 0;
-
-            const isComparing = cell.highlight === "comparing";
+          {row.map((cell, column) => {
+            const index = rowIndex * FIRST_ROW_CAPACITY + column;
+            const ids = POINTER_ORDER.filter((id) =>
+              pointers.some((pointer) => pointer.id === id && pointer.index === index),
+            );
+            const nearestId = ids[ids.length - 1];
+            const isRinged =
+              nearestId && cell.highlight !== "comparing" && cell.highlight !== "found";
 
             return (
-              <div key={index} className="flex flex-col items-center shrink-0">
-                <div className="relative">
-                  <PointerLabels pointers={columnPointers} />
-
+              <div key={index} className="flex min-w-0 max-w-14 flex-1 flex-col items-center">
+                <div className="relative w-full">
+                  {ids.length > 0 && <PointerStack ids={ids} />}
                   <div
                     className={[
-                      "w-14 h-14 rounded-xl flex items-center justify-center relative transition-all",
-                      cellBase,
-                      hasPointers &&
-                        !isComparing &&
-                        cell.highlight !== "found"
-                        ? getPointerBorder(pointerIds)
+                      "flex aspect-square w-full items-center justify-center rounded-lg transition-all sm:rounded-xl",
+                      VISUALIZER_CELL_BASE_CLASS,
+                      isRinged
+                        ? `outline-[3px] outline-offset-2 sm:outline-4 ${POINTER_STYLE[nearestId].ring}`
                         : "",
-                      cellHighlightStyles[cell.highlight],
+                      BINARY_SEARCH_CELL_STYLES[cell.highlight],
                     ].join(" ")}
                     style={{ transitionDuration: `${stepTransitionMs}ms` }}
                   >
-                    <span className="font-bold text-base tabular-nums text-slate-900">
+                    <span className={`font-black tabular-nums ${valueSize}`}>
                       {cell.value}
                     </span>
                   </div>
                 </div>
-
                 <span className={ARRAY_INDEX_LABEL_CLASS}>[{index}]</span>
               </div>
             );

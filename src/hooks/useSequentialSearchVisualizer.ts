@@ -104,7 +104,10 @@ export function useSequentialSearchVisualizer() {
     [array, target, i18n.language],
   );
 
-  const player = usePlayerControls({ totalSteps: steps.length });
+  const player = usePlayerControls({
+    totalSteps: steps.length,
+    dataKey: JSON.stringify(dataset),
+  });
   const { onReset } = player;
   const currentStep =
     player.currentIndex >= 0 ? steps[player.currentIndex] : undefined;

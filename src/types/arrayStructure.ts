@@ -51,7 +51,8 @@ export interface ArrayOperationStep {
   statusDetail: string;
   pointerMovement?: string;
   stepExplanation: string;
-  codeLine: number;
+  /** Instruction to highlight in the code panel. */
+  codeKey: string;
   pointers: ArrayPointer[];
 }
 

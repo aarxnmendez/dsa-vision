@@ -8,14 +8,14 @@ export const structures = {
     valueToInsert: "Value to Insert",
     searchTarget: "Search Target",
     operations: {
-      access: "Access by Index — O(1)",
-      linearSearch: "Linear Search — O(n)",
-      insertStart: "Insert at Start — O(n)",
-      insertMiddle: "Insert at Middle — O(n)",
-      insertEnd: "Insert at End — O(1) amortized",
-      deleteStart: "Delete at Start — O(n)",
-      deleteMiddle: "Delete at Middle — O(n)",
-      deleteEnd: "Delete at End — O(1)",
+      access: "Access by Index · O(1)",
+      linearSearch: "Linear Search · O(n)",
+      insertStart: "Insert at Start · O(n)",
+      insertMiddle: "Insert at Middle · O(n)",
+      insertEnd: "Insert at End · O(1) amortized",
+      deleteStart: "Delete at Start",
+      deleteMiddle: "Delete at Middle",
+      deleteEnd: "Delete at End",
     },
   },
   linkedList: {
@@ -220,6 +220,8 @@ export const structures = {
   },
   visualizer: {
     array: {
+      memoryTitle_one: "Contiguous memory · {{count}} slot",
+      memoryTitle_other: "Contiguous memory · {{count}} slots",
       memoryBlockTitle: "Contiguous memory block",
       capacityHint_one:
         "Capacity: {{count}} slot — indices are fixed addresses in the block",
@@ -227,34 +229,34 @@ export const structures = {
         "Capacity: {{count}} slots — indices are fixed addresses in the block",
     },
     stack: {
-      topBadge: "TOP",
+      topBadge: "top",
       capacitySummary: "STACK · {{size}} / {{max}} elements",
       ariaLabel: "Stack with {{size}} of {{max}} elements",
     },
     queue: {
-      frontBadge: "FRONT",
-      rearBadge: "REAR",
-      frontRearBadge: "FRONT",
       frontPointer: "front",
       rearPointer: "rear",
       capacitySummary: "QUEUE · {{size}} / {{max}} elements",
       ariaLabel: "Queue with {{size}} of {{max}} elements",
+      frontBadge: "FRONT",
+      rearBadge: "REAR",
+      frontRearBadge: "FRONT",
     },
     graph: {
       ariaLabel: "Graph with {{nodes}} nodes and {{edges}} edges",
     },
     linkedList: {
-      singlyTitle: "Singly linked nodes (value + next)",
-      doublyTitle: "Doubly linked nodes (prev + value + next)",
-      circularTitle: "Circular linked list (tail → head)",
-      circularBackEdgeHint:
-        "The orthogonal back-edge routes tail.next around the list exterior back to head",
-      nodeHead: "head",
-      nodeTail: "tail",
-      nodeNew: "NEW",
+      singlyTitle: "Singly linked: value + next",
+      doublyTitle: "Doubly linked: prev + value + next",
+      circularTitle: "Circular: the last node points to the first",
+      nodeHead: "Head",
+      nodeTail: "Tail",
+      nodeNew: "New",
       portNull: "null",
       portPrev: "prev",
       portNext: "next",
+      circularBackEdgeHint:
+        "The orthogonal back-edge routes tail.next around the list exterior back to head",
     },
   },
 } as const;

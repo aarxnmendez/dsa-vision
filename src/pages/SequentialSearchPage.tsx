@@ -10,8 +10,10 @@ import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
 import { ArrayVisualizer } from "../components/visualizers/ArrayVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useSequentialSearchVisualizer } from "../hooks/useSequentialSearchVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -23,6 +25,7 @@ export function SequentialSearchPage() {
   const pageMeta = usePageMeta("sequentialSearch");
   const explanation = useAlgorithmExplanation("sequentialSearch");
   const visualizer = useSequentialSearchVisualizer();
+  const legend = <Legend items={useLegend("sequentialSearch")} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
 
   const statusContent = visualizer.currentStep ? (
@@ -30,10 +33,7 @@ export function SequentialSearchPage() {
       title={visualizer.currentStep.statusTitle}
       detail={visualizer.currentStep.statusDetail}
       pointerMovement={visualizer.currentStep.pointerMovement}
-      isSuccess={
-        visualizer.currentStep.found ||
-        visualizer.currentStep.phase === "complete"
-      }
+      isSuccess={visualizer.currentStep.phase === "complete"}
       isError={visualizer.currentStep.phase === "not-found"}
     />
   ) : (
@@ -70,20 +70,20 @@ export function SequentialSearchPage() {
       }
     >
       <AlgorithmPageShell
+        heroLegend={legend}
         hero={
-          <div className="flex min-h-[12rem] w-full items-center justify-center py-2">
-            <ArrayVisualizer
-              cells={visualizer.cells}
-              pointers={visualizer.pointers}
-              stepTransitionMs={transitionMs}
-            />
-          </div>
+          <ArrayVisualizer
+            cells={visualizer.cells}
+            pointers={visualizer.pointers}
+            target={visualizer.target}
+            stepTransitionMs={transitionMs}
+          />
         }
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={sequentialSearchCode}
-            activeLine={visualizer.currentStep?.codeLine ?? 1}
+            code={sequentialSearchCode}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

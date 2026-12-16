@@ -82,7 +82,7 @@ export function generateAccessSteps(
         statusTitle: t("arrayOperations.access.empty.statusTitle"),
         statusDetail: t("arrayOperations.access.empty.statusDetail"),
         stepExplanation: t("arrayOperations.access.empty.stepExplanation"),
-        codeLine: 1,
+        codeKey: "start",
         pointers: [],
       }),
     ];
@@ -106,7 +106,7 @@ export function generateAccessSteps(
         index: safeIndex,
       }),
       stepExplanation: t("arrayOperations.access.intro.stepExplanation"),
-      codeLine: 1,
+      codeKey: "start",
       pointers: pointerAt("i", safeIndex),
     }),
     createStep({
@@ -130,10 +130,8 @@ export function generateAccessSteps(
       pointerMovement: t("arrayOperations.access.read.pointerMovement", {
         index: safeIndex,
       }),
-      stepExplanation: t("arrayOperations.access.read.stepExplanation", {
-        index: safeIndex,
-      }),
-      codeLine: 2,
+      stepExplanation: t("arrayOperations.access.read.stepExplanation"),
+      codeKey: "read",
       pointers: pointerAt("i", safeIndex),
     }),
     createStep({
@@ -155,7 +153,7 @@ export function generateAccessSteps(
         index: safeIndex,
       }),
       stepExplanation: t("arrayOperations.access.complete.stepExplanation"),
-      codeLine: 3,
+      codeKey: "read",
       pointers: pointerAt("i", safeIndex),
     }),
   ];
@@ -184,7 +182,7 @@ export function generateLinearSearchSteps(
         }),
         statusDetail: t("arrayOperations.linearSearch.empty.statusDetail"),
         stepExplanation: t("arrayOperations.linearSearch.empty.stepExplanation"),
-        codeLine: 8,
+        codeKey: "notFound",
         pointers: [],
       }),
     ];
@@ -201,12 +199,10 @@ export function generateLinearSearchSteps(
       shiftToIndex: null,
       insertedValue: null,
       deletedValue: null,
-      statusTitle: t("arrayOperations.linearSearch.intro.statusTitle"),
-      statusDetail: t("arrayOperations.linearSearch.intro.statusDetail", {
-        target,
-      }),
+      statusTitle: t("arrayOperations.linearSearch.intro.statusTitle", { target }),
+      statusDetail: t("arrayOperations.linearSearch.intro.statusDetail"),
       stepExplanation: t("arrayOperations.linearSearch.intro.stepExplanation"),
-      codeLine: 1,
+      codeKey: "start",
       pointers: pointerAt("i", 0),
     }),
   ];
@@ -241,11 +237,9 @@ export function generateLinearSearchSteps(
           index,
         }),
         stepExplanation: isMatch
-          ? t("arrayOperations.linearSearch.compare.stepExplanation.match", {
-              index,
-            })
+          ? t("arrayOperations.linearSearch.compare.stepExplanation.match")
           : t("arrayOperations.linearSearch.compare.stepExplanation.noMatch"),
-        codeLine: isMatch ? 4 : 3,
+        codeKey: "compare",
         pointers: pointerAt("i", index),
       }),
     );
@@ -271,14 +265,10 @@ export function generateLinearSearchSteps(
           statusDetail: t("arrayOperations.linearSearch.found.statusDetail", {
             target,
             index,
-            comparisons: index + 1,
-            comparisonSuffix:
-              index === 0
-                ? ""
-                : t("arrayOperations.linearSearch.found.comparisonSuffix"),
+            count: index + 1,
           }),
           stepExplanation: t("arrayOperations.linearSearch.found.stepExplanation"),
-          codeLine: 5,
+          codeKey: "found",
           pointers: pointerAt("i", index),
         }),
       );
@@ -302,7 +292,7 @@ export function generateLinearSearchSteps(
       }),
       statusDetail: t("arrayOperations.linearSearch.notFound.statusDetail"),
       stepExplanation: t("arrayOperations.linearSearch.notFound.stepExplanation"),
-      codeLine: 8,
+      codeKey: "notFound",
       pointers: [],
     }),
   );
@@ -343,7 +333,7 @@ export function generateInsertSteps(
           : t("arrayOperations.insert.intro.stepExplanation.middle", {
               index: insertIndex,
             }),
-      codeLine: insertIndex === array.length ? 14 : 8,
+      codeKey: "start",
       pointers: pointerAt("i", insertIndex),
     }),
   ];
@@ -370,7 +360,7 @@ export function generateInsertSteps(
         }),
         statusDetail: t("arrayOperations.insert.writeEnd.statusDetail"),
         stepExplanation: t("arrayOperations.insert.writeEnd.stepExplanation"),
-        codeLine: 15,
+        codeKey: "write",
         pointers: pointerAt("i", insertIndex),
       }),
       createStep({
@@ -391,7 +381,7 @@ export function generateInsertSteps(
           length: result.length,
         }),
         stepExplanation: t("arrayOperations.insert.completeEnd.stepExplanation"),
-        codeLine: 16,
+        codeKey: "done",
         pointers: pointerAt("i", insertIndex),
       }),
     );
@@ -420,18 +410,19 @@ export function generateInsertSteps(
         shiftToIndex: targetIndex,
         insertedValue: value,
         deletedValue: null,
-        statusTitle: t("arrayOperations.insert.shift.statusTitle"),
+        statusTitle: t("arrayOperations.insert.shift.statusTitle", {
+          value: working[sourceIndex],
+        }),
         statusDetail: t("arrayOperations.insert.shift.statusDetail", {
           sourceIndex,
-          value: working[sourceIndex],
           targetIndex,
         }),
         pointerMovement: t("arrayOperations.insert.shift.pointerMovement", {
-          sourceIndex,
+          targetIndex,
         }),
         stepExplanation: t("arrayOperations.insert.shift.stepExplanation"),
-        codeLine: 10,
-        pointers: pointerAt("j", sourceIndex),
+        codeKey: "shift",
+        pointers: pointerAt("j", targetIndex),
       }),
     );
 
@@ -459,7 +450,7 @@ export function generateInsertSteps(
       }),
       statusDetail: t("arrayOperations.insert.write.statusDetail"),
       stepExplanation: t("arrayOperations.insert.write.stepExplanation"),
-      codeLine: 12,
+      codeKey: "write",
       pointers: pointerAt("i", insertIndex),
     }),
     createStep({
@@ -480,7 +471,7 @@ export function generateInsertSteps(
         length: working.length,
       }),
       stepExplanation: t("arrayOperations.insert.complete.stepExplanation"),
-      codeLine: 13,
+      codeKey: "done",
       pointers: pointerAt("i", insertIndex),
     }),
   );
@@ -513,7 +504,7 @@ export function generateDeleteSteps(
         statusTitle: t("arrayOperations.delete.empty.statusTitle"),
         statusDetail: t("arrayOperations.delete.empty.statusDetail"),
         stepExplanation: t("arrayOperations.delete.empty.stepExplanation"),
-        codeLine: 1,
+        codeKey: "start",
         pointers: [],
       }),
     ];
@@ -543,7 +534,7 @@ export function generateDeleteSteps(
         deleteIndex === array.length - 1
           ? t("arrayOperations.delete.intro.stepExplanation.end")
           : t("arrayOperations.delete.intro.stepExplanation.middle"),
-      codeLine: deleteIndex === array.length - 1 ? 20 : 16,
+      codeKey: "start",
       pointers: pointerAt("i", deleteIndex),
     }),
   ];
@@ -567,7 +558,7 @@ export function generateDeleteSteps(
           length: result.length,
         }),
         stepExplanation: t("arrayOperations.delete.completeEnd.stepExplanation"),
-        codeLine: 21,
+        codeKey: "remove",
         pointers: [],
       }),
     );
@@ -601,18 +592,19 @@ export function generateDeleteSteps(
         shiftToIndex: targetIndex,
         insertedValue: null,
         deletedValue: deletedValue,
-        statusTitle: t("arrayOperations.delete.shift.statusTitle"),
+        statusTitle: t("arrayOperations.delete.shift.statusTitle", {
+          value: working[sourceIndex],
+        }),
         statusDetail: t("arrayOperations.delete.shift.statusDetail", {
           sourceIndex,
-          value: working[sourceIndex],
           targetIndex,
         }),
         pointerMovement: t("arrayOperations.delete.shift.pointerMovement", {
-          sourceIndex,
+          targetIndex,
         }),
         stepExplanation: t("arrayOperations.delete.shift.stepExplanation"),
-        codeLine: 18,
-        pointers: pointerAt("j", sourceIndex),
+        codeKey: "shift",
+        pointers: pointerAt("j", targetIndex),
       }),
     );
 
@@ -638,7 +630,7 @@ export function generateDeleteSteps(
         length: result.length,
       }),
       stepExplanation: t("arrayOperations.delete.complete.stepExplanation"),
-      codeLine: 19,
+      codeKey: "remove",
       pointers: [],
     }),
   );

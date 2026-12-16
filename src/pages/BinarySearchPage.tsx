@@ -10,8 +10,10 @@ import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
 import { ArrayVisualizer } from "../components/visualizers/ArrayVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useBinarySearchVisualizer } from "../hooks/useBinarySearchVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -23,6 +25,7 @@ export function BinarySearchPage() {
   const pageMeta = usePageMeta("binarySearch");
   const explanation = useAlgorithmExplanation("binarySearch");
   const visualizer = useBinarySearchVisualizer();
+  const legend = <Legend items={useLegend("binarySearch")} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
 
   const statusContent = visualizer.currentStep ? (
@@ -64,20 +67,21 @@ export function BinarySearchPage() {
       }
     >
       <AlgorithmPageShell
+        heroLegend={legend}
         hero={
-          <div className="flex min-h-[12rem] w-full items-center justify-center py-2">
-            <ArrayVisualizer
-              cells={visualizer.cells}
-              pointers={visualizer.pointers}
-              stepTransitionMs={transitionMs}
-            />
-          </div>
+          <ArrayVisualizer
+            cells={visualizer.cells}
+            pointers={visualizer.pointers}
+            target={visualizer.target}
+            pointerSlots={3}
+            stepTransitionMs={transitionMs}
+          />
         }
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={binarySearchCode}
-            activeLine={visualizer.currentStep?.codeLine ?? 1}
+            code={binarySearchCode}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             stepFormula={visualizer.currentStep?.stepFormula}
             showStepFooter

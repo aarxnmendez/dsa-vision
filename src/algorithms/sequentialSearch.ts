@@ -17,7 +17,7 @@ export interface SequentialSearchStep {
   statusDetail: string;
   pointerMovement?: string;
   stepExplanation: string;
-  codeLine: number;
+  codeKey: string;
 }
 
 function createStep(
@@ -40,12 +40,9 @@ export function sequentialSearch(
       target,
       arrayValue: null,
       statusTitle: t("sequentialSearch.intro.statusTitle", { target }),
-      statusDetail: t("sequentialSearch.intro.statusDetail", {
-        target,
-        length: array.length,
-      }),
-      stepExplanation: t("sequentialSearch.intro.stepExplanation", { target }),
-      codeLine: 2,
+      statusDetail: t("sequentialSearch.intro.statusDetail", { length: array.length }),
+      stepExplanation: t("sequentialSearch.intro.stepExplanation"),
+      codeKey: "init",
     }),
   );
 
@@ -57,11 +54,11 @@ export function sequentialSearch(
         target,
         arrayValue: null,
         statusTitle: t("sequentialSearch.notFound.statusTitle", { target }),
-        statusDetail: t("sequentialSearch.notFound.statusDetail", { target }),
+        statusDetail: t("sequentialSearch.notFound.statusDetail"),
         stepExplanation: t("sequentialSearch.notFound.stepExplanation", {
           target,
         }),
-        codeLine: 5,
+        codeKey: "notFound",
       }),
     );
     return steps;
@@ -77,11 +74,7 @@ export function sequentialSearch(
         index,
         target,
         arrayValue,
-        statusTitle: t("sequentialSearch.compare.statusTitle", {
-          index,
-          arrayValue,
-          target,
-        }),
+        statusTitle: t("sequentialSearch.compare.statusTitle", { index, target }),
         statusDetail: isMatch
           ? t("sequentialSearch.compare.statusDetail.match", {
               arrayValue,
@@ -91,12 +84,8 @@ export function sequentialSearch(
               arrayValue,
               target,
             }),
-        stepExplanation: t("sequentialSearch.compare.stepExplanation", {
-          index,
-          arrayValue,
-          target,
-        }),
-        codeLine: 3,
+        stepExplanation: t("sequentialSearch.compare.stepExplanation"),
+        codeKey: "compare",
       }),
     );
 
@@ -112,19 +101,9 @@ export function sequentialSearch(
             target,
             index,
           }),
-          statusDetail: t("sequentialSearch.found.statusDetail", {
-            target,
-            index,
-            arrayValue,
-          }),
-          pointerMovement: t("sequentialSearch.found.pointerMovement", {
-            index,
-          }),
-          stepExplanation: t("sequentialSearch.found.stepExplanation", {
-            target,
-            index,
-          }),
-          codeLine: 4,
+          statusDetail: t("sequentialSearch.found.statusDetail", { index, arrayValue }),
+          stepExplanation: t("sequentialSearch.found.stepExplanation"),
+          codeKey: "found",
         }),
       );
 
@@ -135,16 +114,13 @@ export function sequentialSearch(
           target,
           arrayValue,
           found: true,
-          statusTitle: t("sequentialSearch.complete.statusTitle", { target }),
+          statusTitle: t("sequentialSearch.complete.statusTitle"),
           statusDetail: t("sequentialSearch.complete.statusDetail", {
             target,
             index,
           }),
-          stepExplanation: t("sequentialSearch.complete.stepExplanation", {
-            target,
-            index,
-          }),
-          codeLine: 4,
+          stepExplanation: t("sequentialSearch.complete.stepExplanation"),
+          codeKey: "found",
         }),
       );
 
@@ -159,11 +135,11 @@ export function sequentialSearch(
       target,
       arrayValue: null,
       statusTitle: t("sequentialSearch.notFound.statusTitle", { target }),
-      statusDetail: t("sequentialSearch.notFound.statusDetail", { target }),
+      statusDetail: t("sequentialSearch.notFound.statusDetail"),
       stepExplanation: t("sequentialSearch.notFound.stepExplanation", {
         target,
       }),
-      codeLine: 5,
+      codeKey: "notFound",
     }),
   );
 

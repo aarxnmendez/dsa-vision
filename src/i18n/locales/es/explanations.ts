@@ -22,11 +22,11 @@ export const explanations = {
   },
   binarySearch: {
     howItWorks:
-      "La búsqueda binaria divide repetidamente un array ordenado a la mitad para localizar un valor objetivo. Comienza con los límites bajo y alto cubriendo todo el array, calcula el punto medio, compara array[medio] con el objetivo, descarta la mitad izquierda o derecha y repite hasta encontrar el valor o vaciar el rango.",
+      "La búsqueda binaria encuentra un valor en un array ordenado partiéndolo por la mitad una y otra vez. Empieza con low y high en los dos extremos, calcula el punto medio (mid) y compara arr[mid] con el objetivo. Si no coinciden, descarta la mitad donde el objetivo no puede estar y repite con la otra, hasta encontrarlo o quedarse sin elementos.",
     keyConcepts: [
       "Array ordenado: la búsqueda binaria solo funciona cuando los elementos están en orden ascendente.",
-      "Punteros bajo / medio / alto: rastrean el intervalo activo y el candidato central.",
-      "Divide y vencerás: cada paso reduce a la mitad el espacio de búsqueda comparando contra el punto medio.",
+      "Punteros low, mid y high: marcan los extremos y el centro de lo que queda por buscar.",
+      "Divide y vencerás: cada comparación elimina la mitad de los elementos que quedaban.",
     ],
     complexityRows: [
       { label: "Mejor caso", value: "O(1)" },
@@ -35,16 +35,16 @@ export const explanations = {
       { label: "Espacio", value: "O(1)" },
     ],
     whenToUse: [
-      "Buscar en arrays ordenados con acceso aleatorio O(1), como tablas de consulta estáticas.",
-      "Conjuntos de datos grandes donde un escaneo lineal sería demasiado lento y la memoria es limitada.",
+      "Buscar en arrays ordenados que cambian poco, como tablas de consulta.",
+      "Conjuntos de datos grandes donde mirar los elementos uno a uno sería demasiado lento.",
       "Búsquedas repetidas sobre la misma colección ordenada (p. ej. diccionarios, índices).",
     ],
   },
   sequentialSearch: {
     howItWorks:
-      "La búsqueda secuencial (lineal) recorre el array desde el índice más bajo hacia arriba. En cada posición compara el elemento actual con el objetivo; si coinciden, devuelve ese índice. Si el bucle termina sin coincidencia, el objetivo no está presente.",
+      "La búsqueda secuencial (o lineal) recorre el array desde el primer elemento. En cada posición compara el elemento con el objetivo; si coinciden, devuelve ese índice. Si llega al final sin ninguna coincidencia, el objetivo no está en el array.",
     keyConcepts: [
-      "Sin requisito de orden: funciona en arrays ordenados o no.",
+      "No hace falta ordenar: funciona con los datos en cualquier orden.",
       "Índice i: recorre 0, 1, 2, … hasta una coincidencia o el final del array.",
       "Salida anticipada: se detiene en cuanto encuentra el objetivo.",
     ],
@@ -55,9 +55,9 @@ export const explanations = {
       { label: "Espacio", value: "O(1)" },
     ],
     whenToUse: [
-      "Colecciones pequeñas o no ordenadas donde la simplicidad supera el preprocesado.",
-      "Búsquedas puntuales cuando ordenar para búsqueda binaria no compensa.",
-      "Estructuras enlazadas sin acceso aleatorio donde el recorrido es natural.",
+      "Colecciones pequeñas o sin ordenar, donde lo más simple es suficiente.",
+      "Búsquedas puntuales, cuando no compensa ordenar los datos para usar la búsqueda binaria.",
+      "Listas enlazadas, que solo se pueden recorrer nodo a nodo.",
     ],
   },
   selectionSort: {
@@ -150,12 +150,12 @@ export const explanations = {
   },
   array: {
     howItWorks:
-      "Un array almacena elementos en un bloque contiguo de memoria. Cada ranura tiene un índice fijo desde 0, así la máquina salta directamente a cualquier posición con dirección base + desplazamiento. Eso hace la lectura por índice muy rápida, pero insertar o eliminar lejos del final fuerza desplazamientos vecinos.",
+      "Un array guarda sus elementos seguidos en memoria, cada uno con un índice que empieza en 0. Como todos ocupan lo mismo, la posición de cualquiera se calcula al momento: dirección base + índice × tamaño. Por eso leer por índice es muy rápido. En cambio, insertar o eliminar lejos del final obliga a mover los elementos que van detrás.",
     keyConcepts: [
-      "Memoria contigua: índices 0, 1, 2... mapean a ranuras adyacentes en RAM.",
-      "Acceso O(1) por índice: arr[i] calcula la dirección en un paso sin escaneo.",
-      "Desplazamientos O(n): insertar o eliminar en el medio mueve hasta n - 1 elementos.",
-      "Búsqueda lineal: sin conocer el índice, hay que inspeccionar elemento por elemento.",
+      "Memoria contigua: los índices 0, 1, 2… son posiciones seguidas en la memoria.",
+      "Acceso O(1) por índice: la dirección de arr[i] se calcula en un paso, sin recorrer nada.",
+      "Desplazamientos O(n): insertar o eliminar al inicio o en el medio mueve todos los elementos que van detrás.",
+      "Búsqueda lineal: si no se conoce el índice, hay que mirar los elementos uno a uno.",
     ],
     complexityRows: [
       { label: "Acceso por índice", value: "O(1)" },
@@ -165,9 +165,9 @@ export const explanations = {
       { label: "Espacio", value: "O(n)" },
     ],
     whenToUse: [
-      "Acceso aleatorio frecuente por índice, como tablas de consulta o buffers.",
-      "Iteración secuencial cuando importan localidad de caché y densidad de memoria.",
-      "Evitar insertar o eliminar con frecuencia en el medio — considerar estructuras enlazadas.",
+      "Cuando se lee mucho por índice, como en tablas de consulta o buffers.",
+      "Cuando se recorren todos los datos: al estar seguidos, la caché del procesador ayuda.",
+      "Si se inserta o elimina mucho al inicio, suele convenir una lista enlazada.",
     ],
   },
   linkedList: {

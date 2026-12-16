@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { ArrayOperationId } from "../../types/arrayStructure";
 import { DatasetSetupPanel } from "./DatasetSetupPanel";
 import { Select } from "../ui/Select";
+import { NumberField } from "../ui/NumberField";
 import { sectionLabelClass } from "../ui/sectionLabel";
 
 interface ArraySetupPanelProps {
@@ -46,9 +47,6 @@ const OPERATION_LABEL_KEYS = {
   "delete-end": "array.operations.deleteEnd",
 } as const satisfies Record<ArrayOperationId, string>;
 
-const compactFieldClass =
-  "w-full rounded-xl border-2 border-surface-variant bg-surface px-3 py-2 font-body-md text-sm focus:border-primary focus:outline-none";
-
 export function ArraySetupPanel({
   array,
   arraySize,
@@ -80,20 +78,6 @@ export function ArraySetupPanel({
 
   return (
     <div className="flex flex-col gap-3">
-      <DatasetSetupPanel
-        embedded
-        arraySize={arraySize}
-        onArraySizeChange={onArraySizeChange}
-        onRandomize={onRandomize}
-        preserveArrayOrder
-        array={array}
-        customInputDescription={t("array.customInputDescription")}
-        arrayPlaceholder="42, 17, 83, 5, 61"
-        onApplyCustomDataset={({ array: nextArray }) =>
-          onApplyCustomDataset(nextArray)
-        }
-      />
-
       <div className="rounded-2xl border-2 border-surface-variant bg-surface-container-lowest p-3 flex flex-col gap-3">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="array-operation-select" className={sectionLabelClass}>
@@ -109,58 +93,45 @@ export function ArraySetupPanel({
         </div>
 
         {needsIndexInput && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="array-operation-index" className={sectionLabelClass}>
-              {t("array.index")}
-            </label>
-            <input
-              id="array-operation-index"
-              type="number"
-              min={0}
-              max={Math.max(array.length - 1, 0)}
-              value={operationIndex}
-              onChange={(event) =>
-                onOperationIndexChange(Number(event.target.value))
-              }
-              className={[compactFieldClass, "no-spinner"].join(" ")}
-            />
-          </div>
+          <NumberField
+            label={t("array.index")}
+            value={operationIndex}
+            min={0}
+            max={Math.max(array.length - 1, 0)}
+            onChange={onOperationIndexChange}
+          />
         )}
 
         {needsValueInput && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="array-operation-value" className={sectionLabelClass}>
-              {t("array.valueToInsert")}
-            </label>
-            <input
-              id="array-operation-value"
-              type="number"
-              value={operationValue}
-              onChange={(event) =>
-                onOperationValueChange(Number(event.target.value))
-              }
-              className={[compactFieldClass, "no-spinner"].join(" ")}
-            />
-          </div>
+          <NumberField
+            label={t("array.valueToInsert")}
+            value={operationValue}
+            onChange={onOperationValueChange}
+          />
         )}
 
         {needsSearchTarget && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="array-search-target" className={sectionLabelClass}>
-              {t("array.searchTarget")}
-            </label>
-            <input
-              id="array-search-target"
-              type="number"
-              value={searchTarget}
-              onChange={(event) =>
-                onSearchTargetChange(Number(event.target.value))
-              }
-              className={[compactFieldClass, "no-spinner"].join(" ")}
-            />
-          </div>
+          <NumberField
+            label={t("array.searchTarget")}
+            value={searchTarget}
+            onChange={onSearchTargetChange}
+          />
         )}
       </div>
+
+      <DatasetSetupPanel
+        embedded
+        arraySize={arraySize}
+        onArraySizeChange={onArraySizeChange}
+        onRandomize={onRandomize}
+        preserveArrayOrder
+        array={array}
+        customInputDescription={t("array.customInputDescription")}
+        arrayPlaceholder="42, 17, 83, 5, 61"
+        onApplyCustomDataset={({ array: nextArray }) =>
+          onApplyCustomDataset(nextArray)
+        }
+      />
     </div>
   );
 }

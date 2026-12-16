@@ -1,22 +1,21 @@
 export const algorithms = {
   binarySearch: {
     notFound: {
-      statusTitle: "Target {{target}} not found in the array",
-      statusDetail: "The element does not exist in this sorted array.",
+      statusTitle: "{{target}} is not in the array",
+      statusDetail: "Every element was ruled out.",
       stepExplanation:
-        "The search space is empty. No element matches the target.",
+        "low has passed high: there is nothing left to check, so the search returns -1.",
     },
     initial: {
-      statusTitle: "Initializing search range",
+      statusTitle: "Set up the search range",
       statusDetail: "low = {{low}}, high = {{high}}",
       stepExplanation:
-        "Set low to the first index and high to the last index of the array.",
+        "low starts at the first index and high at the last one: the target can be anywhere.",
     },
     calculateMid: {
-      statusTitle: "Calculate mid",
+      statusTitle: "Calculate the middle (mid)",
       statusDetail: "mid = ({{low}} + {{high}}) // 2 = {{mid}}",
-      stepExplanation:
-        "Calculate the middle index to divide the search space in half.",
+      stepExplanation: "The middle index splits what is left to search in two.",
       stepFormula: "mid = ({{low}} + {{high}}) // 2 = {{mid}}",
     },
     compare: {
@@ -26,70 +25,63 @@ export const algorithms = {
         less: "No. {{arrayValue}} is less than {{target}}.",
         greater: "No. {{arrayValue}} is greater than {{target}}.",
       },
-      stepExplanation: "Compare the middle element with the target value.",
+      stepExplanation: "The middle element decides which half to keep.",
     },
     found: {
-      statusTitle: "{{arrayValue}} == {{target}}?",
-      statusDetail: "Found {{target}} at index {{mid}}.",
-      pointerMovement: "Target confirmed at index {{mid}}.",
-      stepExplanation:
-        "The middle element matches the target. Search complete.",
+      statusTitle: "Found {{target}}",
+      statusDetail: "{{target}} is at index {{mid}}.",
+      stepExplanation: "The middle element is the target, so the search ends.",
       stepFormula: "return {{mid}}",
     },
     moveLowPointer: {
-      statusTitle: "Move low pointer",
+      statusTitle: "Move low",
       statusDetail:
-        "Discard the left half. Search continues from index {{low}} to {{high}}.",
-      pointerMovement:
-        "low moves from index {{previousLow}} to index {{low}}.",
+        "The left half is discarded. Still to search: indices {{low}} to {{high}}.",
+      pointerMovement: "low goes from {{previousLow}} to {{low}}.",
       stepExplanation:
-        "The middle value is smaller than the target, so search the right half.",
+        "The middle value is less than the target. Since the array is sorted, the target can only be to its right.",
     },
     moveHighPointer: {
-      statusTitle: "Move high pointer",
+      statusTitle: "Move high",
       statusDetail:
-        "Discard the right half. Search continues from index {{low}} to {{high}}.",
-      pointerMovement:
-        "high moves from index {{previousHigh}} to index {{high}}.",
+        "The right half is discarded. Still to search: indices {{low}} to {{high}}.",
+      pointerMovement: "high goes from {{previousHigh}} to {{high}}.",
       stepExplanation:
-        "The middle value is larger than the target, so search the left half.",
+        "The middle value is greater than the target. Since the array is sorted, the target can only be to its left.",
     },
   },
   sequentialSearch: {
     intro: {
-      statusTitle: "Search for target {{target}}",
-      statusDetail:
-        "Scan {{length}} elements from index 0 to {{length}} - 1 left to right.",
+      statusTitle: "Search for {{target}}",
+      statusDetail: "Go through the {{length}} elements from left to right.",
       stepExplanation:
-        "Linear search checks each array slot in order until the target appears or the scan finishes.",
+        "Linear search checks each position in order until it finds the target or reaches the end.",
     },
     compare: {
       statusTitle: "Compare arr[{{index}}] with {{target}}",
       statusDetail: {
         match: "{{arrayValue}} equals {{target}}.",
-        noMatch: "{{arrayValue}} is not equal to {{target}}. Move to the next index.",
+        noMatch: "{{arrayValue}} is not equal to {{target}}.",
       },
       stepExplanation:
-        "At index {{index}}, compare arr[{{index}}] ({{arrayValue}}) with the target {{target}}.",
+        "Linear search does not need sorted data: it checks the elements one by one.",
     },
     found: {
       statusTitle: "Found {{target}} at index {{index}}",
       statusDetail: "arr[{{index}}] = {{arrayValue}} matches the target.",
-      pointerMovement: "Target located at index {{index}}.",
       stepExplanation:
-        "A match at index {{index}} ends the search successfully.",
+        "The first match is enough: the rest of the array is not checked.",
     },
     complete: {
       statusTitle: "Search complete",
-      statusDetail: "Returned index {{index}} for target {{target}}.",
+      statusDetail: "The function returns {{index}}, the index of {{target}}.",
       stepExplanation:
-        "Linear search finished: target {{target}} found at index {{index}}.",
+        "In the worst case the target is at the end and all n elements are checked: O(n).",
     },
     notFound: {
-      statusTitle: "Target {{target}} not found",
-      statusDetail: "The value {{target}} is not in the array.",
-      stepExplanation:
-        "Every index was checked and none equals {{target}}. The search returns -1.",
+      statusTitle: "{{target}} is not in the array",
+      statusDetail: "Every element was checked.",
+      stepExplanation: "None of them equals {{target}}, so the search returns -1.",
     },
   },
   selectionSort: {
@@ -419,153 +411,146 @@ export const algorithms = {
   },
   arrayOperations: {
     operations: {
-      access: "Index Access",
-      "linear-search": "Linear Search",
-      "insert-start": "Insert at Start",
-      "insert-middle": "Insert at Middle",
-      "insert-end": "Insert at End",
-      "delete-start": "Delete at Start",
-      "delete-middle": "Delete at Middle",
-      "delete-end": "Delete at End",
+      access: "Access by index",
+      "linear-search": "Linear search",
+      "insert-start": "Insert at the start",
+      "insert-middle": "Insert in the middle",
+      "insert-end": "Insert at the end",
+      "delete-start": "Delete at the start",
+      "delete-middle": "Delete in the middle",
+      "delete-end": "Delete at the end",
     },
     access: {
       empty: {
         statusTitle: "Empty array",
         statusDetail: "There are no elements to access.",
-        stepExplanation: "Index access requires at least one stored element.",
+        stepExplanation: "Access by index needs at least one element.",
       },
       intro: {
-        statusTitle: "Direct index access",
-        statusDetail: "Requesting element at index {{index}}.",
+        statusTitle: "Direct access by index",
+        statusDetail: "The element at index {{index}} is requested.",
         stepExplanation:
-          "Arrays store elements in contiguous memory. The CPU jumps directly to base + index.",
+          "Elements sit next to each other in memory, so the position of any of them is calculated from its index.",
       },
       read: {
         statusTitle: "arr[{{index}}] = {{value}}",
-        statusDetail: "O(1) time — no scanning or shifting required.",
-        pointerMovement: "Memory address = base + {{index}}",
+        statusDetail: "It is O(1): nothing has to be scanned or moved.",
+        pointerMovement: "address = base + {{index}} × size",
         stepExplanation:
-          "Reading arr[{{index}}] takes constant time because the offset is computed in one step.",
+          "Reading the first element costs the same as reading the last one: a single operation.",
       },
       complete: {
         statusTitle: "Access complete",
-        statusDetail: "Value {{value}} retrieved from index {{index}}.",
-        stepExplanation:
-          "Index access is the main reason arrays are fast for lookups by position.",
+        statusDetail: "Index {{index}} holds the value {{value}}.",
+        stepExplanation: "Direct access by index is the great advantage of arrays.",
       },
     },
     linearSearch: {
       empty: {
-        statusTitle: "Target {{target}} not found",
+        statusTitle: "{{target}} is not in the array",
         statusDetail: "The array is empty.",
-        stepExplanation:
-          "Linear search checks each index until a match appears or the array ends.",
+        stepExplanation: "There are no elements to check.",
       },
       intro: {
-        statusTitle: "Linear search begins",
-        statusDetail: "Looking for target value {{target}}.",
+        statusTitle: "Search for {{target}}",
+        statusDetail: "Go through the array from left to right.",
         stepExplanation:
-          "Unlike index access, search must inspect elements one by one from left to right.",
+          "The index is not known here, so the elements are checked one by one.",
       },
       compare: {
-        statusTitle: "Compare arr[{{index}}] with target",
+        statusTitle: "Compare arr[{{index}}] with the target",
         statusDetail: "arr[{{index}}] = {{value}}{{matchSuffix}}",
-        matchSuffix: " — match!",
+        matchSuffix: ", a match!",
         pointerMovement: "i = {{index}}",
         stepExplanation: {
-          match: "Match found at index {{index}}.",
-          noMatch: "No match yet. Advance i to the next index.",
+          match: "It is the value we were looking for.",
+          noMatch: "It does not match, so i moves to the next index.",
         },
       },
       found: {
-        statusTitle: "Target found at index {{index}}",
-        statusDetail:
-          "Found {{target}} at index {{index}} after {{comparisons}} comparison{{comparisonSuffix}}.",
-        comparisonSuffix: "s",
+        statusTitle: "Found at index {{index}}",
+        statusDetail_one:
+          "Found {{target}} at index {{index}} after {{count}} comparison.",
+        statusDetail_other:
+          "Found {{target}} at index {{index}} after {{count}} comparisons.",
         stepExplanation:
-          "Linear search is simple but scales linearly because every element may need to be checked.",
+          "In the worst case every element has to be checked: O(n).",
       },
       notFound: {
-        statusTitle: "Target {{target}} not found",
-        statusDetail: "Every index was inspected.",
+        statusTitle: "{{target}} is not in the array",
+        statusDetail: "Every index was checked.",
         stepExplanation:
-          "When the target is absent, linear search always visits all n elements.",
+          "When the value is missing, all n elements are always checked: O(n).",
       },
     },
     insert: {
       intro: {
-        statusDetail: "Insert {{value}} at index {{index}}.",
+        statusDetail: "{{value}} will go at index {{index}}.",
         stepExplanation: {
-          end: "Appending at the end avoids shifting existing elements.",
+          end: "There is nothing after the last element, so no element has to move.",
           middle:
-            "Elements from index {{index}} onward must shift one slot to the right.",
+            "To open a gap, the elements from index {{index}} on move one position to the right.",
         },
       },
       writeEnd: {
-        statusTitle: "Inserted {{value}} at index {{index}}",
-        statusDetail: "O(1) when the array has spare capacity at the end.",
-        stepExplanation:
-          "The new value is written directly into the next contiguous slot.",
+        statusTitle: "Write {{value}} at index {{index}}",
+        statusDetail: "It is O(1) if the array has free room at the end.",
+        stepExplanation: "The value is written straight into the first free position.",
       },
       completeEnd: {
-        statusTitle: "Insert complete",
-        statusDetail: "Array length is now {{length}}.",
-        stepExplanation: "End insertion is fast because no elements need to move.",
+        statusTitle: "Insertion complete",
+        statusDetail: "The array length is now {{length}}.",
+        stepExplanation: "Inserting at the end is fast because no element moves.",
       },
       shift: {
-        statusTitle: "Shift element right",
-        statusDetail:
-          "Move arr[{{sourceIndex}}] ({{value}}) to index {{targetIndex}}.",
-        pointerMovement: "j = {{sourceIndex}}",
-        stepExplanation:
-          "Each shift copies one value one slot to the right to free space at the insert position.",
+        statusTitle: "Shift {{value}} to the right",
+        statusDetail: "It goes from index {{sourceIndex}} to {{targetIndex}}.",
+        pointerMovement: "j = {{targetIndex}}",
+        stepExplanation: "It starts from the last one so that no value is overwritten.",
       },
       write: {
         statusTitle: "Write {{value}} at index {{index}}",
-        statusDetail: "The vacant slot is now filled.",
-        stepExplanation:
-          "After shifting, the new value is placed at the target index.",
+        statusDetail: "The new value fills the gap.",
+        stepExplanation: "The other elements keep their order.",
       },
       complete: {
-        statusTitle: "Insert complete",
-        statusDetail: "Array length is now {{length}}.",
+        statusTitle: "Insertion complete",
+        statusDetail: "The array length is now {{length}}.",
         stepExplanation:
-          "Inserting away from the end costs O(n) because up to n elements must shift.",
+          "The closer to the start, the more elements move: up to n, O(n).",
       },
     },
     delete: {
       empty: {
         statusTitle: "Nothing to delete",
         statusDetail: "The array is already empty.",
-        stepExplanation: "Deletion requires at least one element.",
+        stepExplanation: "Deleting needs at least one element.",
       },
       intro: {
-        statusDetail: "Remove value {{value}} at index {{index}}.",
+        statusDetail: "The {{value}} at index {{index}} is deleted.",
         stepExplanation: {
-          end: "Deleting the last element avoids shifting.",
+          end: "There is nothing after the last element, so no element has to move.",
           middle:
-            "Elements to the right must shift one slot left to close the gap.",
+            "To close the gap, the elements on its right move one position to the left.",
         },
       },
       completeEnd: {
-        statusTitle: "Delete complete",
-        statusDetail: "Array length is now {{length}}.",
-        stepExplanation:
-          "Removing the tail element is O(1) because no shifting is required.",
+        statusTitle: "Deletion complete",
+        statusDetail: "The array length is now {{length}}.",
+        stepExplanation: "Deleting at the end is O(1), because no element moves.",
       },
       shift: {
-        statusTitle: "Shift element left",
-        statusDetail:
-          "Move arr[{{sourceIndex}}] ({{value}}) to index {{targetIndex}}.",
-        pointerMovement: "j = {{sourceIndex}}",
+        statusTitle: "Shift {{value}} to the left",
+        statusDetail: "It goes from index {{sourceIndex}} to {{targetIndex}}.",
+        pointerMovement: "j = {{targetIndex}}",
         stepExplanation:
-          "Each left shift closes the gap by copying the next element one slot to the left.",
+          "Each element takes the place of the previous one, and the gap moves toward the end.",
       },
       complete: {
-        statusTitle: "Delete complete",
-        statusDetail: "Removed {{value}}. Length is now {{length}}.",
+        statusTitle: "Deletion complete",
+        statusDetail: "{{value}} was deleted. The array length is now {{length}}.",
         stepExplanation:
-          "Deleting away from the end costs O(n) because remaining elements must shift left.",
+          "The closer to the start, the more elements move: up to n, O(n).",
       },
     },
   },

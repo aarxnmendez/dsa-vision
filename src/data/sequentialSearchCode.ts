@@ -1,38 +1,57 @@
-import type { CodeLanguage } from "./binarySearchCode";
+import { buildBundle, type CodeBundle } from "./codeBundle";
 
-export const sequentialSearchCode: Record<CodeLanguage, string[]> = {
+export const sequentialSearchCode: CodeBundle = buildBundle({
   python: [
     "def linear_search(arr, target):",
-    "    for i in range(len(arr)):",
-    "        if arr[i] == target:",
-    "            return i",
-    "    return -1",
+    ["    for i in range(len(arr)):", "init"],
+    ["        if arr[i] == target:", "compare"],
+    ["            return i", "found"],
+    ["    return -1", "notFound"],
   ],
   javascript: [
     "function linearSearch(arr, target) {",
-    "  for (let i = 0; i < arr.length; i++) {",
-    "    if (arr[i] === target) {",
-    "      return i;",
+    ["  for (let i = 0; i < arr.length; i++) {", "init"],
+    ["    if (arr[i] === target) {", "compare"],
+    ["      return i;", "found"],
     "    }",
     "  }",
-    "  return -1;",
+    ["  return -1;", "notFound"],
     "}",
   ],
   java: [
-    "public static int linearSearch(int[] arr, int target) {",
-    "    for (int i = 0; i < arr.length; i++) {",
-    "        if (arr[i] == target) {",
-    "            return i;",
+    "static int linearSearch(int[] arr, int target) {",
+    ["    for (int i = 0; i < arr.length; i++) {", "init"],
+    ["        if (arr[i] == target) {", "compare"],
+    ["            return i;", "found"],
     "        }",
     "    }",
-    "    return -1;",
+    ["    return -1;", "notFound"],
     "}",
   ],
-  pseudocode: [
-    "LINEAR-SEARCH(A, target)",
-    "    for i = 0 to length(A) - 1",
-    "        if A[i] == target",
-    "            return i",
-    "    return NOT-FOUND",
+  c: [
+    "int linearSearch(const int arr[], int n, int target) {",
+    ["    for (int i = 0; i < n; i++) {", "init"],
+    ["        if (arr[i] == target) {", "compare"],
+    ["            return i;", "found"],
+    "        }",
+    "    }",
+    ["    return -1;", "notFound"],
+    "}",
   ],
-};
+  pseudocode: {
+    es: [
+      "BÚSQUEDA_LINEAL(A, objetivo)",
+      ["    PARA i DESDE 0 HASTA longitud(A) - 1", "init"],
+      ["        SI A[i] = objetivo", "compare"],
+      ["            DEVOLVER i", "found"],
+      ["    DEVOLVER -1  // no encontrado", "notFound"],
+    ],
+    en: [
+      "LINEAR_SEARCH(A, target)",
+      ["    FOR i FROM 0 TO length(A) - 1", "init"],
+      ["        IF A[i] = target", "compare"],
+      ["            RETURN i", "found"],
+      ["    RETURN -1  // not found", "notFound"],
+    ],
+  },
+});
