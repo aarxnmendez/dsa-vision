@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { buildAdjacencyRows } from "../algorithms/graphOperations";
 import { getStepTransitionMs } from "../constants/player";
 import { DATA_SETUP_ICON } from "../constants/copy";
-import { resolveActiveLines } from "../data/graphCode";
 import { graphStructureCode } from "../data/graphStructureCode";
 import { GraphStructureSetupPanel } from "../components/controls/GraphStructureSetupPanel";
 import { PlayerControls } from "../components/controls/PlayerControls";
@@ -14,11 +13,12 @@ import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShel
 import { StatusCard } from "../components/panels/StatusCard";
 import { AdjacencyPanel } from "../components/structures/AdjacencyPanel";
 import { GraphStage } from "../components/structures/GraphStage";
-import { GraphStructureLegendBar } from "../components/structures/GraphVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { CanvasFocusView } from "../components/visualizers/CanvasFocusView";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useCanvasFocus } from "../hooks/useCanvasFocus";
 import { useGraphStructureVisualizer } from "../hooks/useGraphStructureVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -31,9 +31,9 @@ export function GraphPage() {
   const explanation = useAlgorithmExplanation("graph");
   const visualizer = useGraphStructureVisualizer();
   const canvas = useCanvasFocus();
+  const legend = <Legend items={useLegend("graph")} />;
   const { currentStep, representation } = visualizer;
   const graph = currentStep?.graph ?? visualizer.graph;
-  const codeBundle = graphStructureCode[representation];
 
   const stage = (
     <GraphStage
@@ -64,11 +64,48 @@ export function GraphPage() {
     />
   );
 
+  const adjacency = (
+    <section
+      className={`shrink-0 overflow-auto rounded-xl border-2 border-surface-variant bg-surface-container-low p-3 short:max-h-none short:w-1/2 ${
+        canvas.isFocused ? "max-h-[min(16rem,40dvh)]" : "lg:max-h-[min(16rem,40dvh)]"
+      }`}
+    >
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+          {representation === "list"
+            ? tStructures("graph.adjacency.list")
+            : tStructures("graph.adjacency.matrix")}
+        </h3>
+        <div className="flex flex-wrap gap-2">
+          {currentStep?.result && (
+            <span className="rounded-full border-2 border-edge bg-state-done px-2 py-0.5 text-xs font-extrabold text-state-ink">
+              {tStructures("graph.result", { value: currentStep.result })}
+            </span>
+          )}
+          <span className="rounded-full bg-primary-fixed px-2 py-0.5 text-xs font-bold tabular-nums text-on-primary-fixed">
+            {tStructures("graph.accesses", {
+              total: currentStep?.accesses ?? 0,
+            })}
+          </span>
+        </div>
+      </div>
+      <AdjacencyPanel
+        representation={representation}
+        rows={currentStep?.rows ?? buildAdjacencyRows(visualizer.graph)}
+        rowTones={currentStep?.rowTones ?? {}}
+        cellTones={currentStep?.cellTones ?? {}}
+        weighted={graph.weighted}
+        directed={graph.directed}
+      />
+    </section>
+  );
+
   if (canvas.isFocused) {
     return (
       <CanvasFocusView
         canvas={stage}
-        legend={<GraphStructureLegendBar />}
+        legend={legend}
+        panels={adjacency}
         title={currentStep?.statusTitle}
         detail={currentStep?.statusDetail}
         playerControls={playerControls}
@@ -110,39 +147,11 @@ export function GraphPage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<GraphStructureLegendBar />}
+        heroLegend={legend}
         hero={
-          <div className="flex w-full flex-col gap-4">
+          <div className="flex min-h-0 w-full flex-1 flex-col gap-3 short:flex-row">
             {stage}
-            <section className="rounded-xl border-2 border-surface-variant bg-surface-container-low p-3">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                  {representation === "list"
-                    ? tStructures("graph.adjacency.list")
-                    : tStructures("graph.adjacency.matrix")}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {currentStep?.result && (
-                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-800">
-                      {tStructures("graph.result", { value: currentStep.result })}
-                    </span>
-                  )}
-                  <span className="rounded-full bg-primary-fixed px-2 py-0.5 text-xs font-bold tabular-nums text-primary">
-                    {tStructures("graph.accesses", {
-                      total: currentStep?.accesses ?? 0,
-                    })}
-                  </span>
-                </div>
-              </div>
-              <AdjacencyPanel
-                representation={representation}
-                rows={currentStep?.rows ?? buildAdjacencyRows(visualizer.graph)}
-                rowTones={currentStep?.rowTones ?? {}}
-                cellTones={currentStep?.cellTones ?? {}}
-                weighted={graph.weighted}
-                directed={graph.directed}
-              />
-            </section>
+            {adjacency}
           </div>
         }
         statusSection={
@@ -159,9 +168,8 @@ export function GraphPage() {
         }
         codeColumn={
           <CodePanel
-            codeByLanguage={codeBundle.code}
-            activeLine={1}
-            activeLineByLanguage={resolveActiveLines(codeBundle, currentStep?.codeKey)}
+            code={graphStructureCode[representation]}
+            activeKey={currentStep?.codeKey}
             stepExplanation={currentStep?.stepExplanation}
             showStepFooter
           />

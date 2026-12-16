@@ -9,6 +9,7 @@ import {
   type GraphOrderMode,
 } from "../../types/graph";
 import { Icon } from "../ui/Icon";
+import { RangeField } from "../ui/RangeField";
 import { SegmentedChoice } from "../ui/SegmentedChoice";
 import { Select } from "../ui/Select";
 import { buttonLabelClass } from "../ui/buttonLabel";
@@ -93,32 +94,20 @@ export function GraphSetupPanel({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-4 rounded-2xl border-2 border-surface-variant bg-surface-container-lowest p-4">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <label htmlFor={`${idPrefix}-node-count`} className={sectionLabelClass}>
-              {t("graph.nodeCount")}
-            </label>
-            <span className="rounded-xl bg-primary-container px-3 py-1 text-sm font-bold text-on-primary-container">
-              {nodeCount}
-            </span>
-          </div>
-          <input
-            id={`${idPrefix}-node-count`}
-            type="range"
-            min={GRAPH_MIN_NODES}
-            max={GRAPH_MAX_NODES}
-            value={nodeCount}
-            onChange={(event) => onNodeCountChange(Number(event.target.value))}
-            className="h-3 w-full cursor-pointer appearance-none rounded-full border-2 border-surface-variant bg-surface-variant accent-primary"
-          />
-        </div>
+        <RangeField
+          label={t("graph.nodeCount")}
+          min={GRAPH_MIN_NODES}
+          max={GRAPH_MAX_NODES}
+          value={nodeCount}
+          onChange={onNodeCountChange}
+        />
 
         <div className="border-t-2 border-surface-container pt-3">
           <button
             type="button"
             onClick={onRandomize}
             className={[
-              "btn-3d flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-b-4 border-on-primary-fixed-variant bg-primary px-4 py-3 text-on-primary transition-colors hover:bg-primary-container hover:text-on-primary-container",
+              "btn-3d flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-edge bg-primary px-4 py-3 text-on-primary hover:bg-primary-container hover:text-on-primary-container",
               buttonLabelClass,
             ].join(" ")}
           >

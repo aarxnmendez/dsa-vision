@@ -913,7 +913,9 @@ export const algorithms = {
     removeNode: {
       intro: {
         title: "Eliminar el nodo {{id}}",
-        detail: "{{id}} y sus {{count}} arista(s) deben desaparecer.",
+        detail_zero: "{{id}} no tiene aristas: solo desaparece el nodo.",
+        detail_one: "{{id}} y su arista deben desaparecer.",
+        detail_other: "{{id}} y sus {{count}} aristas deben desaparecer.",
         explanation:
           "Eliminar un nodo elimina también toda arista que toque {{id}}, así que hay que actualizar otras filas.",
       },
@@ -932,7 +934,9 @@ export const algorithms = {
       },
       done: {
         title: "{{id}} eliminado",
-        detail: "{{id}} y {{count}} arista(s) ya no están.",
+        detail_zero: "{{id}} ya no está en el grafo.",
+        detail_one: "{{id}} y su arista ya no están.",
+        detail_other: "{{id}} y sus {{count}} aristas ya no están.",
         listExplanation: "Se recorrió cada lista una vez: O(V + E).",
         matrixExplanation:
           "La matriz se rehízo sin esa fila y esa columna: O(V²).",
@@ -968,7 +972,8 @@ export const algorithms = {
       },
       done: {
         title: "{{edge}} añadida",
-        detail: "Hecho tras {{accesses}} acceso(s).",
+        detail_one: "Hecho con {{count}} acceso a memoria.",
+        detail_other: "Hecho con {{count}} accesos a memoria.",
         listExplanation:
           "La inserción es O(1); comprobar duplicados la deja en O(deg u).",
         matrixExplanation:
@@ -998,7 +1003,8 @@ export const algorithms = {
       },
       done: {
         title: "{{edge}} eliminada",
-        detail: "Hecho tras {{accesses}} acceso(s).",
+        detail_one: "Hecho con {{count}} acceso a memoria.",
+        detail_other: "Hecho con {{count}} accesos a memoria.",
         listExplanation:
           "Domina encontrar la entrada en cada lista: O(deg u + deg v).",
         matrixExplanation: "A cada celda se llega directamente: O(1).",
@@ -1018,7 +1024,8 @@ export const algorithms = {
       no: {
         title: "No hay arista de {{from}} a {{to}}",
       },
-      cost: "Respondido tras {{accesses}} acceso(s).",
+      cost_one: "Respondido con {{count}} acceso a memoria.",
+      cost_other: "Respondido con {{count}} accesos a memoria.",
       true: "verdadero",
       false: "falso",
       listExplanation: "En el peor caso se lee la lista entera: O(deg u).",
@@ -1041,8 +1048,11 @@ export const algorithms = {
         detail: "{{neighbor}} no es vecino de {{id}}, pero había que mirarlo.",
       },
       done: {
-        title: "{{id}} tiene {{count}} vecino(s)",
-        detail: "Leídos tras {{accesses}} acceso(s).",
+        title_zero: "{{id}} no tiene vecinos",
+        title_one: "{{id}} tiene {{count}} vecino",
+        title_other: "{{id}} tiene {{count}} vecinos",
+        detail_one: "Se ha leído con {{count}} acceso a memoria.",
+        detail_other: "Se ha leído con {{count}} accesos a memoria.",
       },
       none: "ninguno",
       listExplanation:
@@ -1145,8 +1155,9 @@ export const algorithms = {
       decrement: {
         title: "Quitar arista {{node}}→{{neighbor}}",
         detail: "El grado de entrada de {{neighbor}} baja a {{inDegree}}.",
-        explanation:
-          "A {{neighbor}} todavía le quedan {{inDegree}} requisito(s), así que debe esperar.",
+        explanation_one: "A {{neighbor}} todavía le queda un requisito, así que debe esperar.",
+        explanation_other:
+          "A {{neighbor}} todavía le quedan {{count}} requisitos, así que debe esperar.",
       },
       enqueue: {
         title: "{{neighbor}} está listo",

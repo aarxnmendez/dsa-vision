@@ -16,17 +16,17 @@ interface AdjacencyPanelProps {
 }
 
 const CELL_TONE_CLASS: Record<AdjacencyTone | "default" | "empty", string> = {
-  default: "border-slate-200 bg-white text-slate-800",
-  empty: "border-slate-100 bg-slate-50 text-slate-400",
-  active: "border-blue-500 bg-blue-50 text-blue-900",
-  added: "border-emerald-500 bg-emerald-50 text-emerald-800",
-  removed: "border-orange-500 bg-orange-50 text-orange-700 line-through",
+  default: "border-edge bg-surface-container-lowest text-on-surface",
+  empty: "border-surface-variant bg-surface-container-low text-on-surface-variant",
+  active: "border-edge bg-state-current text-state-ink",
+  added: "border-edge bg-state-done text-state-ink",
+  removed: "border-edge border-dashed bg-state-pivot text-state-ink line-through",
 };
 
 const ROW_TONE_CLASS: Record<AdjacencyTone, string> = {
   active: "bg-primary-fixed/60",
-  added: "bg-emerald-50",
-  removed: "bg-orange-50",
+  added: "bg-state-done/25",
+  removed: "bg-state-pivot/25",
 };
 
 const cellBaseClass =
@@ -38,7 +38,7 @@ const headClass =
 function AdjacencyList({ rows, rowTones, cellTones, weighted, directed }: AdjacencyPanelProps) {
   const { t } = useTranslation("structures");
   return (
-    <ul className="grid grid-cols-1 gap-x-4 gap-y-1 md:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-4 gap-y-1 md:grid-cols-2 short:grid-cols-1">
       {rows.map((row) => {
         const tone = rowTones[row.id];
         return (

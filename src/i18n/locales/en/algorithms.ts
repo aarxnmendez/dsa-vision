@@ -880,7 +880,9 @@ export const algorithms = {
     removeNode: {
       intro: {
         title: "Remove node {{id}}",
-        detail: "{{id}} and its {{count}} edge(s) must disappear.",
+        detail_zero: "{{id}} has no edges: only the node disappears.",
+        detail_one: "{{id}} and its edge must disappear.",
+        detail_other: "{{id}} and its {{count}} edges must disappear.",
         explanation:
           "Removing a node also removes every edge that touches {{id}}, so other rows have to be updated.",
       },
@@ -899,7 +901,9 @@ export const algorithms = {
       },
       done: {
         title: "{{id}} removed",
-        detail: "{{id}} and {{count}} edge(s) are gone.",
+        detail_zero: "{{id}} is no longer in the graph.",
+        detail_one: "{{id}} and its edge are gone.",
+        detail_other: "{{id}} and its {{count}} edges are gone.",
         listExplanation: "Every list was scanned once: O(V + E).",
         matrixExplanation:
           "The matrix was rebuilt without that row and column: O(V²).",
@@ -935,7 +939,8 @@ export const algorithms = {
       },
       done: {
         title: "{{edge}} added",
-        detail: "Done after {{accesses}} access(es).",
+        detail_one: "Done with {{count}} memory access.",
+        detail_other: "Done with {{count}} memory accesses.",
         listExplanation:
           "The insertion is O(1); checking for duplicates makes it O(deg u).",
         matrixExplanation:
@@ -964,7 +969,8 @@ export const algorithms = {
       },
       done: {
         title: "{{edge}} removed",
-        detail: "Done after {{accesses}} access(es).",
+        detail_one: "Done with {{count}} memory access.",
+        detail_other: "Done with {{count}} memory accesses.",
         listExplanation:
           "Finding the entry in each list dominates: O(deg u + deg v).",
         matrixExplanation: "Each cell is reached directly: O(1).",
@@ -984,7 +990,8 @@ export const algorithms = {
       no: {
         title: "No edge from {{from}} to {{to}}",
       },
-      cost: "Answered after {{accesses}} access(es).",
+      cost_one: "Answered with {{count}} memory access.",
+      cost_other: "Answered with {{count}} memory accesses.",
       true: "true",
       false: "false",
       listExplanation: "In the worst case the whole list is read: O(deg u).",
@@ -1008,8 +1015,11 @@ export const algorithms = {
           "{{neighbor}} is not a neighbor of {{id}}, but it had to be checked.",
       },
       done: {
-        title: "{{id}} has {{count}} neighbor(s)",
-        detail: "Read after {{accesses}} access(es).",
+        title_zero: "{{id}} has no neighbors",
+        title_one: "{{id}} has {{count}} neighbor",
+        title_other: "{{id}} has {{count}} neighbors",
+        detail_one: "Read with {{count}} memory access.",
+        detail_other: "Read with {{count}} memory accesses.",
       },
       none: "none",
       listExplanation:
@@ -1111,8 +1121,9 @@ export const algorithms = {
       decrement: {
         title: "Remove edge {{node}}→{{neighbor}}",
         detail: "The in-degree of {{neighbor}} drops to {{inDegree}}.",
-        explanation:
-          "{{neighbor}} still has {{inDegree}} prerequisite(s) left, so it must wait.",
+        explanation_one: "{{neighbor}} still has one prerequisite left, so it must wait.",
+        explanation_other:
+          "{{neighbor}} still has {{count}} prerequisites left, so it must wait.",
       },
       enqueue: {
         title: "{{neighbor}} is ready",

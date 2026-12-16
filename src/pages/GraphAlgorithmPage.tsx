@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { getStepTransitionMs } from "../constants/player";
 import { DATA_SETUP_ICON } from "../constants/copy";
-import { graphCodeByAlgorithm, resolveActiveLines } from "../data/graphCode";
+import { graphCodeByAlgorithm } from "../data/graphCode";
 import { GraphSetupPanel } from "../components/controls/GraphSetupPanel";
 import { PlayerControls } from "../components/controls/PlayerControls";
 import { AlgorithmPageShell } from "../components/layout/AlgorithmPageShell";
@@ -12,14 +12,13 @@ import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
 import { GraphStage } from "../components/structures/GraphStage";
-import {
-  GraphLegendBar,
-  GraphVisualizer,
-} from "../components/structures/GraphVisualizer";
+import { GraphStatePanels } from "../components/structures/GraphStatePanels";
+import { Legend } from "../components/ui/Legend";
 import { CanvasFocusView } from "../components/visualizers/CanvasFocusView";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useCanvasFocus } from "../hooks/useCanvasFocus";
 import { useGraphVisualizer } from "../hooks/useGraphVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -47,7 +46,7 @@ export function GraphAlgorithmPage({ algorithmId }: GraphAlgorithmPageProps) {
   const visualizer = useGraphVisualizer(algorithmId);
   const { config, currentStep } = visualizer;
   const canvas = useCanvasFocus();
-  const codeBundle = graphCodeByAlgorithm[algorithmId];
+  const legend = <Legend items={useLegend(algorithmId)} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
   const nodeIds = useMemo(
     () => visualizer.graph.nodes.map((node) => node.id),
@@ -94,11 +93,20 @@ export function GraphAlgorithmPage({ algorithmId }: GraphAlgorithmPageProps) {
     />
   );
 
+  const panels = (
+    <GraphStatePanels
+      step={currentStep}
+      structureKind={config.structureKind}
+      outputKind={config.outputKind}
+    />
+  );
+
   if (canvas.isFocused) {
     return (
       <CanvasFocusView
         canvas={stage}
-        legend={<GraphLegendBar />}
+        legend={legend}
+        panels={panels}
         title={currentStep?.statusTitle}
         detail={currentStep?.statusDetail}
         playerControls={playerControls}
@@ -135,21 +143,18 @@ export function GraphAlgorithmPage({ algorithmId }: GraphAlgorithmPageProps) {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<GraphLegendBar />}
+        heroLegend={legend}
         hero={
-          <GraphVisualizer
-            stage={stage}
-            step={currentStep}
-            structureKind={config.structureKind}
-            outputKind={config.outputKind}
-          />
+          <div className="flex min-h-0 w-full flex-1 flex-col gap-3 short:flex-row">
+            {stage}
+            {panels}
+          </div>
         }
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={codeBundle.code}
-            activeLine={1}
-            activeLineByLanguage={resolveActiveLines(codeBundle, currentStep?.codeKey)}
+            code={graphCodeByAlgorithm[algorithmId]}
+            activeKey={currentStep?.codeKey}
             stepExplanation={currentStep?.stepExplanation}
             showStepFooter
           />

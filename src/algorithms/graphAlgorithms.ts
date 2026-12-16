@@ -142,7 +142,7 @@ function generateBfsSteps(
         syncQueue();
         recorder.push({
           title: t("graphAlgorithms.bfs.enqueue.title", { neighbor }),
-          detail: t("graphAlgorithms.bfs.enqueue.detail", { node, neighbor }),
+          detail: t("graphAlgorithms.bfs.enqueue.detail", { neighbor }),
           explanation: t("graphAlgorithms.bfs.enqueue.explanation", { node, neighbor }),
           codeKey: "enqueue",
           traversal: { edgeId: edge.id, from: node, to: neighbor },
@@ -201,7 +201,7 @@ function generateDfsSteps(
   recorder.push({
     title: t("graphAlgorithms.dfs.init.title", { start }),
     detail: t("graphAlgorithms.dfs.init.detail", { start }),
-    explanation: t("graphAlgorithms.dfs.init.explanation", { start }),
+    explanation: t("graphAlgorithms.dfs.init.explanation"),
     codeKey: "call",
   });
 
@@ -227,7 +227,7 @@ function generateDfsSteps(
         recorder.edgeStates[edge.id] = "tree";
         recorder.push({
           title: t("graphAlgorithms.dfs.recurse.title", { neighbor }),
-          detail: t("graphAlgorithms.dfs.recurse.detail", { node, neighbor }),
+          detail: t("graphAlgorithms.dfs.recurse.detail", { neighbor }),
           explanation: t("graphAlgorithms.dfs.recurse.explanation", { node, neighbor }),
           codeKey: "recurse",
           traversal: { edgeId: edge.id, from: node, to: neighbor },
@@ -373,7 +373,7 @@ function generateTopologicalSortSteps(
           }),
           explanation: t("graphAlgorithms.topologicalSort.decrement.explanation", {
             neighbor,
-            inDegree: inDegree[neighbor],
+            count: inDegree[neighbor],
           }),
           codeKey: "decrement",
           traversal: { edgeId: edge.id, from: node, to: neighbor },
@@ -540,7 +540,7 @@ function generatePrimSteps(
   recorder.push({
     title: t("graphAlgorithms.prim.init.title", { start }),
     detail: t("graphAlgorithms.prim.init.detail", { start }),
-    explanation: t("graphAlgorithms.prim.init.explanation", { start }),
+    explanation: t("graphAlgorithms.prim.init.explanation"),
     codeKey: "init",
   });
 
@@ -641,7 +641,7 @@ function generateDijkstraSteps(
   recorder.push({
     title: t("graphAlgorithms.dijkstra.init.title", { start }),
     detail: t("graphAlgorithms.dijkstra.init.detail", { start }),
-    explanation: t("graphAlgorithms.dijkstra.init.explanation", { start }),
+    explanation: t("graphAlgorithms.dijkstra.init.explanation"),
     codeKey: "init",
   });
 

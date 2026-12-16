@@ -14,9 +14,11 @@ import {
   type GraphRepresentation,
 } from "../../types/graphStructure";
 import { Icon } from "../ui/Icon";
+import { RangeField } from "../ui/RangeField";
 import { SegmentedChoice } from "../ui/SegmentedChoice";
 import { Select } from "../ui/Select";
 import { buttonLabelClass } from "../ui/buttonLabel";
+import { NumberField } from "../ui/NumberField";
 import { sectionLabelClass } from "../ui/sectionLabel";
 
 interface GraphStructureSetupPanelProps {
@@ -78,17 +80,14 @@ const OPERATION_COST: Record<GraphRepresentation, Record<GraphOperationId, strin
 };
 
 const primaryButtonClass =
-  "btn-3d flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-b-4 border-on-primary-fixed-variant bg-primary px-4 py-3 text-on-primary transition-colors hover:bg-primary-container hover:text-on-primary-container disabled:cursor-not-allowed disabled:opacity-50";
-
-const compactFieldClass =
-  "w-full rounded-xl border-2 border-surface-variant bg-surface px-3 py-2 font-body-md text-sm focus:border-primary focus:outline-none no-spinner";
+  "btn-3d flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-edge bg-primary px-4 py-3 text-on-primary hover:bg-primary-container hover:text-on-primary-container disabled:cursor-not-allowed disabled:opacity-50";
 
 function operationButtonClass(isActive: boolean): string {
   return [
-    "flex min-h-[4.25rem] cursor-pointer flex-col justify-center rounded-xl border-2 px-3.5 py-3 text-left transition-colors",
+    "flex min-h-[4.25rem] cursor-pointer flex-col justify-center rounded-xl btn-3d btn-3d-sm border-2 border-edge px-3.5 py-3 text-left",
     isActive
-      ? "border-primary bg-primary-fixed text-primary"
-      : "border-surface-variant bg-surface text-on-surface-variant hover:border-primary/40",
+      ? "bg-primary-fixed text-on-primary-fixed"
+      : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-low",
   ].join(" ");
 }
 
@@ -126,38 +125,6 @@ export function GraphStructureSetupPanel({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-4 rounded-2xl border-2 border-surface-variant bg-surface-container-lowest p-4">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <label htmlFor={`${idPrefix}-node-count`} className={sectionLabelClass}>
-              {t("graph.nodeCount")}
-            </label>
-            <span className="rounded-xl bg-primary-container px-3 py-1 text-sm font-bold text-on-primary-container">
-              {graph.nodes.length}
-            </span>
-          </div>
-          <input
-            id={`${idPrefix}-node-count`}
-            type="range"
-            min={GRAPH_MIN_NODES}
-            max={GRAPH_MAX_NODES}
-            value={graph.nodes.length}
-            onChange={(event) => onNodeCountChange(Number(event.target.value))}
-            className="h-3 w-full cursor-pointer appearance-none rounded-full border-2 border-surface-variant bg-surface-variant accent-primary"
-          />
-        </div>
-        <div className="border-t-2 border-surface-container pt-3">
-          <button
-            type="button"
-            onClick={onRandomize}
-            className={[primaryButtonClass, buttonLabelClass].join(" ")}
-          >
-            <Icon name="shuffle" className="text-[20px]" />
-            {t("graph.randomize")}
-          </button>
-        </div>
-      </div>
-
       <div className="flex flex-col gap-3 rounded-2xl border-2 border-surface-variant bg-surface-container-lowest p-3">
         <div className="flex flex-col gap-1.5">
           <span className={sectionLabelClass}>{t("graph.representation.title")}</span>
@@ -241,20 +208,13 @@ export function GraphStructureSetupPanel({
         )}
 
         {operation === "add-edge" && graph.weighted && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor={`${idPrefix}-weight`} className={sectionLabelClass}>
-              {t("graph.weight")}
-            </label>
-            <input
-              id={`${idPrefix}-weight`}
-              type="number"
-              min={1}
-              max={GRAPH_STRUCTURE_MAX_WEIGHT}
-              value={params.weight}
-              onChange={(event) => onWeightChange(Number(event.target.value))}
-              className={compactFieldClass}
-            />
-          </div>
+          <NumberField
+            label={t("graph.weight")}
+            value={params.weight}
+            min={1}
+            max={GRAPH_STRUCTURE_MAX_WEIGHT}
+            onChange={onWeightChange}
+          />
         )}
 
         {mutates && (
@@ -271,6 +231,26 @@ export function GraphStructureSetupPanel({
             <p className="text-xs text-on-surface-variant">{t("graph.applyHint")}</p>
           </div>
         )}
+      </div>
+
+      <div className="flex flex-col gap-4 rounded-2xl border-2 border-surface-variant bg-surface-container-lowest p-4">
+        <RangeField
+          label={t("graph.nodeCount")}
+          min={GRAPH_MIN_NODES}
+          max={GRAPH_MAX_NODES}
+          value={graph.nodes.length}
+          onChange={onNodeCountChange}
+        />
+        <div className="border-t-2 border-surface-container pt-3">
+          <button
+            type="button"
+            onClick={onRandomize}
+            className={[primaryButtonClass, buttonLabelClass].join(" ")}
+          >
+            <Icon name="shuffle" className="text-[20px]" />
+            {t("graph.randomize")}
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-col gap-3 rounded-2xl border-2 border-surface-variant bg-surface-container-lowest p-3">

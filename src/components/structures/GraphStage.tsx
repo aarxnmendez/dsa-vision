@@ -1,4 +1,4 @@
-import { useId, useMemo, type CSSProperties } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import type {
   Graph,
@@ -8,32 +8,45 @@ import type {
 } from "../../types/graph";
 import {
   GRAPH_NODE_RADIUS,
+  graphBadgePositions,
   graphEdgeGeometries,
   graphViewBox,
 } from "../../utils/graphGeometry";
 import { InfiniteCanvas } from "../visualizers/InfiniteCanvas";
 
 const FONT_FAMILY = "var(--font-body-md, 'Nunito Sans', sans-serif)";
-const DIMMED_OPACITY = 0.4;
+const DIMMED_OPACITY = 0.5;
+/** Weights and badges carry values, so they stay readable when their node steps back. */
+const DIMMED_LABEL_OPACITY = 0.75;
 
-const NODE_STYLE: Record<GraphNodeState, { fill: string; stroke: string; text: string }> = {
-  default: { fill: "#ffffff", stroke: "#cbd5e1", text: "#0f172a" },
-  frontier: { fill: "#fffbeb", stroke: "#f59e0b", text: "#b45309" },
-  current: { fill: "#eff6ff", stroke: "#3b82f6", text: "#1e3a8a" },
-  visited: { fill: "#f0fdf4", stroke: "#22c55e", text: "#166534" },
-  removed: { fill: "#fff7ed", stroke: "#f97316", text: "#c2410c" },
+const INK = "var(--color-state-ink)";
+const EDGE = "var(--color-edge)";
+
+/** Node fills follow the shared visualizer states (frontier waits, visited is done). */
+const NODE_STYLE: Record<GraphNodeState, { fill: string; text: string }> = {
+  default: { fill: "var(--color-surface-container-lowest)", text: "var(--color-on-surface)" },
+  frontier: { fill: "var(--color-state-queued)", text: INK },
+  current: { fill: "var(--color-state-current)", text: INK },
+  visited: { fill: "var(--color-state-done)", text: INK },
+  removed: { fill: "var(--color-state-pivot)", text: INK },
 };
 
+/**
+ * Highlighted edges are drawn as a colored core over an ink casing, so pale state colors
+ * stay readable on both the light and the dark canvas.
+ */
 const EDGE_STYLE: Record<
   GraphEdgeState,
-  { stroke: string; width: number; dash?: string; opacity: number }
+  { stroke: string; width: number; casing: boolean; dash?: string; opacity: number }
 > = {
-  default: { stroke: "#94a3b8", width: 2, opacity: 1 },
-  active: { stroke: "#3b82f6", width: 3.5, opacity: 1 },
-  tree: { stroke: "#22c55e", width: 4, opacity: 1 },
-  rejected: { stroke: "#cbd5e1", width: 1.5, dash: "5 5", opacity: 0.8 },
-  removed: { stroke: "#f97316", width: 3, dash: "6 5", opacity: 1 },
+  default: { stroke: "var(--color-outline)", width: 2.5, casing: false, opacity: 1 },
+  active: { stroke: "var(--color-state-current)", width: 4, casing: true, opacity: 1 },
+  tree: { stroke: "var(--color-state-done)", width: 5, casing: true, opacity: 1 },
+  rejected: { stroke: "var(--color-outline-variant)", width: 2, casing: false, dash: "5 5", opacity: 0.9 },
+  removed: { stroke: "var(--color-state-pivot)", width: 4, casing: true, dash: "6 5", opacity: 1 },
 };
+
+const CASING_EXTRA_WIDTH = 3;
 
 export interface GraphStageVisuals {
   nodeStates: Record<string, GraphNodeState>;
@@ -51,7 +64,7 @@ interface GraphStageProps {
   stepIndex: number;
   stepTransitionMs: number;
   isFocused: boolean;
-  onFocusChange: (focused: boolean) => void;
+  onFocusChange: (focused: boolean, byKeyboard?: boolean) => void;
 }
 
 function GraphScene({
@@ -61,9 +74,12 @@ function GraphScene({
   stepTransitionMs,
 }: Pick<GraphStageProps, "graph" | "visuals" | "stepIndex" | "stepTransitionMs">) {
   const { t } = useTranslation("structures");
-  const markerPrefix = `graph-arrow-${useId().replace(/:/g, "")}`;
   const geometries = useMemo(() => graphEdgeGeometries(graph), [graph]);
   const view = useMemo(() => graphViewBox(graph, geometries), [geometries, graph]);
+  const badgePositions = useMemo(
+    () => graphBadgePositions(graph, geometries),
+    [geometries, graph],
+  );
 
   const transition = `all ${stepTransitionMs}ms ease-in-out`;
   const traversal = visuals?.traversal ?? null;
@@ -103,26 +119,6 @@ function GraphScene({
         edges: graph.edges.length,
       })}
     >
-      {graph.directed && (
-        <defs>
-          {(Object.keys(EDGE_STYLE) as GraphEdgeState[]).map((state) => (
-            <marker
-              key={state}
-              id={`${markerPrefix}-${state}`}
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="12"
-              markerHeight="12"
-              markerUnits="userSpaceOnUse"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 0 L 10 5 L 0 10 z" fill={EDGE_STYLE[state].stroke} />
-            </marker>
-          ))}
-        </defs>
-      )}
-
       {graph.edges.map((edge) => {
         const geometry = geometries.get(edge.id);
         if (!geometry) {
@@ -131,18 +127,41 @@ function GraphScene({
         const state = visuals?.edgeStates[edge.id] ?? "default";
         const style = EDGE_STYLE[state];
         return (
-          <path
+          <g
             key={edge.id}
-            d={geometry.path}
-            fill="none"
-            stroke={style.stroke}
-            strokeWidth={style.width}
-            strokeDasharray={style.dash}
-            strokeLinecap="round"
             opacity={isDimming && state === "default" ? DIMMED_OPACITY : style.opacity}
-            markerEnd={graph.directed ? `url(#${markerPrefix}-${state})` : undefined}
             style={{ transition }}
-          />
+          >
+            {style.casing && (
+              <path
+                d={geometry.path}
+                fill="none"
+                stroke={EDGE}
+                strokeWidth={style.width + CASING_EXTRA_WIDTH}
+                strokeDasharray={style.dash}
+                strokeLinecap="round"
+              />
+            )}
+            <path
+              d={geometry.path}
+              fill="none"
+              stroke={style.stroke}
+              strokeWidth={style.width}
+              strokeDasharray={style.dash}
+              strokeLinecap="round"
+              style={{ transition }}
+            />
+            {geometry.arrowPath && (
+              <path
+                d={geometry.arrowPath}
+                fill={style.stroke}
+                stroke={style.casing ? EDGE : style.stroke}
+                strokeWidth={2}
+                strokeLinejoin="round"
+                style={{ transition }}
+              />
+            )}
+          </g>
         );
       })}
 
@@ -158,9 +177,11 @@ function GraphScene({
           pathLength={1}
           fill="none"
           stroke={
-            visuals?.edgeStates[traversedEdge.id] === "tree" ? "#16a34a" : "#2563eb"
+            visuals?.edgeStates[traversedEdge.id] === "tree"
+              ? "var(--color-state-done)"
+              : "var(--color-state-current)"
           }
-          strokeWidth={5}
+          strokeWidth={6}
         />
       )}
 
@@ -174,7 +195,7 @@ function GraphScene({
           return (
             <g
               key={`weight-${edge.id}`}
-              opacity={isDimming && state === "default" ? DIMMED_OPACITY + 0.2 : 1}
+              opacity={isDimming && state === "default" ? DIMMED_LABEL_OPACITY : 1}
               style={{ transition }}
             >
               <rect
@@ -183,9 +204,9 @@ function GraphScene({
                 width={24}
                 height={20}
                 rx={6}
-                fill="#ffffff"
-                stroke={EDGE_STYLE[state].stroke}
-                strokeWidth={1.5}
+                fill="var(--color-surface-container-lowest)"
+                stroke={EDGE_STYLE[state].casing ? EDGE : EDGE_STYLE[state].stroke}
+                strokeWidth={2}
                 style={{ transition }}
               />
               <text
@@ -194,8 +215,8 @@ function GraphScene({
                 dy="0.35em"
                 textAnchor="middle"
                 fontSize={12}
-                fontWeight={700}
-                fill="#334155"
+                fontWeight={800}
+                fill="var(--color-on-surface)"
                 fontFamily={FONT_FAMILY}
               >
                 {edge.weight}
@@ -212,8 +233,8 @@ function GraphScene({
           cy={pulseNode.y}
           r={GRAPH_NODE_RADIUS}
           fill="none"
-          stroke={NODE_STYLE[visuals?.nodeStates[pulseNode.id] ?? "current"].stroke}
-          strokeWidth={4}
+          stroke={NODE_STYLE[visuals?.nodeStates[pulseNode.id] ?? "current"].fill}
+          strokeWidth={5}
         />
       )}
 
@@ -221,55 +242,62 @@ function GraphScene({
         const state = visuals?.nodeStates[node.id] ?? "default";
         const style = NODE_STYLE[state];
         const badge = visuals?.nodeBadges?.[node.id];
+        const badgeCenter = badgePositions.get(node.id);
+        const isDimmed = isDimming && state === "default";
         return (
-          <g
-            key={node.id}
-            className="graph-node-enter"
-            opacity={isDimming && state === "default" ? DIMMED_OPACITY : 1}
-            style={{ transition }}
-          >
-            <circle
-              cx={node.x}
-              cy={node.y}
-              r={GRAPH_NODE_RADIUS}
-              fill={style.fill}
-              stroke={style.stroke}
-              strokeWidth={state === "default" ? 2 : 3}
-              strokeDasharray={state === "removed" ? "5 4" : undefined}
-              style={{ transition }}
-            />
-            <text
-              x={node.x}
-              y={node.y}
-              dy="0.35em"
-              textAnchor="middle"
-              fontSize={16}
-              fontWeight={800}
-              fill={style.text}
-              fontFamily={FONT_FAMILY}
-            >
-              {node.id}
-            </text>
-            {badge !== undefined && (
-              <g>
+          <g key={node.id} className="graph-node-enter">
+            <g opacity={isDimmed ? DIMMED_OPACITY : 1} style={{ transition }}>
+              <circle
+                cx={node.x}
+                cy={node.y + 3}
+                r={GRAPH_NODE_RADIUS}
+                fill="var(--color-edge-shadow)"
+              />
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={GRAPH_NODE_RADIUS}
+                fill={style.fill}
+                stroke={EDGE}
+                strokeWidth={2.5}
+                strokeDasharray={state === "removed" ? "5 4" : undefined}
+                style={{ transition }}
+              />
+              <text
+                x={node.x}
+                y={node.y}
+                dy="0.35em"
+                textAnchor="middle"
+                fontSize={16}
+                fontWeight={800}
+                fill={style.text}
+                fontFamily={FONT_FAMILY}
+              >
+                {node.id}
+              </text>
+            </g>
+            {badge !== undefined && badgeCenter && (
+              <g
+                transform={`translate(${badgeCenter.x} ${badgeCenter.y})`}
+                opacity={isDimmed ? DIMMED_LABEL_OPACITY : 1}
+                style={{ transition }}
+              >
                 <rect
-                  x={node.x - 16}
-                  y={node.y - GRAPH_NODE_RADIUS - 22}
+                  x={-16}
+                  y={-9}
                   width={32}
                   height={18}
                   rx={9}
-                  fill="#eef2ff"
-                  stroke="#a5b4fc"
-                  strokeWidth={1}
+                  fill="var(--color-inverse-surface)"
+                  stroke={EDGE}
+                  strokeWidth={1.5}
                 />
                 <text
-                  x={node.x}
-                  y={node.y - GRAPH_NODE_RADIUS - 13}
                   dy="0.35em"
                   textAnchor="middle"
-                  fontSize={11}
+                  fontSize={badge === "∞" ? 15 : 12}
                   fontWeight={800}
-                  fill="#3730a3"
+                  fill="var(--color-inverse-on-surface)"
                   fontFamily={FONT_FAMILY}
                 >
                   {badge}
@@ -295,25 +323,22 @@ export function GraphStage({
     () => graphViewBox(graph, graphEdgeGeometries(graph)),
     [graph],
   );
+  const sceneKey = graph.nodes.map(({ id, x, y }) => `${id}:${x}:${y}`).join();
 
   return (
-    <div
-      className={`flex min-h-0 flex-col ${isFocused ? "flex-1" : "h-[min(52vh,420px)] shrink-0"}`}
+    <InfiniteCanvas
+      worldWidth={view.width}
+      worldHeight={view.height}
+      isFocused={isFocused}
+      onFocusChange={onFocusChange}
+      sceneKey={sceneKey}
     >
-      <InfiniteCanvas
-        worldWidth={view.width}
-        worldHeight={view.height}
-        sceneKey={JSON.stringify(graph)}
-        isFocused={isFocused}
-        onFocusChange={onFocusChange}
-      >
-        <GraphScene
-          graph={graph}
-          visuals={visuals}
-          stepIndex={stepIndex}
-          stepTransitionMs={stepTransitionMs}
-        />
-      </InfiniteCanvas>
-    </div>
+      <GraphScene
+        graph={graph}
+        visuals={visuals}
+        stepIndex={stepIndex}
+        stepTransitionMs={stepTransitionMs}
+      />
+    </InfiniteCanvas>
   );
 }

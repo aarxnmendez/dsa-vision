@@ -1,22 +1,7 @@
 import type { GraphAlgorithmId } from "../types/graph";
-import type { CodeLanguage } from "./binarySearchCode";
+import { buildBundle, type CodeBundle, type CodeSource } from "./codeBundle";
 
-/** A plain line, or a line tagged with the step key that highlights it. */
-export type CodeLine = string | [text: string, key: string];
-
-export interface GraphCodeSource {
-  python: CodeLine[];
-  javascript: CodeLine[];
-  java: CodeLine[];
-  pseudocode: CodeLine[];
-}
-
-export interface GraphCodeBundle {
-  code: Record<CodeLanguage, string[]>;
-  lineNumbers: Record<CodeLanguage, Record<string, number>>;
-}
-
-const SOURCES: Record<GraphAlgorithmId, GraphCodeSource> = {
+const SOURCES: Record<GraphAlgorithmId, CodeSource> = {
   bfs: {
     python: [
       "from collections import deque",
@@ -70,19 +55,59 @@ const SOURCES: Record<GraphAlgorithmId, GraphCodeSource> = {
       ["    return order; // O(V + E)", "done"],
       "}",
     ],
-    pseudocode: [
-      "BFS(G, start)",
-      ["    mark start as visited; Q ← [start]", "init"],
-      "    order ← []",
-      "    while Q is not empty",
-      ["        node ← DEQUEUE(Q)", "dequeue"],
-      "        append node to order",
-      "        for each neighbor of node",
-      ["            if neighbor is not visited", "check"],
-      "                mark neighbor as visited",
-      ["                ENQUEUE(Q, neighbor)", "enqueue"],
-      ["    return order            // O(V + E)", "done"],
+    c: [
+      "// Adjacency lists: adj[u][0 .. degree[u]-1]",
+      "typedef struct { int n, degree[MAX], adj[MAX][MAX]; } Graph;",
+      "",
+      "int bfs(const Graph *g, int start, int order[]) {",
+      ["    bool visited[MAX] = { false };", "init"],
+      "    visited[start] = true;",
+      "    int queue[MAX], head = 0, tail = 0, count = 0;",
+      "    queue[tail++] = start;",
+      "    while (head < tail) {",
+      ["        int node = queue[head++];  // O(1)", "dequeue"],
+      "        order[count++] = node;",
+      "        for (int i = 0; i < g->degree[node]; i++) {",
+      "            int next = g->adj[node][i];",
+      ["            if (!visited[next]) {", "check"],
+      "                visited[next] = true;",
+      ["                queue[tail++] = next;", "enqueue"],
+      "            }",
+      "        }",
+      "    }",
+      ["    return count;  // O(V + E)", "done"],
+      "}",
     ],
+    pseudocode: {
+      es: [
+        "BFS(G, inicio)  // O(V + E)",
+        ["    marcar inicio como descubierto", "init"],
+        "    cola ← [inicio]",
+        "    orden ← lista vacía",
+        "    MIENTRAS la cola no esté vacía",
+        ["        nodo ← sacar el primero de la cola", "dequeue"],
+        "        añadir nodo a orden",
+        "        PARA CADA vecino de nodo",
+        ["            SI vecino no está descubierto", "check"],
+        "                marcarlo como descubierto",
+        ["                añadir vecino a la cola", "enqueue"],
+        ["    DEVOLVER orden", "done"],
+      ],
+      en: [
+        "BFS(G, start)  // O(V + E)",
+        ["    mark start as discovered", "init"],
+        "    queue ← [start]",
+        "    order ← empty list",
+        "    WHILE the queue is not empty",
+        ["        node ← take the first in the queue", "dequeue"],
+        "        add node to order",
+        "        FOR EACH neighbor of node",
+        ["            IF neighbor is not discovered", "check"],
+        "                mark neighbor as discovered",
+        ["                add neighbor to the queue", "enqueue"],
+        ["    RETURN order", "done"],
+      ],
+    },
   },
   dfs: {
     python: [
@@ -137,18 +162,59 @@ const SOURCES: Record<GraphAlgorithmId, GraphCodeSource> = {
       ["    return order; // O(V + E)", "done"],
       "}",
     ],
-    pseudocode: [
-      "DFS(G, node)",
-      ["    mark node as visited; append node to order", "visit"],
-      "    for each neighbor of node",
-      ["        if neighbor is not visited", "check"],
-      ["            DFS(G, neighbor)", "recurse"],
-      ["    return                  // backtrack", "return"],
+    c: [
+      "// Adjacency lists: adj[u][0 .. degree[u]-1]",
+      "typedef struct { int n, degree[MAX], adj[MAX][MAX]; } Graph;",
       "",
-      "RUN-DFS(G, start)",
-      ["    DFS(G, start)", "call"],
-      ["    return order            // O(V + E)", "done"],
+      "void dfs(const Graph *g, int node, bool visited[], int order[], int *count) {",
+      ["    visited[node] = true;", "visit"],
+      "    order[(*count)++] = node;",
+      "    for (int i = 0; i < g->degree[node]; i++) {",
+      "        int next = g->adj[node][i];",
+      ["        if (!visited[next]) {", "check"],
+      ["            dfs(g, next, visited, order, count);", "recurse"],
+      "        }",
+      "    }",
+      ["    // returning backtracks to the caller", "return"],
+      "}",
+      "",
+      "int runDfs(const Graph *g, int start, int order[]) {",
+      "    bool visited[MAX] = { false };",
+      "    int count = 0;",
+      ["    dfs(g, start, visited, order, &count);", "call"],
+      ["    return count;  // O(V + E)", "done"],
+      "}",
     ],
+    pseudocode: {
+      es: [
+        "DFS(G, nodo)",
+        ["    marcar nodo como visitado", "visit"],
+        "    añadir nodo a orden",
+        "    PARA CADA vecino de nodo",
+        ["        SI vecino no está visitado", "check"],
+        ["            DFS(G, vecino)", "recurse"],
+        ["    volver a la llamada anterior", "return"],
+        "",
+        "EMPEZAR_DFS(G, inicio)  // O(V + E)",
+        "    orden ← lista vacía",
+        ["    DFS(G, inicio)", "call"],
+        ["    DEVOLVER orden", "done"],
+      ],
+      en: [
+        "DFS(G, node)",
+        ["    mark node as visited", "visit"],
+        "    add node to order",
+        "    FOR EACH neighbor of node",
+        ["        IF neighbor is not visited", "check"],
+        ["            DFS(G, neighbor)", "recurse"],
+        ["    go back to the previous call", "return"],
+        "",
+        "RUN_DFS(G, start)  // O(V + E)",
+        "    order ← empty list",
+        ["    DFS(G, start)", "call"],
+        ["    RETURN order", "done"],
+      ],
+    },
   },
   "topological-sort": {
     python: [
@@ -217,19 +283,62 @@ const SOURCES: Record<GraphAlgorithmId, GraphCodeSource> = {
       ["    return order; // O(V + E)", "done"],
       "}",
     ],
-    pseudocode: [
-      "TOPOLOGICAL-SORT(G)        // Kahn's algorithm",
-      ["    compute in-degree of every node", "indegree"],
-      ["    Q ← all nodes with in-degree 0", "seed"],
-      "    order ← []",
-      "    while Q is not empty",
-      ["        node ← DEQUEUE(Q); append node to order", "dequeue"],
-      "        for each edge node → neighbor",
-      ["            in-degree[neighbor] ← in-degree[neighbor] - 1", "decrement"],
-      ["            if in-degree[neighbor] = 0 then ENQUEUE(Q, neighbor)", "enqueue"],
-      "    if |order| < |V| then ERROR \"cycle\"",
-      ["    return order            // O(V + E)", "done"],
+    c: [
+      "// Adjacency lists: adj[u][0 .. degree[u]-1]",
+      "typedef struct { int n, degree[MAX], adj[MAX][MAX]; } Graph;",
+      "",
+      "bool topologicalSort(const Graph *g, int order[]) {  // Kahn's algorithm",
+      ["    int inDegree[MAX] = { 0 };", "indegree"],
+      "    for (int u = 0; u < g->n; u++)",
+      "        for (int i = 0; i < g->degree[u]; i++) inDegree[g->adj[u][i]]++;",
+      "    int queue[MAX], head = 0, tail = 0, count = 0;",
+      ["    for (int u = 0; u < g->n; u++) if (inDegree[u] == 0) queue[tail++] = u;", "seed"],
+      "    while (head < tail) {",
+      ["        int node = queue[head++];", "dequeue"],
+      "        order[count++] = node;",
+      "        for (int i = 0; i < g->degree[node]; i++) {",
+      "            int next = g->adj[node][i];",
+      ["            inDegree[next]--;", "decrement"],
+      ["            if (inDegree[next] == 0) queue[tail++] = next;", "enqueue"],
+      "        }",
+      "    }",
+      ["    return count == g->n;  // false: the graph has a cycle. O(V + E)", "done"],
+      "}",
     ],
+    pseudocode: {
+      es: [
+        "ORDEN_TOPOLÓGICO(G)  // O(V + E)",
+        ["    contar el grado de entrada de cada nodo", "indegree"],
+        ["    cola ← nodos con grado 0", "seed"],
+        "    orden ← lista vacía",
+        "    MIENTRAS la cola no esté vacía",
+        ["        nodo ← sacar el primero de la cola", "dequeue"],
+        "        añadir nodo a orden",
+        "        PARA CADA vecino de nodo",
+        ["            restar 1 al grado de vecino", "decrement"],
+        "            SI el grado de vecino es 0",
+        ["                añadir vecino a la cola", "enqueue"],
+        "    SI faltan nodos en orden",
+        '        ERROR "hay un ciclo"',
+        ["    DEVOLVER orden", "done"],
+      ],
+      en: [
+        "TOPOLOGICAL_SORT(G)  // O(V + E)",
+        ["    count the in-degree of every node", "indegree"],
+        ["    queue ← nodes with in-degree 0", "seed"],
+        "    order ← empty list",
+        "    WHILE the queue is not empty",
+        ["        node ← take the first in the queue", "dequeue"],
+        "        add node to order",
+        "        FOR EACH neighbor of node",
+        ["            subtract 1 from its in-degree", "decrement"],
+        "            IF its in-degree is 0",
+        ["                add neighbor to the queue", "enqueue"],
+        "    IF some node is missing from order",
+        '        ERROR "there is a cycle"',
+        ["    RETURN order", "done"],
+      ],
+    },
   },
   kruskal: {
     python: [
@@ -299,18 +408,62 @@ const SOURCES: Record<GraphAlgorithmId, GraphCodeSource> = {
       "    return x;",
       "}",
     ],
-    pseudocode: [
-      "KRUSKAL(G)",
-      "    each node starts in its own set (union-find)",
-      "    T ← ∅",
-      ["    for each edge (u, v) in increasing weight order", "sort"],
-      "        if FIND(u) = FIND(v)",
-      ["            skip                // would create a cycle", "skip"],
-      "        else",
-      ["            UNION(u, v); add (u, v) to T", "union"],
-      "        stop when |T| = |V| - 1",
-      ["    return T                // O(E log E)", "done"],
+    c: [
+      "typedef struct { int u, v, w; } Edge;",
+      "",
+      "int byWeight(const void *a, const void *b) {",
+      "    return ((const Edge *)a)->w - ((const Edge *)b)->w;",
+      "}",
+      "",
+      "int find(int parent[], int x) {",
+      "    while (parent[x] != x) x = parent[x] = parent[parent[x]];  // path halving",
+      "    return x;",
+      "}",
+      "",
+      "int kruskal(int n, Edge edges[], int m, Edge mst[]) {",
+      "    int parent[MAX], total = 0, count = 0;",
+      "    for (int i = 0; i < n; i++) parent[i] = i;",
+      ["    qsort(edges, m, sizeof *edges, byWeight);", "sort"],
+      "    for (int i = 0; i < m && count < n - 1; i++) {",
+      "        int rootU = find(parent, edges[i].u), rootV = find(parent, edges[i].v);",
+      ["        if (rootU == rootV) continue;  // would create a cycle", "skip"],
+      ["        parent[rootU] = rootV;  // union", "union"],
+      "        mst[count++] = edges[i];",
+      "        total += edges[i].w;",
+      "    }",
+      ["    return total;  // O(E log E)", "done"],
+      "}",
     ],
+    pseudocode: {
+      es: [
+        "KRUSKAL(G)  // O(E log E)",
+        "    árbol ← vacío",
+        "    cada nodo es su propio componente",
+        ["    ordenar las aristas, de menor a mayor", "sort"],
+        "    PARA CADA arista (u, v)",
+        "        SI u y v comparten componente",
+        ["            saltarla  // haría un ciclo", "skip"],
+        ["        unir los componentes de u y v", "union"],
+        "        añadir (u, v) al árbol",
+        "        SI el árbol ya tiene V - 1 aristas",
+        "            salir del bucle",
+        ["    DEVOLVER árbol", "done"],
+      ],
+      en: [
+        "KRUSKAL(G)  // O(E log E)",
+        "    tree ← empty",
+        "    every node is its own component",
+        ["    sort the edges, lightest first", "sort"],
+        "    FOR EACH edge (u, v)",
+        "        IF u and v share a component",
+        ["            skip it  // it makes a cycle", "skip"],
+        ["        join the components of u and v", "union"],
+        "        add (u, v) to the tree",
+        "        IF the tree already has V - 1 edges",
+        "            leave the loop",
+        ["    RETURN tree", "done"],
+      ],
+    },
   },
   prim: {
     python: [
@@ -375,16 +528,57 @@ const SOURCES: Record<GraphAlgorithmId, GraphCodeSource> = {
       ["    return total; // O(E log V)", "done"],
       "}",
     ],
-    pseudocode: [
-      "PRIM(G, start)",
-      ["    T ← {start}; PQ ← edges leaving start", "init"],
-      "    while PQ is not empty and |T| < |V|",
-      "        (u, v) ← EXTRACT-MIN(PQ)",
-      ["        if v ∈ T then skip      // stale edge", "skip"],
-      ["        add v and edge (u, v) to T", "add"],
-      "        insert every edge (v, x) with x ∉ T into PQ",
-      ["    return T                // O(E log V)", "done"],
+    c: [
+      "// Heap, push and pop: any binary min-heap ordered by edge weight",
+      "typedef struct { int u, v, w; } Edge;",
+      "typedef struct { int n, degree[MAX]; Edge adj[MAX][MAX]; } Graph;",
+      "",
+      "int prim(const Graph *g, int start, Edge mst[]) {",
+      ["    bool inTree[MAX] = { false };", "init"],
+      "    inTree[start] = true;",
+      "    Heap heap = { 0 };",
+      "    for (int i = 0; i < g->degree[start]; i++) push(&heap, g->adj[start][i]);",
+      "    int total = 0, count = 0;",
+      "    while (heap.size > 0 && count < g->n - 1) {",
+      "        Edge e = pop(&heap);",
+      ["        if (inTree[e.v]) continue;  // stale edge", "skip"],
+      ["        inTree[e.v] = true;", "add"],
+      "        mst[count++] = e;",
+      "        total += e.w;",
+      "        for (int i = 0; i < g->degree[e.v]; i++) {",
+      "            Edge next = g->adj[e.v][i];",
+      "            if (!inTree[next.v]) push(&heap, next);",
+      "        }",
+      "    }",
+      ["    return total;  // O(E log V)", "done"],
+      "}",
     ],
+    pseudocode: {
+      es: [
+        "PRIM(G, inicio)  // O(E log V)",
+        ["    árbol ← {inicio}", "init"],
+        "    cola ← aristas que salen de inicio",
+        "    MIENTRAS queden nodos Y aristas en cola",
+        "        (u, v) ← sacar la arista más barata",
+        "        SI v ya está en el árbol",
+        ["            saltarla  // ya no sirve", "skip"],
+        ["        añadir v y (u, v) al árbol", "add"],
+        "        añadir a la cola las aristas de v",
+        ["    DEVOLVER árbol", "done"],
+      ],
+      en: [
+        "PRIM(G, start)  // O(E log V)",
+        ["    tree ← {start}", "init"],
+        "    queue ← edges that leave start",
+        "    WHILE nodes AND queued edges remain",
+        "        (u, v) ← take the cheapest edge",
+        "        IF v is already in the tree",
+        ["            skip it  // stale edge", "skip"],
+        ["        add v and (u, v) to the tree", "add"],
+        "        add the edges of v to the queue",
+        ["    RETURN tree", "done"],
+      ],
+    },
   },
   dijkstra: {
     python: [
@@ -454,59 +648,71 @@ const SOURCES: Record<GraphAlgorithmId, GraphCodeSource> = {
       ["    return dist; // O((V + E) log V)", "done"],
       "}",
     ],
-    pseudocode: [
-      "DIJKSTRA(G, start)",
-      ["    dist[v] ← ∞ for every v; dist[start] ← 0", "init"],
-      "    PQ ← {(0, start)}",
-      "    while PQ is not empty",
-      ["        (d, u) ← EXTRACT-MIN(PQ)", "pop"],
-      ["        if d > dist[u] then skip   // stale entry", "skip"],
-      "        for each edge (u, v, w)",
-      ["            if d + w < dist[v]", "relax"],
-      ["                dist[v] ← d + w; prev[v] ← u; INSERT(PQ, (dist[v], v))", "update"],
-      ["    return dist, prev       // O((V + E) log V)", "done"],
+    c: [
+      "// Heap, push and pop: any binary min-heap ordered by distance",
+      "typedef struct { int to, w; } Edge;",
+      "typedef struct { int n, degree[MAX]; Edge adj[MAX][MAX]; } Graph;",
+      "typedef struct { int node, d; } Entry;",
+      "",
+      "void dijkstra(const Graph *g, int start, int dist[], int prev[]) {",
+      ["    for (int v = 0; v < g->n; v++) { dist[v] = INT_MAX; prev[v] = -1; }", "init"],
+      "    dist[start] = 0;",
+      "    Heap heap = { 0 };",
+      "    push(&heap, (Entry){ start, 0 });",
+      "    while (heap.size > 0) {",
+      ["        Entry e = pop(&heap);", "pop"],
+      ["        if (e.d > dist[e.node]) continue;  // stale entry", "skip"],
+      "        for (int i = 0; i < g->degree[e.node]; i++) {",
+      "            Edge edge = g->adj[e.node][i];",
+      ["            int candidate = e.d + edge.w;", "relax"],
+      "            if (candidate < dist[edge.to]) {",
+      ["                dist[edge.to] = candidate;", "update"],
+      "                prev[edge.to] = e.node;",
+      "                push(&heap, (Entry){ edge.to, candidate });",
+      "            }",
+      "        }",
+      "    }",
+      ["    // dist and prev are ready: O((V + E) log V)", "done"],
+      "}",
     ],
+    pseudocode: {
+      es: [
+        "DIJKSTRA(G, inicio)  // O((V + E) log V)",
+        ["    dist[v] ← ∞ para cada nodo v", "init"],
+        "    dist[inicio] ← 0",
+        "    cola ← [(0, inicio)]",
+        "    MIENTRAS la cola no esté vacía",
+        ["        (d, u) ← sacar el más cercano", "pop"],
+        "        SI d > dist[u]",
+        ["            saltarlo  // dato antiguo", "skip"],
+        "        PARA CADA vecino v de u, con peso w",
+        ["            SI d + w < dist[v]", "relax"],
+        ["                dist[v] ← d + w", "update"],
+        "                prev[v] ← u",
+        "                encolar (dist[v], v)",
+        ["    DEVOLVER dist y prev", "done"],
+      ],
+      en: [
+        "DIJKSTRA(G, start)  // O((V + E) log V)",
+        ["    dist[v] ← ∞ for every node v", "init"],
+        "    dist[start] ← 0",
+        "    queue ← [(0, start)]",
+        "    WHILE the queue is not empty",
+        ["        (d, u) ← take the closest one", "pop"],
+        "        IF d > dist[u]",
+        ["            skip it  // stale entry", "skip"],
+        "        FOR EACH neighbor v of u, weight w",
+        ["            IF d + w < dist[v]", "relax"],
+        ["                dist[v] ← d + w", "update"],
+        "                prev[v] ← u",
+        "                enqueue (dist[v], v)",
+        ["    RETURN dist and prev", "done"],
+      ],
+    },
   },
 };
 
-function compile(lines: CodeLine[]): {
-  code: string[];
-  lineNumbers: Record<string, number>;
-} {
-  const lineNumbers: Record<string, number> = {};
-  const code = lines.map((line, index) => {
-    if (typeof line === "string") {
-      return line;
-    }
-    const [text, key] = line;
-    lineNumbers[key] ??= index + 1;
-    return text;
-  });
-  return { code, lineNumbers };
-}
-
-export function buildBundle(source: GraphCodeSource): GraphCodeBundle {
-  const python = compile(source.python);
-  const javascript = compile(source.javascript);
-  const java = compile(source.java);
-  const pseudocode = compile(source.pseudocode);
-  return {
-    code: {
-      python: python.code,
-      javascript: javascript.code,
-      java: java.code,
-      pseudocode: pseudocode.code,
-    },
-    lineNumbers: {
-      python: python.lineNumbers,
-      javascript: javascript.lineNumbers,
-      java: java.lineNumbers,
-      pseudocode: pseudocode.lineNumbers,
-    },
-  };
-}
-
-export const graphCodeByAlgorithm: Record<GraphAlgorithmId, GraphCodeBundle> = {
+export const graphCodeByAlgorithm: Record<GraphAlgorithmId, CodeBundle> = {
   bfs: buildBundle(SOURCES.bfs),
   dfs: buildBundle(SOURCES.dfs),
   "topological-sort": buildBundle(SOURCES["topological-sort"]),
@@ -514,19 +720,3 @@ export const graphCodeByAlgorithm: Record<GraphAlgorithmId, GraphCodeBundle> = {
   prim: buildBundle(SOURCES.prim),
   dijkstra: buildBundle(SOURCES.dijkstra),
 };
-
-/** Active line for each language, since the same step sits on different lines per language. */
-export function resolveActiveLines(
-  { lineNumbers }: GraphCodeBundle,
-  codeKey: string | undefined,
-): Partial<Record<CodeLanguage, number>> | undefined {
-  if (!codeKey) {
-    return undefined;
-  }
-  return {
-    python: lineNumbers.python[codeKey],
-    javascript: lineNumbers.javascript[codeKey],
-    java: lineNumbers.java[codeKey],
-    pseudocode: lineNumbers.pseudocode[codeKey],
-  };
-}

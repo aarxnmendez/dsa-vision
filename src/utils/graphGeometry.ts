@@ -1,21 +1,48 @@
 import type { Graph, GraphNode } from "../types/graph";
 
 export const GRAPH_NODE_RADIUS = 22;
-export const GRAPH_VIEW_PADDING = 48;
 
-const ARROW_GAP = 4;
+const GRAPH_VIEW_PADDING = 36;
+/** Space between the tip of an arrow and the node it points at. */
+const ARROW_GAP = 3;
+const ARROW_LENGTH = 13;
+const ARROW_HALF_WIDTH = 7.5;
 /** Longer than any lattice neighbor: a straight line could cross another node. */
 const LONG_EDGE_LENGTH = 160;
 const LONG_EDGE_BEND = 0.32;
 const PAIRED_EDGE_BEND = 44;
 
+interface Point {
+  x: number;
+  y: number;
+}
+
 export interface EdgeGeometry {
-  /** SVG path from → to. */
+  /** SVG path from → to; on directed edges it stops inside the arrowhead. */
   path: string;
   /** Same curve walked to → from. */
   reversedPath: string;
+  /** Closed path of the arrowhead, or null on undirected edges. */
+  arrowPath: string | null;
   labelX: number;
   labelY: number;
+  /** Point both ends of the curve head for. */
+  control: Point;
+}
+
+/** Point at some distance from `origin` on the way to `target`. */
+function pointTowards(origin: Point, target: Point, distance: number): Point {
+  const dx = target.x - origin.x;
+  const dy = target.y - origin.y;
+  const length = Math.hypot(dx, dy) || 1;
+  return { x: origin.x + (dx / length) * distance, y: origin.y + (dy / length) * distance };
+}
+
+function arrowhead(tip: Point, from: Point): string {
+  const base = pointTowards(tip, from, ARROW_LENGTH);
+  const sideX = ((base.y - tip.y) / ARROW_LENGTH) * ARROW_HALF_WIDTH;
+  const sideY = ((tip.x - base.x) / ARROW_LENGTH) * ARROW_HALF_WIDTH;
+  return `M ${tip.x} ${tip.y} L ${base.x + sideX} ${base.y + sideY} L ${base.x - sideX} ${base.y - sideY} Z`;
 }
 
 function edgeGeometry(
@@ -34,30 +61,26 @@ function edgeGeometry(
         ? PAIRED_EDGE_BEND
         : 0;
   // Perpendicular to the edge's own direction, so opposite edges bend apart.
-  const controlX = (from.x + to.x) / 2 + (-dy / length) * bend;
-  const controlY = (from.y + to.y) / 2 + (dx / length) * bend;
-
-  const trim = (node: GraphNode, gap: number) => {
-    const towardX = controlX - node.x;
-    const towardY = controlY - node.y;
-    const distance = Math.hypot(towardX, towardY) || 1;
-    return {
-      x: node.x + (towardX / distance) * gap,
-      y: node.y + (towardY / distance) * gap,
-    };
+  const control = {
+    x: (from.x + to.x) / 2 + (-dy / length) * bend,
+    y: (from.y + to.y) / 2 + (dx / length) * bend,
   };
-  const start = trim(from, GRAPH_NODE_RADIUS);
-  const end = trim(to, GRAPH_NODE_RADIUS + (directed ? ARROW_GAP : 0));
-  const curve = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+
+  const start = pointTowards(from, control, GRAPH_NODE_RADIUS);
+  const tip = pointTowards(to, control, GRAPH_NODE_RADIUS + (directed ? ARROW_GAP : 0));
+  const end = directed ? pointTowards(tip, control, ARROW_LENGTH - 2) : tip;
+  const curve = (a: Point, b: Point) =>
     bend === 0
       ? `M ${a.x} ${a.y} L ${b.x} ${b.y}`
-      : `M ${a.x} ${a.y} Q ${controlX} ${controlY} ${b.x} ${b.y}`;
+      : `M ${a.x} ${a.y} Q ${control.x} ${control.y} ${b.x} ${b.y}`;
 
   return {
     path: curve(start, end),
     reversedPath: curve(end, start),
-    labelX: start.x * 0.25 + controlX * 0.5 + end.x * 0.25,
-    labelY: start.y * 0.25 + controlY * 0.5 + end.y * 0.25,
+    arrowPath: directed ? arrowhead(tip, control) : null,
+    labelX: start.x * 0.25 + control.x * 0.5 + tip.x * 0.25,
+    labelY: start.y * 0.25 + control.y * 0.5 + tip.y * 0.25,
+    control,
   };
 }
 
@@ -75,6 +98,51 @@ export function graphEdgeGeometries(graph: Graph): Map<string, EdgeGeometry> {
     }
   }
   return geometries;
+}
+
+/** Sides for a node's badge, the favorite first, as angles in SVG space (y grows down). */
+const BADGE_ANGLES = [-90, 90, -45, -135, 45, 135, 0, 180].map(
+  (degrees) => (degrees * Math.PI) / 180,
+);
+/** An edge at this angle or more from the badge does not touch it. */
+const CLEAR_ANGLE = (55 * Math.PI) / 180;
+const BADGE_DISTANCE_X = GRAPH_NODE_RADIUS + 17;
+const BADGE_DISTANCE_Y = GRAPH_NODE_RADIUS + 13;
+
+function angleBetween(a: number, b: number): number {
+  const difference = Math.abs(a - b) % (2 * Math.PI);
+  return Math.min(difference, 2 * Math.PI - difference);
+}
+
+/** Center of each node's badge, on a side its edges leave free. */
+export function graphBadgePositions(
+  graph: Graph,
+  geometries: Map<string, EdgeGeometry>,
+): Map<string, Point> {
+  return new Map(
+    graph.nodes.map((node) => {
+      const edgeAngles = graph.edges.flatMap((edge) => {
+        const control = geometries.get(edge.id)?.control;
+        return control && (edge.from === node.id || edge.to === node.id)
+          ? [Math.atan2(control.y - node.y, control.x - node.x)]
+          : [];
+      });
+      const clearance = (angle: number) =>
+        Math.min(Math.PI, ...edgeAngles.map((edgeAngle) => angleBetween(angle, edgeAngle)));
+      const angle =
+        BADGE_ANGLES.find((candidate) => clearance(candidate) >= CLEAR_ANGLE) ??
+        BADGE_ANGLES.reduce((best, candidate) =>
+          clearance(candidate) > clearance(best) ? candidate : best,
+        );
+      return [
+        node.id,
+        {
+          x: node.x + Math.cos(angle) * BADGE_DISTANCE_X,
+          y: node.y + Math.sin(angle) * BADGE_DISTANCE_Y,
+        },
+      ];
+    }),
+  );
 }
 
 export function graphViewBox(graph: Graph, geometries: Map<string, EdgeGeometry>) {

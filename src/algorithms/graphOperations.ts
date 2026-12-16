@@ -291,7 +291,7 @@ function removeNodeSteps(ctx: Context, id: string): void {
   } else {
     push(ctx, {
       title: t("graphStructure.removeNode.matrix.title", { id }),
-      detail: t("graphStructure.removeNode.matrix.detail", { id }),
+      detail: t("graphStructure.removeNode.matrix.detail"),
       explanation: t("graphStructure.removeNode.matrix.explanation"),
       codeKey: "removeScan",
       rowTones: { [id]: "removed" },
@@ -377,7 +377,7 @@ function addEdgeSteps(ctx: Context, { from, to, weight }: GraphOperationParams):
     syncRow(to);
     ctx.accesses += 1;
     push(ctx, {
-      title: t("graphStructure.addEdge.mirror.title", { row: to, neighbor: from }),
+      title: t("graphStructure.addEdge.mirror.title", { row: to }),
       detail: t("graphStructure.addEdge.mirror.detail", { from, to }),
       explanation: t("graphStructure.addEdge.mirror.explanation"),
       codeKey: "addMirror",
@@ -389,7 +389,7 @@ function addEdgeSteps(ctx: Context, { from, to, weight }: GraphOperationParams):
   }
   push(ctx, {
     title: t("graphStructure.addEdge.done.title", { edge: label }),
-    detail: t("graphStructure.addEdge.done.detail", { accesses: ctx.accesses }),
+    detail: t("graphStructure.addEdge.done.detail", { count: ctx.accesses }),
     explanation:
       ctx.representation === "list"
         ? t("graphStructure.addEdge.done.listExplanation")
@@ -458,7 +458,7 @@ function removeEdgeSteps(ctx: Context, { from, to }: GraphOperationParams): void
   ctx.rows = buildAdjacencyRows(ctx.graph);
   push(ctx, {
     title: t("graphStructure.removeEdge.done.title", { edge: label }),
-    detail: t("graphStructure.removeEdge.done.detail", { accesses: ctx.accesses }),
+    detail: t("graphStructure.removeEdge.done.detail", { count: ctx.accesses }),
     explanation:
       ctx.representation === "list"
         ? t("graphStructure.removeEdge.done.listExplanation")
@@ -486,7 +486,7 @@ function hasEdgeSteps(ctx: Context, { from, to }: GraphOperationParams): void {
     title: exists
       ? t("graphStructure.hasEdge.yes.title", { from, to })
       : t("graphStructure.hasEdge.no.title", { from, to }),
-    detail: t("graphStructure.hasEdge.cost", { accesses: ctx.accesses }),
+    detail: t("graphStructure.hasEdge.cost", { count: ctx.accesses }),
     explanation:
       ctx.representation === "list"
         ? t("graphStructure.hasEdge.listExplanation")
@@ -558,7 +558,7 @@ function neighborsSteps(ctx: Context, id: string): void {
 
   push(ctx, {
     title: t("graphStructure.neighbors.done.title", { id, count: found.length }),
-    detail: t("graphStructure.neighbors.done.detail", { accesses: ctx.accesses }),
+    detail: t("graphStructure.neighbors.done.detail", { count: ctx.accesses }),
     explanation:
       ctx.representation === "list"
         ? t("graphStructure.neighbors.listExplanation")

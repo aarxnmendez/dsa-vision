@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   generateGraphOperationSteps,
@@ -28,11 +28,41 @@ import { parseGraphStructureSnapshot } from "../utils/visualizerSnapshotParsers"
 import { usePlayerControls } from "./usePlayerControls";
 import { usePersistSnapshot, useRestoredSnapshot } from "./useVisualizerSnapshot";
 
-/** Keeps the selected nodes valid after the graph changes. */
+/** A pair of nodes that lets the operation succeed: not joined yet to add an edge, joined otherwise. */
+function suggestPair(
+  graph: Graph,
+  operation: GraphOperationId,
+): Pick<GraphOperationParams, "from" | "to"> | null {
+  if (operation !== "add-edge") {
+    return graph.edges[0] ?? null;
+  }
+  const joined = (from: string, to: string) =>
+    graph.edges.some(
+      (edge) =>
+        (edge.from === from && edge.to === to) ||
+        (!graph.directed && edge.from === to && edge.to === from),
+    );
+  for (const { id: from } of graph.nodes) {
+    const target = graph.nodes.find(({ id: to }) => to !== from && !joined(from, to));
+    if (target) {
+      return { from, to: target.id };
+    }
+  }
+  return null;
+}
+
+/** Fills in nodes until the visitor picks some, and keeps them valid when the graph changes. */
 function normalizeParams(
   graph: Graph,
   params: GraphOperationParams,
+  operation: GraphOperationId,
 ): GraphOperationParams {
+  if (!params.from && !params.to) {
+    const pair = suggestPair(graph, operation);
+    if (pair) {
+      return { ...params, from: pair.from, to: pair.to };
+    }
+  }
   const ids = graph.nodes.map((node) => node.id);
   const from = ids.includes(params.from) ? params.from : ids[0]!;
   const to = ids.includes(params.to)
@@ -61,7 +91,10 @@ export function useGraphStructureVisualizer() {
   const [rawParams, setRawParams] = useState<GraphOperationParams>(
     restored?.params ?? { from: "", to: "", weight: 5 },
   );
-  const params = useMemo(() => normalizeParams(graph, rawParams), [graph, rawParams]);
+  const params = useMemo(
+    () => normalizeParams(graph, rawParams, operation),
+    [graph, operation, rawParams],
+  );
   usePersistSnapshot("graph", { graph, operation, representation, params });
 
   const steps = useMemo(
@@ -70,13 +103,10 @@ export function useGraphStructureVisualizer() {
     [operation, graph, params, representation, i18n.language],
   );
 
-  const player = usePlayerControls({ totalSteps: steps.length });
-  const { onReset } = player;
-
-  useEffect(() => {
-    onReset();
-  }, [steps, onReset]);
-
+  const player = usePlayerControls({
+    totalSteps: steps.length,
+    dataKey: JSON.stringify([operation, representation, params, graph]),
+  });
   const currentStep =
     player.currentIndex >= 0 ? steps[player.currentIndex] : undefined;
   const lastStep = steps[steps.length - 1];
@@ -148,14 +178,14 @@ export function useGraphStructureVisualizer() {
   );
   const setWeight = useCallback(
     (weight: number) =>
-      setRawParams({
-        ...params,
+      setRawParams((current) => ({
+        ...current,
         weight: Math.min(
           Math.max(Math.round(weight) || 1, 1),
           GRAPH_STRUCTURE_MAX_WEIGHT,
         ),
-      }),
-    [params],
+      })),
+    [],
   );
 
   return {
