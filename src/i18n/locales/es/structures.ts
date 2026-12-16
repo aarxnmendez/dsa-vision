@@ -62,7 +62,7 @@ export const structures = {
       enqueueDescription: "O(1) - añadir al final",
       dequeue: "Desencolar",
       dequeueDescription: "O(1) - extraer del frente",
-      peek: "Consultar frente",
+      peek: "Consultar el frente",
       peekDescription: "O(1) - leer el frente",
       clear: "Vaciar",
       clearDescription: "O(n) - vaciar la cola",
@@ -150,6 +150,8 @@ export const structures = {
     },
   },
   stack: {
+    statusReturnedValue: "Valor devuelto: {{value}}",
+    statusTopIndex: "Índice de la cima: {{index}}",
     initialSize: "Tamaño inicial de la pila",
     customInputDescription:
       "Introduce valores de abajo hacia arriba (máx. {{max}} elementos).",
@@ -160,13 +162,13 @@ export const structures = {
     value: "Valor",
     operations: {
       push: "Apilar",
-      pushDescription: "O(1) — añadir a la cima",
+      pushDescription: "O(1) · añadir a la cima",
       pop: "Desapilar",
-      popDescription: "O(1) — eliminar de la cima",
-      peek: "Consultar tope",
-      peekDescription: "O(1) — leer la cima",
+      popDescription: "O(1) · eliminar de la cima",
+      peek: "Consultar la cima",
+      peekDescription: "O(1) · leer la cima",
       clear: "Vaciar",
-      clearDescription: "O(n) — vaciar la pila",
+      clearDescription: "O(n) · vaciar la pila",
     },
   },
   legends: {

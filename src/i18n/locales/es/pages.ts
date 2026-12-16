@@ -143,16 +143,16 @@ export const pages = {
     title: "Cola",
     seoTitle: "Estructura de Datos Cola",
     description:
-      "Estructura FIFO con encolar, desencolar y consultar frente en O(1). La capacidad limitada provoca desbordamiento al encolar.",
+      "El primero en entrar es el primero en salir (FIFO). Encolar, desencolar y consultar el frente es O(1).",
     complexity: {
       time: {
-        title: "Operaciones nucleares en tiempo constante",
+        title: "Operaciones en tiempo constante",
         text:
-          "Con punteros de frente y final (o buffer circular), encolar y consultar el frente son O(1). Desencolar es O(1) si el frente avanza sin desplazar todo el arreglo; shift o pop(0) en un arreglo simple es O(n). Vaciar todos los elementos requiere O(n).",
+          "Con punteros al frente y al final, encolar, desencolar y consultar el frente es O(1). Con shift o pop(0) sobre un array, desencolar pasa a ser O(n). Vaciar la cola es O(n).",
       },
       space: {
-        title: "Espacio auxiliar lineal",
-        text: "La complejidad espacial es O(n) según los elementos almacenados, más O(1) para los punteros de frente y final.",
+        title: "Espacio lineal",
+        text: "Guardar n elementos ocupa O(n), más los dos punteros.",
       },
     },
   },
@@ -273,15 +273,15 @@ export const pages = {
   stack: {
     title: "Pila",
     description:
-      "Estructura LIFO con apilar, desapilar y consultar tope en O(1). Capacidad limitada provoca desbordamiento al apilar.",
+      "El último en entrar es el primero en salir (LIFO). Apilar, desapilar y consultar la cima es O(1).",
     complexity: {
       time: {
         title: "Operaciones en tiempo constante",
-        text: "Apilar, desapilar y consultar tope acceden solo al puntero de cima en O(1) sin importar la cantidad de elementos. Operaciones que recorren toda la estructura, como vaciar, corren en O(n).",
+        text: "Apilar, desapilar y consultar la cima solo tocan el elemento de arriba, así que son O(1) con cualquier tamaño. Vaciar la pila es O(n).",
       },
       space: {
-        title: "Espacio auxiliar lineal",
-        text: "La complejidad espacial es O(n) proporcional al máximo de elementos almacenados, más O(1) para el puntero de cima.",
+        title: "Espacio lineal",
+        text: "Guardar n elementos ocupa O(n), más el puntero a la cima.",
       },
     },
   },

@@ -23,10 +23,9 @@ interface StepBuildOptions {
   phase: StackPhase;
   operation: StackOperationId;
   statusTitle: string;
-  statusDetail: string;
   stepMessage: string;
   stepExplanation: string;
-  codeLine: number;
+  codeKey: string;
   found?: boolean;
   isError?: boolean;
   returnedValue?: number | null;
@@ -93,10 +92,9 @@ function createStep(
     topIndex,
     returnedValue: options.returnedValue ?? null,
     statusTitle: options.statusTitle,
-    statusDetail: options.statusDetail,
     stepMessage: options.stepMessage,
     stepExplanation: options.stepExplanation,
-    codeLine: options.codeLine,
+    codeKey: options.codeKey,
     found: options.found ?? false,
     isError: options.isError ?? false,
   };
@@ -107,17 +105,16 @@ function introStep(
   operation: StackOperationId,
   title: string,
   detail: string,
-  codeLine: number,
+  codeKey: string,
   stepExplanation: string,
 ): StackOperationStep {
   return createStep(stack, {
     phase: "intro",
     operation,
     statusTitle: title,
-    statusDetail: detail,
     stepMessage: detail,
     stepExplanation,
-    codeLine,
+    codeKey,
   });
 }
 
@@ -139,7 +136,7 @@ export function generatePushSteps(
       "push",
       t("stackOperations.push.intro.statusTitle", { value }),
       t("stackOperations.push.intro.statusDetail"),
-      3,
+      "start",
       t("stackOperations.push.intro.stepExplanation", { value }),
     ),
   ];
@@ -153,12 +150,9 @@ export function generatePushSteps(
         phase: "overflow",
         operation: "push",
         statusTitle: t("stackOperations.push.overflow.statusTitle"),
-        statusDetail: overflowDetail,
         stepMessage: overflowDetail,
-        stepExplanation: t("stackOperations.push.overflow.stepExplanation", {
-          maxCapacity: stack.maxCapacity,
-        }),
-        codeLine: 4,
+        stepExplanation: t("stackOperations.push.overflow.stepExplanation"),
+        codeKey: "overflow",
         isError: true,
         itemHighlights: Object.fromEntries(
           stack.items.map((item, index) => [
@@ -181,14 +175,13 @@ export function generatePushSteps(
     createStep(working, {
       phase: "push",
       operation: "push",
-      statusTitle: t("stackOperations.push.incoming.statusTitle"),
-      statusDetail: t("stackOperations.push.incoming.statusDetail", { value }),
+      statusTitle: t("stackOperations.push.incoming.statusTitle", { value }),
       stepMessage: t("stackOperations.push.incoming.stepMessage", { value }),
       stepExplanation: t("stackOperations.push.incoming.stepExplanation", {
         value,
         topIndex,
       }),
-      codeLine: 4,
+      codeKey: "write",
       itemHighlights: { [newId]: "pushing" },
     }),
   );
@@ -202,10 +195,9 @@ export function generatePushSteps(
       phase: "complete",
       operation: "push",
       statusTitle: t("stackOperations.push.complete.statusTitle"),
-      statusDetail: completeDetail,
       stepMessage: completeDetail,
       stepExplanation: t("stackOperations.push.complete.stepExplanation"),
-      codeLine: 4,
+      codeKey: "write",
       itemHighlights: { [newId]: "found" },
       found: true,
     }),
@@ -227,7 +219,7 @@ export function generatePopSteps(
       "pop",
       t("stackOperations.pop.intro.statusTitle"),
       t("stackOperations.pop.intro.statusDetail"),
-      6,
+      "start",
       topIndexBefore !== null
         ? t("stackOperations.pop.intro.stepExplanation.withTop", {
             topIndex: topIndexBefore,
@@ -243,10 +235,9 @@ export function generatePopSteps(
         phase: "underflow",
         operation: "pop",
         statusTitle: t("stackOperations.pop.underflow.statusTitle"),
-        statusDetail: underflowDetail,
         stepMessage: underflowDetail,
         stepExplanation: t("stackOperations.pop.underflow.stepExplanation"),
-        codeLine: 7,
+        codeKey: "underflow",
         isError: true,
       }),
     );
@@ -262,10 +253,7 @@ export function generatePopSteps(
     createStep(working, {
       phase: "pop",
       operation: "pop",
-      statusTitle: t("stackOperations.pop.lift.statusTitle"),
-      statusDetail: t("stackOperations.pop.lift.statusDetail", {
-        value: topItem.value,
-      }),
+      statusTitle: t("stackOperations.pop.lift.statusTitle", { value: topItem.value }),
       stepMessage: t("stackOperations.pop.lift.stepMessage", {
         value: topItem.value,
       }),
@@ -280,7 +268,7 @@ export function generatePopSteps(
               value: topItem.value,
               topIndex,
             }),
-      codeLine: 7,
+      codeKey: "remove",
       itemHighlights: { [topItem.id]: "popping" },
     }),
   );
@@ -295,18 +283,12 @@ export function generatePopSteps(
       phase: "complete",
       operation: "pop",
       statusTitle: t("stackOperations.pop.complete.statusTitle"),
-      statusDetail: completeDetail,
       stepMessage: completeDetail,
       stepExplanation:
         newTopIndex !== null
-          ? t("stackOperations.pop.complete.stepExplanation.withNewTop", {
-              value: topItem.value,
-              newTopIndex,
-            })
-          : t("stackOperations.pop.complete.stepExplanation.emptyAfter", {
-              value: topItem.value,
-            }),
-      codeLine: 7,
+          ? t("stackOperations.pop.complete.stepExplanation.withNewTop", { newTopIndex })
+          : t("stackOperations.pop.complete.stepExplanation.emptyAfter"),
+      codeKey: "remove",
       returnedValue: topItem.value,
       found: true,
     }),
@@ -328,7 +310,7 @@ export function generatePeekSteps(
       "peek",
       t("stackOperations.peek.intro.statusTitle"),
       t("stackOperations.peek.intro.statusDetail"),
-      9,
+      "start",
       topItem
         ? t("stackOperations.peek.intro.stepExplanation.withTop", {
             topIndex: stack.items.length - 1,
@@ -345,10 +327,9 @@ export function generatePeekSteps(
         phase: "underflow",
         operation: "peek",
         statusTitle: t("stackOperations.peek.underflow.statusTitle"),
-        statusDetail: underflowDetail,
         stepMessage: underflowDetail,
         stepExplanation: t("stackOperations.peek.underflow.stepExplanation"),
-        codeLine: 10,
+        codeKey: "underflow",
         isError: true,
       }),
     );
@@ -362,9 +343,6 @@ export function generatePeekSteps(
       phase: "peek",
       operation: "peek",
       statusTitle: t("stackOperations.peek.read.statusTitle"),
-      statusDetail: t("stackOperations.peek.read.statusDetail", {
-        value: topItem!.value,
-      }),
       stepMessage: t("stackOperations.peek.read.stepMessage", {
         value: topItem!.value,
       }),
@@ -372,7 +350,7 @@ export function generatePeekSteps(
         topIndex,
         value: topItem!.value,
       }),
-      codeLine: 10,
+      codeKey: "read",
       itemHighlights: { [topItem!.id]: "peeking" },
     }),
   );
@@ -382,13 +360,9 @@ export function generatePeekSteps(
       phase: "complete",
       operation: "peek",
       statusTitle: t("stackOperations.peek.complete.statusTitle"),
-      statusDetail: t("stackOperations.peek.complete.statusDetail", {
-        value: topItem!.value,
-        size: stack.items.length,
-      }),
       stepMessage: t("stackOperations.peek.complete.stepMessage"),
       stepExplanation: t("stackOperations.peek.complete.stepExplanation"),
-      codeLine: 10,
+      codeKey: "read",
       returnedValue: topItem!.value,
       itemHighlights: { [topItem!.id]: "found" },
       found: true,
@@ -411,7 +385,7 @@ export function generateClearSteps(
       "clear",
       t("stackOperations.clear.intro.statusTitle"),
       t("stackOperations.clear.intro.statusDetail"),
-      12,
+      "start",
       elementCount > 0
         ? t("stackOperations.clear.intro.stepExplanation.withElements", {
             count: elementCount,
@@ -421,16 +395,14 @@ export function generateClearSteps(
   ];
 
   if (stack.items.length === 0) {
-    const alreadyEmptyDetail = t("stackOperations.clear.alreadyEmpty.statusDetail");
     steps.push(
       createStep(stack, {
         phase: "complete",
         operation: "clear",
         statusTitle: t("stackOperations.clear.alreadyEmpty.statusTitle"),
-        statusDetail: alreadyEmptyDetail,
         stepMessage: t("stackOperations.clear.alreadyEmpty.stepMessage"),
         stepExplanation: t("stackOperations.clear.alreadyEmpty.stepExplanation"),
-        codeLine: 13,
+        codeKey: "clear",
         found: true,
       }),
     );
@@ -447,14 +419,11 @@ export function generateClearSteps(
       phase: "clear",
       operation: "clear",
       statusTitle: t("stackOperations.clear.discard.statusTitle"),
-      statusDetail: t("stackOperations.clear.discard.statusDetail", {
-        count: working.items.length,
-      }),
       stepMessage: t("stackOperations.clear.discard.stepMessage"),
       stepExplanation: t("stackOperations.clear.discard.stepExplanation", {
         count: working.items.length,
       }),
-      codeLine: 13,
+      codeKey: "clear",
       itemHighlights: clearingHighlights,
     }),
   );
@@ -467,10 +436,9 @@ export function generateClearSteps(
       phase: "complete",
       operation: "clear",
       statusTitle: t("stackOperations.clear.complete.statusTitle"),
-      statusDetail: clearedDetail,
       stepMessage: clearedDetail,
       stepExplanation: t("stackOperations.clear.complete.stepExplanation"),
-      codeLine: 13,
+      codeKey: "clear",
       found: true,
     }),
   );

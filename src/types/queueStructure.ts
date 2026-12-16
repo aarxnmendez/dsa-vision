@@ -45,10 +45,10 @@ export interface QueueOperationStep {
   /** Front element value for StatusCard (peek). */
   statusFrontValue?: number | null;
   statusTitle: string;
-  statusDetail: string;
   stepMessage: string;
   stepExplanation: string;
-  codeLine: number;
+  /** Instruction to highlight in the code panel. */
+  codeKey: string;
   found: boolean;
   isError: boolean;
 }

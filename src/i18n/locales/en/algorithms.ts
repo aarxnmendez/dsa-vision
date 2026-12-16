@@ -555,135 +555,122 @@ export const algorithms = {
     },
     push: {
       intro: {
-        statusTitle: "Push {{value}} onto the stack",
-        statusDetail: "Place the new element on top of the current stack.",
+        statusTitle: "Push {{value}}",
+        statusDetail: "The new element goes on top of the others.",
         stepExplanation:
-          "Preparing to push value {{value}}. Stacks always insert new elements at the top.",
+          "A stack only inserts at the top: {{value}} will sit above everything else.",
       },
       overflow: {
-        statusTitle: "Stack overflow!",
+        statusTitle: "The stack is full",
         statusDetail:
-          "Stack overflow! Maximum capacity of {{maxCapacity}} elements reached. Push operation rejected.",
+          "It already holds {{maxCapacity}} elements, its maximum capacity: nothing can be pushed.",
         stepExplanation:
-          "Push rejected in O(1): the bounded stack already holds {{maxCapacity}} elements at maximum capacity. No slot remains above TOP for a new write.",
+          "This is a stack overflow. Checking the capacity and rejecting the operation is O(1).",
       },
       incoming: {
-        statusTitle: "Incoming element",
-        statusDetail: "Place {{value}} on TOP.",
-        stepMessage: "Incoming value {{value}} placed at TOP.",
+        statusTitle: "{{value}} comes in",
+        stepMessage: "{{value}} takes the first free slot, at the top.",
         stepExplanation:
-          "Value {{value}} pushed to index {{topIndex}}. The top pointer advances to track the new uppermost element.",
+          "{{value}} is stored at index {{topIndex}}. The top moves up to it.",
       },
       complete: {
         statusTitle: "Push complete",
-        statusDetail:
-          "Push complete: Element '{{value}}' added to TOP. Stack updated in O(1) time (TOP index: {{topIndex}}).",
+        statusDetail: "{{value}} is the new top (index {{topIndex}}). It took O(1).",
         stepExplanation:
-          "Push complete. Accessing or removing this element next maintains the LIFO order.",
+          "It will be the first one out: in a stack, the last in is the first out (LIFO).",
       },
     },
     pop: {
       intro: {
-        statusTitle: "Pop the top element",
-        statusDetail: "Remove and return the most recently pushed value.",
+        statusTitle: "Pop the top",
+        statusDetail: "Remove and return the last value pushed.",
         stepExplanation: {
-          withTop:
-            "Preparing to pop from the stack. The operation targets index {{topIndex}} (the current top).",
-          empty:
-            "Preparing to pop from the stack. The operation targets the current top index.",
+          withTop: "Only the top element can leave, at index {{topIndex}}.",
+          empty: "Only the top element can leave.",
         },
       },
       underflow: {
-        statusTitle: "Stack underflow!",
-        statusDetail:
-          "Stack underflow! Cannot execute pop or peek on an empty stack.",
+        statusTitle: "The stack is empty",
+        statusDetail: "There is no element to pop.",
         stepExplanation:
-          "Pop rejected in O(1): the stack is empty — there is no top index to remove.",
+          "This is a stack underflow. Checking it and rejecting the operation is O(1).",
       },
       lift: {
-        statusTitle: "Lift TOP element",
-        statusDetail: "TOP = {{value}}",
-        stepMessage: "Highlight {{value}} before removal.",
+        statusTitle: "{{value}} goes out",
+        stepMessage: "{{value}} is the top: it is the element that leaves.",
         stepExplanation: {
           withNewTop:
-            "Targeting TOP element {{value}} at index {{topIndex}} before executing stack.pop(). After removal, the top pointer will move to index {{newTopIndex}}.",
+            "{{value}} is at index {{topIndex}}. Once it leaves, the top moves down to index {{newTopIndex}}.",
           emptyAfter:
-            "Targeting TOP element {{value}} at index {{topIndex}} before executing stack.pop(). After removal, the stack becomes empty.",
+            "{{value}} is at index {{topIndex}}. Once it leaves, the stack is empty.",
         },
       },
       complete: {
         statusTitle: "Pop complete",
-        statusDetail:
-          "Pop complete: Element '{{value}}' removed from TOP in O(1) time.",
+        statusDetail: "{{value}} left the stack in O(1).",
         stepExplanation: {
           withNewTop:
-            "Element {{value}} removed from top. The top pointer moves down to index {{newTopIndex}}. Pop completes in O(1) without shifting remaining elements.",
+            "The top moves down to index {{newTopIndex}}. It is O(1) because the other elements stay where they are.",
           emptyAfter:
-            "Element {{value}} removed from top. The stack is now empty. Pop completes in O(1) without shifting remaining elements.",
+            "The stack is now empty. It is O(1) because no element has to move.",
         },
       },
     },
     peek: {
       intro: {
-        statusTitle: "Peek at TOP",
-        statusDetail: "Inspect the top element without removing it.",
+        statusTitle: "Peek at the top",
+        statusDetail: "Read the top element without removing it.",
         stepExplanation: {
           withTop:
-            "Reading top element at index {{topIndex}} (value: {{value}}). Peek inspects top without mutating the stack.",
-          empty: "Preparing to peek at the top element without mutating the stack.",
+            "The top is at index {{topIndex}} and holds {{value}}. Reading it does not change the stack.",
+          empty: "Reading the top does not change the stack.",
         },
       },
       underflow: {
-        statusTitle: "Stack underflow!",
-        statusDetail:
-          "Stack underflow! Cannot execute pop or peek on an empty stack.",
+        statusTitle: "The stack is empty",
+        statusDetail: "There is no top to read.",
         stepExplanation:
-          "Peek rejected in O(1): the stack is empty — there is no top index to read.",
+          "This is a stack underflow. Checking it and rejecting the operation is O(1).",
       },
       read: {
-        statusTitle: "Read TOP",
-        statusDetail: "TOP = {{value}}",
-        stepMessage: "Observe {{value}} — stack size unchanged.",
-        stepExplanation:
-          "Reading top element at index {{topIndex}} (value: {{value}}). Peek inspects top without mutating the stack.",
+        statusTitle: "Read the top",
+        stepMessage: "The top is {{value}}. The stack keeps its size.",
+        stepExplanation: "Index {{topIndex}} is read directly; its value is {{value}}.",
       },
       complete: {
         statusTitle: "Peek complete",
-        statusDetail: "Value {{value}} at TOP. Size still {{size}}.",
-        stepMessage: "No elements were removed.",
+        stepMessage: "No element left the stack.",
         stepExplanation:
-          "Peek complete. Stack size and LIFO order are unchanged — only the top value was inspected.",
+          "Peeking is O(1) and changes neither the size nor the order of the stack.",
       },
     },
     clear: {
       intro: {
         statusTitle: "Clear the stack",
-        statusDetail: "Remove every element until the structure is empty.",
+        statusDetail: "Remove every element until it is empty.",
         stepExplanation: {
-          withElements:
-            "Preparing to clear the stack. {{count}} stored element(s) will be dropped from TOP down to the base.",
-          empty: "Preparing to clear the stack. No elements are currently stored.",
+          withElements_one: "The only element in the stack will leave.",
+          withElements_other:
+            "All {{count}} elements will leave, from the top down to the base.",
+          empty: "The stack holds no elements.",
         },
       },
       alreadyEmpty: {
         statusTitle: "Already empty",
-        statusDetail: "Nothing to remove.",
-        stepMessage: "Clear on an empty stack is a no-op.",
-        stepExplanation:
-          "Clear on an empty stack completes in O(1) — no elements require removal.",
+        stepMessage: "Clearing an empty stack changes nothing.",
+        stepExplanation: "Checking that the stack is empty is O(1).",
       },
       discard: {
-        statusTitle: "Discard all elements",
-        statusDetail: "Removing {{count}} element(s).",
-        stepMessage: "Every slot from TOP down to the base is cleared.",
-        stepExplanation:
-          "Clearing all {{count}} elements from memory sequentially (O(n)).",
+        statusTitle: "Discard every element",
+        stepMessage: "Every slot is emptied, from the top down to the base.",
+        stepExplanation_one: "There is a single element to release.",
+        stepExplanation_other:
+          "All {{count}} elements are released one by one, so it is O(n).",
       },
       complete: {
         statusTitle: "Stack cleared",
-        statusDetail: "Stack cleared: All elements removed in O(n) time.",
-        stepExplanation:
-          "Clear complete. Every slot was emptied in O(n) time — push can resume from an empty stack in O(1).",
+        statusDetail: "No elements left. It took O(n).",
+        stepExplanation: "The empty stack is ready for new pushes.",
       },
     },
   },
@@ -697,137 +684,108 @@ export const algorithms = {
     enqueue: {
       intro: {
         statusTitle: "Enqueue {{value}}",
-        statusDetail: "Add the new element at the rear of the queue.",
+        statusDetail: "The new element goes at the rear of the queue.",
         stepExplanation:
-          "Preparing to enqueue value {{value}}. Queues always insert at the rear end.",
+          "A queue only inserts at the rear: {{value}} will leave after everything already in it.",
       },
       overflow: {
-        statusTitle: "Queue overflow!",
+        statusTitle: "The queue is full",
         statusDetail:
-          "Queue overflow! Maximum capacity of {{maxCapacity}} elements reached. Enqueue rejected.",
+          "It already holds {{maxCapacity}} elements, its maximum capacity: nothing can be enqueued.",
         stepExplanation:
-          "Enqueue rejected in O(1): the bounded queue already stores {{maxCapacity}} elements. No free slot remains at the rear.",
+          "This is a queue overflow. Checking the capacity and rejecting the operation is O(1).",
       },
       incoming: {
-        statusTitle: "Incoming element",
-        statusDetail:
-          "Placing value {{value}} at the end of the queue.",
-        stepMessage:
-          "Placing value {{value}} at the end of the queue.",
+        statusTitle: "{{value}} comes in",
+        stepMessage: "{{value}} takes the first free slot, at the rear.",
         stepExplanation:
-          "The new value {{value}} occupies the next free slot at the rear. The rear pointer still marks the previous last element until enqueue finishes.",
+          "The value is stored. The rear pointer moves to it in the next step.",
       },
       complete: {
         statusTitle: "Enqueue complete",
-        statusDetail:
-          "Enqueue completed: rear now points to the new element {{value}}.",
+        statusDetail: "{{value}} is now the rear of the queue. It took O(1).",
         stepExplanation:
-          "Enqueue completed: rear now points to the new element {{value}}. The front element is still the next value to dequeue.",
+          "The front does not change: the first in is still the first out (FIFO).",
       },
     },
     dequeue: {
       intro: {
-        statusTitle: "Dequeue front element",
-        statusDetail: "Remove and return the oldest enqueued value.",
-        stepMessage: "Preparing to dequeue the front element.",
+        statusTitle: "Dequeue the front",
+        stepMessage: "Remove and return the element that has waited the longest.",
         stepExplanation: {
-          withFront:
-            "Preparing to dequeue. The operation targets the front element with value {{value}}.",
-          empty: "Preparing to dequeue the front element.",
+          withFront: "Only the front element can leave, and it holds {{value}}.",
+          empty: "Only the front element can leave.",
         },
       },
       underflow: {
-        statusTitle: "Queue underflow!",
-        statusDetail:
-          "Queue underflow! Cannot dequeue or peek on an empty queue.",
+        statusTitle: "The queue is empty",
+        statusDetail: "There is no element to dequeue.",
         stepExplanation:
-          "Dequeue rejected in O(1): the queue is empty and there is no front element to remove.",
+          "This is a queue underflow. Checking it and rejecting the operation is O(1).",
       },
       advanceFront: {
-        statusTitle: "Advance front pointer",
-        statusDetail: "Move the front pointer to the next element in the queue.",
-        stepMessage:
-          "Front advances to the next element. {{value}} stays visible as outgoing until consolidation.",
+        statusTitle: "{{value}} goes out",
+        stepMessage: "{{value}} is at the front: it is the element that leaves.",
         stepExplanation: {
-          withNext:
-            "The front pointer moves to index 1 (value {{nextValue}}). Value {{value}} at index 0 is marked outgoing toward the exit.",
-          emptyAfter:
-            "Value {{value}} at index 0 is marked outgoing. After consolidation the queue becomes empty.",
+          withNext: "The front moves on to the next element, which holds {{nextValue}}.",
+          emptyAfter: "It was the only element. Once it leaves, the queue is empty.",
         },
       },
       complete: {
         statusTitle: "Dequeue complete",
-        statusDetail:
-          "Dequeue complete: element {{value}} removed from the front in O(1) time.",
+        statusDetail: "{{value}} left through the front in O(1).",
         stepExplanation: {
           withNext:
-            "Element {{value}} left the queue. FIFO order advances and the next dequeue will read the new front.",
-          emptyAfter:
-            "Element {{value}} left the queue. The structure is now empty.",
+            "It is O(1) because only the front pointer moves; the other elements stay where they are.",
+          emptyAfter: "The queue is now empty. It is O(1) because no element has to move.",
         },
       },
     },
     peek: {
       intro: {
-        statusTitle: "Peek at front",
-        statusDetail: "Inspect the front element without removing it.",
-        stepExplanation: {
-          withFront:
-            "Reading the front element (value {{value}}). Peek inspects without mutating the queue.",
-          empty: "Preparing to peek at the front without mutating the queue.",
-        },
+        statusTitle: "Peek at the front",
+        statusDetail: "Read the front element without removing it.",
+        stepExplanation: "Reading the front does not change the queue.",
       },
       underflow: {
-        statusTitle: "Queue underflow!",
-        statusDetail:
-          "Queue underflow! Cannot dequeue or peek on an empty queue.",
+        statusTitle: "The queue is empty",
+        statusDetail: "There is no front to read.",
         stepExplanation:
-          "Peek rejected in O(1): the queue is empty and there is no front element to read.",
+          "This is a queue underflow. Checking it and rejecting the operation is O(1).",
       },
       read: {
-        statusTitle: "Read front",
-        statusDetail: "Front = {{value}}",
-        stepMessage: "Observe {{value}}: queue size unchanged.",
+        statusTitle: "Read the front",
+        stepMessage: "The front is {{value}}. The queue keeps its size.",
         stepExplanation:
-          "Reading front value {{value}}. Peek does not change FIFO order or size.",
-      },
-      complete: {
-        statusTitle: "Peek complete",
-        statusDetail: "Value {{value}} at front. Size still {{size}}.",
-        stepMessage: "No elements were removed.",
-        stepExplanation:
-          "Peek complete. Queue order and size are unchanged.",
+          "The first element is read directly, so it is O(1) and the order does not change.",
       },
     },
     clear: {
       intro: {
         statusTitle: "Clear the queue",
-        statusDetail: "Remove every element until the structure is empty.",
+        statusDetail: "Remove every element until it is empty.",
         stepExplanation: {
-          withElements:
-            "Preparing to clear the queue. {{count}} stored element(s) will be dropped from front to rear.",
-          empty: "Preparing to clear the queue. No elements are currently stored.",
+          withElements_one: "The only element in the queue will leave.",
+          withElements_other: "All {{count}} elements will leave, from front to rear.",
+          empty: "The queue holds no elements.",
         },
       },
       alreadyEmpty: {
         statusTitle: "Already empty",
-        statusDetail: "Nothing to remove.",
-        stepMessage: "Clear on an empty queue is a no-op.",
-        stepExplanation:
-          "Clear on an empty queue completes in O(1): no elements require removal.",
+        stepMessage: "Clearing an empty queue changes nothing.",
+        stepExplanation: "Checking that the queue is empty is O(1).",
       },
       discard: {
-        statusTitle: "Discard all elements",
-        statusDetail: "Removing {{count}} element(s).",
-        stepMessage: "Every slot from front to rear is cleared.",
-        stepExplanation:
-          "Clearing all {{count}} elements sequentially (O(n)).",
+        statusTitle: "Discard every element",
+        stepMessage: "Every slot is emptied, from front to rear.",
+        stepExplanation_one: "There is a single element to release.",
+        stepExplanation_other:
+          "All {{count}} elements are released one by one, so it is O(n).",
       },
       complete: {
         statusTitle: "Queue cleared",
-        statusDetail: "Queue cleared: all elements removed in O(n) time.",
-        stepExplanation:
-          "Clear complete. Enqueue can resume from an empty queue in O(1).",
+        statusDetail: "No elements left. It took O(n).",
+        stepExplanation: "The empty queue is ready for new elements.",
       },
     },
   },

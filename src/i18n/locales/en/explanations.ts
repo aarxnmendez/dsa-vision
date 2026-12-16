@@ -202,7 +202,7 @@ export const explanations = {
     keyConcepts: [
       "FIFO order: the oldest enqueued element is removed first.",
       "Pointer-based or circular-buffer queues: O(1) enqueue and dequeue at the ends without shifting the whole array.",
-      "Array with shift at index 0: FIFO semantics, but dequeue is O(n) due to element movement.",
+      "Array with shift at index 0: the result is the same, but dequeue becomes O(n) because elements move.",
       "Bounded capacity: enqueue on a full queue triggers overflow.",
       "Underflow: dequeue or peek on an empty queue is invalid and must not mutate the structure.",
       "BFS preview: graph breadth-first search uses a queue to visit nodes level by level.",

@@ -149,6 +149,8 @@ export const structures = {
     },
   },
   stack: {
+    statusReturnedValue: "Returned value: {{value}}",
+    statusTopIndex: "Top index: {{index}}",
     initialSize: "Initial Stack Size",
     customInputDescription:
       "Enter bottom-to-top values (max {{max}} elements).",
@@ -159,13 +161,13 @@ export const structures = {
     value: "Value",
     operations: {
       push: "Push",
-      pushDescription: "O(1) — add to TOP",
+      pushDescription: "O(1) · add to the top",
       pop: "Pop",
-      popDescription: "O(1) — remove TOP",
+      popDescription: "O(1) · remove the top",
       peek: "Peek",
-      peekDescription: "O(1) — read TOP",
+      peekDescription: "O(1) · read the top",
       clear: "Clear",
-      clearDescription: "O(n) — empty stack",
+      clearDescription: "O(n) · empty the stack",
     },
   },
   legends: {

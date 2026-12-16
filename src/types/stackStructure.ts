@@ -37,10 +37,10 @@ export interface StackOperationStep {
   topIndex: number | null;
   returnedValue: number | null;
   statusTitle: string;
-  statusDetail: string;
   stepMessage: string;
   stepExplanation: string;
-  codeLine: number;
+  /** Instruction to highlight in the code panel. */
+  codeKey: string;
   found: boolean;
   isError: boolean;
 }

@@ -5,6 +5,7 @@ import {
   QUEUE_MIN_CAPACITY,
 } from "../../types/queueStructure";
 import { DatasetSetupPanel } from "./DatasetSetupPanel";
+import { NumberField } from "../ui/NumberField";
 import { sectionLabelClass } from "../ui/sectionLabel";
 
 interface QueueSetupPanelProps {
@@ -40,15 +41,12 @@ const OPERATION_DESCRIPTION_KEYS = {
   clear: "queue.operations.clearDescription",
 } as const satisfies Record<QueueOperationId, string>;
 
-const compactFieldClass =
-  "w-full rounded-xl border-2 border-surface-variant bg-surface px-3 py-2 font-body-md text-sm focus:border-primary focus:outline-none";
-
 function operationButtonClass(isActive: boolean): string {
   return [
-    "flex min-h-[4.25rem] flex-col justify-center rounded-xl border-2 px-3.5 py-3 text-left transition-colors cursor-pointer",
+    "flex min-h-[4.25rem] flex-col justify-center rounded-xl btn-3d btn-3d-sm border-2 border-edge px-3.5 py-3 text-left cursor-pointer",
     isActive
-      ? "border-primary bg-primary-fixed text-primary"
-      : "border-surface-variant bg-surface text-on-surface-variant hover:border-primary/40",
+      ? "bg-primary-fixed text-on-primary-fixed"
+      : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-low",
   ].join(" ");
 }
 
@@ -67,23 +65,6 @@ export function QueueSetupPanel({
 
   return (
     <div className="flex flex-col gap-3">
-      <DatasetSetupPanel
-        embedded
-        arraySize={queueSize}
-        onArraySizeChange={onQueueSizeChange}
-        onRandomize={onRandomize}
-        preserveArrayOrder
-        array={values}
-        customInputDescription={t("queue.customInputDescription", {
-          max: QUEUE_MAX_CAPACITY,
-        })}
-        arrayPlaceholder="12, 45, 89"
-        sizeMin={QUEUE_MIN_CAPACITY}
-        sizeMax={QUEUE_MAX_CAPACITY}
-        sizeLabel={t("queue.initialSize")}
-        onApplyCustomDataset={({ array }) => onApplyCustomDataset(array)}
-      />
-
       <div className="rounded-2xl border-2 border-surface-variant bg-surface-container-lowest p-3 flex flex-col gap-3">
         <div className="flex flex-col gap-1.5">
           <span className={sectionLabelClass}>{t("queue.queueOperation")}</span>
@@ -111,20 +92,11 @@ export function QueueSetupPanel({
         </div>
 
         {operation === "enqueue" && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="queue-enqueue-value" className={sectionLabelClass}>
-              {t("queue.valueToEnqueue")}
-            </label>
-            <input
-              id="queue-enqueue-value"
-              type="number"
-              value={enqueueValue}
-              onChange={(event) =>
-                onEnqueueValueChange(Number(event.target.value))
-              }
-              className={[compactFieldClass, "no-spinner"].join(" ")}
-            />
-          </div>
+          <NumberField
+            label={t("queue.valueToEnqueue")}
+            value={enqueueValue}
+            onChange={onEnqueueValueChange}
+          />
         )}
 
         <p className="text-xs text-on-surface-variant">
@@ -134,6 +106,23 @@ export function QueueSetupPanel({
           })}
         </p>
       </div>
+
+      <DatasetSetupPanel
+        embedded
+        arraySize={queueSize}
+        onArraySizeChange={onQueueSizeChange}
+        onRandomize={onRandomize}
+        preserveArrayOrder
+        array={values}
+        customInputDescription={t("queue.customInputDescription", {
+          max: QUEUE_MAX_CAPACITY,
+        })}
+        arrayPlaceholder="12, 45, 89"
+        sizeMin={QUEUE_MIN_CAPACITY}
+        sizeMax={QUEUE_MAX_CAPACITY}
+        sizeLabel={t("queue.initialSize")}
+        onApplyCustomDataset={({ array }) => onApplyCustomDataset(array)}
+      />
     </div>
   );
 }

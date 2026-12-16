@@ -11,11 +11,12 @@ import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
 import {
-  StackStructureLegendBar,
   StackVisualizer,
 } from "../components/visualizers/StackVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useStackStructureVisualizer } from "../hooks/useStackStructureVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -24,9 +25,11 @@ import { DATA_SETUP_ICON } from "../constants/copy";
 
 export function StackPage() {
   const { t } = useTranslation("common");
+  const { t: tStructures } = useTranslation("structures");
   const pageMeta = usePageMeta("stack");
   const explanation = useAlgorithmExplanation("stack");
   const visualizer = useStackStructureVisualizer();
+  const legend = <Legend items={useLegend("stack")} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
 
   const idleDisplay = buildStackDisplayState(visualizer.values);
@@ -42,15 +45,16 @@ export function StackPage() {
       detail={visualizer.currentStep.stepMessage}
       pointerMovement={
         visualizer.currentStep.returnedValue !== null
-          ? `Returned value: ${visualizer.currentStep.returnedValue}`
+          ? tStructures("stack.statusReturnedValue", {
+              value: visualizer.currentStep.returnedValue,
+            })
           : visualizer.currentStep.topIndex !== null
-            ? `TOP index: ${visualizer.currentStep.topIndex}`
+            ? tStructures("stack.statusTopIndex", {
+                index: visualizer.currentStep.topIndex,
+              })
             : undefined
       }
-      isSuccess={
-        visualizer.currentStep.found ||
-        visualizer.currentStep.phase === "complete"
-      }
+      isSuccess={visualizer.currentStep.phase === "complete"}
       isError={visualizer.currentStep.isError}
     />
   ) : (
@@ -82,24 +86,21 @@ export function StackPage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<StackStructureLegendBar />}
+        heroLegend={legend}
         hero={
-          <div className="flex min-h-[18rem] w-full items-center justify-center py-2">
-            <StackVisualizer
-              items={displayItems}
-              maxCapacity={displayMaxCapacity}
-              size={displaySize}
-              phase={visualizer.currentStep?.phase}
-              isError={visualizer.currentStep?.isError}
-              stepTransitionMs={transitionMs}
-            />
-          </div>
+          <StackVisualizer
+            items={displayItems}
+            maxCapacity={displayMaxCapacity}
+            size={displaySize}
+            isError={visualizer.currentStep?.isError}
+            stepTransitionMs={transitionMs}
+          />
         }
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={stackCode}
-            activeLine={visualizer.currentStep?.codeLine ?? 1}
+            code={stackCode[visualizer.operation]}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

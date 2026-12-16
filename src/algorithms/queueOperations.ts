@@ -23,10 +23,9 @@ interface StepBuildOptions {
   phase: QueuePhase;
   operation: QueueOperationId;
   statusTitle: string;
-  statusDetail: string;
   stepMessage: string;
   stepExplanation: string;
-  codeLine: number;
+  codeKey: string;
   found?: boolean;
   isError?: boolean;
   returnedValue?: number | null;
@@ -136,10 +135,9 @@ function createStep(
     rearIndex,
     returnedValue: options.returnedValue ?? null,
     statusTitle: options.statusTitle,
-    statusDetail: options.statusDetail,
     stepMessage: options.stepMessage,
     stepExplanation: options.stepExplanation,
-    codeLine: options.codeLine,
+    codeKey: options.codeKey,
     found: options.found ?? false,
     isError: options.isError ?? false,
     statusFrontValue: options.statusFrontValue ?? null,
@@ -151,17 +149,16 @@ function introStep(
   operation: QueueOperationId,
   title: string,
   detail: string,
-  codeLine: number,
+  codeKey: string,
   stepExplanation: string,
 ): QueueOperationStep {
   return createStep(queue, {
     phase: "intro",
     operation,
     statusTitle: title,
-    statusDetail: detail,
     stepMessage: detail,
     stepExplanation,
-    codeLine,
+    codeKey,
   });
 }
 
@@ -177,12 +174,11 @@ export function generateEnqueueSteps(
       phase: "intro",
       operation: "enqueue",
       statusTitle: t("queueOperations.enqueue.intro.statusTitle", { value }),
-      statusDetail: t("queueOperations.enqueue.intro.statusDetail"),
       stepMessage: t("queueOperations.enqueue.intro.statusDetail"),
       stepExplanation: t("queueOperations.enqueue.intro.stepExplanation", {
         value,
       }),
-      codeLine: 3,
+      codeKey: "start",
     }),
   ];
 
@@ -195,12 +191,9 @@ export function generateEnqueueSteps(
         phase: "overflow",
         operation: "enqueue",
         statusTitle: t("queueOperations.enqueue.overflow.statusTitle"),
-        statusDetail: overflowDetail,
         stepMessage: overflowDetail,
-        stepExplanation: t("queueOperations.enqueue.overflow.stepExplanation", {
-          maxCapacity: queue.maxCapacity,
-        }),
-        codeLine: 4,
+        stepExplanation: t("queueOperations.enqueue.overflow.stepExplanation"),
+        codeKey: "overflow",
         isError: true,
         itemHighlights: Object.fromEntries(
           queue.items.map((item, index) => [
@@ -223,15 +216,10 @@ export function generateEnqueueSteps(
     createStep(working, {
       phase: "enqueue",
       operation: "enqueue",
-      statusTitle: t("queueOperations.enqueue.incoming.statusTitle"),
-      statusDetail: t("queueOperations.enqueue.incoming.statusDetail", {
-        value,
-      }),
+      statusTitle: t("queueOperations.enqueue.incoming.statusTitle", { value }),
       stepMessage: t("queueOperations.enqueue.incoming.stepMessage", { value }),
-      stepExplanation: t("queueOperations.enqueue.incoming.stepExplanation", {
-        value,
-      }),
-      codeLine: 4,
+      stepExplanation: t("queueOperations.enqueue.incoming.stepExplanation"),
+      codeKey: "write",
       itemHighlights: { [newId]: "enqueueing" },
       pointerOverrides: { rearIndex: previousRearIndex },
     }),
@@ -245,12 +233,9 @@ export function generateEnqueueSteps(
       phase: "complete",
       operation: "enqueue",
       statusTitle: t("queueOperations.enqueue.complete.statusTitle"),
-      statusDetail: completeDetail,
       stepMessage: completeDetail,
-      stepExplanation: t("queueOperations.enqueue.complete.stepExplanation", {
-        value,
-      }),
-      codeLine: 4,
+      stepExplanation: t("queueOperations.enqueue.complete.stepExplanation"),
+      codeKey: "done",
       itemHighlights: { [newId]: "found" },
       found: true,
     }),
@@ -272,14 +257,13 @@ export function generateDequeueSteps(
       phase: "intro",
       operation: "dequeue",
       statusTitle: t("queueOperations.dequeue.intro.statusTitle"),
-      statusDetail: t("queueOperations.dequeue.intro.statusDetail"),
       stepMessage: t("queueOperations.dequeue.intro.stepMessage"),
       stepExplanation: frontItem
         ? t("queueOperations.dequeue.intro.stepExplanation.withFront", {
             value: frontItem.value,
           })
         : t("queueOperations.dequeue.intro.stepExplanation.empty"),
-      codeLine: 6,
+      codeKey: "start",
       itemHighlights: frontItem
         ? { [frontItem.id]: "peeking" }
         : undefined,
@@ -293,10 +277,9 @@ export function generateDequeueSteps(
         phase: "underflow",
         operation: "dequeue",
         statusTitle: t("queueOperations.dequeue.underflow.statusTitle"),
-        statusDetail: underflowDetail,
         stepMessage: underflowDetail,
         stepExplanation: t("queueOperations.dequeue.underflow.stepExplanation"),
-        codeLine: 7,
+        codeKey: "underflow",
         isError: true,
       }),
     );
@@ -311,8 +294,7 @@ export function generateDequeueSteps(
     createStep(working, {
       phase: "advance_front",
       operation: "dequeue",
-      statusTitle: t("queueOperations.dequeue.advanceFront.statusTitle"),
-      statusDetail: t("queueOperations.dequeue.advanceFront.statusDetail", {
+      statusTitle: t("queueOperations.dequeue.advanceFront.statusTitle", {
         value: front.value,
       }),
       stepMessage: t("queueOperations.dequeue.advanceFront.stepMessage", {
@@ -320,13 +302,10 @@ export function generateDequeueSteps(
       }),
       stepExplanation: willHaveFront
         ? t("queueOperations.dequeue.advanceFront.stepExplanation.withNext", {
-            value: front.value,
             nextValue: working.items[1]!.value,
           })
-        : t("queueOperations.dequeue.advanceFront.stepExplanation.emptyAfter", {
-            value: front.value,
-          }),
-      codeLine: 7,
+        : t("queueOperations.dequeue.advanceFront.stepExplanation.emptyAfter"),
+      codeKey: "advance",
       itemHighlights: { [front.id]: "outgoing" },
       pointerOverrides: {
         frontIndex: willHaveFront ? 1 : null,
@@ -344,16 +323,11 @@ export function generateDequeueSteps(
       phase: "complete",
       operation: "dequeue",
       statusTitle: t("queueOperations.dequeue.complete.statusTitle"),
-      statusDetail: completeDetail,
       stepMessage: completeDetail,
       stepExplanation: willHaveFront
-        ? t("queueOperations.dequeue.complete.stepExplanation.withNext", {
-            value: front.value,
-          })
-        : t("queueOperations.dequeue.complete.stepExplanation.emptyAfter", {
-            value: front.value,
-          }),
-      codeLine: 7,
+        ? t("queueOperations.dequeue.complete.stepExplanation.withNext")
+        : t("queueOperations.dequeue.complete.stepExplanation.emptyAfter"),
+      codeKey: "done",
       returnedValue: front.value,
       found: true,
     }),
@@ -368,54 +342,50 @@ export function generateQueuePeekSteps(
 ): QueueOperationStep[] {
   const t = getAlgorithmT();
   const queue = buildQueueFromValues(values, maxCapacity);
-  const frontItem = queue.items.length > 0 ? queue.items[0]! : null;
+  const frontItem = queue.items[0];
+  const steps: QueueOperationStep[] = [
+    introStep(
+      queue,
+      "peek",
+      t("queueOperations.peek.intro.statusTitle"),
+      t("queueOperations.peek.intro.statusDetail"),
+      "start",
+      t("queueOperations.peek.intro.stepExplanation"),
+    ),
+  ];
 
-  if (queue.items.length === 0) {
-    const underflowDetail = t("queueOperations.peek.underflow.statusDetail");
-    return [
-      introStep(
-        queue,
-        "peek",
-        t("queueOperations.peek.intro.statusTitle"),
-        t("queueOperations.peek.intro.statusDetail"),
-        9,
-        t("queueOperations.peek.intro.stepExplanation.empty"),
-      ),
+  if (!frontItem) {
+    steps.push(
       createStep(queue, {
         phase: "underflow",
         operation: "peek",
         statusTitle: t("queueOperations.peek.underflow.statusTitle"),
-        statusDetail: underflowDetail,
-        stepMessage: underflowDetail,
+        stepMessage: t("queueOperations.peek.underflow.statusDetail"),
         stepExplanation: t("queueOperations.peek.underflow.stepExplanation"),
-        codeLine: 10,
+        codeKey: "underflow",
         isError: true,
       }),
-    ];
+    );
+    return steps;
   }
 
-  const peekDetail = t("queueOperations.peek.read.statusDetail", {
-    value: frontItem!.value,
-  });
-
-  return [
+  steps.push(
     createStep(queue, {
       phase: "peek",
       operation: "peek",
       statusTitle: t("queueOperations.peek.read.statusTitle"),
-      statusDetail: peekDetail,
       stepMessage: t("queueOperations.peek.read.stepMessage", {
-        value: frontItem!.value,
+        value: frontItem.value,
       }),
-      stepExplanation: t("queueOperations.peek.read.stepExplanation", {
-        value: frontItem!.value,
-      }),
-      codeLine: 10,
-      itemHighlights: { [frontItem!.id]: "peeking" },
-      statusFrontValue: frontItem!.value,
+      stepExplanation: t("queueOperations.peek.read.stepExplanation"),
+      codeKey: "read",
+      itemHighlights: { [frontItem.id]: "peeking" },
+      statusFrontValue: frontItem.value,
       found: true,
     }),
-  ];
+  );
+
+  return steps;
 }
 
 export function generateQueueClearSteps(
@@ -424,33 +394,31 @@ export function generateQueueClearSteps(
 ): QueueOperationStep[] {
   const t = getAlgorithmT();
   const queue = buildQueueFromValues(values, maxCapacity);
-  const steps: QueueOperationStep[] = [];
+  const elementCount = queue.items.length;
+  const steps: QueueOperationStep[] = [
+    introStep(
+      queue,
+      "clear",
+      t("queueOperations.clear.intro.statusTitle"),
+      t("queueOperations.clear.intro.statusDetail"),
+      "start",
+      elementCount > 0
+        ? t("queueOperations.clear.intro.stepExplanation.withElements", {
+            count: elementCount,
+          })
+        : t("queueOperations.clear.intro.stepExplanation.empty"),
+    ),
+  ];
 
-  if (queue.items.length === 0) {
-    steps.push(
-      introStep(
-        queue,
-        "clear",
-        t("queueOperations.clear.intro.statusTitle"),
-        t("queueOperations.clear.intro.statusDetail"),
-        12,
-        t("queueOperations.clear.intro.stepExplanation.empty"),
-      ),
-    );
-    const alreadyEmptyDetail = t(
-      "queueOperations.clear.alreadyEmpty.statusDetail",
-    );
+  if (elementCount === 0) {
     steps.push(
       createStep(queue, {
         phase: "complete",
         operation: "clear",
         statusTitle: t("queueOperations.clear.alreadyEmpty.statusTitle"),
-        statusDetail: alreadyEmptyDetail,
         stepMessage: t("queueOperations.clear.alreadyEmpty.stepMessage"),
-        stepExplanation: t(
-          "queueOperations.clear.alreadyEmpty.stepExplanation",
-        ),
-        codeLine: 13,
+        stepExplanation: t("queueOperations.clear.alreadyEmpty.stepExplanation"),
+        codeKey: "clear",
         found: true,
       }),
     );
@@ -458,39 +426,32 @@ export function generateQueueClearSteps(
   }
 
   const working = cloneQueue(queue);
-  const clearingHighlights = Object.fromEntries(
-    working.items.map((item) => [item.id, "outgoing" as QueueItemHighlight]),
-  );
-
   steps.push(
     createStep(working, {
       phase: "clear",
       operation: "clear",
       statusTitle: t("queueOperations.clear.discard.statusTitle"),
-      statusDetail: t("queueOperations.clear.discard.statusDetail", {
-        count: working.items.length,
-      }),
       stepMessage: t("queueOperations.clear.discard.stepMessage"),
       stepExplanation: t("queueOperations.clear.discard.stepExplanation", {
-        count: working.items.length,
+        count: elementCount,
       }),
-      codeLine: 13,
-      itemHighlights: clearingHighlights,
+      codeKey: "clear",
+      itemHighlights: Object.fromEntries(
+        working.items.map((item) => [item.id, "outgoing" as QueueItemHighlight]),
+      ),
     }),
   );
 
   working.items = [];
 
-  const clearedDetail = t("queueOperations.clear.complete.statusDetail");
   steps.push(
     createStep(working, {
       phase: "complete",
       operation: "clear",
       statusTitle: t("queueOperations.clear.complete.statusTitle"),
-      statusDetail: clearedDetail,
-      stepMessage: clearedDetail,
+      stepMessage: t("queueOperations.clear.complete.statusDetail"),
       stepExplanation: t("queueOperations.clear.complete.stepExplanation"),
-      codeLine: 13,
+      codeKey: "clear",
       found: true,
     }),
   );

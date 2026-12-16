@@ -11,11 +11,12 @@ import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
 import {
-  QueueStructureLegendBar,
   QueueVisualizer,
 } from "../components/structures/QueueVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useQueueStructureVisualizer } from "../hooks/useQueueStructureVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -29,6 +30,7 @@ export function QueuePage() {
   const pageMeta = usePageMeta("queue");
   const explanation = useAlgorithmExplanation("queue");
   const visualizer = useQueueStructureVisualizer();
+  const legend = <Legend items={useLegend("queue")} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
 
   const idleDisplay = buildQueueDisplayState(
@@ -49,10 +51,7 @@ export function QueuePage() {
         visualizer.currentStep,
         tStructures,
       )}
-      isSuccess={
-        visualizer.currentStep.found ||
-        visualizer.currentStep.phase === "complete"
-      }
+      isSuccess={visualizer.currentStep.phase === "complete"}
       isError={visualizer.currentStep.isError}
     />
   ) : (
@@ -84,25 +83,21 @@ export function QueuePage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<QueueStructureLegendBar />}
+        heroLegend={legend}
         hero={
-          <div className="flex w-full items-center justify-center py-2">
-            <QueueVisualizer
-              items={displayItems}
-              maxCapacity={displayMaxCapacity}
-              size={displaySize}
-              operation={visualizer.currentStep?.operation ?? visualizer.operation}
-              phase={visualizer.currentStep?.phase}
-              isError={visualizer.currentStep?.isError}
-              stepTransitionMs={transitionMs}
-            />
-          </div>
+          <QueueVisualizer
+            items={displayItems}
+            maxCapacity={displayMaxCapacity}
+            size={displaySize}
+            isError={visualizer.currentStep?.isError}
+            stepTransitionMs={transitionMs}
+          />
         }
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={queueCode}
-            activeLine={visualizer.currentStep?.codeLine ?? 1}
+            code={queueCode[visualizer.operation]}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

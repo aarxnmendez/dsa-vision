@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   generateStackOperationSteps,
@@ -38,12 +38,11 @@ export function useStackStructureVisualizer() {
     [operation, values, pushValue, i18n.language],
   );
 
-  const player = usePlayerControls({ totalSteps: steps.length });
+  const player = usePlayerControls({
+    totalSteps: steps.length,
+    dataKey: JSON.stringify([operation, values, pushValue]),
+  });
   const { onReset } = player;
-
-  useEffect(() => {
-    onReset();
-  }, [steps, onReset]);
 
   const currentStep =
     player.currentIndex >= 0 ? steps[player.currentIndex] : undefined;

@@ -198,26 +198,26 @@ export const explanations = {
   },
   queue: {
     howItWorks:
-      "Una cola es una estructura lineal FIFO (primero en entrar, primero en salir). Los valores entran por el final y salen por el frente. Con punteros explícitos o buffer circular, encolar y desencolar son O(1). Un arreglo dinámico que usa shift o pop(0) en el frente sigue siendo FIFO en la lógica, pero cada desencolado cuesta O(n) porque los elementos restantes se desplazan.",
+      "Una cola funciona como la fila de una tienda: el primero en entrar es el primero en salir (FIFO). Los valores entran por el final y salen por el frente. Con un puntero a cada extremo, o con un buffer circular, encolar y desencolar son O(1). Si se usa un array normal y se quita el primer elemento con shift o pop(0), cada salida cuesta O(n), porque los demás se desplazan.",
     keyConcepts: [
-      "Orden FIFO: el elemento encolado más antiguo sale primero.",
-      "Cola con punteros o buffer circular: O(1) en los extremos sin desplazar todo el arreglo.",
-      "Arreglo con shift en el índice 0: semántica FIFO, pero desencolar es O(n) por el movimiento de elementos.",
-      "Capacidad limitada: encolar en una cola llena provoca desbordamiento.",
-      "Subdesbordamiento: desencolar o consultar frente en cola vacía es inválido y no debe modificar la estructura.",
-      "Avance hacia BFS: la búsqueda en anchura en grafos usa una cola para visitar nodos por niveles.",
+      "Orden FIFO: sale primero el elemento que lleva más tiempo esperando.",
+      "Con punteros o buffer circular, los dos extremos son O(1) y no se mueve ningún elemento.",
+      "Con un array y shift, el resultado es el mismo, pero desencolar pasa a ser O(n).",
+      "Desbordamiento (overflow): ocurre al encolar en una cola llena.",
+      "Subdesbordamiento (underflow): ocurre al desencolar o consultar una cola vacía.",
+      "La búsqueda en anchura (BFS) usa una cola para visitar los nodos de un grafo por niveles.",
     ],
     complexityRows: [
       { label: "Encolar", value: "O(1)" },
-      { label: "Desencolar", value: "O(1) punteros / O(n) shift" },
-      { label: "Consultar frente", value: "O(1)" },
+      { label: "Desencolar", value: "O(1) con punteros, O(n) con shift" },
+      { label: "Consultar el frente", value: "O(1)" },
       { label: "Vaciar", value: "O(n)" },
       { label: "Espacio", value: "O(n)" },
     ],
     whenToUse: [
       "Búsqueda en anchura (BFS) en grafos y árboles.",
-      "Planificadores de tareas, colas de impresión y líneas de atención.",
-      "Limitación de tasa, brokers de mensajes y cualquier flujo que deba respetar el orden de llegada.",
+      "Tareas pendientes, colas de impresión y turnos de atención.",
+      "Colas de mensajes entre servicios y cualquier proceso que respete el orden de llegada.",
     ],
   },
   graph: {
@@ -370,24 +370,24 @@ export const explanations = {
   },
   stack: {
     howItWorks:
-      "Una pila es una estructura lineal LIFO (último en entrar, primero en salir). Los elementos se añaden y eliminan estrictamente desde la cima. Apilar inserta en la cima, desapilar elimina el más reciente y consultar tope accede sin modificar la pila.",
+      "Una pila funciona como un montón de platos: el último en entrar es el primero en salir (LIFO). Todo ocurre en la cima. Apilar pone un elemento encima, desapilar quita el de arriba y consultar la cima lo lee sin quitarlo.",
     keyConcepts: [
-      "Orden LIFO: el elemento apilado más recientemente se elimina primero.",
-      "Puntero de cima: apilar, desapilar y consultar tope referencian el índice superior en O(1).",
-      "Capacidad limitada: apilar en pila llena provoca desbordamiento.",
-      "Subdesbordamiento: desapilar o consultar tope en pila vacía es inválido y no debe modificar la estructura.",
+      "Orden LIFO: sale primero el último elemento que entró.",
+      "Puntero top: marca la cima, por eso apilar, desapilar y consultar son O(1).",
+      "Desbordamiento (overflow): ocurre al apilar en una pila llena.",
+      "Subdesbordamiento (underflow): ocurre al desapilar o consultar una pila vacía.",
     ],
     complexityRows: [
       { label: "Apilar", value: "O(1)" },
       { label: "Desapilar", value: "O(1)" },
-      { label: "Consultar tope", value: "O(1)" },
+      { label: "Consultar la cima", value: "O(1)" },
       { label: "Vaciar", value: "O(n)" },
       { label: "Espacio", value: "O(n)" },
     ],
     whenToUse: [
-      "Mecanismos deshacer/rehacer y navegación del historial del navegador.",
-      "Pilas de llamadas en recursión y análisis de expresiones (p. ej. notación postfija).",
-      "Algoritmos de backtracking y recorrido DFS en grafos.",
+      "Deshacer y rehacer, o el botón Atrás del navegador.",
+      "La pila de llamadas de un programa y la evaluación de expresiones.",
+      "Algoritmos de backtracking y búsqueda en profundidad (DFS).",
     ],
   },
 } as const;

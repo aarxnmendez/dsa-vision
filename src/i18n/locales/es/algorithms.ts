@@ -582,140 +582,130 @@ export const algorithms = {
     operations: {
       push: "Apilar",
       pop: "Desapilar",
-      peek: "Consultar tope",
+      peek: "Consultar la cima",
       clear: "Vaciar",
     },
     push: {
       intro: {
-        statusTitle: "Apilar {{value}} en la pila",
-        statusDetail: "Coloca el nuevo elemento encima de la pila actual.",
+        statusTitle: "Apilar {{value}}",
+        statusDetail: "El nuevo elemento se coloca encima de los demás.",
         stepExplanation:
-          "Preparando apilar del valor {{value}}. Las pilas siempre insertan nuevos elementos en cima.",
+          "Una pila solo inserta por la cima: {{value}} quedará por encima de todo lo anterior.",
       },
       overflow: {
-        statusTitle: "¡Desbordamiento de pila!",
+        statusTitle: "La pila está llena",
         statusDetail:
-          "¡Desbordamiento de pila! Se alcanzó la capacidad máxima de {{maxCapacity}} elementos. Operación apilar rechazada.",
+          "Ya contiene {{maxCapacity}} elementos, su capacidad máxima: no se puede apilar.",
         stepExplanation:
-          "Apilar rechazado en O(1): la pila acotada ya contiene {{maxCapacity}} elementos en capacidad máxima. No queda ranura por encima de cima para una nueva escritura.",
+          "Esto es un desbordamiento (overflow). Comprobar la capacidad y rechazar la operación cuesta O(1).",
       },
       incoming: {
-        statusTitle: "Elemento entrante",
-        statusDetail: "Coloca {{value}} en cima.",
-        stepMessage: "Valor entrante {{value}} colocado en cima.",
+        statusTitle: "Entra {{value}}",
+        stepMessage: "{{value}} ocupa el primer hueco libre, en la cima.",
         stepExplanation:
-          "Valor {{value}} insertado en el índice {{topIndex}}. El puntero superior avanza para rastrear el nuevo elemento más alto.",
+          "{{value}} se guarda en el índice {{topIndex}}. La cima avanza hasta él.",
       },
       complete: {
-        statusTitle: "Apilar completado",
+        statusTitle: "Apilado completado",
         statusDetail:
-          "Apilar completado: elemento '{{value}}' añadido a cima. Pila actualizada en tiempo O(1) (índice cima: {{topIndex}}).",
+          "{{value}} es la nueva cima (índice {{topIndex}}). Ha costado O(1).",
         stepExplanation:
-          "Apilar completado. Acceder o eliminar este elemento a continuación mantiene el orden LIFO.",
+          "Será el primero en salir: en una pila, el último en entrar es el primero en salir (LIFO).",
       },
     },
     pop: {
       intro: {
-        statusTitle: "Desapilar del elemento superior",
-        statusDetail: "Elimina y devuelve el valor insertado más recientemente.",
+        statusTitle: "Desapilar la cima",
+        statusDetail: "Saca y devuelve el último valor apilado.",
         stepExplanation: {
           withTop:
-            "Preparando pop de la pila. La operación apunta al índice {{topIndex}} (el tope actual).",
-          empty:
-            "Preparando pop de la pila. La operación apunta al índice superior actual.",
+            "Solo se puede sacar el elemento de la cima, en el índice {{topIndex}}.",
+          empty: "Solo se puede sacar el elemento de la cima.",
         },
       },
       underflow: {
-        statusTitle: "¡Subdesbordamiento de pila!",
-        statusDetail:
-          "¡Subdesbordamiento de pila! No se puede ejecutar pop o peek en una pila vacía.",
+        statusTitle: "La pila está vacía",
+        statusDetail: "No hay ningún elemento que desapilar.",
         stepExplanation:
-          "Desapilar rechazado en O(1): la pila está vacía — no hay índice superior que eliminar.",
+          "Esto es un subdesbordamiento (underflow). Comprobarlo y rechazar la operación cuesta O(1).",
       },
       lift: {
-        statusTitle: "Levantar elemento cima",
-        statusDetail: "cima = {{value}}",
-        stepMessage: "Resalta {{value}} antes de la eliminación.",
+        statusTitle: "Sale {{value}}",
+        stepMessage: "{{value}} es la cima: es el elemento que sale.",
         stepExplanation: {
           withNewTop:
-            "Apuntando al elemento cima {{value}} en el índice {{topIndex}} antes de ejecutar stack.pop(). Tras la eliminación, el puntero superior se moverá al índice {{newTopIndex}}.",
+            "{{value}} está en el índice {{topIndex}}. Cuando salga, la cima bajará al índice {{newTopIndex}}.",
           emptyAfter:
-            "Apuntando al elemento cima {{value}} en el índice {{topIndex}} antes de ejecutar stack.pop(). Tras la eliminación, la pila queda vacía.",
+            "{{value}} está en el índice {{topIndex}}. Cuando salga, la pila quedará vacía.",
         },
       },
       complete: {
-        statusTitle: "Desapilar completado",
-        statusDetail:
-          "Desapilar completado: elemento '{{value}}' eliminado de cima en tiempo O(1).",
+        statusTitle: "Desapilado completado",
+        statusDetail: "{{value}} ha salido de la pila en O(1).",
         stepExplanation: {
           withNewTop:
-            "Elemento {{value}} eliminado del tope. El puntero superior baja al índice {{newTopIndex}}. Desapilar se completa en O(1) sin desplazar los elementos restantes.",
+            "La cima baja al índice {{newTopIndex}}. Es O(1) porque el resto de elementos no se mueve.",
           emptyAfter:
-            "Elemento {{value}} eliminado del tope. La pila queda vacía. Desapilar se completa en O(1) sin desplazar los elementos restantes.",
+            "La pila queda vacía. Es O(1) porque no hay que mover ningún elemento.",
         },
       },
     },
     peek: {
       intro: {
-        statusTitle: "Consultar tope en cima",
-        statusDetail: "Inspecciona el elemento superior sin eliminarlo.",
+        statusTitle: "Consultar la cima",
+        statusDetail: "Lee el elemento de la cima sin sacarlo.",
         stepExplanation: {
           withTop:
-            "Leyendo el elemento superior en el índice {{topIndex}} (valor: {{value}}). Consultar tope inspecciona el tope sin modificar la pila.",
-          empty: "Preparando peek del elemento superior sin modificar la pila.",
+            "La cima está en el índice {{topIndex}} y vale {{value}}. Consultarla no cambia la pila.",
+          empty: "Consultar la cima no cambia la pila.",
         },
       },
       underflow: {
-        statusTitle: "¡Subdesbordamiento de pila!",
-        statusDetail:
-          "¡Subdesbordamiento de pila! No se puede ejecutar pop o peek en una pila vacía.",
+        statusTitle: "La pila está vacía",
+        statusDetail: "No hay ninguna cima que consultar.",
         stepExplanation:
-          "Consultar tope rechazado en O(1): la pila está vacía — no hay índice superior que leer.",
+          "Esto es un subdesbordamiento (underflow). Comprobarlo y rechazar la operación cuesta O(1).",
       },
       read: {
-        statusTitle: "Leer cima",
-        statusDetail: "cima = {{value}}",
-        stepMessage: "Observa {{value}} — el tamaño de la pila no cambia.",
+        statusTitle: "Leer la cima",
+        stepMessage: "La cima vale {{value}}. La pila conserva su tamaño.",
         stepExplanation:
-          "Leyendo el elemento superior en el índice {{topIndex}} (valor: {{value}}). Consultar tope inspecciona el tope sin modificar la pila.",
+          "Se lee directamente el índice {{topIndex}}, cuyo valor es {{value}}.",
       },
       complete: {
-        statusTitle: "Consultar tope completado",
-        statusDetail: "Valor {{value}} en cima. Tamaño sigue siendo {{size}}.",
-        stepMessage: "No se eliminó ningún elemento.",
+        statusTitle: "Consulta completada",
+        stepMessage: "No ha salido ningún elemento.",
         stepExplanation:
-          "Consultar tope completado. El tamaño de la pila y el orden LIFO no cambian — solo se inspeccionó el valor superior.",
+          "Consultar la cima cuesta O(1) y no cambia ni el tamaño ni el orden de la pila.",
       },
     },
     clear: {
       intro: {
-        statusTitle: "Limpiar la pila",
-        statusDetail: "Elimina cada elemento hasta que la estructura quede vacía.",
+        statusTitle: "Vaciar la pila",
+        statusDetail: "Saca todos los elementos hasta dejarla vacía.",
         stepExplanation: {
-          withElements:
-            "Preparando limpieza de la pila. Se descartarán {{count}} elemento(s) almacenado(s) desde cima hasta la base.",
-          empty: "Preparando limpieza de la pila. No hay elementos almacenados actualmente.",
+          withElements_one: "Saldrá el único elemento de la pila.",
+          withElements_other:
+            "Saldrán los {{count}} elementos, desde la cima hasta la base.",
+          empty: "La pila no contiene ningún elemento.",
         },
       },
       alreadyEmpty: {
         statusTitle: "Ya está vacía",
-        statusDetail: "Nada que eliminar.",
-        stepMessage: "Limpiar una pila vacía no tiene efecto.",
-        stepExplanation:
-          "Limpiar una pila vacía se completa en O(1) — no hay elementos que eliminar.",
+        stepMessage: "Vaciar una pila vacía no cambia nada.",
+        stepExplanation: "Comprobar que la pila está vacía cuesta O(1).",
       },
       discard: {
         statusTitle: "Descartar todos los elementos",
-        statusDetail: "Eliminando {{count}} elemento(s).",
-        stepMessage: "Cada ranura desde cima hasta la base queda vacía.",
-        stepExplanation:
-          "Liberando secuencialmente los {{count}} elementos de la memoria (O(n)).",
+        stepMessage: "Se vacían todos los huecos, desde la cima hasta la base.",
+        stepExplanation_one: "Hay que liberar un único elemento.",
+        stepExplanation_other:
+          "Se liberan los {{count}} elementos uno a uno, así que cuesta O(n).",
       },
       complete: {
-        statusTitle: "Pila limpiada",
-        statusDetail: "Pila limpiada: todos los elementos eliminados en tiempo O(n).",
-        stepExplanation:
-          "Limpieza completada. Cada ranura quedó vacía en tiempo O(n). Apilar puede reanudarse desde una pila vacía en O(1).",
+        statusTitle: "Pila vaciada",
+        statusDetail: "No queda ningún elemento. Ha costado O(n).",
+        stepExplanation: "La pila vacía está lista para volver a apilar.",
       },
     },
   },
@@ -723,143 +713,114 @@ export const algorithms = {
     operations: {
       enqueue: "Encolar",
       dequeue: "Desencolar",
-      peek: "Consultar frente",
+      peek: "Consultar el frente",
       clear: "Vaciar",
     },
     enqueue: {
       intro: {
         statusTitle: "Encolar {{value}}",
-        statusDetail: "Añade el nuevo elemento al final de la cola.",
+        statusDetail: "El nuevo elemento se coloca al final de la cola.",
         stepExplanation:
-          "Preparando encolar el valor {{value}}. Las colas insertan siempre por el final.",
+          "Una cola solo inserta por el final: {{value}} saldrá después de todos los anteriores.",
       },
       overflow: {
-        statusTitle: "Desbordamiento de cola",
+        statusTitle: "La cola está llena",
         statusDetail:
-          "Desbordamiento: capacidad máxima de {{maxCapacity}} elementos alcanzada. Encolar rechazado.",
+          "Ya contiene {{maxCapacity}} elementos, su capacidad máxima: no se puede encolar.",
         stepExplanation:
-          "Encolar rechazado en O(1): la cola acotada ya almacena {{maxCapacity}} elementos. No queda hueco libre al final.",
+          "Esto es un desbordamiento (overflow). Comprobar la capacidad y rechazar la operación cuesta O(1).",
       },
       incoming: {
-        statusTitle: "Elemento entrante",
-        statusDetail:
-          "Colocando el valor {{value}} en el final de la cola.",
-        stepMessage:
-          "Colocando el valor {{value}} en el final de la cola.",
+        statusTitle: "Entra {{value}}",
+        stepMessage: "{{value}} ocupa el primer hueco libre, al final.",
         stepExplanation:
-          "El nuevo valor {{value}} ocupa la siguiente casilla libre al final. El puntero rear sigue en el último elemento anterior hasta completar el encolado.",
+          "El valor ya está guardado. El puntero al final avanza hasta él en el siguiente paso.",
       },
       complete: {
-        statusTitle: "Encolar completado",
-        statusDetail:
-          "Encolado completado: rear apunta ahora al nuevo elemento {{value}}.",
+        statusTitle: "Encolado completado",
+        statusDetail: "{{value}} es ahora el final de la cola. Ha costado O(1).",
         stepExplanation:
-          "Encolado completado: rear apunta ahora al nuevo elemento {{value}}. El frente sigue siendo el siguiente valor a desencolar.",
+          "El frente no cambia: el primero en entrar sigue siendo el primero en salir (FIFO).",
       },
     },
     dequeue: {
       intro: {
-        statusTitle: "Desencolar del frente",
-        statusDetail: "Extrae y devuelve el valor más antiguo.",
-        stepMessage: "Preparando para desencolar el elemento del frente.",
+        statusTitle: "Desencolar el frente",
+        stepMessage: "Saca y devuelve el elemento que lleva más tiempo en la cola.",
         stepExplanation: {
-          withFront:
-            "Preparando desencolar. La operación apunta al frente con valor {{value}}.",
-          empty: "Preparando desencolar el elemento del frente.",
+          withFront: "Solo se puede sacar el elemento del frente, que vale {{value}}.",
+          empty: "Solo se puede sacar el elemento del frente.",
         },
       },
       underflow: {
-        statusTitle: "Subdesbordamiento de cola",
-        statusDetail:
-          "Subdesbordamiento: no se puede desencolar ni consultar frente en una cola vacía.",
+        statusTitle: "La cola está vacía",
+        statusDetail: "No hay ningún elemento que desencolar.",
         stepExplanation:
-          "Desencolar rechazado en O(1): la cola está vacía y no hay frente que eliminar.",
+          "Esto es un subdesbordamiento (underflow). Comprobarlo y rechazar la operación cuesta O(1).",
       },
       advanceFront: {
-        statusTitle: "Avanzar puntero front",
-        statusDetail: "Mueve el puntero front al siguiente elemento de la cola.",
-        stepMessage:
-          "Front avanza al siguiente elemento. {{value}} sigue visible como saliente hasta consolidar.",
+        statusTitle: "Sale {{value}}",
+        stepMessage: "{{value}} está en el frente: es el elemento que sale.",
         stepExplanation: {
-          withNext:
-            "El puntero front pasa al índice 1 (valor {{nextValue}}). El valor {{value}} en el índice 0 queda marcado como saliente hacia la salida.",
-          emptyAfter:
-            "El valor {{value}} en el índice 0 queda marcado como saliente. Tras consolidar, la cola queda vacía.",
+          withNext: "El frente avanza al siguiente elemento, que vale {{nextValue}}.",
+          emptyAfter: "Era el único elemento. Cuando salga, la cola quedará vacía.",
         },
       },
       complete: {
-        statusTitle: "Desencolar completado",
-        statusDetail:
-          "Desencolar completado: elemento {{value}} eliminado del frente en O(1).",
+        statusTitle: "Desencolado completado",
+        statusDetail: "{{value}} ha salido por el frente en O(1).",
         stepExplanation: {
           withNext:
-            "El elemento {{value}} salió de la cola. El orden FIFO avanza y el siguiente desencolado leerá el nuevo frente.",
-          emptyAfter:
-            "El elemento {{value}} salió de la cola. La estructura queda vacía.",
+            "Es O(1) porque solo avanza el puntero al frente; los demás elementos no se mueven.",
+          emptyAfter: "La cola queda vacía. Es O(1) porque no hay que mover ningún elemento.",
         },
       },
     },
     peek: {
       intro: {
-        statusTitle: "Consultar frente",
-        statusDetail: "Inspecciona el frente sin eliminarlo.",
-        stepExplanation: {
-          withFront:
-            "Leyendo el frente (valor {{value}}). Consultar no modifica la cola.",
-          empty: "Preparando consultar el frente sin modificar la cola.",
-        },
+        statusTitle: "Consultar el frente",
+        statusDetail: "Lee el elemento del frente sin sacarlo.",
+        stepExplanation: "Consultar el frente no cambia la cola.",
       },
       underflow: {
-        statusTitle: "Subdesbordamiento de cola",
-        statusDetail:
-          "Subdesbordamiento: no se puede desencolar ni consultar frente en una cola vacía.",
+        statusTitle: "La cola está vacía",
+        statusDetail: "No hay ningún frente que consultar.",
         stepExplanation:
-          "Consultar rechazado en O(1): la cola está vacía y no hay frente que leer.",
+          "Esto es un subdesbordamiento (underflow). Comprobarlo y rechazar la operación cuesta O(1).",
       },
       read: {
-        statusTitle: "Leer frente",
-        statusDetail: "Frente = {{value}}",
-        stepMessage: "Observa {{value}}: el tamaño no cambia.",
+        statusTitle: "Leer el frente",
+        stepMessage: "El frente vale {{value}}. La cola conserva su tamaño.",
         stepExplanation:
-          "Leyendo el valor {{value}} del frente. Consultar no altera el orden FIFO ni el tamaño.",
-      },
-      complete: {
-        statusTitle: "Consulta completada",
-        statusDetail: "Valor {{value}} en el frente. Tamaño sigue siendo {{size}}.",
-        stepMessage: "No se eliminó ningún elemento.",
-        stepExplanation:
-          "Consulta completada. El orden y el tamaño de la cola no cambian.",
+          "Se lee directamente el primer elemento, así que cuesta O(1) y el orden no cambia.",
       },
     },
     clear: {
       intro: {
         statusTitle: "Vaciar la cola",
-        statusDetail: "Elimina todos los elementos hasta dejarla vacía.",
+        statusDetail: "Saca todos los elementos hasta dejarla vacía.",
         stepExplanation: {
-          withElements:
-            "Preparando vaciar la cola. Se descartarán {{count}} elemento(s) del frente al final.",
-          empty: "Preparando vaciar la cola. No hay elementos almacenados.",
+          withElements_one: "Saldrá el único elemento de la cola.",
+          withElements_other: "Saldrán los {{count}} elementos, del frente al final.",
+          empty: "La cola no contiene ningún elemento.",
         },
       },
       alreadyEmpty: {
         statusTitle: "Ya está vacía",
-        statusDetail: "No hay nada que eliminar.",
-        stepMessage: "Vaciar una cola vacía no hace nada.",
-        stepExplanation:
-          "Vaciar una cola vacía termina en O(1): no hay elementos que retirar.",
+        stepMessage: "Vaciar una cola vacía no cambia nada.",
+        stepExplanation: "Comprobar que la cola está vacía cuesta O(1).",
       },
       discard: {
         statusTitle: "Descartar todos los elementos",
-        statusDetail: "Eliminando {{count}} elemento(s).",
-        stepMessage: "Se limpian todas las posiciones del frente al final.",
-        stepExplanation:
-          "Eliminando los {{count}} elementos de forma secuencial (O(n)).",
+        stepMessage: "Se vacían todos los huecos, del frente al final.",
+        stepExplanation_one: "Hay que liberar un único elemento.",
+        stepExplanation_other:
+          "Se liberan los {{count}} elementos uno a uno, así que cuesta O(n).",
       },
       complete: {
         statusTitle: "Cola vaciada",
-        statusDetail: "Cola vaciada: todos los elementos eliminados en O(n).",
-        stepExplanation:
-          "Vaciado completado. Encolar puede reanudarse desde una cola vacía en O(1).",
+        statusDetail: "No queda ningún elemento. Ha costado O(n).",
+        stepExplanation: "La cola vacía está lista para volver a encolar.",
       },
     },
   },
