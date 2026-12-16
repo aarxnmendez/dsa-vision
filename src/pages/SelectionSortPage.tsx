@@ -9,9 +9,11 @@ import { AlgorithmExplanationContent } from "../components/panels/AlgorithmExpla
 import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
-import { SortBarVisualizer, SortLegendBar } from "../components/visualizers/SortBarVisualizer";
+import { SortBarVisualizer } from "../components/visualizers/SortBarVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useSelectionSortVisualizer } from "../hooks/useSelectionSortVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -23,6 +25,7 @@ export function SelectionSortPage() {
   const pageMeta = usePageMeta("selectionSort");
   const explanation = useAlgorithmExplanation("selectionSort");
   const visualizer = useSelectionSortVisualizer();
+  const legend = <Legend items={useLegend("selectionSort")} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
   const defaultHighlights = visualizer.array.map(() => "default" as const);
 
@@ -61,11 +64,10 @@ export function SelectionSortPage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<SortLegendBar />}
+        heroLegend={legend}
         hero={
           <SortBarVisualizer
-            currentArray={visualizer.currentArray}
-            trackedValues={visualizer.array}
+            cells={visualizer.currentArray}
             highlights={
               visualizer.barHighlights.length > 0
                 ? visualizer.barHighlights
@@ -77,8 +79,8 @@ export function SelectionSortPage() {
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={selectionSortCode}
-            activeLine={visualizer.currentStep?.activeLine ?? 1}
+            code={selectionSortCode}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

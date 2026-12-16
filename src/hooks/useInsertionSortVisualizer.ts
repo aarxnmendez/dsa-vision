@@ -65,18 +65,6 @@ function buildBarHighlights(step: InsertionSortStep | undefined): SortBarHighlig
   });
 }
 
-function numericValuesForScale(
-  cells: (number | null)[],
-  reservedKey: number | null,
-): number[] {
-  const values = cells.filter((value): value is number => value !== null);
-  if (reservedKey !== null) {
-    values.push(reservedKey);
-  }
-
-  return values;
-}
-
 export function useInsertionSortVisualizer() {
   const { i18n } = useTranslation();
   const restored = useRestoredSnapshot("insertion-sort", parseSortSnapshot);
@@ -93,13 +81,14 @@ export function useInsertionSortVisualizer() {
   );
   const player = usePlayerControls({
     totalSteps: steps.length,
+    dataKey: JSON.stringify(array),
   });
   const { onReset } = player;
 
   const currentStep =
     player.currentIndex >= 0 ? steps[player.currentIndex] : undefined;
 
-  const cellValues = currentStep?.array ?? array.map((value) => value);
+  const cellValues = currentStep?.array ?? array;
 
   const reservedKey = useMemo(() => {
     if (!currentStep) {
@@ -118,11 +107,6 @@ export function useInsertionSortVisualizer() {
 
     return null;
   }, [currentStep]);
-
-  const currentArray = useMemo(
-    () => numericValuesForScale(cellValues, reservedKey),
-    [cellValues, reservedKey],
-  );
 
   const barHighlights = useMemo(
     () => buildBarHighlights(currentStep),
@@ -158,7 +142,6 @@ export function useInsertionSortVisualizer() {
     steps,
     currentStep,
     cellValues,
-    currentArray,
     reservedKey,
     barHighlights,
     randomizeData,

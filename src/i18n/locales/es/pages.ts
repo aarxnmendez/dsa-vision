@@ -36,34 +36,34 @@ export const pages = {
   selectionSort: {
     title: "Ordenación por selección",
     description:
-      "Ordenación que selecciona el mínimo en cada paso y lo intercambia hacia adelante, trabajando directamente sobre el array.",
+      "En cada pasada busca el mínimo de lo que queda y lo intercambia a su posición final.",
     customInputHint:
       "Introduce valores en cualquier orden. La ordenación por selección los ordenará en el propio array.",
     complexity: {
       time: {
         title: "Tiempo cuadrático",
-        text: "La ordenación por selección compara elementos en bucles anidados, resultando en tiempo O(n²) en casos típicos.",
+        text: "La ordenación por selección busca el mínimo entre todos los elementos que quedan, una vez por posición: siempre hace las mismas comparaciones, O(n²), aunque el array ya esté ordenado.",
       },
       space: {
         title: "Espacio constante",
-        text: "El algoritmo ordena directamente sobre el array, usando solo memoria extra constante para índices e intercambios.",
+        text: "Ordena sobre el propio array: solo necesita unos índices y una variable para el intercambio.",
       },
     },
   },
   insertionSort: {
     title: "Ordenación por inserción",
     description:
-      "Ordenación que inserta cada elemento en el prefijo ordenado creciente a la izquierda, sin copias adicionales del array.",
+      "Toma los elementos de uno en uno y los inserta en su sitio dentro de la parte ya ordenada.",
     customInputHint:
       "Introduce valores en cualquier orden. La ordenación por inserción los ordenará en el propio array.",
     complexity: {
       time: {
         title: "Tiempo cuadrático adaptativo",
-        text: "La ordenación por inserción corre en O(n) con entrada ya ordenada y O(n²) en casos promedio y peor por comparaciones y desplazamientos anidados.",
+        text: "La ordenación por inserción cuesta O(n) si el array ya está ordenado, y O(n²) en el caso promedio y en el peor, porque cada elemento puede tener que desplazar a todos los anteriores.",
       },
       space: {
         title: "Espacio constante",
-        text: "El algoritmo ordena directamente sobre el array, usando solo memoria extra constante para la clave e índices del bucle.",
+        text: "Ordena sobre el propio array: solo guarda aparte la clave y los índices del bucle.",
       },
     },
   },

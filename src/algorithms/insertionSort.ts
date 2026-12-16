@@ -25,7 +25,7 @@ export interface InsertionSortStep {
   insertIndex: number | null;
   comparisons: number;
   shifts: number;
-  activeLine: number;
+  codeKey: string;
   statusTitle: string;
   statusDetail: string;
   stepExplanation: string;
@@ -49,6 +49,13 @@ function createStep(
 
 function asFilledArray(values: (number | null)[]): number[] {
   return values.map((value) => value ?? 0);
+}
+
+function passCompleteExplanation(i: number, length: number): string {
+  const t = getAlgorithmT();
+  return i + 1 < length
+    ? t("insertionSort.passComplete.stepExplanation.next", { nextIndex: i + 1 })
+    : t("insertionSort.passComplete.stepExplanation.last");
 }
 
 export function generateInsertionSortSteps(input: number[]): InsertionSortStep[] {
@@ -75,7 +82,7 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
         comparingIdx: null,
         shiftIndices: null,
         insertIndex: 0,
-        activeLine: 12,
+        codeKey: "done",
         statusTitle: t("insertionSort.complete.statusTitle"),
         statusDetail: t("insertionSort.complete.statusDetail"),
         stepExplanation: t("insertionSort.complete.stepExplanation"),
@@ -100,7 +107,7 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
       insertIndex: null,
       comparisons,
       shifts,
-      activeLine: 1,
+      codeKey: "start",
       statusTitle: t("insertionSort.init.statusTitle"),
       statusDetail: t("insertionSort.init.statusDetail", { n }),
       stepExplanation: t("insertionSort.init.stepExplanation"),
@@ -123,14 +130,14 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
         insertIndex: null,
         comparisons,
         shifts,
-        activeLine: 4,
+        codeKey: "takeKey",
         statusTitle: t("insertionSort.selectKey.statusTitle", { key }),
         statusDetail: t("insertionSort.selectKey.statusDetail", {
           key,
           i,
           lastSorted: i - 1,
         }),
-        stepExplanation: t("insertionSort.selectKey.stepExplanation", { i, key }),
+        stepExplanation: t("insertionSort.selectKey.stepExplanation"),
       }),
     );
 
@@ -148,7 +155,7 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
           insertIndex: i,
           comparisons: comparisons + 1,
           shifts,
-          activeLine: 6,
+          codeKey: "compare",
           statusTitle: t("insertionSort.comparing.statusTitle", {
             compareValue: arr[i - 1],
             key,
@@ -159,12 +166,7 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
             j: i - 1,
             insertIndex: i,
           }),
-          stepExplanation: t("insertionSort.comparing.stepExplanation.stop", {
-            key,
-            compareValue: arr[i - 1],
-            j: i - 1,
-            insertIndex: i,
-          }),
+          stepExplanation: t("insertionSort.comparing.stepExplanation.stop"),
         }),
       );
       comparisons += 1;
@@ -182,19 +184,13 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
           insertIndex: i,
           comparisons,
           shifts,
-          activeLine: 9,
+          codeKey: "insert",
           statusTitle: t("insertionSort.insertingInPlace.statusTitle", {
             key,
             i,
           }),
-          statusDetail: t("insertionSort.insertingInPlace.statusDetail", {
-            key,
-            i,
-          }),
-          stepExplanation: t("insertionSort.insertingInPlace.stepExplanation", {
-            key,
-            i,
-          }),
+          statusDetail: t("insertionSort.insertingInPlace.statusDetail"),
+          stepExplanation: t("insertionSort.insertingInPlace.stepExplanation"),
         }),
       );
 
@@ -211,13 +207,10 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
           insertIndex: null,
           comparisons,
           shifts,
-          activeLine: 3,
+          codeKey: "nextPass",
           statusTitle: t("insertionSort.passComplete.statusTitle", { i }),
-          statusDetail: t("insertionSort.passComplete.statusDetail", {
-            i,
-            nextIndex: i + 1,
-          }),
-          stepExplanation: t("insertionSort.passComplete.stepExplanation", { i }),
+          statusDetail: t("insertionSort.passComplete.statusDetail", { i }),
+          stepExplanation: passCompleteExplanation(i, arr.length),
         }),
       );
       continue;
@@ -239,16 +232,10 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
         insertIndex: null,
         comparisons,
         shifts,
-        activeLine: 4,
+        codeKey: "takeKey",
         statusTitle: t("insertionSort.extractKey.statusTitle", { key }),
-        statusDetail: t("insertionSort.extractKey.statusDetail", {
-          key,
-          i,
-        }),
-        stepExplanation: t("insertionSort.extractKey.stepExplanation", {
-          key,
-          i,
-        }),
+        statusDetail: t("insertionSort.extractKey.statusDetail", { i }),
+        stepExplanation: t("insertionSort.extractKey.stepExplanation"),
       }),
     );
 
@@ -272,7 +259,7 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
           insertIndex: null,
           comparisons,
           shifts,
-          activeLine: 6,
+          codeKey: "compare",
           statusTitle: t("insertionSort.comparing.statusTitle", {
             compareValue,
             key,
@@ -290,18 +277,8 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
                 insertIndex: j + 1,
               }),
           stepExplanation: shouldShift
-            ? t("insertionSort.comparing.stepExplanation.shift", {
-                key,
-                compareValue,
-                j,
-                jPlusOne: j + 1,
-              })
-            : t("insertionSort.comparing.stepExplanation.stop", {
-                key,
-                compareValue,
-                j,
-                insertIndex: j + 1,
-              }),
+            ? t("insertionSort.comparing.stepExplanation.shift", { jPlusOne: j + 1 })
+            : t("insertionSort.comparing.stepExplanation.stop"),
         }),
       );
 
@@ -325,21 +302,12 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
           insertIndex: j + 1,
           comparisons,
           shifts,
-          activeLine: 7,
+          codeKey: "shift",
           statusTitle: t("insertionSort.shifting.statusTitle", {
             compareValue,
           }),
-          statusDetail: t("insertionSort.shifting.statusDetail", {
-            compareValue,
-            j,
-            jPlusOne: j + 1,
-          }),
-          stepExplanation: t("insertionSort.shifting.stepExplanation", {
-            compareValue,
-            j,
-            jPlusOne: j + 1,
-            key,
-          }),
+          statusDetail: t("insertionSort.shifting.statusDetail", { j, jPlusOne: j + 1 }),
+          stepExplanation: t("insertionSort.shifting.stepExplanation", { j }),
         }),
       );
 
@@ -366,7 +334,7 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
         insertIndex: targetIndex,
         comparisons,
         shifts,
-        activeLine: 9,
+        codeKey: "insert",
         statusTitle: t("insertionSort.inserting.statusTitle", {
           key,
           targetIndex,
@@ -375,10 +343,7 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
           key,
           targetIndex,
         }),
-        stepExplanation: t("insertionSort.inserting.stepExplanation", {
-          key,
-          targetIndex,
-        }),
+        stepExplanation: t("insertionSort.inserting.stepExplanation"),
       }),
     );
 
@@ -395,13 +360,10 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
         insertIndex: null,
         comparisons,
         shifts,
-        activeLine: 3,
+        codeKey: "nextPass",
         statusTitle: t("insertionSort.passComplete.statusTitle", { i }),
-        statusDetail: t("insertionSort.passComplete.statusDetail", {
-          i,
-          nextIndex: i + 1,
-        }),
-        stepExplanation: t("insertionSort.passComplete.stepExplanation", { i }),
+        statusDetail: t("insertionSort.passComplete.statusDetail", { i }),
+        stepExplanation: passCompleteExplanation(i, arr.length),
       }),
     );
   }
@@ -419,7 +381,7 @@ export function generateInsertionSortSteps(input: number[]): InsertionSortStep[]
       insertIndex: null,
       comparisons,
       shifts,
-      activeLine: 12,
+      codeKey: "done",
       statusTitle: t("insertionSort.complete.statusTitle"),
       statusDetail: t("insertionSort.complete.statusDetail"),
       stepExplanation: t("insertionSort.complete.stepExplanation"),

@@ -94,24 +94,24 @@ export const algorithms = {
   selectionSort: {
     complete: {
       statusTitle: "Ordenación completada",
-      statusDetail: "El array está completamente ordenado en orden ascendente.",
-      stepExplanation: "¡Array completamente ordenado!",
+      statusDetail: "El array está ordenado de menor a mayor.",
+      stepExplanation: "Solo queda el valor más grande, que ya está en su sitio.",
     },
     init: {
-      statusTitle: "Inicializando",
+      statusTitle: "Listo para ordenar",
       statusDetail:
-        "Array sin ordenar de {{n}} elementos. Frontera ordenada en el índice 0.",
+        "Array de {{n}} elementos sin ordenar.",
       stepExplanation:
-        "Inicialización: ningún elemento está fijado en su posición final todavía.",
+        "Todavía no hay ningún elemento en su posición final.",
     },
     startPass: {
-      statusTitle: "Iniciando pasada {{pass}}",
+      statusTitle: "Empieza la pasada {{pass}}",
       statusDetail: "Mínimo inicial: {{value}} en el índice {{index}}.",
       stepExplanation:
-        "Iniciando pasada {{pass}}: busca el mínimo desde el índice {{index}}. Establece minIdx = {{index}} (valor {{value}}).",
+        "Busca el mínimo desde el índice {{index}} hasta el final. Por ahora es {{value}}.",
     },
     comparing: {
-      statusTitle: "Comparando {{current}} y {{minimum}}",
+      statusTitle: "Comparar {{current}} y {{minimum}}",
       statusDetail: {
         less:
           "{{current}} < {{minimum}}. Se encontró un valor menor en el índice {{comparingIdx}}.",
@@ -122,110 +122,113 @@ export const algorithms = {
       },
       stepExplanation: {
         less:
-          "Escaneando índice {{j}} (valor: {{current}}). El valor {{current}} es menor que el mínimo actual {{minimum}}.",
+          "El valor del índice {{j}} es menor que el mínimo actual, así que pasa a ser el nuevo mínimo.",
         notLess:
-          "Escaneando índice {{j}} (valor: {{current}}). El valor {{current}} no es menor que el mínimo actual {{minimum}}. minIdx permanece en {{minIdx}}.",
+          "El valor del índice {{j}} no es menor que el mínimo actual, así que no cambia nada.",
       },
     },
     newMinimum: {
-      statusTitle: "Nuevo mínimo encontrado",
+      statusTitle: "Nuevo mínimo",
       statusDetail:
-        "{{current}} < {{previousMinimum}}. Mínimo actual actualizado a {{current}} en el índice {{j}}.",
+        "{{current}} < {{previousMinimum}}. El mínimo ahora es {{current}}, en el índice {{j}}.",
       stepExplanation:
-        "Nuevo mínimo encontrado en el índice {{j}} (valor: {{current}}). minIdx se actualiza a {{j}}.",
+        "Solo se guarda el índice {{j}}: el intercambio se hace al final de la pasada.",
     },
     placingMinimum: {
-      statusTitle: "Colocando el mínimo",
+      statusTitle: "Colocar el mínimo",
       statusDetail:
-        "Intercambiando {{minimumValue}} con {{valueAtOuterIndex}} para fijar la posición [{{i}}].",
+        "Intercambia {{minimumValue}} con {{valueAtOuterIndex}} para fijar la posición {{i}}.",
       stepExplanation:
-        "Intercambiando índice {{i}} (valor {{valueAtOuterIndex}}) e índice mínimo {{minIdx}} (valor {{minimumValue}}). Coloca {{minimumValue}} en el índice {{i}}.",
+        "Se intercambian los índices {{i}} y {{minIdx}}. Es el único intercambio de la pasada.",
     },
     passComplete: {
       statusTitle: "Pasada {{pass}} completada",
       statusDetail: {
         swap:
-          "Posición [{{i}}] fijada con {{sortedValue}}. Los índices 0..{{i}} están ordenados.",
+          "{{sortedValue}} queda fijo en el índice {{i}}. Los índices 0..{{i}} están ordenados.",
         noSwap:
           "{{sortedValue}} ya estaba en el índice {{i}}. Los índices 0..{{i}} están ordenados.",
       },
       stepExplanation: {
-        swap:
-          "Intercambio completado. El subarray [0..{{i}}] está ordenado. Los índices 0 a {{i}} contienen ahora los {{count}} elementos más pequeños en orden.",
+        swap_one:
+          "Intercambio completado. El índice 0 ya tiene el valor más pequeño del array.",
+        swap_other:
+          "Intercambio completado. Los índices 0 a {{i}} ya tienen los {{count}} valores más pequeños, en orden.",
         noSwap:
-          "El mínimo ya estaba en el índice {{i}}. El subarray [0..{{i}}] está ordenado.",
+          "El mínimo ya estaba en su sitio, así que no hace falta intercambiar.",
       },
     },
   },
   insertionSort: {
     complete: {
       statusTitle: "Ordenación completada",
-      statusDetail: "El array está completamente ordenado en orden ascendente.",
-      stepExplanation: "¡Array completamente ordenado!",
+      statusDetail: "El array está ordenado de menor a mayor.",
+      stepExplanation: "La última clave ya está en su sitio y no queda nada por insertar.",
     },
     init: {
-      statusTitle: "Inicializando",
+      statusTitle: "Listo para ordenar",
       statusDetail:
-        "Array de {{n}} elementos. El índice 0 es la partición ordenada inicial.",
+        "Array de {{n}} elementos. La parte ordenada empieza siendo solo el índice 0.",
       stepExplanation:
-        "Inicialización: la partición izquierda [0] está ordenada. La partición sin ordenar comienza en el índice 1.",
+        "Un solo elemento ya está ordenado. Lo demás, desde el índice 1, está por ordenar.",
     },
     selectKey: {
-      statusTitle: "Seleccionando clave {{key}}",
+      statusTitle: "Elegir la clave {{key}}",
       statusDetail:
-        "Clave {{key}} en el índice {{i}}. Partición ordenada: índices 0..{{lastSorted}}.",
+        "Clave {{key}} en el índice {{i}}. Parte ordenada: índices 0..{{lastSorted}}.",
       stepExplanation:
-        "Pasada {{i}}: selecciona la clave {{key}} en el índice {{i}} e insértala en la partición ordenada de la izquierda.",
+        "La clave es el siguiente elemento que hay que insertar en la parte ordenada de la izquierda.",
     },
     comparing: {
-      statusTitle: "Comparando {{compareValue}} con la clave {{key}}",
+      statusTitle: "Comparar {{compareValue}} con la clave {{key}}",
       statusDetail: {
         shift:
-          "{{compareValue}} > {{key}} en el índice {{j}}. Siguiente: copiar {{compareValue}} una posición a la derecha.",
+          "{{compareValue}} > {{key}} en el índice {{j}}. {{compareValue}} se moverá una posición a la derecha.",
         stop:
-          "{{compareValue}} <= {{key}} en el índice {{j}}. Índice destino: {{insertIndex}}.",
+          "{{compareValue}} <= {{key}} en el índice {{j}}. La clave va en el índice {{insertIndex}}.",
       },
       stepExplanation: {
         shift:
-          "{{compareValue}} es mayor que la clave {{key}} en el índice {{j}}. El siguiente paso copia {{compareValue}} al índice {{jPlusOne}} (arr[j+1] = arr[j]).",
+          "Es mayor que la clave, así que tiene que quedar a su derecha: pasa al índice {{jPlusOne}}.",
         stop:
-          "{{compareValue}} no es mayor que la clave {{key}} en el índice {{j}}. Hueco destino de la clave: índice {{insertIndex}}.",
+          "No es mayor que la clave. Como el resto ya está ordenado, no hace falta seguir comparando.",
       },
     },
     extractKey: {
-      statusTitle: "Extrayendo clave {{key}}",
+      statusTitle: "Sacar la clave {{key}}",
       statusDetail:
-        "Guarda la clave {{key}} fuera del array y deja un hueco vacío en el índice {{i}}.",
+        "Se guarda aparte y deja un hueco en el índice {{i}}.",
       stepExplanation:
-        "Extrae la clave {{key}} del índice {{i}}. La clave reservada pasa al panel lateral y el índice {{i}} queda vacío antes de desplazar.",
+        "Ese hueco permite desplazar los valores mayores hacia la derecha sin perder la clave.",
     },
     shifting: {
-      statusTitle: "Copiando {{compareValue}} a la derecha",
+      statusTitle: "Desplazar {{compareValue}} a la derecha",
       statusDetail:
-        "Copiando y desplazando {{compareValue}}: arr[{{jPlusOne}}] = arr[{{j}}] (del índice {{j}} al {{jPlusOne}}).",
+        "Se copia del índice {{j}} al {{jPlusOne}}: arr[{{jPlusOne}}] = arr[{{j}}].",
       stepExplanation:
-        "Copiando {{compareValue}} una posición a la derecha. Los índices {{j}} y {{jPlusOne}} muestran el mismo valor mientras el hueco se desplaza hacia {{j}}.",
+        "El hueco pasa al índice {{j}}, más cerca del sitio de la clave.",
     },
     inserting: {
-      statusTitle: "Insertando clave {{key}} en el índice {{targetIndex}}",
+      statusTitle: "Insertar la clave {{key}} en el índice {{targetIndex}}",
       statusDetail:
-        "Insertando clave {{key}} en la posición {{targetIndex}}: arr[{{targetIndex}}] = key.",
+        "La clave ocupa el hueco: arr[{{targetIndex}}] = {{key}}.",
       stepExplanation:
-        "Inserta la clave {{key}} en el hueco libre del índice {{targetIndex}}. La partición ordenada crece un elemento.",
+        "La parte ordenada crece en un elemento.",
     },
     insertingInPlace: {
-      statusTitle: "Mantenemos la clave {{key}} en el índice {{i}}",
+      statusTitle: "La clave {{key}} se queda en el índice {{i}}",
       statusDetail:
-        "La clave {{key}} ya es mayor que los elementos de su izquierda. Permanece en el índice {{i}}.",
+        "Ningún valor de su izquierda es mayor que ella, así que vuelve a su sitio.",
       stepExplanation:
-        "No hubo desplazamientos. La clave {{key}} se queda en el índice {{i}} dentro de la partición ordenada.",
+        "No hubo desplazamientos. La parte ordenada crece en un elemento.",
     },
     passComplete: {
       statusTitle: "Pasada {{i}} completada",
-      statusDetail:
-        "Los índices 0..{{i}} están ordenados. La partición sin ordenar comienza en el índice {{nextIndex}}.",
-      stepExplanation:
-        "Pasada {{i}} completada. La partición ordenada cubre ahora los índices 0 a {{i}}.",
+      statusDetail: "Los índices 0..{{i}} están ordenados.",
+      stepExplanation: {
+        next: "La siguiente pasada toma como clave el elemento del índice {{nextIndex}}.",
+        last: "Era el último elemento por insertar.",
+      },
     },
   },
   mergeSort: {

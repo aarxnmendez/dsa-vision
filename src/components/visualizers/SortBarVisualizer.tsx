@@ -1,250 +1,160 @@
 import { useTranslation } from "react-i18next";
 import type { SortBarHighlight } from "../../types/visualizer";
-import { VISUALIZER_BAR_STYLES } from "../../constants/visualizerTokens";
-import { ArrayIndexLabels } from "./ArrayIndexLabels";
+import {
+  ARRAY_INDEX_LABEL_CLASS,
+  SORT_BAR_FILL_CLASS,
+} from "../../constants/visualizerTokens";
 
 interface SortBarVisualizerProps {
-  /** Numeric values for bar height scale (may omit holes). */
-  currentArray: number[];
-  /** Per-index cell values; null renders an empty slot (never filled with held key). */
-  cellValues?: (number | null)[];
-  /** Key held outside the array during extract / shift phases. */
-  reservedKeyValue?: number | null;
-  /** Stable bar identities (unique values) used to animate horizontal swaps. */
-  trackedValues?: number[];
-  /** Render each bar at its array index (required when values can repeat). */
-  positionByIndex?: boolean;
-  highlights: SortBarHighlight[];
+  /** Value at each index; null is the hole left by the held value. */
+  cells: readonly (number | null)[];
+  highlights: readonly SortBarHighlight[];
+  /** Value held outside the array, or null for an empty holder. Omit it when none is ever held. */
+  heldValue?: number | null;
   stepTransitionMs?: number;
-  showLegend?: boolean;
+  /** Height of the whole chart. */
+  className?: string;
 }
 
-type LegendLabelKey =
-  | "legend.unsorted"
-  | "legend.outerIndex"
-  | "legend.comparingMin"
-  | "legend.sorted";
+/** Height of the shortest bar, as a share of the tallest. */
+const SHORTEST_BAR = 0.1;
+/** Room over the tallest bar for its value and the "min" badge. */
+const LABEL_ROOM = "3rem";
+/** From this many bars the labels need a smaller size on narrow screens. */
+const DENSE_COUNT = 12;
 
-const LEGEND_ITEMS: { highlight: SortBarHighlight; labelKey: LegendLabelKey }[] = [
-  { highlight: "default", labelKey: "legend.unsorted" },
-  { highlight: "active", labelKey: "legend.outerIndex" },
-  { highlight: "comparing", labelKey: "legend.comparingMin" },
-  { highlight: "sorted", labelKey: "legend.sorted" },
-];
+interface PlacedBar {
+  key: string;
+  index: number;
+  value: number;
+}
 
-function buildStableBarKeys(cells: (number | null)[]): (string | null)[] {
-  const valueCounts = new Map<number, number>();
-  for (const cell of cells) {
-    if (cell === null) {
-      continue;
+/**
+ * Bars in an order that does not depend on their position, so React never moves their
+ * elements and every swap slides. Repeated values are told apart by their order.
+ */
+function placeBars(cells: readonly (number | null)[]): PlacedBar[] {
+  const seen = new Map<number, number>();
+  const bars: PlacedBar[] = [];
+  cells.forEach((value, index) => {
+    if (value === null) {
+      return;
     }
-    valueCounts.set(cell, (valueCounts.get(cell) ?? 0) + 1);
-  }
-
-  const assigned = new Map<number, number>();
-
-  return cells.map((cell) => {
-    if (cell === null) {
-      return null;
-    }
-
-    const total = valueCounts.get(cell) ?? 1;
-    if (total === 1) {
-      return `value-${cell}`;
-    }
-
-    const occurrence = assigned.get(cell) ?? 0;
-    assigned.set(cell, occurrence + 1);
-    return `value-${cell}-inst-${occurrence}`;
+    const occurrence = seen.get(value) ?? 0;
+    seen.set(value, occurrence + 1);
+    bars.push({ key: `${value}#${occurrence}`, index, value });
   });
+  return bars.sort((a, b) => (a.key < b.key ? -1 : 1));
 }
 
-export function SortLegendBar() {
-  const { t } = useTranslation("common");
-
-  return (
-    <div
-      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-xl border-2 border-surface-variant bg-surface-container-lowest px-4 py-3"
-      aria-label={t("aria.colorLegend")}
-    >
-      {LEGEND_ITEMS.map(({ highlight, labelKey }) => (
-        <span
-          key={highlight}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700"
-        >
-          <span
-            className={[
-              "h-4 w-4 shrink-0 rounded border border-solid",
-              VISUALIZER_BAR_STYLES[highlight].fill,
-            ].join(" ")}
-            aria-hidden="true"
-          />
-          {t(labelKey)}
-        </span>
-      ))}
-    </div>
-  );
+/** Heights grow with the value; the scale starts at zero, or below it for negatives. */
+function createHeightScale(values: readonly number[]): (value: number) => number {
+  const lowest = Math.min(0, ...values);
+  const span = Math.max(0, ...values) - lowest;
+  return (value) =>
+    SHORTEST_BAR + (span > 0 ? ((value - lowest) / span) * (1 - SHORTEST_BAR) : 0);
 }
 
 export function SortBarVisualizer({
-  currentArray,
-  cellValues,
-  reservedKeyValue = null,
-  trackedValues,
-  positionByIndex = false,
+  cells,
   highlights,
+  heldValue,
   stepTransitionMs = 300,
-  showLegend = false,
+  className = "min-h-[clamp(10rem,27dvh,17rem)] lg:min-h-36 flex-1 short:min-h-0 lg:max-h-[36rem]",
 }: SortBarVisualizerProps) {
   const { t } = useTranslation("common");
-  const displayCells = cellValues ?? currentArray;
-  const count = displayCells.length;
-  const maxValue = Math.max(...currentArray, 1);
-  const slotWidth = count > 0 ? 100 / count : 0;
-  const positionTransition = `left ${stepTransitionMs}ms ease-in-out, transform ${stepTransitionMs}ms ease-in-out`;
-  const sizeTransition = `height ${stepTransitionMs}ms ease-in-out, transform ${stepTransitionMs}ms ease-in-out, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease`;
-  const useIndexLayout = positionByIndex || cellValues !== undefined;
-  const animateBarMotion = cellValues !== undefined;
-  const stableBarKeys = animateBarMotion ? buildStableBarKeys(displayCells) : null;
-
-  if (count === 0) {
-    return null;
-  }
-
-  const renderBarAtIndex = (
-    reactKey: string,
-    index: number,
-    value: number,
-    highlight: SortBarHighlight,
-  ) => {
-    const styles = VISUALIZER_BAR_STYLES[highlight];
-    const heightPercent = Math.max((value / maxValue) * 100, 15);
-
-    return (
-      <div
-        key={reactKey}
-        className="absolute top-0 bottom-0 flex flex-col items-center justify-end will-change-[left,transform]"
-        style={{
-          left: `${index * slotWidth}%`,
-          width: `${slotWidth}%`,
-          transition: positionTransition,
-        }}
-      >
-        {styles.badge && (
-          <span
-            className={[
-              "mb-1 shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide",
-              styles.badgeClass,
-            ].join(" ")}
-          >
-            {highlight === "minimum" ? t("legend.min") : styles.badge}
-          </span>
-        )}
-
-        <span
-          className={[
-            "mb-1 shrink-0 text-sm font-bold tabular-nums",
-            styles.label,
-          ].join(" ")}
-        >
-          {value}
-        </span>
-
-        <div
-          className={[
-            "w-[60%] max-w-11 min-w-6 rounded-t-lg border border-b-0 border-solid",
-            styles.fill,
-            highlight === "swapping" ? "z-10 scale-105" : "z-0",
-          ].join(" ")}
-          style={{
-            height: `${heightPercent}%`,
-            minHeight: "1.5rem",
-            transition: sizeTransition,
-          }}
-        />
-      </div>
-    );
-  };
-
-  const renderEmptySlot = (index: number) => {
-    const highlight = highlights[index] ?? "default";
-
-    return (
-      <div
-        key={`empty-${index}`}
-        className="absolute top-0 bottom-0 flex flex-col items-center justify-end will-change-[left,transform]"
-        style={{
-          left: `${index * slotWidth}%`,
-          width: `${slotWidth}%`,
-          transition: positionTransition,
-        }}
-      >
-        <span className="mb-1 shrink-0 text-sm font-bold tabular-nums text-slate-300">
-          —
-        </span>
-        <div
-          className={[
-            "w-[60%] max-w-11 min-w-6 rounded-t-lg border-2 border-dashed border-slate-300 bg-slate-50/80",
-            highlight === "minimum" ? "border-violet-400 bg-violet-50/50" : "",
-          ].join(" ")}
-          style={{ height: "12%", minHeight: "1rem" }}
-        />
-      </div>
-    );
-  };
+  const slotWidth = 100 / Math.max(cells.length, 1);
+  const labelSize = cells.length > DENSE_COUNT ? "text-[10px] sm:text-sm" : "text-sm";
+  const heightOf = createHeightScale(
+    [...cells, heldValue ?? null].filter((value): value is number => value !== null),
+  );
 
   return (
-    <div className="flex w-full flex-col gap-2">
-      {reservedKeyValue !== null && (
-        <div
-          className="flex justify-center px-2 sm:px-4"
-          aria-live="polite"
-        >
-          <div className="inline-flex min-w-[7rem] flex-col items-center rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/90 px-4 py-2 shadow-sm">
-            <span className="text-[10px] font-bold uppercase tracking-wide text-blue-800/80">
-              {t("legend.heldKey")}
-            </span>
-            <span className="text-lg font-bold tabular-nums text-blue-900">
-              {reservedKeyValue}
-            </span>
-          </div>
+    <div className={`flex w-full flex-col px-1 sm:px-4 ${className}`}>
+      {heldValue !== undefined && (
+        <div className="flex shrink-0 items-center justify-center gap-2">
+          <span className="text-xs font-bold text-on-surface-variant">
+            {t("legend.heldKey")}
+          </span>
+          <span
+            className={[
+              "inline-flex h-10 min-w-14 items-center justify-center rounded-xl border-2 px-3 text-lg font-black tabular-nums transition-colors",
+              heldValue === null
+                ? "border-dashed border-outline text-on-surface-variant"
+                : "depth border-edge bg-state-current text-state-ink",
+            ].join(" ")}
+          >
+            {heldValue ?? "–"}
+          </span>
         </div>
       )}
 
-      <div className="relative h-72 min-h-[280px] w-full px-2 pt-4 pb-3 sm:px-4">
-        <div className="relative h-full w-full">
-          {useIndexLayout
-            ? displayCells.map((cellValue, index) => {
-                const highlight = highlights[index] ?? "default";
+      <div className="relative min-h-0 flex-1 border-b-2 border-edge">
+        {cells.map(
+          (value, index) =>
+            value === null && (
+              <div
+                key={`hole-${index}`}
+                className="absolute bottom-0 flex justify-center"
+                style={{
+                  left: `${index * slotWidth}%`,
+                  width: `${slotWidth}%`,
+                  height: `${SHORTEST_BAR * 100}%`,
+                }}
+              >
+                <div className="w-[68%] max-w-12 rounded-t-lg border-2 border-b-0 border-dashed border-outline" />
+              </div>
+            ),
+        )}
 
-                if (cellValue === null) {
-                  return renderEmptySlot(index);
-                }
-
-                const barKey = animateBarMotion
-                  ? (stableBarKeys?.[index] ?? `bar-${index}`)
-                  : `bar-${index}`;
-
-                return renderBarAtIndex(barKey, index, cellValue, highlight);
-              })
-            : (trackedValues ?? currentArray).map((value) => {
-                const index = currentArray.indexOf(value);
-                if (index === -1) return null;
-
-                const highlight = highlights[index] ?? "default";
-                return renderBarAtIndex(
-                  `track-${value}`,
-                  index,
-                  value,
-                  highlight,
-                );
-              })}
-        </div>
+        {placeBars(cells).map(({ key, index, value }) => {
+          const highlight = highlights[index] ?? "default";
+          return (
+            <div
+              key={key}
+              className="absolute bottom-0 flex justify-center will-change-[left]"
+              style={{
+                left: `${index * slotWidth}%`,
+                width: `${slotWidth}%`,
+                height: `calc((100% - ${LABEL_ROOM}) * ${heightOf(value)})`,
+                transition: `left ${stepTransitionMs}ms ease-in-out, height ${stepTransitionMs}ms ease-in-out`,
+              }}
+            >
+              <div
+                className={`relative w-[68%] max-w-12 rounded-t-lg transition-colors duration-200 ${SORT_BAR_FILL_CLASS[highlight]}`}
+              >
+                <div className="absolute bottom-full left-1/2 mb-1 flex -translate-x-1/2 flex-col items-center gap-0.5 whitespace-nowrap">
+                  {highlight === "minimum" && (
+                    <span className="rounded-md border-2 border-edge bg-state-compare px-1.5 text-[10px] font-extrabold uppercase leading-4 tracking-wide text-state-ink">
+                      {t("legend.min")}
+                    </span>
+                  )}
+                  <span
+                    className={`font-bold leading-5 tabular-nums ${labelSize} ${
+                      highlight === "default" ? "text-on-surface-variant" : "text-on-surface"
+                    }`}
+                  >
+                    {value}
+                  </span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      <ArrayIndexLabels count={count} className="px-2 sm:px-4" />
-
-      {showLegend && <SortLegendBar />}
+      <div className="flex shrink-0" aria-hidden="true">
+        {cells.map((_, index) => (
+          <span
+            key={index}
+            className={`flex-1 text-center ${ARRAY_INDEX_LABEL_CLASS} ${
+              cells.length > DENSE_COUNT ? "text-[9px] sm:text-xs" : ""
+            }`}
+          >
+            {index}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

@@ -9,9 +9,11 @@ import { AlgorithmExplanationContent } from "../components/panels/AlgorithmExpla
 import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
-import { SortBarVisualizer, SortLegendBar } from "../components/visualizers/SortBarVisualizer";
+import { SortBarVisualizer } from "../components/visualizers/SortBarVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useInsertionSortVisualizer } from "../hooks/useInsertionSortVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
@@ -23,6 +25,7 @@ export function InsertionSortPage() {
   const pageMeta = usePageMeta("insertionSort");
   const explanation = useAlgorithmExplanation("insertionSort");
   const visualizer = useInsertionSortVisualizer();
+  const legend = <Legend items={useLegend("insertionSort")} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
   const defaultHighlights = visualizer.array.map(() => "default" as const);
 
@@ -61,13 +64,11 @@ export function InsertionSortPage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<SortLegendBar />}
+        heroLegend={legend}
         hero={
           <SortBarVisualizer
-            currentArray={visualizer.currentArray}
-            cellValues={visualizer.cellValues}
-            reservedKeyValue={visualizer.reservedKey}
-            positionByIndex
+            cells={visualizer.cellValues}
+            heldValue={visualizer.reservedKey}
             highlights={
               visualizer.barHighlights.length > 0
                 ? visualizer.barHighlights
@@ -79,8 +80,8 @@ export function InsertionSortPage() {
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={insertionSortCode}
-            activeLine={visualizer.currentStep?.activeLine ?? 1}
+            code={insertionSortCode}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

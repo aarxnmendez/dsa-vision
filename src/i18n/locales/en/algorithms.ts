@@ -87,138 +87,135 @@ export const algorithms = {
   selectionSort: {
     complete: {
       statusTitle: "Sorting complete",
-      statusDetail: "The array is fully sorted in ascending order.",
-      stepExplanation: "Array completely sorted!",
+      statusDetail: "The array is sorted from smallest to largest.",
+      stepExplanation: "Only the largest value is left, and it is already in its place.",
     },
     init: {
-      statusTitle: "Initializing",
-      statusDetail:
-        "{{n}}-element unsorted array. Sorted boundary at index 0.",
-      stepExplanation:
-        "Initialize: no elements are locked in their final position yet.",
+      statusTitle: "Ready to sort",
+      statusDetail: "Unsorted array of {{n}} elements.",
+      stepExplanation: "No element is in its final position yet.",
     },
     startPass: {
-      statusTitle: "Starting pass {{pass}}",
+      statusTitle: "Pass {{pass}} begins",
       statusDetail: "Initial minimum: {{value}} at index {{index}}.",
       stepExplanation:
-        "Starting pass {{pass}}: search for the minimum from index {{index}}. Set minIdx = {{index}} (value {{value}}).",
+        "Look for the minimum from index {{index}} to the end. For now it is {{value}}.",
     },
     comparing: {
-      statusTitle: "Comparing {{current}} and {{minimum}}",
+      statusTitle: "Compare {{current}} and {{minimum}}",
       statusDetail: {
         less:
-          "{{current}} < {{minimum}}. A smaller value was found at index {{comparingIdx}}.",
+          "{{current}} < {{minimum}}. There is a smaller value at index {{comparingIdx}}.",
         greater:
-          "{{current}} > {{minimum}}. The current minimum remains {{minimum}} at index {{minIdx}}.",
+          "{{current}} > {{minimum}}. The current minimum is still {{minimum}}, at index {{minIdx}}.",
         equal:
-          "{{current}} == {{minimum}}. The current minimum remains {{minimum}} at index {{minIdx}}.",
+          "{{current}} == {{minimum}}. The current minimum is still {{minimum}}, at index {{minIdx}}.",
       },
       stepExplanation: {
         less:
-          "Scanning index {{j}} (value: {{current}}). Value {{current}} is less than current minimum {{minimum}}.",
+          "The value at index {{j}} is less than the current minimum, so it becomes the new minimum.",
         notLess:
-          "Scanning index {{j}} (value: {{current}}). Value {{current}} is not less than current minimum {{minimum}}. minIdx stays at {{minIdx}}.",
+          "The value at index {{j}} is not less than the current minimum, so nothing changes.",
       },
     },
     newMinimum: {
-      statusTitle: "New minimum found",
+      statusTitle: "New minimum",
       statusDetail:
-        "{{current}} < {{previousMinimum}}. Updated current minimum to {{current}} at index {{j}}.",
+        "{{current}} < {{previousMinimum}}. The minimum is now {{current}}, at index {{j}}.",
       stepExplanation:
-        "New minimum found at index {{j}} (value: {{current}}). minIdx updates to {{j}}.",
+        "Only index {{j}} is saved: the swap happens at the end of the pass.",
     },
     placingMinimum: {
-      statusTitle: "Placing minimum",
+      statusTitle: "Place the minimum",
       statusDetail:
-        "Swapping {{minimumValue}} with {{valueAtOuterIndex}} to fix position [{{i}}].",
+        "Swap {{minimumValue}} with {{valueAtOuterIndex}} to settle position {{i}}.",
       stepExplanation:
-        "Swapping index {{i}} (value {{valueAtOuterIndex}}) and minimum index {{minIdx}} (value {{minimumValue}}). Place {{minimumValue}} at index {{i}}.",
+        "Indices {{i}} and {{minIdx}} are swapped. It is the only swap of the pass.",
     },
     passComplete: {
       statusTitle: "Pass {{pass}} complete",
       statusDetail: {
         swap:
-          "Position [{{i}}] fixed with {{sortedValue}}. Indices 0..{{i}} are sorted.",
+          "{{sortedValue}} is settled at index {{i}}. Indices 0..{{i}} are sorted.",
         noSwap:
           "{{sortedValue}} was already at index {{i}}. Indices 0..{{i}} are sorted.",
       },
       stepExplanation: {
-        swap:
-          "Swap complete. Sub-array [0..{{i}}] is sorted. Indices 0 through {{i}} now hold the {{count}} smallest elements in order.",
-        noSwap:
-          "Minimum was already at index {{i}}. Sub-array [0..{{i}}] is sorted.",
+        swap_one:
+          "Swap complete. Index 0 now holds the smallest value of the array.",
+        swap_other:
+          "Swap complete. Indices 0 to {{i}} now hold the {{count}} smallest values, in order.",
+        noSwap: "The minimum was already in its place, so no swap is needed.",
       },
     },
   },
   insertionSort: {
     complete: {
       statusTitle: "Sorting complete",
-      statusDetail: "The array is fully sorted in ascending order.",
-      stepExplanation: "Array completely sorted!",
+      statusDetail: "The array is sorted from smallest to largest.",
+      stepExplanation: "The last key is in its place and there is nothing left to insert.",
     },
     init: {
-      statusTitle: "Initializing",
+      statusTitle: "Ready to sort",
       statusDetail:
-        "{{n}}-element array. Index 0 is the initial sorted partition.",
+        "Array of {{n}} elements. The sorted part starts as index 0 alone.",
       stepExplanation:
-        "Initialize: the left partition [0] is sorted. The unsorted partition starts at index 1.",
+        "A single element is already sorted. Everything from index 1 on is still to sort.",
     },
     selectKey: {
-      statusTitle: "Selecting key {{key}}",
+      statusTitle: "Pick key {{key}}",
       statusDetail:
-        "Key {{key}} at index {{i}}. Sorted partition: indices 0..{{lastSorted}}.",
+        "Key {{key}} at index {{i}}. Sorted part: indices 0..{{lastSorted}}.",
       stepExplanation:
-        "Pass {{i}}: select key {{key}} at index {{i}} and insert it into the sorted partition on the left.",
+        "The key is the next element to insert into the sorted part on the left.",
     },
     comparing: {
-      statusTitle: "Comparing {{compareValue}} with key {{key}}",
+      statusTitle: "Compare {{compareValue}} with key {{key}}",
       statusDetail: {
         shift:
-          "{{compareValue}} > {{key}} at index {{j}}. Next: copy {{compareValue}} one slot to the right.",
+          "{{compareValue}} > {{key}} at index {{j}}. {{compareValue}} will move one position to the right.",
         stop:
-          "{{compareValue}} <= {{key}} at index {{j}}. Target index {{insertIndex}}.",
+          "{{compareValue}} <= {{key}} at index {{j}}. The key goes at index {{insertIndex}}.",
       },
       stepExplanation: {
         shift:
-          "{{compareValue}} is greater than key {{key}} at index {{j}}. The next step copies {{compareValue}} to index {{jPlusOne}} (arr[j+1] = arr[j]).",
+          "It is greater than the key, so it must end up to its right: it moves to index {{jPlusOne}}.",
         stop:
-          "{{compareValue}} is not greater than key {{key}} at index {{j}}. Target slot for the key: index {{insertIndex}}.",
+          "It is not greater than the key. The rest is already sorted, so there is no need to keep comparing.",
       },
     },
     extractKey: {
-      statusTitle: "Extracting key {{key}}",
-      statusDetail:
-        "Store key {{key}} outside the array and leave an empty slot at index {{i}}.",
+      statusTitle: "Take out key {{key}}",
+      statusDetail: "It is kept aside and leaves a gap at index {{i}}.",
       stepExplanation:
-        "Extract key {{key}} from index {{i}}. The held key moves to the side panel and index {{i}} stays empty before any shifts.",
+        "That gap lets the larger values shift to the right without losing the key.",
     },
     shifting: {
-      statusTitle: "Copying {{compareValue}} to the right",
+      statusTitle: "Shift {{compareValue}} to the right",
       statusDetail:
-        "Copying and shifting {{compareValue}}: arr[{{jPlusOne}}] = arr[{{j}}] (from index {{j}} to {{jPlusOne}}).",
+        "Copied from index {{j}} to {{jPlusOne}}: arr[{{jPlusOne}}] = arr[{{j}}].",
       stepExplanation:
-        "Copying {{compareValue}} one slot to the right. Indices {{j}} and {{jPlusOne}} both show the value while the hole moves left toward {{j}}.",
+        "The gap moves to index {{j}}, closer to where the key belongs.",
     },
     inserting: {
-      statusTitle: "Inserting key {{key}} at index {{targetIndex}}",
-      statusDetail:
-        "Inserting key {{key}} at position {{targetIndex}}: arr[{{targetIndex}}] = key.",
-      stepExplanation:
-        "Insert key {{key}} into the open slot at index {{targetIndex}}. The sorted partition grows by one element.",
+      statusTitle: "Insert key {{key}} at index {{targetIndex}}",
+      statusDetail: "The key fills the gap: arr[{{targetIndex}}] = {{key}}.",
+      stepExplanation: "The sorted part grows by one element.",
     },
     insertingInPlace: {
-      statusTitle: "Keeping key {{key}} at index {{i}}",
+      statusTitle: "Key {{key}} stays at index {{i}}",
       statusDetail:
-        "Key {{key}} is already greater than the elements to its left. It stays at index {{i}}.",
+        "No value to its left is greater, so it goes back to its place.",
       stepExplanation:
-        "No shifts were needed. Key {{key}} remains at index {{i}} in the sorted partition.",
+        "Nothing was shifted. The sorted part grows by one element.",
     },
     passComplete: {
       statusTitle: "Pass {{i}} complete",
-      statusDetail:
-        "Indices 0..{{i}} are sorted. Unsorted partition starts at index {{nextIndex}}.",
-      stepExplanation:
-        "Pass {{i}} complete. Sorted partition now covers indices 0 through {{i}}.",
+      statusDetail: "Indices 0..{{i}} are sorted.",
+      stepExplanation: {
+        next: "The next pass takes the element at index {{nextIndex}} as its key.",
+        last: "It was the last element to insert.",
+      },
     },
   },
   mergeSort: {

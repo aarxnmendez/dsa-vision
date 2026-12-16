@@ -62,12 +62,12 @@ export const explanations = {
   },
   selectionSort: {
     howItWorks:
-      "La ordenación por selección mantiene un prefijo ordenado a la izquierda y un sufijo no ordenado a la derecha. Cada paso externo busca el mínimo en la región no ordenada y lo intercambia a la siguiente posición ordenada.",
+      "La ordenación por selección divide el array en una parte ordenada, a la izquierda, y otra por ordenar, a la derecha. En cada pasada busca el mínimo de la parte por ordenar y lo intercambia con su primer elemento, así que la parte ordenada crece de uno en uno.",
     keyConcepts: [
-      "Prefijo ordenado: los índices 0 a i - 1 quedan en orden final tras cada paso.",
-      "Índice externo i: marca la frontera entre prefijo ordenado y sufijo no ordenado.",
-      "Escaneo del mínimo: minIdx rastrea el valor más pequeño durante el bucle interno.",
-      "Intercambios en el propio array: solo se necesita memoria extra constante además del array.",
+      "Parte ordenada: los índices 0 a i - 1 ya tienen su valor definitivo al empezar la pasada i.",
+      "Índice i: marca dónde acaba la parte ordenada y empieza la que falta.",
+      "Búsqueda del mínimo: se guarda el índice del valor más pequeño visto hasta el momento.",
+      "Como mucho un intercambio por pasada, y siempre dentro del propio array.",
     ],
     complexityRows: [
       { label: "Mejor caso", value: "O(n²)" },
@@ -77,19 +77,19 @@ export const explanations = {
       { label: "Estabilidad", value: "Inestable" },
     ],
     whenToUse: [
-      "Arrays pequeños donde la simplicidad importa más que el rendimiento bruto.",
-      "Contextos educativos para ilustrar selección directa sobre el array y pasadas de comparación.",
-      "Entornos con memoria limitada donde se requiere espacio auxiliar O(1).",
+      "Arrays pequeños, donde la simplicidad importa más que la velocidad.",
+      "Cuando escribir en memoria es caro: hace muy pocos intercambios.",
+      "Entornos con poca memoria, porque solo usa O(1) de espacio extra.",
     ],
   },
   insertionSort: {
     howItWorks:
-      "La ordenación por inserción construye un prefijo ordenado a la izquierda un elemento a la vez. Cada paso toma una clave del sufijo no ordenado, la compara de derecha a izquierda contra la partición ordenada, desplaza valores mayores una posición a la derecha e inserta la clave en su posición correcta.",
+      "La ordenación por inserción funciona como ordenar cartas en la mano. Toma el siguiente elemento (la clave), lo compara de derecha a izquierda con los que ya están ordenados, desplaza los mayores una posición a la derecha y coloca la clave en el hueco que queda.",
     keyConcepts: [
-      "Prefijo ordenado: los índices 0 a i - 1 están en orden final antes de comenzar el paso i.",
-      "Elemento clave: el valor en el índice i que se insertará en la partición ordenada.",
-      "Escaneo derecha-izquierda: compara la clave con elementos ordenados y desplaza mayores a la derecha.",
-      "Inserción en el propio array: solo se necesita memoria extra constante para índices y la clave.",
+      "Parte ordenada: antes de la pasada i, los índices 0 a i - 1 están ordenados entre sí, pero aún pueden moverse.",
+      "Clave: el valor del índice i, que se va a insertar en la parte ordenada.",
+      "De derecha a izquierda: se para en cuanto encuentra un valor que no es mayor que la clave.",
+      "Trabaja sobre el propio array: solo guarda aparte la clave y un par de índices.",
     ],
     complexityRows: [
       { label: "Mejor caso", value: "O(n)" },
@@ -99,9 +99,9 @@ export const explanations = {
       { label: "Estabilidad", value: "Estable" },
     ],
     whenToUse: [
-      "Arrays pequeños o casi ordenados donde el mejor caso adaptativo O(n) ayuda.",
-      "Contextos educativos para ilustrar ordenación incremental y desplazamientos.",
-      "Escenarios de ordenación online donde los elementos llegan uno a uno.",
+      "Arrays pequeños o casi ordenados, donde se acerca a su mejor caso, O(n).",
+      "Como último paso de otros algoritmos, para ordenar los trozos pequeños.",
+      "Datos que llegan de uno en uno y tienen que estar siempre ordenados.",
     ],
   },
   mergeSort: {

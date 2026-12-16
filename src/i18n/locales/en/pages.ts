@@ -40,7 +40,7 @@ export const pages = {
     complexity: {
       time: {
         title: "Quadratic Time",
-        text: "Selection Sort compares elements across nested loops, resulting in O(n²) time in typical cases.",
+        text: "Selection Sort looks for the minimum among all the remaining elements, once per position: it always makes the same O(n²) comparisons, even when the array is already sorted.",
       },
       space: {
         title: "Constant Space",

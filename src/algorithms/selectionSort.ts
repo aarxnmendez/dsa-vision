@@ -9,7 +9,7 @@ export interface SelectionSortStep {
   swapIndices: [number, number] | null;
   comparisons: number;
   swaps: number;
-  activeLine: number;
+  codeKey: string;
   statusTitle: string;
   statusDetail: string;
   stepExplanation: string;
@@ -83,7 +83,7 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
         minIdx: 0,
         comparingIdx: null,
         swapIndices: null,
-        activeLine: 14,
+        codeKey: "done",
         statusTitle: t("selectionSort.complete.statusTitle"),
         statusDetail: t("selectionSort.complete.statusDetail"),
         stepExplanation: t("selectionSort.complete.stepExplanation"),
@@ -104,7 +104,7 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
       swapIndices: null,
       comparisons,
       swaps,
-      activeLine: 1,
+      codeKey: "start",
       statusTitle: t("selectionSort.init.statusTitle"),
       statusDetail: t("selectionSort.init.statusDetail", { n }),
       stepExplanation: t("selectionSort.init.stepExplanation"),
@@ -123,14 +123,13 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
         swapIndices: null,
         comparisons,
         swaps,
-        activeLine: 4,
+        codeKey: "setMin",
         statusTitle: t("selectionSort.startPass.statusTitle", { pass: i + 1 }),
         statusDetail: t("selectionSort.startPass.statusDetail", {
           value: arr[i],
           index: i,
         }),
         stepExplanation: t("selectionSort.startPass.stepExplanation", {
-          pass: i + 1,
           index: i,
           value: arr[i],
         }),
@@ -152,7 +151,7 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
           swapIndices: null,
           comparisons,
           swaps,
-          activeLine: 6,
+          codeKey: "compare",
           statusTitle: t("selectionSort.comparing.statusTitle", {
             current: currentValue,
             minimum: minimumValue,
@@ -165,17 +164,8 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
             isLess,
           ),
           stepExplanation: isLess
-            ? t("selectionSort.comparing.stepExplanation.less", {
-                j,
-                current: currentValue,
-                minimum: minimumValue,
-              })
-            : t("selectionSort.comparing.stepExplanation.notLess", {
-                j,
-                current: currentValue,
-                minimum: minimumValue,
-                minIdx,
-              }),
+            ? t("selectionSort.comparing.stepExplanation.less", { j })
+            : t("selectionSort.comparing.stepExplanation.notLess", { j }),
         }),
       );
 
@@ -191,17 +181,14 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
             swapIndices: null,
             comparisons,
             swaps,
-            activeLine: 7,
+            codeKey: "newMin",
             statusTitle: t("selectionSort.newMinimum.statusTitle"),
             statusDetail: t("selectionSort.newMinimum.statusDetail", {
               current: currentValue,
               previousMinimum,
               j,
             }),
-            stepExplanation: t("selectionSort.newMinimum.stepExplanation", {
-              j,
-              current: currentValue,
-            }),
+            stepExplanation: t("selectionSort.newMinimum.stepExplanation", { j }),
           }),
         );
       }
@@ -223,19 +210,14 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
           swapIndices: [i, minIdx],
           comparisons,
           swaps,
-          activeLine: 11,
+          codeKey: "swap",
           statusTitle: t("selectionSort.placingMinimum.statusTitle"),
           statusDetail: t("selectionSort.placingMinimum.statusDetail", {
             minimumValue,
             valueAtOuterIndex,
             i,
           }),
-          stepExplanation: t("selectionSort.placingMinimum.stepExplanation", {
-            i,
-            valueAtOuterIndex,
-            minIdx,
-            minimumValue,
-          }),
+          stepExplanation: t("selectionSort.placingMinimum.stepExplanation", { i, minIdx }),
         }),
       );
     }
@@ -251,7 +233,7 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
         swapIndices: null,
         comparisons,
         swaps,
-        activeLine: 3,
+        codeKey: "nextPass",
         statusTitle: t("selectionSort.passComplete.statusTitle", { pass: i + 1 }),
         statusDetail: passWasSwap
           ? t("selectionSort.passComplete.statusDetail.swap", {
@@ -267,7 +249,7 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
               i,
               count: i + 1,
             })
-          : t("selectionSort.passComplete.stepExplanation.noSwap", { i }),
+          : t("selectionSort.passComplete.stepExplanation.noSwap"),
       }),
     );
   }
@@ -281,7 +263,7 @@ export function generateSelectionSortSteps(input: number[]): SelectionSortStep[]
       swapIndices: null,
       comparisons,
       swaps,
-      activeLine: 14,
+      codeKey: "done",
       statusTitle: t("selectionSort.complete.statusTitle"),
       statusDetail: t("selectionSort.complete.statusDetail"),
       stepExplanation: t("selectionSort.complete.stepExplanation"),

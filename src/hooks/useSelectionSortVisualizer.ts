@@ -12,7 +12,7 @@ import { parseSortSnapshot } from "../utils/visualizerSnapshotParsers";
 
 const DEFAULT_SIZE = 10;
 
-function buildBarHighlights(step: SelectionSortStep | undefined): SortBarHighlight[] {
+export function buildBarHighlights(step: SelectionSortStep | undefined): SortBarHighlight[] {
   if (!step) {
     return [];
   }
@@ -68,6 +68,7 @@ export function useSelectionSortVisualizer() {
   );
   const player = usePlayerControls({
     totalSteps: steps.length,
+    dataKey: JSON.stringify(array),
   });
   const { onReset } = player;
 

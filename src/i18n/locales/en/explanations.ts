@@ -66,7 +66,7 @@ export const explanations = {
     keyConcepts: [
       "Sorted prefix: indices 0 through i - 1 are locked in final order after each pass.",
       "Outer index i: marks the boundary between the sorted prefix and unsorted suffix.",
-      "Minimum scan: minIdx tracks the smallest value found during the inner loop.",
+      "Minimum scan: it keeps the index of the smallest value seen during the inner loop.",
       "In-place swaps: only a constant amount of extra memory is needed beyond the array.",
     ],
     complexityRows: [
@@ -86,7 +86,7 @@ export const explanations = {
     howItWorks:
       "Insertion Sort builds a sorted prefix on the left one element at a time. Each pass picks a key from the unsorted suffix, compares it right-to-left against the sorted partition, shifts larger values one position to the right, and inserts the key into its correct position.",
     keyConcepts: [
-      "Sorted prefix: indices 0 through i - 1 are in final order before pass i begins.",
+      "Sorted part: before pass i, indices 0 to i - 1 are sorted among themselves, but they can still move.",
       "Key element: the value at index i that will be inserted into the sorted partition.",
       "Right-to-left scan: compare the key with sorted elements and shift larger values right.",
       "In-place insertion: only a constant amount of extra memory is needed for indices and the key.",
