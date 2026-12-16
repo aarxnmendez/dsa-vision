@@ -1,71 +1,72 @@
+import { MAX_DATA_VALUE, MIN_DATA_VALUE } from "../constants/dataLimits";
 import i18n from "../i18n";
-
-export const MIN_CUSTOM_ARRAY_ELEMENTS = 5;
-export const MAX_CUSTOM_ARRAY_ELEMENTS = 20;
 
 export interface CustomDatasetPayload {
   array: number[];
   target?: number;
 }
 
-function arrayCountError(): string {
-  return i18n.t("validation.arrayCountRange", {
+interface ParseArrayOptions {
+  minElements: number;
+  maxElements: number;
+  preserveOrder?: boolean;
+}
+
+const INTEGER_PATTERN = /^-?\d+$/;
+
+function isWithinLimits(value: number): boolean {
+  return value >= MIN_DATA_VALUE && value <= MAX_DATA_VALUE;
+}
+
+function valueRangeError(): string {
+  return i18n.t("validation.valueRange", {
     ns: "common",
-    min: MIN_CUSTOM_ARRAY_ELEMENTS,
-    max: MAX_CUSTOM_ARRAY_ELEMENTS,
+    min: MIN_DATA_VALUE,
+    max: MAX_DATA_VALUE,
   });
 }
 
 export function parseCustomArrayInput(
   input: string,
-  options?: { preserveOrder?: boolean },
+  { minElements, maxElements, preserveOrder = false }: ParseArrayOptions,
 ): { array: number[] } | { error: string } {
-  const trimmed = input.trim();
+  const tokens = input.split(/[,;\s]+/).filter(Boolean);
 
-  if (!trimmed) {
-    return { error: arrayCountError() };
+  if (!tokens.every((token) => INTEGER_PATTERN.test(token))) {
+    return { error: i18n.t("validation.invalidNumeric", { ns: "common" }) };
   }
 
-  const parts = trimmed.split(/[,;\s]+/).filter(Boolean);
-
-  if (
-    parts.length < MIN_CUSTOM_ARRAY_ELEMENTS ||
-    parts.length > MAX_CUSTOM_ARRAY_ELEMENTS
-  ) {
-    return { error: arrayCountError() };
+  if (tokens.length < minElements || tokens.length > maxElements) {
+    return {
+      error: i18n.t("validation.arrayCountRange", {
+        ns: "common",
+        min: minElements,
+        max: maxElements,
+        total: tokens.length,
+      }),
+    };
   }
 
-  const values: number[] = [];
-
-  for (const part of parts) {
-    const token = part.trim();
-    if (!/^-?\d+$/.test(token)) {
-      return {
-        error: i18n.t("validation.invalidNumeric", { ns: "common" }),
-      };
-    }
-    values.push(Number(token));
+  const values = tokens.map(Number);
+  if (!values.every(isWithinLimits)) {
+    return { error: valueRangeError() };
   }
 
-  const array = options?.preserveOrder
-    ? values
-    : [...values].sort((a, b) => a - b);
-
-  return { array };
+  return { array: preserveOrder ? values : values.sort((a, b) => a - b) };
 }
 
 export function parseOptionalTarget(
   input: string,
-): { target: number } | { target?: undefined } | { error: string } {
+): { target?: number } | { error: string } {
   const trimmed = input.trim();
 
   if (!trimmed) {
-    return { target: undefined };
+    return {};
   }
-
-  if (!/^-?\d+$/.test(trimmed)) {
+  if (!INTEGER_PATTERN.test(trimmed)) {
     return { error: i18n.t("validation.invalidTarget", { ns: "common" }) };
   }
 
-  return { target: Number(trimmed) };
+  const target = Number(trimmed);
+  return isWithinLimits(target) ? { target } : { error: valueRangeError() };
 }

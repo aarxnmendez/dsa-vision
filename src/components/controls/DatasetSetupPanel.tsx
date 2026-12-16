@@ -1,9 +1,11 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { MAX_DATA_SIZE, MIN_DATA_SIZE } from "../../constants/dataLimits";
 import type { CustomDatasetPayload } from "../../utils/customInput";
-import { sectionLabelClass } from "../ui/sectionLabel";
 import { buttonLabelClass } from "../ui/buttonLabel";
 import { Icon } from "../ui/Icon";
+import { NumberField } from "../ui/NumberField";
+import { RangeField } from "../ui/RangeField";
 import { CustomInputModal } from "./CustomInputModal";
 
 interface DatasetSetupPanelProps {
@@ -37,12 +39,11 @@ export function DatasetSetupPanel({
   customInputDescription,
   arrayPlaceholder,
   embedded = false,
-  sizeMin = 5,
-  sizeMax = 20,
+  sizeMin = MIN_DATA_SIZE,
+  sizeMax = MAX_DATA_SIZE,
   sizeLabel,
 }: DatasetSetupPanelProps) {
   const { t } = useTranslation("common");
-  const idPrefix = useId().replace(/:/g, "");
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
   const [customModalKey, setCustomModalKey] = useState(0);
 
@@ -66,57 +67,20 @@ export function DatasetSetupPanel({
         ].join(" ")}
       >
         <div className="bg-surface-container-lowest p-4 rounded-2xl border-2 border-surface-variant flex flex-col gap-4">
-          <div className="flex flex-col gap-3">
-            <div className="flex justify-between items-center">
-              <label
-                htmlFor={`${idPrefix}-array-size-slider`}
-                className={sectionLabelClass}
-              >
-                {sizeLabel ?? t("dataSetup.arraySize")}
-              </label>
-              <span className="bg-primary-container text-on-primary-container font-bold px-3 py-1 rounded-xl text-sm">
-                {arraySize}
-              </span>
-            </div>
-            <input
-              id={`${idPrefix}-array-size-slider`}
-              type="range"
-              min={sizeMin}
-              max={sizeMax}
-              value={arraySize}
-              onChange={(event) => onArraySizeChange(Number(event.target.value))}
-              className="w-full h-3 bg-surface-variant rounded-full appearance-none cursor-pointer accent-primary border-2 border-surface-variant"
-            />
-          </div>
+          <RangeField
+            label={sizeLabel ?? t("dataSetup.arraySize")}
+            min={sizeMin}
+            max={sizeMax}
+            value={arraySize}
+            onChange={onArraySizeChange}
+          />
 
           {showTargetInput && onTargetChange !== undefined && target !== undefined && (
-            <div className="flex flex-col gap-3">
-              <label
-                htmlFor={`${idPrefix}-target-value-input`}
-                className={sectionLabelClass}
-              >
-                {t("dataSetup.targetValue")}
-              </label>
-              <div className="relative">
-                <input
-                  id={`${idPrefix}-target-value-input`}
-                  type="number"
-                  value={target}
-                  onChange={(event) => {
-                    const raw = event.target.value;
-                    if (raw.trim() === "") return;
-                    const nextTarget = Number(raw);
-                    if (!Number.isFinite(nextTarget)) return;
-                    onTargetChange(nextTarget);
-                  }}
-                  className="w-full bg-surface text-on-surface border-2 border-surface-variant rounded-xl py-3 px-4 font-headline-md focus:outline-none focus:border-primary focus:ring-0 transition-colors no-spinner"
-                />
-                <Icon
-                  name="my_location"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-outline"
-                />
-              </div>
-            </div>
+            <NumberField
+              label={t("dataSetup.targetValue")}
+              value={target}
+              onChange={onTargetChange}
+            />
           )}
 
           <div className="grid grid-cols-1 gap-3 pt-1 border-t-2 border-surface-container">
@@ -124,7 +88,7 @@ export function DatasetSetupPanel({
               type="button"
               onClick={onRandomize}
               className={[
-                "bg-primary text-on-primary py-3 px-4 rounded-xl border-b-4 border-on-primary-fixed-variant hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center gap-2 btn-3d w-full cursor-pointer",
+                "bg-primary text-on-primary py-3 px-4 rounded-xl border-2 border-edge hover:bg-primary-container hover:text-on-primary-container flex items-center justify-center gap-2 btn-3d w-full cursor-pointer",
                 buttonLabelClass,
               ].join(" ")}
             >
@@ -136,7 +100,7 @@ export function DatasetSetupPanel({
               type="button"
               onClick={openCustomModal}
               className={[
-                "bg-surface-container-low text-on-surface-variant py-3 px-4 rounded-xl border-2 border-surface-variant hover:bg-surface-container flex items-center justify-center gap-2 btn-3d w-full cursor-pointer",
+                "bg-surface-container-low text-on-surface-variant py-3 px-4 rounded-xl border-2 border-edge hover:bg-surface-container flex items-center justify-center gap-2 btn-3d w-full cursor-pointer",
                 buttonLabelClass,
               ].join(" ")}
             >
@@ -154,6 +118,8 @@ export function DatasetSetupPanel({
           initialTarget={customModalInitialTarget}
           showTargetInput={showTargetInput}
           preserveArrayOrder={preserveArrayOrder}
+          minElements={Math.max(sizeMin, 1)}
+          maxElements={sizeMax}
           description={customInputDescription}
           arrayPlaceholder={arrayPlaceholder}
           onClose={() => setIsCustomModalOpen(false)}

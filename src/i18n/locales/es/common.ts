@@ -9,21 +9,21 @@ export const common = {
   dataSetup: {
     label: "Configuración de datos",
     apply: "Aplicar datos",
-    customInputTitle: "Entrada de datos personalizada",
+    customInputTitle: "Usa tus propios datos",
     arraySize: "Tamaño del array",
     targetValue: "Valor objetivo",
     randomize: "Aleatorizar",
     customInput: "Entrada personalizada",
     cancel: "Cancelar",
     arrayValues: "Valores del array",
+    targetOptional: "Objetivo (opcional)",
+    arrayValuesHint:
+      "Entre {{min}} y {{max}} números enteros separados por comas.",
+    targetPlaceholder: "ej. 23",
+    closeModalAria: "Cerrar",
     autoSort: "Ordenar array automáticamente",
     autoSortHint:
       "La búsqueda binaria requiere un array ordenado. Los valores se ordenarán de forma ascendente antes de comenzar.",
-    targetOptional: "Objetivo (opcional)",
-    arrayValuesHint:
-      "Introduce entre {{min}} y {{max}} números separados por comas.",
-    targetPlaceholder: "ej. 23",
-    closeModalAria: "Cerrar modal",
   },
   palette: {
     open: "Buscar algoritmos",
@@ -116,13 +116,14 @@ export const common = {
     resetView: "Restablecer vista del lienzo",
   },
   validation: {
+    arrayCountRange:
+      "Introduce entre {{min}} y {{max}} números (ahora hay {{total}}).",
+    invalidNumeric: "Escribe solo números enteros separados por comas.",
+    invalidTarget: "El objetivo debe ser un número entero.",
+    valueRange: "Usa números entre {{min}} y {{max}}.",
     invalidCharacters: "Solo se permiten números, comas y espacios.",
     maxElements: "Máximo {{max}} elementos permitidos.",
     emptyArray: "Introduce al menos un valor.",
-    arrayCountRange: "Introduce entre {{min}} y {{max}} números.",
-    invalidNumeric:
-      "Solo se permiten valores numéricos separados por comas.",
-    invalidTarget: "El objetivo debe ser un número válido.",
   },
   difficulty: {
     beginner: "Principiante",

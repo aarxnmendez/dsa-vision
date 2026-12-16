@@ -9,21 +9,21 @@ export const common = {
   dataSetup: {
     label: "Data Setup",
     apply: "Apply Data",
-    customInputTitle: "Custom Data Input",
+    customInputTitle: "Use your own data",
     arraySize: "Array Size",
     targetValue: "Target Value",
     randomize: "Randomize",
     customInput: "Custom Input",
     cancel: "Cancel",
     arrayValues: "Array Values",
+    targetOptional: "Target (optional)",
+    arrayValuesHint:
+      "{{min}} to {{max}} whole numbers separated by commas.",
+    targetPlaceholder: "e.g. 23",
+    closeModalAria: "Close",
     autoSort: "Automatically sort array",
     autoSortHint:
       "Binary Search requires a sorted array. Values will be sorted ascending before the search begins.",
-    targetOptional: "Target (optional)",
-    arrayValuesHint:
-      "Enter {{min}} to {{max}} numbers separated by commas.",
-    targetPlaceholder: "e.g. 23",
-    closeModalAria: "Close modal",
   },
   palette: {
     open: "Search algorithms",
@@ -116,12 +116,13 @@ export const common = {
     resetView: "Reset canvas view",
   },
   validation: {
+    arrayCountRange: "Enter {{min}} to {{max}} numbers (there are {{total}} now).",
+    invalidNumeric: "Type only whole numbers separated by commas.",
+    invalidTarget: "The target must be a whole number.",
+    valueRange: "Use numbers from {{min}} to {{max}}.",
     invalidCharacters: "Only numbers, commas, and spaces are allowed.",
     maxElements: "Maximum {{max}} elements allowed.",
     emptyArray: "Enter at least one value.",
-    arrayCountRange: "Please enter between {{min}} and {{max}} numbers.",
-    invalidNumeric: "Only numeric values separated by commas are allowed.",
-    invalidTarget: "Target must be a valid number.",
   },
   difficulty: {
     beginner: "Beginner",
