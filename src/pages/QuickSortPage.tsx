@@ -64,6 +64,7 @@ export function QuickSortPage() {
       onPause={visualizer.onPause}
       onReset={visualizer.onReset}
       onSpeedChange={visualizer.setSpeed}
+      onSeek={visualizer.onSeek}
     />
   );
 
@@ -130,7 +131,6 @@ export function QuickSortPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<QuickSortLegendBar />}
         hero={canvas}
         statusSection={statusContent}

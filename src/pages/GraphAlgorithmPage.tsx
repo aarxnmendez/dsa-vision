@@ -90,6 +90,7 @@ export function GraphAlgorithmPage({ algorithmId }: GraphAlgorithmPageProps) {
       onPause={visualizer.onPause}
       onReset={visualizer.onReset}
       onSpeedChange={visualizer.setSpeed}
+      onSeek={visualizer.onSeek}
     />
   );
 
@@ -133,7 +134,6 @@ export function GraphAlgorithmPage({ algorithmId }: GraphAlgorithmPageProps) {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<GraphLegendBar />}
         hero={
           <GraphVisualizer

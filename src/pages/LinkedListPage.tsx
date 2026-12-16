@@ -96,7 +96,6 @@ export function LinkedListPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<LinkedListStructureLegendBar />}
         hero={
           <div className="flex min-h-[14rem] w-full items-center justify-center py-2">
@@ -136,6 +135,7 @@ export function LinkedListPage() {
             onPause={visualizer.onPause}
             onReset={visualizer.onReset}
             onSpeedChange={visualizer.setSpeed}
+            onSeek={visualizer.onSeek}
           />
         }
       />

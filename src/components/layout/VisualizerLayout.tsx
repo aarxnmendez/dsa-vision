@@ -1,22 +1,20 @@
-import { useState, type ReactNode } from "react";
-import { COMPACT_LAYOUT_QUERY } from "../../constants/breakpoints";
+import {
+  useCallback,
+  useId,
+  useMemo,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
+import { useLocation } from "react-router-dom";
+import { DESKTOP_QUERY } from "../../constants/layout";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { ComplexityBadges } from "../panels/ComplexityBadges";
-import type { ComponentProps } from "react";
 import type { IconName } from "../ui/Icon";
-import { useRecordVisit } from "../../hooks/useRecordVisit";
-import { LeftSidebar } from "./Sidebars";
+import { LessonSetupButton } from "./LessonSetupButton";
+import { LessonSetupContext, type LessonSetup } from "./lessonSetup";
 
 type ComplexityBadgesProps = ComponentProps<typeof ComplexityBadges>;
-
-const LEFT_PANEL_WIDTH_PX = 320;
-
-function getInitialLeftSidebarOpenState() {
-  if (typeof window === "undefined") {
-    return true;
-  }
-
-  return !window.matchMedia(COMPACT_LAYOUT_QUERY).matches;
-}
 
 interface VisualizerLayoutProps {
   title: string;
@@ -27,10 +25,12 @@ interface VisualizerLayoutProps {
   spaceComplexityInfo?: ComplexityBadgesProps["spaceInfo"];
   leftPanelSectionLabel?: string;
   leftPanelSectionIcon?: IconName;
-  leftPanel: ReactNode;
+  /** Data setup controls, opened from the "Data" button. */
+  leftPanel?: ReactNode;
   children: ReactNode;
 }
 
+/** Lesson page for a visualizer: its header, and the data setup shared with the player. */
 export function VisualizerLayout({
   title,
   description,
@@ -43,47 +43,77 @@ export function VisualizerLayout({
   leftPanel,
   children,
 }: VisualizerLayoutProps) {
-  const [isLeftOpen, setIsLeftOpen] = useState(getInitialLeftSidebarOpenState);
-  useRecordVisit();
+  const { pathname } = useLocation();
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const panelId = useId();
+  const [isSetupOpen, setIsSetupOpen] = useState(false);
+  const [trackedPath, setTrackedPath] = useState(pathname);
+
+  // A lesson that reuses this page (BFS → DFS) starts with its narration in sight.
+  if (trackedPath !== pathname) {
+    setTrackedPath(pathname);
+    setIsSetupOpen(false);
+  }
+
+  const openSetup = useCallback(() => setIsSetupOpen(true), []);
+  const closeSetup = useCallback(() => setIsSetupOpen(false), []);
+
+  const setup = useMemo<LessonSetup | null>(
+    () =>
+      leftPanel
+        ? {
+            title: leftPanelSectionLabel,
+            icon: leftPanelSectionIcon,
+            content: leftPanel,
+            panelId,
+            toggleId: `${panelId}-toggle`,
+            isOpen: isSetupOpen,
+            open: openSetup,
+            close: closeSetup,
+          }
+        : null,
+    [
+      closeSetup,
+      isSetupOpen,
+      leftPanel,
+      leftPanelSectionIcon,
+      leftPanelSectionLabel,
+      openSetup,
+      panelId,
+    ],
+  );
 
   return (
-    <div className="bg-background text-on-surface font-body-md h-screen overflow-hidden flex">
-      <LeftSidebar
-        isOpen={isLeftOpen}
-        onToggle={() => setIsLeftOpen((open) => !open)}
-        sectionLabel={leftPanelSectionLabel}
-        sectionIcon={leftPanelSectionIcon}
-      >
-        {leftPanel}
-      </LeftSidebar>
-
-      <main
-        className="flex-1 flex min-h-0 flex-col overflow-y-auto bg-surface transition-[margin] duration-300"
-        style={{
-          marginLeft: isLeftOpen ? LEFT_PANEL_WIDTH_PX : 0,
-        }}
-      >
-        <header className="flex w-full shrink-0 items-center justify-center border-b-4 border-surface-container-highest bg-surface px-base py-4">
-          <div className="flex min-w-0 max-w-3xl flex-col items-center gap-3 text-center">
-            <h1 className="text-headline-lg font-black tracking-tight text-primary">
-              {title}
-            </h1>
+    <LessonSetupContext value={setup}>
+      <header className="relative flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 px-3 pb-1 pt-3 max-sm:gap-y-1.5 max-sm:pt-2 sm:px-4 lg:px-5 lg:pt-4 short:pb-0 short:pt-2">
+        <h1 className="min-w-0 text-balance text-xl max-sm:basis-full max-lg:flex-1 short:flex-none short:basis-auto font-black leading-tight tracking-tight text-on-surface sm:text-2xl">
+          {title}
+        </h1>
+        {!isDesktop && (
+          <div className="shrink-0 max-sm:order-last max-sm:ml-auto short:order-last short:ml-auto">
+            <LessonSetupButton />
+          </div>
+        )}
+        {(timeComplexity || spaceComplexity) && (
+          <div className="w-full max-sm:w-auto lg:w-auto short:w-auto">
             <ComplexityBadges
               timeComplexity={timeComplexity}
               spaceComplexity={spaceComplexity}
               timeInfo={timeComplexityInfo}
               spaceInfo={spaceComplexityInfo}
             />
-            {description && (
-              <p className="max-w-2xl text-sm leading-relaxed text-slate-500">
-                {description}
-              </p>
-            )}
           </div>
-        </header>
+        )}
+        {description && (
+          <div className="hidden basis-full sm:block low:hidden short:hidden">
+            <p className="line-clamp-2 max-w-5xl text-pretty text-sm leading-snug text-on-surface-variant">
+              {description}
+            </p>
+          </div>
+        )}
+      </header>
 
-        {children}
-      </main>
-    </div>
+      {children}
+    </LessonSetupContext>
   );
 }

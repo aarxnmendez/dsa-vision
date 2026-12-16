@@ -6,7 +6,7 @@ import { DocumentMeta } from "./components/i18n/DocumentMeta";
 import { APP_ROUTES } from "./constants/routes";
 import { CommandPaletteProvider } from "./components/search/CommandPaletteProvider";
 import { ErrorBoundary } from "./components/layout/ErrorBoundary";
-import { MobileNoticeOverlay } from "./components/layout/MobileNoticeOverlay";
+import { LessonFrame } from "./components/layout/LessonFrame";
 import { ScrollManager } from "./components/layout/ScrollManager";
 import { RouteLoadingFallback } from "./components/layout/RouteLoadingFallback";
 import { CatalogPage } from "./pages/CatalogPage";
@@ -98,56 +98,57 @@ function App() {
           <Routes>
             <Route path={APP_ROUTES.catalog} element={<CatalogPage />} />
             <Route path={APP_ROUTES.cheatSheet} element={<CheatSheetPage />} />
-            <Route path={APP_ROUTES.array} element={<ArrayPage />} />
-            <Route path={APP_ROUTES.linkedList} element={<LinkedListPage />} />
-            <Route path={APP_ROUTES.stack} element={<StackPage />} />
-            <Route path={APP_ROUTES.queue} element={<QueuePage />} />
-            <Route path={APP_ROUTES.graph} element={<GraphPage />} />
-            <Route
-              path={APP_ROUTES.bfs}
-              element={<GraphAlgorithmPage key="bfs" algorithmId="bfs" />}
-            />
-            <Route
-              path={APP_ROUTES.dfs}
-              element={<GraphAlgorithmPage key="dfs" algorithmId="dfs" />}
-            />
-            <Route
-              path={APP_ROUTES.topologicalSort}
-              element={
-                <GraphAlgorithmPage
-                  key="topological-sort"
-                  algorithmId="topological-sort"
-                />
-              }
-            />
-            <Route
-              path={APP_ROUTES.kruskal}
-              element={<GraphAlgorithmPage key="kruskal" algorithmId="kruskal" />}
-            />
-            <Route
-              path={APP_ROUTES.prim}
-              element={<GraphAlgorithmPage key="prim" algorithmId="prim" />}
-            />
-            <Route
-              path={APP_ROUTES.dijkstra}
-              element={<GraphAlgorithmPage key="dijkstra" algorithmId="dijkstra" />}
-            />
-            <Route path={APP_ROUTES.binarySearch} element={<BinarySearchPage />} />
-            <Route
-              path={APP_ROUTES.sequentialSearch}
-              element={<SequentialSearchPage />}
-            />
-            <Route path={APP_ROUTES.selectionSort} element={<SelectionSortPage />} />
-            <Route path={APP_ROUTES.insertionSort} element={<InsertionSortPage />} />
-            <Route path={APP_ROUTES.mergeSort} element={<MergeSortPage />} />
-            <Route path={APP_ROUTES.quickSort} element={<QuickSortPage />} />
             <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
+            <Route element={<LessonFrame />}>
+              <Route path={APP_ROUTES.array} element={<ArrayPage />} />
+              <Route path={APP_ROUTES.linkedList} element={<LinkedListPage />} />
+              <Route path={APP_ROUTES.stack} element={<StackPage />} />
+              <Route path={APP_ROUTES.queue} element={<QueuePage />} />
+              <Route path={APP_ROUTES.graph} element={<GraphPage />} />
+              <Route
+                path={APP_ROUTES.bfs}
+                element={<GraphAlgorithmPage key="bfs" algorithmId="bfs" />}
+              />
+              <Route
+                path={APP_ROUTES.dfs}
+                element={<GraphAlgorithmPage key="dfs" algorithmId="dfs" />}
+              />
+              <Route
+                path={APP_ROUTES.topologicalSort}
+                element={
+                  <GraphAlgorithmPage
+                    key="topological-sort"
+                    algorithmId="topological-sort"
+                  />
+                }
+              />
+              <Route
+                path={APP_ROUTES.kruskal}
+                element={<GraphAlgorithmPage key="kruskal" algorithmId="kruskal" />}
+              />
+              <Route
+                path={APP_ROUTES.prim}
+                element={<GraphAlgorithmPage key="prim" algorithmId="prim" />}
+              />
+              <Route
+                path={APP_ROUTES.dijkstra}
+                element={<GraphAlgorithmPage key="dijkstra" algorithmId="dijkstra" />}
+              />
+              <Route path={APP_ROUTES.binarySearch} element={<BinarySearchPage />} />
+              <Route
+                path={APP_ROUTES.sequentialSearch}
+                element={<SequentialSearchPage />}
+              />
+              <Route path={APP_ROUTES.selectionSort} element={<SelectionSortPage />} />
+              <Route path={APP_ROUTES.insertionSort} element={<InsertionSortPage />} />
+              <Route path={APP_ROUTES.mergeSort} element={<MergeSortPage />} />
+              <Route path={APP_ROUTES.quickSort} element={<QuickSortPage />} />
+            </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
           <ScrollManager />
         </Suspense>
       </ErrorBoundary>
-      <MobileNoticeOverlay />
       <Analytics />
       <SpeedInsights />
     </CommandPaletteProvider>

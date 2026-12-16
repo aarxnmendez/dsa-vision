@@ -61,7 +61,6 @@ export function SelectionSortPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<SortLegendBar />}
         hero={
           <SortBarVisualizer
@@ -103,6 +102,7 @@ export function SelectionSortPage() {
             onPause={visualizer.onPause}
             onReset={visualizer.onReset}
             onSpeedChange={visualizer.setSpeed}
+            onSeek={visualizer.onSeek}
           />
         }
       />

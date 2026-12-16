@@ -60,6 +60,7 @@ export function GraphPage() {
       onPause={visualizer.onPause}
       onReset={visualizer.onReset}
       onSpeedChange={visualizer.setSpeed}
+      onSeek={visualizer.onSeek}
     />
   );
 
@@ -108,7 +109,6 @@ export function GraphPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<GraphStructureLegendBar />}
         hero={
           <div className="flex w-full flex-col gap-4">

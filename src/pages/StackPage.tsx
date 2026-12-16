@@ -82,7 +82,6 @@ export function StackPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<StackStructureLegendBar />}
         hero={
           <div className="flex min-h-[18rem] w-full items-center justify-center py-2">
@@ -124,6 +123,7 @@ export function StackPage() {
             onPause={visualizer.onPause}
             onReset={visualizer.onReset}
             onSpeedChange={visualizer.setSpeed}
+            onSeek={visualizer.onSeek}
           />
         }
       />

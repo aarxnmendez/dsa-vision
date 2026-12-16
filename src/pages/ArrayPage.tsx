@@ -85,7 +85,6 @@ export function ArrayPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<ArrayStructureLegendBar />}
         hero={
           <div className="flex min-h-[14rem] w-full items-center justify-center py-2">
@@ -125,6 +124,7 @@ export function ArrayPage() {
             onPause={visualizer.onPause}
             onReset={visualizer.onReset}
             onSpeedChange={visualizer.setSpeed}
+            onSeek={visualizer.onSeek}
           />
         }
       />

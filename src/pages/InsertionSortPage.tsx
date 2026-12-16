@@ -61,7 +61,6 @@ export function InsertionSortPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<SortLegendBar />}
         hero={
           <SortBarVisualizer
@@ -105,6 +104,7 @@ export function InsertionSortPage() {
             onPause={visualizer.onPause}
             onReset={visualizer.onReset}
             onSpeedChange={visualizer.setSpeed}
+            onSeek={visualizer.onSeek}
           />
         }
       />

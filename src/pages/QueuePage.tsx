@@ -84,7 +84,6 @@ export function QueuePage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<QueueStructureLegendBar />}
         hero={
           <div className="flex w-full items-center justify-center py-2">
@@ -127,6 +126,7 @@ export function QueuePage() {
             onPause={visualizer.onPause}
             onReset={visualizer.onReset}
             onSpeedChange={visualizer.setSpeed}
+            onSeek={visualizer.onSeek}
           />
         }
       />

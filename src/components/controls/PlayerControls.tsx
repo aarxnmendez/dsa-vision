@@ -1,17 +1,36 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { SPEED_MAX_MS, SPEED_MIN_MS } from "../../constants/player";
-import { compactButtonLabelClass } from "../ui/buttonLabel";
-import { isEditableTarget } from "../../utils/keyboard";
+import { DESKTOP_QUERY } from "../../constants/layout";
+import {
+  SPEED_DEFAULT_MS,
+  clampPlaybackSpeed,
+} from "../../constants/player";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import {
+  isEditableTarget,
+  isOverlayOpen,
+  keepsArrowKeys,
+  keepsSpaceKey,
+} from "../../utils/keyboard";
+import { NextLessonLink } from "../course/NextLessonLink";
+import { useLessonSetup } from "../layout/lessonSetup";
+import { LessonSetupButton } from "../layout/LessonSetupButton";
 import { Icon } from "../ui/Icon";
+import { KeyboardHint } from "./KeyboardHint";
 
-interface PlayerControlsProps {
+/**
+ * Where the controls are drawn. A lesson shows the "stepper" (step counter and arrows)
+ * in its narration card, the "bar" (data, play, timeline, speed) under the stage and the
+ * "follow-up" (where to start, then the next lesson) below the narration. "full" joins
+ * everything for the fullscreen view.
+ */
+export type PlayerControlsPart = "bar" | "stepper" | "follow-up" | "full";
+
+export interface PlayerControlsProps {
   currentIndex: number;
   totalSteps: number;
   isPlaying: boolean;
   speed: number;
-  minSpeedMs?: number;
-  maxSpeedMs?: number;
   canGoBack: boolean;
   canGoForward: boolean;
   onNext: () => void;
@@ -20,24 +39,42 @@ interface PlayerControlsProps {
   onPause: () => void;
   onReset: () => void;
   onSpeedChange: (speed: number) => void;
+  /** Jump to a step from the timeline; -1 is the idle state before the first step. */
+  onSeek?: (index: number) => void;
+  part?: PlayerControlsPart;
+  /** Opens the lesson's theory; set while the theory is not on screen. */
+  onOpenTheory?: () => void;
 }
 
-const controlButtonBase = [
-  "btn-3d flex flex-col items-center justify-center rounded-xl border-b-4 p-2 transition-all",
-  compactButtonLabelClass,
-  "hover:translate-y-[-2px] active:translate-y-[2px] active:border-b-2 disabled:cursor-not-allowed cursor-pointer",
-  "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
+/** Playback rates offered by the speed chip, as multiples of the default step delay. */
+const SPEED_RATES = [0.5, 1, 2, 4] as const;
+
+function rateToDelay(rate: number): number {
+  return clampPlaybackSpeed(Math.round(SPEED_DEFAULT_MS / rate));
+}
+
+function closestRateIndex(speed: number): number {
+  let bestIndex = 0;
+  let bestDistance = Infinity;
+  SPEED_RATES.forEach((rate, index) => {
+    const distance = Math.abs(rateToDelay(rate) - speed);
+    if (distance < bestDistance) {
+      bestIndex = index;
+      bestDistance = distance;
+    }
+  });
+  return bestIndex;
+}
+
+const ICON_BUTTON_CLASS = [
+  "btn-3d btn-3d-sm flex shrink-0 cursor-pointer items-center justify-center rounded-xl border-2 border-edge",
+  "disabled:cursor-not-allowed disabled:opacity-40",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 ].join(" ");
 
-const secondaryControlButtonClass = [
-  controlButtonBase,
-  "bg-surface-variant text-on-surface-variant border-surface-container-highest hover:bg-surface-container-highest disabled:opacity-40",
-].join(" ");
+const NEUTRAL_BUTTON_CLASS = `${ICON_BUTTON_CLASS} bg-surface-container-lowest text-on-surface hover:bg-surface-container-low`;
 
-const primaryControlButtonClass = [
-  controlButtonBase,
-  "bg-primary text-on-primary border-on-primary-fixed-variant hover:bg-primary-container hover:text-on-primary-container disabled:opacity-50",
-].join(" ");
+const PRIMARY_BUTTON_CLASS = `${ICON_BUTTON_CLASS} bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container`;
 
 export function PlayerControls({
   currentIndex,
@@ -52,13 +89,29 @@ export function PlayerControls({
   onPause,
   onReset,
   onSpeedChange,
-  minSpeedMs = SPEED_MIN_MS,
-  maxSpeedMs = SPEED_MAX_MS,
+  onSeek,
+  part = "full",
+  onOpenTheory,
 }: PlayerControlsProps) {
   const { t } = useTranslation("common");
-  const invertedSpeed = maxSpeedMs + minSpeedMs - speed;
+  const setup = useLessonSetup();
+  const closeSetup = setup?.close;
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const ownsKeyboard = part === "bar" || part === "full";
+  const showsSetup = part === "bar" && isDesktop;
+
+  // The docked setup panel covers the narration, so it makes way as soon as a step runs.
+  useEffect(() => {
+    if (showsSetup && (isPlaying || currentIndex >= 0)) {
+      closeSetup?.();
+    }
+  }, [closeSetup, currentIndex, isPlaying, showsSetup]);
 
   useEffect(() => {
+    if (!ownsKeyboard) {
+      return;
+    }
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
         event.defaultPrevented ||
@@ -67,12 +120,24 @@ export function PlayerControls({
         event.altKey ||
         event.shiftKey ||
         isEditableTarget(event.target) ||
-        document.querySelector('[role="dialog"], [role="listbox"]')
+        isOverlayOpen()
       ) {
         return;
       }
 
-      if (event.key === "ArrowRight" && canGoForward) {
+      if (event.key === " ") {
+        if (keepsSpaceKey(event.target) || totalSteps === 0) {
+          return;
+        }
+        event.preventDefault();
+        if (isPlaying) {
+          onPause();
+        } else {
+          onPlay();
+        }
+      } else if (keepsArrowKeys(event.target)) {
+        return;
+      } else if (event.key === "ArrowRight" && canGoForward) {
         event.preventDefault();
         onNext();
       } else if (event.key === "ArrowLeft" && canGoBack) {
@@ -83,86 +148,175 @@ export function PlayerControls({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [canGoBack, canGoForward, onNext, onPrev]);
+  }, [
+    canGoBack,
+    canGoForward,
+    isPlaying,
+    onNext,
+    onPause,
+    onPlay,
+    onPrev,
+    ownsKeyboard,
+    totalSteps,
+  ]);
+
+  const isIdle = currentIndex < 0;
+  const isFinished = totalSteps > 0 && currentIndex === totalSteps - 1;
+  const stepLabel = isIdle
+    ? t("lesson.ready")
+    : t("lesson.stepOf", { current: currentIndex + 1, total: totalSteps });
+
+  const previousButton = (
+    <button
+      type="button"
+      onClick={onPrev}
+      disabled={!canGoBack}
+      aria-label={t("lesson.previousStep")}
+      title={t("lesson.previousStep")}
+      className={`${NEUTRAL_BUTTON_CLASS} size-10`}
+    >
+      <Icon name="chevron_left" className="text-xl" filled={false} />
+    </button>
+  );
+
+  const nextButton = (
+    <button
+      type="button"
+      onClick={onNext}
+      disabled={!canGoForward}
+      aria-label={t("lesson.nextStep")}
+      title={t("lesson.nextStep")}
+      className={`${PRIMARY_BUTTON_CLASS} size-10`}
+    >
+      <Icon name="chevron_right" className="text-xl" filled={false} />
+    </button>
+  );
+
+  if (part === "stepper") {
+    // On a phone the timeline already has the count next to it.
+    return (
+      <div className="flex items-center justify-between gap-3 max-sm:hidden short:hidden">
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="text-[11px] font-black uppercase tracking-wider text-on-surface-variant tabular-nums">
+            {stepLabel}
+          </span>
+          <KeyboardHint arrows="steps" space="play" />
+        </div>
+        {isDesktop && (
+          <div className="flex items-center gap-2">
+            {previousButton}
+            {nextButton}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (part === "follow-up") {
+    if (isFinished) {
+      return <NextLessonLink className="lesson-cta mt-2 lg:mt-3 low:mt-2 short:mt-1.5" />;
+    }
+    // Small screens already show both a tab for the theory and the data button.
+    if (!isIdle || !isDesktop || (!setup && !onOpenTheory)) {
+      return null;
+    }
+    return (
+      <div className="mt-3 flex flex-wrap gap-2">
+        {setup && (
+          <button
+            type="button"
+            onClick={setup.open}
+            className={`${NEUTRAL_BUTTON_CLASS} h-9 grow gap-1.5 px-3 text-sm font-extrabold`}
+          >
+            <Icon name="sliders" className="text-base" filled={false} />
+            {t("lesson.changeData")}
+          </button>
+        )}
+        {onOpenTheory && (
+          <button
+            type="button"
+            onClick={onOpenTheory}
+            className={`${NEUTRAL_BUTTON_CLASS} h-9 grow gap-1.5 px-3 text-sm font-extrabold`}
+          >
+            <Icon name="theory" className="text-base" filled={false} />
+            {t("lesson.readTheory")}
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  const progressPercent =
+    totalSteps > 0 ? ((currentIndex + 1) / totalSteps) * 100 : 0;
+  const rateIndex = closestRateIndex(speed);
+  const nextRate = SPEED_RATES[(rateIndex + 1) % SPEED_RATES.length];
+
+  // On desktop the arrows are in the narration card. On a phone they belong here, under
+  // the timeline, always within reach of the thumb.
+  const showsArrows = part === "full" || !isDesktop;
+  const playLabel = isPlaying
+    ? t("player.pause")
+    : isFinished
+      ? t("player.replay")
+      : t("player.play");
 
   return (
-    <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-center gap-stack-md items-center px-gutter bg-surface-container text-primary font-label-caps text-label-caps rounded-t-2xl border-t-4 border-surface-container-highest shadow-[0_-8px_30px_rgba(0,0,0,0.1)] py-2">
-      <div className="flex items-center gap-6 pr-8 border-r-2 border-surface-variant">
-        <span className={`${compactButtonLabelClass} text-on-surface-variant`}>
-          {t("player.speed")}
-        </span>
-        <input
-          type="range"
-          min={minSpeedMs}
-          max={maxSpeedMs}
-          step={25}
-          value={invertedSpeed}
-          aria-label={t("player.playbackSpeedAria")}
-          onChange={(event) =>
-            onSpeedChange(
-              maxSpeedMs + minSpeedMs - Number(event.target.value),
-            )
-          }
-          className="w-40 h-2 bg-surface-variant rounded-full appearance-none accent-primary cursor-pointer"
-        />
-      </div>
+    <div className="tactile-card flex w-full items-center gap-2 rounded-2xl bg-surface-container-lowest p-2 max-sm:flex-wrap max-sm:justify-between sm:gap-3">
+      {showsArrows && previousButton}
 
-      <button
-        type="button"
-        onClick={onPrev}
-        disabled={!canGoBack}
-        className={secondaryControlButtonClass}
-      >
-        <Icon name="skip_previous" className="text-[24px]" />
-        <span className={`mt-1 text-[10px] ${compactButtonLabelClass}`}>
-          {t("player.back")}
-        </span>
-      </button>
+      {showsSetup && <LessonSetupButton onOpen={isPlaying ? onPause : undefined} />}
 
       <button
         type="button"
         onClick={isPlaying ? onPause : onPlay}
         disabled={totalSteps === 0}
-        className={primaryControlButtonClass}
+        className={`${PRIMARY_BUTTON_CLASS} h-10 gap-1.5 px-3 text-sm font-extrabold sm:min-w-[7.75rem] sm:px-4`}
       >
-        <Icon
-          name={isPlaying ? "pause" : "play_arrow"}
-          className="text-[24px]"
-        />
-        <span className={`mt-1 text-[10px] ${compactButtonLabelClass}`}>
-          {isPlaying ? t("player.pause") : t("player.play")}
-        </span>
+        <Icon name={isPlaying ? "pause" : "play_arrow"} className="text-lg" />
+        <span className="max-[379px]:sr-only">{playLabel}</span>
       </button>
 
-      <button
-        type="button"
-        onClick={onNext}
-        disabled={!canGoForward}
-        className={secondaryControlButtonClass}
-      >
-        <Icon name="skip_next" className="text-[24px]" />
-        <span className={`mt-1 text-[10px] ${compactButtonLabelClass}`}>
-          {t("player.forward")}
-        </span>
-      </button>
+      {showsArrows && nextButton}
 
       <button
         type="button"
         onClick={onReset}
-        className={[secondaryControlButtonClass, "ml-4"].join(" ")}
+        aria-label={t("player.reset")}
+        title={t("player.reset")}
+        className={`${NEUTRAL_BUTTON_CLASS} size-10 max-sm:-order-1`}
       >
-        <Icon name="refresh" className="text-[24px]" />
-        <span className={`mt-1 text-[10px] ${compactButtonLabelClass}`}>
-          {t("player.reset")}
-        </span>
+        <Icon name="refresh" className="text-lg" filled={false} />
       </button>
 
-      <span className="sr-only">
-        {t("player.stepProgress", {
-          current: currentIndex + 1,
-          total: totalSteps,
-        })}
-      </span>
-    </nav>
+      <div className="flex min-w-0 flex-1 items-center gap-2 px-1 max-sm:-order-2 max-sm:basis-full">
+        <input
+          type="range"
+          min={-1}
+          max={Math.max(totalSteps - 1, -1)}
+          step={1}
+          value={currentIndex}
+          disabled={!onSeek || totalSteps === 0}
+          onChange={(event) => onSeek?.(Number(event.target.value))}
+          aria-label={t("lesson.seekAria")}
+          aria-valuetext={stepLabel}
+          className="tactile-range min-w-0 flex-1"
+          style={{ "--range-progress": `${progressPercent}%` } as CSSProperties}
+        />
+        <span className="shrink-0 text-xs font-extrabold tabular-nums text-on-surface-variant">
+          {Math.max(currentIndex + 1, 0)}/{totalSteps}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onSpeedChange(rateToDelay(nextRate))}
+        aria-label={`${t("player.playbackSpeedAria")}: ${SPEED_RATES[rateIndex]}×`}
+        title={t("player.speed")}
+        className={`${NEUTRAL_BUTTON_CLASS} h-10 min-w-14 gap-1 px-2 text-sm font-extrabold tabular-nums`}
+      >
+        <Icon name="gauge" className="text-base max-sm:hidden" filled={false} />
+        {SPEED_RATES[rateIndex]}×
+      </button>
+    </div>
   );
 }

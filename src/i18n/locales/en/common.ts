@@ -41,34 +41,35 @@ export const common = {
   },
   idle: {
     visualizer:
-      "Configure the data in the left panel, then press Play or Forward to begin.",
+      "Set up the data under “Data”, then press Play or the next-step arrow to begin.",
     stack:
-      "Configure the stack parameters in the left panel, then press Play or Forward to step through operations.",
+      "Pick an operation under “Data”, then press Play or the next-step arrow to step through it.",
     queue:
-      "Choose a queue operation in the left panel, then press Play or Forward to step through enqueue, dequeue, peek, or clear.",
+      "Pick a queue operation under “Data”, then press Play or the next-step arrow to step through it.",
     graph:
-      "Pick a start node or randomize the graph in the left panel, then press Play or Forward to step through the algorithm.",
+      "Pick a start node or a new random graph under “Data”, then press Play or the next-step arrow.",
     graphStructure:
-      "Choose an operation and a representation in the left panel, then press Play or Forward.",
+      "Pick an operation and a representation under “Data”, then press Play or the next-step arrow.",
     graphHint: "Randomize builds a new connected graph with the selected number of nodes.",
   },
   player: {
     speed: "Speed",
-    back: "Back",
     play: "Play",
+    replay: "Replay",
     activeRange: "Active range: [{{low}}..{{high}}]",
     pause: "Pause",
-    forward: "Forward",
     reset: "Reset",
     playbackSpeedAria: "Playback speed",
+    back: "Back",
+    forward: "Forward",
     stepProgress: "Step {{current}} of {{total}}",
   },
   codePanel: {
-    code: "Code",
-    explanation: "Explanation",
     currentStep: "Current Step",
     copy: "Copy",
     copied: "Copied!",
+    code: "Code",
+    explanation: "Explanation",
   },
   explanation: {
     howItWorks: "How it works",
@@ -82,6 +83,11 @@ export const common = {
     portfolioAria: "Portfolio of {{name}}",
     sourceAria: "DSAVision source code on GitHub",
     linkedinAria: "{{handle}} on LinkedIn",
+    livingProject:
+      "🚀 Continuously developed alongside university Algorithms coursework and based on Grokking Algorithms.",
+    madeWith: "Made with",
+    byAaron: "by Aaron",
+    githubAria: "Aaron Mendez on GitHub",
   },
   mobileNotice: {
     title: "Large screen required",
@@ -104,7 +110,7 @@ export const common = {
   infiniteCanvas: {
     enterFullscreen: "Enter full screen",
     exitFullscreen: "Exit full screen",
-    zoomHint: "{{key}} + scroll to zoom",
+    zoomHint: "{{key}} + scroll",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     resetView: "Reset canvas view",
@@ -182,6 +188,35 @@ export const common = {
       trees: "Trees and heaps",
       hashing: "Hash tables and sets",
       techniques: "Greedy and dynamic programming",
+    },
+  },
+  lesson: {
+    target: "Looking for",
+    setup: "Data",
+    setupAria: "Set up the data",
+    setupDone: "Done",
+    changeData: "Change the data",
+    readTheory: "Read the theory",
+    closeSetup: "Close data setup",
+    viewsAria: "Lesson view",
+    views: {
+      visual: "Visual",
+      code: "Code",
+      theory: "Theory",
+    },
+    stepOf: "Step {{current}} of {{total}}",
+    ready: "Ready to start",
+    previousStep: "Previous step",
+    nextStep: "Next step",
+    seekAria: "Go to step",
+    done: "Complete",
+    keys: {
+      aria: "Keyboard shortcuts",
+      steps: "steps",
+      chapters: "chapters",
+      space: "Space",
+      play: "play",
+      animate: "animate",
     },
   },
 } as const;

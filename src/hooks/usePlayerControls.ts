@@ -1,119 +1,98 @@
-import {
-  clampPlaybackSpeed,
-  SPEED_DEFAULT_MS,
-  SPEED_MAX_MS,
-  SPEED_MIN_MS,
-} from "../constants/player";
 import { useCallback, useEffect, useState } from "react";
+import { clampPlaybackSpeed } from "../constants/player";
+import {
+  getStoredPlaybackSpeed,
+  setStoredPlaybackSpeed,
+} from "../utils/playbackSpeedPreference";
 
 export const IDLE_STEP_INDEX = -1;
 
 interface UsePlayerControlsOptions {
   totalSteps: number;
-  initialSpeed?: number;
-  minSpeedMs?: number;
-  maxSpeedMs?: number;
+  /**
+   * Identifies the data behind the steps: the lesson goes back to its start when it
+   * changes. Steps rebuilt from the same data (another language) keep the position.
+   */
+  dataKey?: string;
 }
 
-export function usePlayerControls({
-  totalSteps,
-  initialSpeed,
-  minSpeedMs = SPEED_MIN_MS,
-  maxSpeedMs = SPEED_MAX_MS,
-}: UsePlayerControlsOptions) {
+/** Position and playback of a lesson. Moving by hand pauses the playback. */
+export function usePlayerControls({ totalSteps, dataKey }: UsePlayerControlsOptions) {
   const [currentIndex, setCurrentIndex] = useState(IDLE_STEP_INDEX);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState(() =>
-    clampPlaybackSpeed(
-      initialSpeed ?? SPEED_DEFAULT_MS,
-      minSpeedMs,
-      maxSpeedMs,
-    ),
-  );
+  const [isPlayRequested, setIsPlayRequested] = useState(false);
+  const [speed, setSpeedState] = useState(getStoredPlaybackSpeed);
+  const [trackedDataKey, setTrackedDataKey] = useState(dataKey);
 
-  const clampSpeed = useCallback(
-    (value: number) => clampPlaybackSpeed(value, minSpeedMs, maxSpeedMs),
-    [minSpeedMs, maxSpeedMs],
+  const lastIndex = totalSteps - 1;
+  const isPlaying = isPlayRequested && currentIndex < lastIndex;
+
+  if (trackedDataKey !== dataKey) {
+    setTrackedDataKey(dataKey);
+    setCurrentIndex(IDLE_STEP_INDEX);
+    setIsPlayRequested(false);
+  }
+
+  const onSeek = useCallback(
+    (index: number) => {
+      setIsPlayRequested(false);
+      setCurrentIndex(Math.min(Math.max(index, IDLE_STEP_INDEX), lastIndex));
+    },
+    [lastIndex],
   );
 
   const onNext = useCallback(() => {
-    setCurrentIndex((index) => {
-      const nextIndex = Math.min(index + 1, totalSteps - 1);
-      if (nextIndex >= totalSteps - 1) {
-        window.setTimeout(() => setIsPlaying(false), 0);
-      }
-      return nextIndex;
-    });
-  }, [totalSteps]);
+    setIsPlayRequested(false);
+    setCurrentIndex((index) => Math.min(index + 1, lastIndex));
+  }, [lastIndex]);
 
   const onPrev = useCallback(() => {
+    setIsPlayRequested(false);
     setCurrentIndex((index) => Math.max(index - 1, IDLE_STEP_INDEX));
   }, []);
 
+  /** Shows the first step at once; from the end it plays the lesson again. */
   const onPlay = useCallback(() => {
-    if (totalSteps === 0) return;
-    setCurrentIndex((index) =>
-      index >= totalSteps - 1 ? IDLE_STEP_INDEX : index,
-    );
-    setIsPlaying(true);
-  }, [totalSteps]);
+    if (lastIndex < 0) return;
+    setCurrentIndex((index) => (index < 0 || index >= lastIndex ? 0 : index));
+    setIsPlayRequested(true);
+  }, [lastIndex]);
 
-  const onPause = useCallback(() => {
-    setIsPlaying(false);
-  }, []);
+  const onPause = useCallback(() => setIsPlayRequested(false), []);
 
   const onReset = useCallback(() => {
-    setIsPlaying(false);
+    setIsPlayRequested(false);
     setCurrentIndex(IDLE_STEP_INDEX);
   }, []);
 
-  const handleSpeedChange = useCallback(
-    (value: number) => {
-      setSpeed(clampSpeed(value));
-    },
-    [clampSpeed],
-  );
+  const setSpeed = useCallback((value: number) => {
+    const clamped = clampPlaybackSpeed(value);
+    setSpeedState(clamped);
+    setStoredPlaybackSpeed(clamped);
+  }, []);
 
   useEffect(() => {
     if (!isPlaying) return;
 
-    if (currentIndex < 0) {
-      const timer = window.setTimeout(() => {
-        setCurrentIndex(0);
-      }, speed);
-      return () => window.clearTimeout(timer);
-    }
-
-    if (currentIndex >= totalSteps - 1) return;
-
-    const timer = window.setTimeout(() => {
-      setCurrentIndex((index) => {
-        const nextIndex = Math.min(index + 1, totalSteps - 1);
-        if (nextIndex >= totalSteps - 1) {
-          window.setTimeout(() => setIsPlaying(false), 0);
-        }
-        return nextIndex;
-      });
-    }, speed);
-
+    const timer = window.setTimeout(
+      () => setCurrentIndex((index) => Math.min(index + 1, lastIndex)),
+      speed,
+    );
     return () => window.clearTimeout(timer);
-  }, [isPlaying, currentIndex, speed, totalSteps]);
+  }, [isPlaying, currentIndex, lastIndex, speed]);
 
   return {
     currentIndex,
-    isIdle: currentIndex < 0,
     setCurrentIndex,
     isPlaying,
     speed,
-    minSpeedMs,
-    maxSpeedMs,
-    setSpeed: handleSpeedChange,
+    setSpeed,
+    onSeek,
     onNext,
     onPrev,
     onPlay,
     onPause,
     onReset,
     canGoBack: currentIndex > IDLE_STEP_INDEX,
-    canGoForward: currentIndex < totalSteps - 1,
+    canGoForward: currentIndex < lastIndex,
   };
 }

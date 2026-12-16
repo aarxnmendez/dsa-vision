@@ -64,6 +64,7 @@ export function MergeSortPage() {
       onPause={visualizer.onPause}
       onReset={visualizer.onReset}
       onSpeedChange={visualizer.setSpeed}
+      onSeek={visualizer.onSeek}
     />
   );
 
@@ -126,7 +127,6 @@ export function MergeSortPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         heroLegend={<MergeSortLegendBar />}
         hero={canvas}
         statusSection={statusContent}

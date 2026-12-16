@@ -76,18 +76,6 @@ export const CODE_ACTIVE_LINE_CLASS =
 export const ARRAY_INDEX_LABEL_CLASS =
   "mt-2 text-xs font-mono tabular-nums text-slate-400";
 
-export const VISUALIZER_IDLE_STATUS_CLASS =
-  "w-full min-h-28 max-w-lg mx-auto rounded-xl border border-success/30 bg-surface-container-lowest px-5 py-3 shadow-md flex flex-col items-center justify-center text-center";
-
-export const VISUALIZER_IDLE_STATUS_TEXT_CLASS =
-  "font-body-md text-body-md leading-snug text-on-surface-variant";
-
-export const EMBEDDED_PANEL_HEADER_CLASS =
-  "flex min-h-[3.75rem] min-w-0 items-end justify-between gap-3 border-b-2 border-surface-variant bg-surface-container px-4 pt-4";
-
-export const EMBEDDED_PANEL_TAB_CLASS =
-  "inline-flex shrink-0 cursor-default items-center gap-2 rounded-t-xl border-2 border-b-0 border-surface-variant bg-surface-container-lowest px-6 py-3 font-bold text-primary select-none";
-
 export const VISUALIZER_BAR_STYLES: Record<
   SortBarHighlight,
   { fill: string; label: string; badge?: string; badgeClass?: string }
@@ -334,9 +322,6 @@ export const ARRAY_STRUCTURE_POINTER_CELL_APPEARANCE: Record<
     BINARY_SEARCH_CELL_STYLES.found,
   ].join(" "),
 };
-
-export const LEFT_PANEL_SCROLL_CLASS =
-  "flex-1 min-h-0 overflow-y-auto overscroll-contain pb-28 pr-1";
 
 export const LINKED_LIST_TIME_INFO = {
   title: "Pointer-Based Complexity",

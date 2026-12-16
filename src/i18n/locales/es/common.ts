@@ -41,34 +41,35 @@ export const common = {
   },
   idle: {
     visualizer:
-      "Configura los datos en el panel izquierdo y pulsa Reproducir o Adelante para comenzar.",
+      "Configura los datos en «Datos» y pulsa Reproducir o la flecha de paso siguiente para empezar.",
     stack:
-      "Configura los parámetros de la pila en el panel izquierdo y pulsa Reproducir o Adelante para recorrer las operaciones.",
+      "Elige una operación en «Datos» y pulsa Reproducir o la flecha de paso siguiente para recorrerla.",
     queue:
-      "Elige una operación de cola en el panel izquierdo y pulsa Reproducir o Adelante para recorrer encolar, desencolar, consultar o vaciar.",
+      "Elige una operación de cola en «Datos» y pulsa Reproducir o la flecha de paso siguiente para recorrerla.",
     graph:
-      "Elige un nodo inicial o genera un grafo aleatorio en el panel izquierdo y pulsa Play o Adelante para recorrer el algoritmo.",
+      "Elige un nodo inicial o un grafo aleatorio nuevo en «Datos» y pulsa Reproducir o la flecha de paso siguiente.",
     graphStructure:
-      "Elige una operación y una representación en el panel izquierdo y pulsa Reproducir o Adelante.",
+      "Elige una operación y una representación en «Datos» y pulsa Reproducir o la flecha de paso siguiente.",
     graphHint: "Aleatorizar crea un grafo conexo nuevo con el número de nodos elegido.",
   },
   player: {
     speed: "Velocidad",
-    back: "Atrás",
     play: "Reproducir",
+    replay: "Repetir",
     activeRange: "Rango activo: [{{low}}..{{high}}]",
     pause: "Pausa",
-    forward: "Adelante",
     reset: "Reiniciar",
     playbackSpeedAria: "Velocidad de reproducción",
+    back: "Atrás",
+    forward: "Adelante",
     stepProgress: "Paso {{current}} de {{total}}",
   },
   codePanel: {
-    code: "Código",
-    explanation: "Explicación",
     currentStep: "Paso actual",
     copy: "Copiar",
     copied: "¡Copiado!",
+    code: "Código",
+    explanation: "Explicación",
   },
   explanation: {
     howItWorks: "Cómo funciona",
@@ -82,6 +83,11 @@ export const common = {
     portfolioAria: "Portfolio de {{name}}",
     sourceAria: "Código fuente de DSAVision en GitHub",
     linkedinAria: "{{handle}} en LinkedIn",
+    livingProject:
+      "🚀 Proyecto en desarrollo continuo a la par de la asignatura de Algoritmos y basado en Grokking Algorithms.",
+    madeWith: "Hecho con",
+    byAaron: "por Aaron",
+    githubAria: "Aaron Mendez en GitHub",
   },
   mobileNotice: {
     title: "Se requiere pantalla grande",
@@ -104,7 +110,7 @@ export const common = {
   infiniteCanvas: {
     enterFullscreen: "Ampliar a pantalla completa",
     exitFullscreen: "Salir de pantalla completa",
-    zoomHint: "{{key}} + scroll para hacer zoom",
+    zoomHint: "{{key}} + rueda",
     zoomIn: "Acercar",
     zoomOut: "Alejar",
     resetView: "Restablecer vista del lienzo",
@@ -183,6 +189,35 @@ export const common = {
       trees: "Árboles y montículos",
       hashing: "Tablas hash y conjuntos",
       techniques: "Voraces y programación dinámica",
+    },
+  },
+  lesson: {
+    target: "Buscamos el",
+    setup: "Datos",
+    setupAria: "Configurar los datos",
+    setupDone: "Listo",
+    changeData: "Cambiar los datos",
+    readTheory: "Leer la teoría",
+    closeSetup: "Cerrar la configuración de datos",
+    viewsAria: "Vista de la lección",
+    views: {
+      visual: "Visual",
+      code: "Código",
+      theory: "Teoría",
+    },
+    stepOf: "Paso {{current}} de {{total}}",
+    ready: "Listo para empezar",
+    previousStep: "Paso anterior",
+    nextStep: "Paso siguiente",
+    seekAria: "Ir al paso",
+    done: "Completado",
+    keys: {
+      aria: "Atajos de teclado",
+      steps: "pasos",
+      chapters: "capítulos",
+      space: "Espacio",
+      play: "reproducir",
+      animate: "animar",
     },
   },
 } as const;

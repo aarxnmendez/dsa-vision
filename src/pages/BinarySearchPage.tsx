@@ -64,7 +64,6 @@ export function BinarySearchPage() {
       }
     >
       <AlgorithmPageShell
-        bottomColumnsOrder="explanation-first"
         hero={
           <div className="flex min-h-[12rem] w-full items-center justify-center py-2">
             <ArrayVisualizer
@@ -103,6 +102,7 @@ export function BinarySearchPage() {
             onPause={visualizer.onPause}
             onReset={visualizer.onReset}
             onSpeedChange={visualizer.setSpeed}
+            onSeek={visualizer.onSeek}
           />
         }
       />
