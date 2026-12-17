@@ -1,11 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  CODE_LANGUAGES,
-  selectCode,
-  type CodeBundle,
-  type CodeLanguage,
-} from "../../data/codeBundle";
+import { selectCode, type CodeBundle, type CodeLanguage } from "../../data/codeBundle";
 import { CODE_ACTIVE_LINE_CLASS } from "../../constants/visualizerTokens";
 import { resolveAppLocale } from "../../i18n/localePreference";
 import { readCodeLanguage, storeCodeLanguage } from "../../utils/codeLanguagePreference";
@@ -14,19 +9,10 @@ import { CopyCodeButton } from "./CopyCodeButton";
 import { LanguageSelector } from "./LanguageSelector";
 import { CodePanelStepFooter } from "./CodePanelStepFooter";
 
-type PlainLanguage = Exclude<CodeLanguage, "c">;
-
-const PLAIN_LANGUAGES = CODE_LANGUAGES.filter((language) => language !== "c");
-const NO_LINES: string[] = [];
-
 interface CodePanelProps {
-  code?: CodeBundle;
+  code: CodeBundle;
   /** Key of the instruction the current step runs; each language maps it to its line. */
   activeKey?: string;
-  /** Lessons that still point at line numbers instead of keys. */
-  codeByLanguage?: Record<PlainLanguage, string[]>;
-  activeLine?: number;
-  activeLineByLanguage?: Partial<Record<PlainLanguage, number>>;
   stepExplanation?: string;
   stepFormula?: string;
   showStepFooter?: boolean;
@@ -46,25 +32,19 @@ const SCROLL_CONTEXT_LINES = 2;
 export function CodePanel({
   code,
   activeKey,
-  codeByLanguage,
-  activeLine: plainActiveLine,
-  activeLineByLanguage,
   stepExplanation,
   stepFormula,
   showStepFooter = true,
 }: CodePanelProps) {
   const { i18n } = useTranslation();
-  const [preferredLanguage, setLanguage] = useState<CodeLanguage>(readCodeLanguage);
-  const plainLanguage = preferredLanguage === "c" ? "python" : preferredLanguage;
-  const language = code ? preferredLanguage : plainLanguage;
+  const [language, setLanguage] = useState<CodeLanguage>(readCodeLanguage);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const compiled = code
-    ? selectCode(code, language, resolveAppLocale(i18n.language))
-    : undefined;
-  const lines = compiled?.lines ?? codeByLanguage?.[plainLanguage] ?? NO_LINES;
-  const activeLine = compiled
-    ? compiled.lineByKey[activeKey ?? ""]
-    : (activeLineByLanguage?.[plainLanguage] ?? plainActiveLine);
+  const { lines, lineByKey } = selectCode(
+    code,
+    language,
+    resolveAppLocale(i18n.language),
+  );
+  const activeLine = activeKey ? lineByKey[activeKey] : undefined;
   const tokenizedLines = useMemo(
     () => lines.map((line) => tokenizeLine(line, language)),
     [language, lines],
@@ -113,11 +93,7 @@ export function CodePanel({
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-surface-variant bg-surface-container-lowest p-1.5">
-        <LanguageSelector
-          value={language}
-          onChange={handleLanguageChange}
-          languages={code ? CODE_LANGUAGES : PLAIN_LANGUAGES}
-        />
+        <LanguageSelector value={language} onChange={handleLanguageChange} />
         <CopyCodeButton code={lines.join("\n")} />
       </div>
       <div

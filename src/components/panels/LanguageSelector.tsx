@@ -4,16 +4,10 @@ import { CODE_LANGUAGES, type CodeLanguage } from "../../data/codeBundle";
 interface LanguageSelectorProps {
   value: CodeLanguage;
   onChange: (language: CodeLanguage) => void;
-  /** Tabs to show: some lessons do not have their code in C yet. */
-  languages?: readonly CodeLanguage[];
 }
 
 /** Every language at a glance: short labels keep the five inside the narrow code column. */
-export function LanguageSelector({
-  value,
-  onChange,
-  languages = CODE_LANGUAGES,
-}: LanguageSelectorProps) {
+export function LanguageSelector({ value, onChange }: LanguageSelectorProps) {
   const { t } = useTranslation("pages");
 
   return (
@@ -22,7 +16,7 @@ export function LanguageSelector({
       aria-label={t("codeLanguages.aria")}
       className="flex min-w-0 gap-0.5 overflow-x-auto no-scrollbar"
     >
-      {languages.map((language) => {
+      {CODE_LANGUAGES.map((language) => {
         const isSelected = language === value;
         const name = t(`codeLanguages.names.${language}`);
         return (

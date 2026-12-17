@@ -1,25 +1,4 @@
 export const explanations = {
-  rows: {
-    bestCase: "Best Case",
-    averageCase: "Average Case",
-    worstCase: "Worst Case",
-    space: "Space",
-    stability: "Stability",
-    accessByIndex: "Access by Index",
-    linearSearch: "Linear Search",
-    insertDeleteEnd: "Insert / Delete (end)",
-    insertDeleteMiddle: "Insert / Delete (middle)",
-    push: "Push",
-    pop: "Pop",
-    peek: "Peek",
-    clear: "Clear",
-    insertHeadTail: "Insert at Head / Tail",
-    deleteHead: "Delete at Head",
-    deleteTailSingly: "Delete at Tail (Singly)",
-    deleteTailDoubly: "Delete at Tail (Doubly)",
-    searchAccessIndex: "Search / Access by Index",
-    reverseInPlace: "Reverse (in place)",
-  },
   binarySearch: {
     howItWorks:
       "Binary search repeatedly halves a sorted array to locate a target value. Start with low and high covering the full array, compute mid, compare array[mid] with the target, then discard the left or right half and repeat until the target is found or the range becomes empty.",

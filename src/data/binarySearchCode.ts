@@ -109,6 +109,3 @@ export const binarySearchCode: CodeBundle = buildBundle({
     ],
   },
 });
-
-/** Tabs of the lessons that do not have their code in C yet. */
-export type CodeLanguage = "python" | "javascript" | "java" | "pseudocode";

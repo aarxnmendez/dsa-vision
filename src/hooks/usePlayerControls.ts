@@ -13,7 +13,7 @@ interface UsePlayerControlsOptions {
    * Identifies the data behind the steps: the lesson goes back to its start when it
    * changes. Steps rebuilt from the same data (another language) keep the position.
    */
-  dataKey?: string;
+  dataKey: string;
 }
 
 /** Position and playback of a lesson. Moving by hand pauses the playback. */
@@ -82,7 +82,6 @@ export function usePlayerControls({ totalSteps, dataKey }: UsePlayerControlsOpti
 
   return {
     currentIndex,
-    setCurrentIndex,
     isPlaying,
     speed,
     setSpeed,

@@ -1,25 +1,4 @@
 export const explanations = {
-  rows: {
-    bestCase: "Mejor caso",
-    averageCase: "Caso promedio",
-    worstCase: "Peor caso",
-    space: "Espacio",
-    stability: "Estabilidad",
-    accessByIndex: "Acceso por índice",
-    linearSearch: "Búsqueda lineal",
-    insertDeleteEnd: "Insertar / Eliminar (final)",
-    insertDeleteMiddle: "Insertar / Eliminar (medio)",
-    push: "Apilar",
-    pop: "Desapilar",
-    peek: "Consultar tope",
-    clear: "Vaciar",
-    insertHeadTail: "Insertar en cabeza / cola",
-    deleteHead: "Eliminar en cabeza",
-    deleteTailSingly: "Eliminar en cola (simple)",
-    deleteTailDoubly: "Eliminar en cola (doble)",
-    searchAccessIndex: "Búsqueda / Acceso por índice",
-    reverseInPlace: "Invertir (sin memoria extra)",
-  },
   binarySearch: {
     howItWorks:
       "La búsqueda binaria encuentra un valor en un array ordenado partiéndolo por la mitad una y otra vez. Empieza con low y high en los dos extremos, calcula el punto medio (mid) y compara arr[mid] con el objetivo. Si no coinciden, descarta la mitad donde el objetivo no puede estar y repite con la otra, hasta encontrarlo o quedarse sin elementos.",
