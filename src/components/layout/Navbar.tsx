@@ -9,6 +9,7 @@ import { GitHubIcon } from "../ui/BrandIcons";
 import { Icon } from "../ui/Icon";
 import { IconLinkButton } from "../ui/IconLinkButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const COURSE_ROUTE_PANEL_ID = "course-route";
 
@@ -77,6 +78,7 @@ export function Navbar({ routeToggle, children }: NavbarProps) {
         </IconLinkButton>
       </div>
       <LanguageSwitcher />
+      <ThemeToggle />
     </header>
   );
 }

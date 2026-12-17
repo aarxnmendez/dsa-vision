@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbf7f0" />
     <!-- Static English fallback for crawlers and pre-hydration; DocumentMeta updates title, description, and lang client-side. -->
     <script>
       (function () {
@@ -12,6 +13,18 @@
           }
         } catch (error) {}
       })();
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("dsavision-theme");
+        } catch (error) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#151821" : "#fbf7f0");
+      })();
     </script>
     <title>DSAVision - Interactive Algorithm & Data Structure Visualizer</title>
     <meta name="description" content="DSAVision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more." />
@@ -19,7 +32,6 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.dsavision.dev/" />
 
-    <meta name="theme-color" content="#2563EB" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

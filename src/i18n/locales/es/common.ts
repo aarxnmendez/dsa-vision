@@ -210,6 +210,10 @@ export const common = {
     reload: "Recargar",
     home: "Ir al inicio",
   },
+  theme: {
+    useLight: "Cambiar a modo claro",
+    useDark: "Cambiar a modo oscuro",
+  },
   course: {
     route: "Ruta",
     routeAria: "Ruta de aprendizaje",

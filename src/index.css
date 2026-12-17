@@ -24,7 +24,7 @@
   --font-body-md: "Nunito Sans", sans-serif;
   --font-label-caps: "Nunito Sans", sans-serif;
 
-  /* Surfaces: warm paper. */
+  /* Surfaces: warm paper in light mode, ink in dark mode (see [data-theme="dark"]). */
   --color-background: #fbf7f0;
   --color-surface: #fbf7f0;
   --color-surface-bright: #fbf7f0;
@@ -82,7 +82,7 @@
   --color-blue-600: #2563eb;
   --color-amber-600: #a36700;
 
-  /* Code panel: a paper editor. */
+  /* Code panel: a paper editor in light mode, an ink one in dark mode. */
   --color-code-bg: #fffdf9;
   --color-code-text: #1f2430;
   --color-code-muted: #666255;
@@ -145,6 +145,86 @@
 
 :root {
   color-scheme: light;
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Dark theme: only values change; every component keeps using the same tokens. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #151821;
+  --color-surface: #151821;
+  --color-surface-bright: #151821;
+  --color-surface-dim: #10131a;
+  --color-surface-container-lowest: #1f2331;
+  --color-surface-container-low: #1a1e2a;
+  --color-surface-container: #232838;
+  --color-surface-container-high: #2a3042;
+  --color-surface-container-highest: #323a4f;
+  --color-surface-variant: #2f3648;
+  --color-surface-tint: #6b96ff;
+  --color-outline: #8a90a6;
+  --color-outline-variant: #3d4560;
+  --color-on-background: #e8eaf2;
+  --color-on-surface: #e8eaf2;
+  --color-on-surface-variant: #a7adc2;
+  --color-inverse-surface: #e8eaf2;
+  --color-inverse-on-surface: #151821;
+  --color-inverse-primary: #2563eb;
+
+  --color-primary: #6b96ff;
+  --color-on-primary: #0b1530;
+  --color-primary-container: #8fb0ff;
+  --color-on-primary-container: #0b1530;
+  --color-primary-fixed: #1f2f5c;
+  --color-primary-fixed-dim: #3a5bb0;
+  --color-on-primary-fixed: #dbe6ff;
+  --color-on-primary-fixed-variant: #05070c;
+
+  --color-secondary: #4ade9f;
+  --color-on-secondary: #052e1f;
+  --color-secondary-container: #12382a;
+  --color-on-secondary-container: #7ff0c0;
+  --color-secondary-fixed: #134232;
+  --color-secondary-fixed-dim: #34d399;
+  --color-on-secondary-fixed: #d1fae5;
+  --color-on-secondary-fixed-variant: #7ff0c0;
+  --color-tertiary: #fbbf24;
+  --color-on-tertiary: #3d2600;
+  --color-tertiary-container: #f59e0b;
+  --color-on-tertiary-container: #3d2600;
+  --color-tertiary-fixed: #3d2c08;
+  --color-tertiary-fixed-dim: #fbbf24;
+  --color-on-tertiary-fixed: #fde7b0;
+  --color-on-tertiary-fixed-variant: #fcd877;
+
+  --color-error: #ff6b81;
+  --color-on-error: #3a0710;
+  --color-error-container: #4a1520;
+  --color-on-error-container: #ffc2cc;
+  --color-success: #34d399;
+  --color-success-dark: #0c8a63;
+  --color-blue-600: #6b96ff;
+  --color-amber-600: #fbbf24;
+
+  --color-edge: #4a5470;
+  --color-edge-shadow: #05070c;
+
+  --color-code-bg: #0f121a;
+  --color-code-text: #d7dbe8;
+  --color-code-muted: #a0a6bb;
+  --color-code-accent: #7aa2ff;
+  --color-code-keyword: #c4a7ff;
+  --color-code-string: #9ad9a5;
+  --color-code-number: #f5b983;
+
+  --color-state-idle: #3a4157;
 }
 
 @layer base {
@@ -284,6 +364,14 @@
       0 8px 14px -8px rgb(31 36 48 / 0.45);
   }
 
+  [data-theme="dark"] .depth {
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.12),
+      inset 0 -3px 0 rgb(0 0 0 / 0.25),
+      0 1px 2px rgb(0 0 0 / 0.6),
+      0 8px 14px -8px rgb(0 0 0 / 0.8);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .btn-3d,
     .btn-3d:hover:not(:disabled),
@@ -329,6 +417,12 @@
       inset 3px 0 0 rgb(255 255 255 / 0.18),
       inset -3px 0 0 rgb(0 0 0 / 0.08),
       0 8px 14px -8px rgb(31 36 48 / 0.45);
+  }
+
+  [data-theme="dark"] :is(.sort-bar-default, .sort-bar-active, .sort-bar-comparing, .sort-bar-pivot, .sort-bar-sorted) {
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.12),
+      inset -3px 0 0 rgb(0 0 0 / 0.15);
   }
 
   .sort-bar-default {
@@ -482,6 +576,14 @@
   border: 2px solid var(--color-edge);
   background: var(--color-surface-container-lowest);
   box-shadow: 0 2px 0 var(--color-edge-shadow);
+}
+
+[data-theme="dark"] .tactile-range::-webkit-slider-thumb {
+  background: var(--color-on-surface);
+}
+
+[data-theme="dark"] .tactile-range::-moz-range-thumb {
+  background: var(--color-on-surface);
 }
 
 .tactile-range:focus-visible {
