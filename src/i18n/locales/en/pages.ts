@@ -131,7 +131,7 @@ export const pages = {
       },
       space: {
         title: "Node Overhead",
-        text: "Each node stores a value plus pointer(s). Doubly linked lists use extra space for prev links but enable O(1) backward traversal.",
+        text: "Each node stores a value plus one or two pointers. Doubly linked lists use extra space for prev links but enable O(1) backward traversal.",
       },
     },
   },

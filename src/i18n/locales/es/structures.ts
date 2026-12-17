@@ -22,6 +22,7 @@ export const structures = {
   linkedList: {
     customInputDescription:
       "Introduce valores de nodos en orden de recorrido de cabeza a cola.",
+    size: "Número de nodos",
     listType: "Tipo de lista",
     operation: "Operación",
     operationAria: "Operación de lista enlazada",
@@ -35,14 +36,14 @@ export const structures = {
       circular: "Circular",
     },
     operations: {
-      insertAtHead: "Insertar en cabeza — O(1)",
-      insertAtTail: "Insertar en cola — O(1)",
-      insertAtIndex: "Insertar en índice — O(n)",
-      deleteHead: "Eliminar cabeza — O(1)",
-      deleteTail: "Eliminar cola — O(n)",
-      deleteValue: "Eliminar por valor — O(n)",
-      search: "Búsqueda — O(n)",
-      reverse: "Invertir — O(n)",
+      insertAtHead: "Insertar al inicio",
+      insertAtTail: "Insertar al final",
+      insertAtIndex: "Insertar en un índice",
+      deleteHead: "Eliminar la cabeza",
+      deleteTail: "Eliminar la cola",
+      deleteValue: "Eliminar por valor",
+      search: "Buscar un valor",
+      reverse: "Invertir",
     },
   },
   queue: {
@@ -171,44 +172,7 @@ export const structures = {
       clearDescription: "O(n) · vaciar la pila",
     },
   },
-  legends: {
-    array: {
-      active: "Activo / Accedido",
-      shift: "Desplazamiento / Reorden",
-      success: "Insertado / Éxito",
-      vacant: "Vacante / Memoria",
-    },
-    linkedList: {
-      active: "Activo / Recorriendo",
-      newNode: "Nodo nuevo (pendiente)",
-      relinking: "Reenlace",
-      breaking: "Ruptura",
-      idleLink: "Enlace inactivo",
-    },
-    stack: {
-      active: "Cima / Activo",
-      incoming: "Apilar / Entrante",
-      delete: "Desapilar / Error",
-    },
-    queue: {
-      front: "Frente",
-      rear: "Final",
-      incoming: "Encolar / Entrante",
-      outgoing: "Desencolar / Saliente",
-    },
-    graph: {
-      current: "Nodo actual",
-      frontier: "En cola / pila",
-      visited: "Visitado / fijado",
-      activeEdge: "Arista revisada",
-      treeEdge: "Arista elegida",
-      rejectedEdge: "Arista descartada",
-      structureCurrent: "Nodo actual",
-      structureTarget: "Otro nodo",
-      structureDone: "Encontrado / añadido",
-      structureRemoved: "Eliminándose",
-    },
-  },
+
   quickSort: {
     pivotStrategy: "Estrategia de pivote",
     pivot: {
@@ -226,11 +190,6 @@ export const structures = {
     array: {
       memoryTitle_one: "Memoria contigua · {{count}} posición",
       memoryTitle_other: "Memoria contigua · {{count}} posiciones",
-      memoryBlockTitle: "Bloque de memoria contigua",
-      capacityHint_one:
-        "Capacidad: {{count}} ranura — los índices son direcciones fijas en el bloque",
-      capacityHint_other:
-        "Capacidad: {{count}} ranuras — los índices son direcciones fijas en el bloque",
     },
     stack: {
       topBadge: "cima",
@@ -242,9 +201,6 @@ export const structures = {
       rearPointer: "final",
       capacitySummary: "COLA · {{size}} / {{max}} elementos",
       ariaLabel: "Cola con {{size}} de {{max}} elementos",
-      frontBadge: "FRENTE",
-      rearBadge: "FINAL",
-      frontRearBadge: "FRENTE",
     },
     graph: {
       ariaLabel: "Grafo con {{nodes}} nodos y {{edges}} aristas",
@@ -259,8 +215,6 @@ export const structures = {
       portNull: "null",
       portPrev: "prev",
       portNext: "next",
-      circularBackEdgeHint:
-        "El arco ortogonal exterior reconecta cola.next de vuelta a cabeza",
     },
   },
 } as const;

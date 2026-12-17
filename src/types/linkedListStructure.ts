@@ -24,7 +24,6 @@ export type LinkedListNodeHighlight =
   | "default"
   | "active"
   | "accessed"
-  | "comparing"
   | "creating"
   | "inserted"
   | "deleted"
@@ -61,7 +60,7 @@ export interface LinkedListConnection {
   state: LinkedListConnectionState;
 }
 
-export type LinkedListPointerId = "head" | "curr" | "prev" | "temp" | "tail";
+export type LinkedListPointerId = "head" | "curr" | "prev" | "temp" | "node" | "tail";
 
 export interface LinkedListPointer {
   id: LinkedListPointerId;
@@ -75,10 +74,10 @@ export interface LinkedListOperationStep {
   connections: LinkedListConnection[];
   operation: LinkedListOperationId;
   statusTitle: string;
-  statusDetail: string;
   stepMessage: string;
   stepExplanation: string;
-  codeLine: number;
+  /** Instruction to highlight in the code panel. */
+  codeKey: string;
   pointers: LinkedListPointer[];
   found: boolean;
 }

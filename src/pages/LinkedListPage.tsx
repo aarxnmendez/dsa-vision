@@ -10,30 +10,23 @@ import { AlgorithmExplanationContent } from "../components/panels/AlgorithmExpla
 import { CodePanel } from "../components/panels/CodePanel";
 import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShell";
 import { StatusCard } from "../components/panels/StatusCard";
-import {
-  LinkedListStructureLegendBar,
-  LinkedListStructureVisualizer,
-} from "../components/visualizers/LinkedListStructureVisualizer";
+import { LinkedListStructureVisualizer } from "../components/visualizers/LinkedListStructureVisualizer";
+import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useLinkedListStructureVisualizer } from "../hooks/useLinkedListStructureVisualizer";
+import { useLegend } from "../hooks/useLegend";
 import {
   useAlgorithmExplanation,
   usePageMeta,
 } from "../hooks/useAlgorithmExplanation";
 import { DATA_SETUP_ICON } from "../constants/copy";
 
-function formatPointerMovement(
-  pointers: { id: string; nodeId: string }[],
-): string | undefined {
-  if (pointers.length === 0) return undefined;
-  return pointers.map((pointer) => `${pointer.id} → node ${pointer.nodeId}`).join(" · ");
-}
-
 export function LinkedListPage() {
   const { t } = useTranslation("common");
   const pageMeta = usePageMeta("linkedList");
   const explanation = useAlgorithmExplanation("linkedList");
   const visualizer = useLinkedListStructureVisualizer();
+  const legend = <Legend items={useLegend("linkedList")} />;
   const transitionMs = getStepTransitionMs(visualizer.speed);
 
   const idleDisplay = buildLinkedListDisplayState(
@@ -47,15 +40,17 @@ export function LinkedListPage() {
   const displayListType =
     visualizer.currentStep?.listType ?? visualizer.listType;
 
+  // Inserting or deleting at an end runs the head or tail version of the operation.
+  const codeBundle =
+    linkedListCode[visualizer.currentStep?.operation ?? visualizer.operation][
+      visualizer.listType
+    ];
+
   const statusContent = visualizer.currentStep ? (
     <StatusCard
       title={visualizer.currentStep.statusTitle}
       detail={visualizer.currentStep.stepMessage}
-      pointerMovement={formatPointerMovement(visualizer.currentStep.pointers)}
-      isSuccess={
-        visualizer.currentStep.found ||
-        visualizer.currentStep.phase === "complete"
-      }
+      isSuccess={visualizer.currentStep.phase === "complete"}
       isError={visualizer.currentStep.phase === "not-found"}
     />
   ) : (
@@ -96,22 +91,21 @@ export function LinkedListPage() {
       }
     >
       <AlgorithmPageShell
-        heroLegend={<LinkedListStructureLegendBar />}
+        heroLegend={legend}
         hero={
-          <div className="flex min-h-[14rem] w-full items-center justify-center py-2">
-            <LinkedListStructureVisualizer
-              listType={displayListType}
-              nodes={displayNodes}
-              connections={displayConnections}
-              stepTransitionMs={transitionMs}
-            />
-          </div>
+          <LinkedListStructureVisualizer
+            listType={displayListType}
+            nodes={displayNodes}
+            connections={displayConnections}
+            pointers={visualizer.currentStep?.pointers ?? []}
+            stepTransitionMs={transitionMs}
+          />
         }
         statusSection={statusContent}
         codeColumn={
           <CodePanel
-            codeByLanguage={linkedListCode}
-            activeLine={visualizer.currentStep?.codeLine ?? 1}
+            code={codeBundle}
+            activeKey={visualizer.currentStep?.codeKey}
             stepExplanation={visualizer.currentStep?.stepExplanation}
             showStepFooter
           />

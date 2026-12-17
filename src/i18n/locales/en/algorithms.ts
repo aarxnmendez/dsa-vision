@@ -1212,22 +1212,19 @@ export const algorithms = {
       },
       allocate: {
         statusTitle: "Allocate new node",
-        statusDetail: "Created node({{value}}) in memory.",
         stepMessage:
-          "New node ({{value}}) sits inline before the current head — not linked yet.",
+          "{{value}} sits before the current head, not linked yet.",
         stepExplanation:
           "Node allocation is O(1). Pointers are assigned in the next step.",
       },
       link: {
         statusTitle: "Link new node",
-        statusDetail: "node.next = formerHead",
-        stepMessage: "Connect {{value}} → {{formerHeadValue}}.",
+        stepMessage: "The next of {{value}} points to {{formerHeadValue}}.",
         stepExplanation:
           "The new node points to the previous head. Head pointer updates next.",
       },
       complete: {
         statusTitle: "Update head pointer",
-        statusDetail: "Head pointer updated. Operation finished in O(1).",
         stepMessage: "{{value}} is now the head of the list.",
         stepExplanation:
           "Head insertion is constant time for all three list variants.",
@@ -1238,37 +1235,34 @@ export const algorithms = {
         statusDetail: "Append {{value}} after the current tail.",
         stepExplanation: {
           circular:
-            "Tail pointer gives O(1) access — append, then reconnect tail.next to head.",
+            "The tail pointer gives O(1) access: append the node, then connect it back to the head.",
           default:
-            "An explicit tail pointer makes append O(1) without walking from head.",
+            "With a tail pointer, appending is O(1): there is no need to walk the list.",
         },
       },
       allocate: {
         statusTitle: "Allocate new node",
-        statusDetail: "Created node({{value}}) in memory.",
         stepMessage:
-          "New node ({{value}}) sits inline to the right of the tail — not linked yet.",
+          "{{value}} sits after the tail, not linked yet.",
         stepExplanation:
           "Node allocation is O(1). The tail pointer targets the current last node directly.",
       },
       link: {
         statusTitle: "Link new node",
-        statusDetail: "tail.next = newNode",
-        stepMessage: "Connect {{tailValue}} → {{value}}.",
+        stepMessage: "The next of {{tailValue}} points to {{value}}.",
         stepExplanation:
-          "Only the tail's next pointer changes — still O(1), no traversal.",
+          "Only the tail's next pointer changes: still O(1), no traversal.",
       },
       complete: {
         statusTitle: "Update tail pointer",
-        statusDetail: "Tail pointer now references the new last node.",
         stepMessage: {
-          circular: "{{value}} is the new tail — next reconnects to head.",
-          default: "{{value}} is the new tail — next is null.",
+          circular: "{{value}} is the new tail and its next goes back to the head.",
+          default: "{{value}} is the new tail and its next is null.",
         },
         stepExplanation: {
           circular:
             "Circular lists set newTail.next = head after advancing the tail pointer.",
-          default: "null on the new tail's next port marks the end of the list.",
+          default: "The null in the new tail's next marks the end of the list.",
         },
       },
     },
@@ -1279,29 +1273,24 @@ export const algorithms = {
           "Walk to the node before the insertion point, then relink pointers.",
       },
       traverse: {
+        stepMessage: "prev is at {{value}} and keeps moving.",
+        stepExplanation: "Inserting at index i takes i hops from the head.",
         statusTitle: "Traverse to index {{index}}",
-        statusDetail: "curr at node with value {{value}}.",
       },
       reachPredecessor: {
+        stepMessage: "prev is at {{value}}: the new node goes right after it.",
         statusTitle: "Reach predecessor at index {{index}}",
-        statusDetail: "curr at node with value {{value}}.",
       },
-      traverseMessage:
-        "Advance until the insertion gap is found.",
-      traverseExplanation:
-        "Insertion at index i requires i pointer hops from the head.",
       splice: {
         statusTitle: "Splice new node",
-        statusDetail: "prev.next = newNode; newNode.next = next",
         stepMessage:
-          "Inserted {{value}} between {{prevValue}} and the successor.",
+          "{{value}} now sits between {{prevValue}} and the next node.",
         stepExplanation:
           "Two or three pointer updates splice the node in O(1) after traversal.",
       },
       complete: {
         statusTitle: "Insert complete",
-        statusDetail: "Value {{value}} now sits at index {{index}}.",
-        stepMessage: "Middle insertion finished.",
+        stepMessage: "The node is now part of the list.",
         stepExplanation:
           "Overall time is O(n) due to traversal to the index.",
       },
@@ -1309,7 +1298,6 @@ export const algorithms = {
     deleteHead: {
       empty: {
         statusTitle: "List is empty",
-        statusDetail: "Nothing to delete.",
         stepMessage: "Head deletion requires at least one node.",
         stepExplanation: "Head deletion requires at least one node.",
       },
@@ -1320,14 +1308,9 @@ export const algorithms = {
       },
       unlink: {
         statusTitle: "Unlink head",
-        statusDetail: {
-          circularSingle:
-            "Break the self-loop — head and tail become null.",
-          default: "head = head.next",
-        },
         stepMessage: {
-          circularSingle: "Breaking the circular self-link on {{value}}.",
-          default: "Breaking link from {{value}} to the successor.",
+          circularSingle: "{{value}} no longer points to itself.",
+          default: "The link from {{value}} to the next node is cut.",
         },
         stepExplanation: {
           circularSingle:
@@ -1339,8 +1322,6 @@ export const algorithms = {
       },
       relinkTail: {
         statusTitle: "Relink tail → head",
-        statusDetail:
-          "tail.next must target the new head in a circular list.",
         stepMessage:
           "Point tail ({{tailValue}}) to new head ({{headValue}}).",
         stepExplanation:
@@ -1348,14 +1329,10 @@ export const algorithms = {
       },
       complete: {
         statusTitle: "Delete complete",
-        statusDetail: {
-          circularSingle: "Removed {{value}}. List is now empty.",
-          default: "Removed {{value}}. Head advanced in O(1).",
-        },
         stepMessage: {
-          circularSingle: "Head and tail are null — circular list cleared.",
+          circularSingle: "The list is empty, with no head or tail.",
           circular: "Head advanced and tail.next points to the new head.",
-          doubly: "New head prev is null — forward link intact.",
+          doubly: "The new head has no previous node: its prev is null.",
           default: "Head advanced to the next node.",
         },
         stepExplanation: {
@@ -1365,58 +1342,50 @@ export const algorithms = {
             "Tail.next must follow the head pointer after every head removal.",
           doubly:
             "Doubly lists also clear the new head's prev pointer to null.",
-          default: "Only pointer updates — no traversal required.",
+          default: "Only pointers change, with no traversal.",
         },
       },
     },
     deleteTail: {
       doublyIntro: {
-        statusDetail: "Remove the last node using tail.prev — O(1).",
+        statusDetail: "Remove the last node through tail.prev, in O(1).",
         stepExplanation:
           "Doubly linked lists expose the predecessor directly from the tail node.",
       },
       singlyIntro: {
         statusDetail: {
-          circular: "Remove the last node in the circular chain.",
-          default: "Remove the last node in the chain.",
+          circular: "Remove the last node of the circular list.",
+          default: "Remove the last node of the list.",
         },
         stepExplanation:
-          "Singly linked lists must walk from head to the penultimate node — O(n) time.",
+          "Singly linked lists must walk from head to the penultimate node: O(n).",
       },
       accessTail: {
         statusTitle: "Access tail and predecessor",
-        statusDetail: "tail.prev points to {{value}}.",
         stepMessage:
-          "No traversal needed — jump to tail and follow prev in O(1).",
+          "No traversal needed: from the tail, prev leads to the previous node in O(1).",
         stepExplanation:
-          "No traversal needed — jump to tail and follow prev in O(1).",
+          "No traversal needed: from the tail, prev leads to the previous node in O(1).",
       },
       walk: {
+        stepMessage: "prev is at {{value}} and moves toward the tail.",
         statusTitle: "Walk from head",
-        statusDetail: "curr at node {{value}}.",
         stepExplanation:
           "Each hop costs O(1), but finding the penultimate node requires O(n) hops.",
       },
       penultimate: {
         statusTitle: "Penultimate node reached",
-        statusDetail: "Node {{value}} is before the tail.",
-        stepMessage: "Stop here — this is the node whose next pointer must be updated.",
+        stepMessage: "Stop here: this is the node whose next pointer must be updated.",
         stepExplanation:
-          "Singly lists cannot delete the tail in O(1) without a tail pointer and backward links.",
+          "Without backward links, a singly linked list cannot delete its tail in O(1).",
       },
-      walkMessage: "Advance curr toward the tail one node at a time.",
       breakLink: {
         statusTitle: "Break tail link",
-        statusDetail: {
-          doubly: "Set penultimate.next = null.",
-          circular: "Set penultimate.next = head.",
-          default: "Set penultimate.next = null.",
-        },
         stepMessage: {
-          doubly: "Unlink {{tailValue}} — penultimate.next becomes null.",
+          doubly: "{{tailValue}} is unlinked: the next of the penultimate becomes null.",
           circular:
-            "Unlink {{tailValue}} — penultimate.next points to head.",
-          default: "Unlink {{tailValue}} — penultimate.next becomes null.",
+            "{{tailValue}} is unlinked: the next of the penultimate points to the head.",
+          default: "{{tailValue}} is unlinked: the next of the penultimate becomes null.",
         },
         stepExplanation: {
           circular:
@@ -1427,14 +1396,10 @@ export const algorithms = {
       },
       complete: {
         statusTitle: "Delete complete",
-        statusDetail: {
-          doubly: "Tail removed in O(1) time.",
-          default: "Tail removed and predecessor relinked.",
-        },
         stepMessage: {
-          doubly: "Penultimate.next is null — tail node freed.",
-          circular: "Penultimate now points to head — tail node freed.",
-          default: "Penultimate.next is null — tail node freed.",
+          doubly: "The penultimate is the new tail and its next is null.",
+          circular: "The penultimate is the new tail and points to the head.",
+          default: "The penultimate is the new tail and its next is null.",
         },
         stepExplanation: {
           doubly:
@@ -1442,7 +1407,7 @@ export const algorithms = {
           circular:
             "Circular lists reconnect the penultimate node to head.",
           default:
-            "null on the penultimate next port marks the new list termination.",
+            "The null in the penultimate's next marks the new end of the list.",
         },
       },
     },
@@ -1454,57 +1419,49 @@ export const algorithms = {
       },
       empty: {
         statusTitle: "Value not found",
-        statusDetail: "Empty list.",
         stepMessage: "Cannot delete {{target}} from an empty list.",
         stepExplanation: "Search and delete require at least one node.",
       },
       scanning: {
         statusTitle: "Scanning nodes",
-        statusDetail: "curr.value = {{value}}",
-        stepMessage: "Advance curr (and prev) until the target appears.",
+        stepMessage: "{{value}} is not {{target}}: on to the next node.",
         stepExplanation:
           "Deletion by value requires O(n) search in the worst case.",
       },
       match: {
         statusTitle: "Match found",
-        statusDetail: "curr.value = {{value}}",
-        stepMessage: "Splice out node with value {{target}}.",
+        stepMessage: "The node with value {{target}} is taken out.",
         stepExplanation: "Rewire prev.next to skip the deleted node.",
       },
       complete: {
         statusTitle: "Delete complete",
-        statusDetail: "Removed first occurrence of {{target}}.",
-        stepMessage: "Pointers rewired around the deleted node.",
-        stepExplanation: "Time is O(n) for search plus O(1) splice.",
+        stepMessage: "Its neighbours are now connected to each other.",
+        stepExplanation: "Finding the node costs O(n); removing it, O(1).",
       },
       notFound: {
         statusTitle: "Value not found",
-        statusDetail: "No node stores {{target}}.",
         stepMessage: "Traversal finished without a match.",
-        stepExplanation: "Every node was inspected — target absent.",
+        stepExplanation: "Every node was checked and none matches.",
       },
     },
     search: {
       intro: {
         statusDetail: "Search for value {{target}}.",
         stepExplanation:
-          "Walk node by node — there is no random access by index.",
+          "Walk node by node: a list cannot jump to an index.",
       },
       compare: {
-        statusTitle: "Compare at node {{index}}",
-        statusDetail: "curr.value = {{value}}",
-        stepMessage: "Advance curr along next pointers.",
-        stepExplanation: "Linear scan — O(n) worst case.",
+        statusTitle: "Compare at index {{index}}",
+        stepMessage: "{{value}} is not {{target}}: on to the next node.",
+        stepExplanation: "It is a linear scan: O(n) in the worst case.",
       },
       found: {
         statusTitle: "Target found",
-        statusDetail: "curr.value = {{value}}",
-        stepMessage: "Match at node index {{index}}.",
+        stepMessage: "Match at index {{index}}.",
         stepExplanation: "Search stops at the first matching node.",
       },
       notFound: {
         statusTitle: "Target not found",
-        statusDetail: "{{target}} is not in the list.",
         stepMessage: "Every node was visited.",
         stepExplanation: "Search cost is O(n) when the value is absent.",
       },
@@ -1523,51 +1480,34 @@ export const algorithms = {
       },
       trivialComplete: {
         statusTitle: "Nothing to reverse",
-        statusDetail: "List unchanged.",
-        stepMessage: "Reversal complete trivially.",
-        stepExplanation: "Iterate only when at least two nodes exist.",
+        stepMessage: "The list stays the same.",
+        stepExplanation: "There is something to reverse only from two nodes on.",
       },
-      breakLink: {
-        statusTitle: "Step {{step}}: break curr → next",
-        statusDetail: {
-          withPrev:
-            "Disconnect {{value}} from its successor — next becomes null.",
-          head: "Disconnect head from its successor — next becomes null.",
-        },
-        stepMessage:
-          "curr at {{value}}. The forward link is severed before relinking to prev.",
+      saveNext: {
+        statusTitle: "Save what follows {{value}}",
+        stepMessage: "temp keeps the next of {{value}} before it changes.",
         stepExplanation:
-          "Explicit null marks termination while the old forward edge breaks.",
+          "Without that copy, changing the link would lose the rest of the list.",
       },
       relink: {
-        statusTitle: "Step {{step}}: relink {{value}} backward",
-        statusDetail: {
-          withPrev:
-            "curr.next now targets {{prevValue}}.",
-          head: "Head now points to null — former first link reversed.",
-        },
-        stepMessage: "Forward edge removed; backward edge established.",
+        statusTitle: "{{value}} points backward",
+        stepMessage: "The link of {{value}} now goes the other way.",
         stepExplanation:
-          "Advance prev ← curr and curr ← temp after each flip.",
+          "Then prev moves to curr and curr moves to temp, and the next node follows.",
       },
       complete: {
         statusTitle: "Reverse complete",
-        statusDetail: {
-          circular:
-            "Visual order flipped — head → successor and tail → head restored.",
-          default: "Visual order flipped — new head at the start.",
-        },
         stepMessage: {
           circular:
-            "Every node links forward; the tail closes the loop back to head.",
+            "Every link is reversed and the tail closes the loop with the head again.",
           default:
-            "Nodes reorder left-to-right to match the reversed pointer chain.",
+            "The nodes are shown in their new order, from head to tail.",
         },
         stepExplanation: {
           circular:
-            "Circular lists never terminate in null — tail.next must target the new head.",
+            "A circular list never ends in null: the tail points to the new head.",
           default:
-            "The old tail becomes head; the grid now reflects natural traversal order.",
+            "The old tail is now the head. The total cost is O(n).",
         },
       },
     },

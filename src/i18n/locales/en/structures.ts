@@ -21,6 +21,7 @@ export const structures = {
   linkedList: {
     customInputDescription:
       "Enter node values in traversal order from head to tail.",
+    size: "Number of nodes",
     listType: "List Type",
     operation: "Operation",
     operationAria: "Linked list operation",
@@ -29,19 +30,19 @@ export const structures = {
     index: "Index",
     searchTarget: "Search Target",
     types: {
-      singly: "Singly Linked",
-      doubly: "Doubly Linked",
-      circular: "Circular Linked",
+      singly: "Singly",
+      doubly: "Doubly",
+      circular: "Circular",
     },
     operations: {
-      insertAtHead: "Insert at Head — O(1)",
-      insertAtTail: "Insert at Tail — O(1)",
-      insertAtIndex: "Insert at Index — O(n)",
-      deleteHead: "Delete Head — O(1)",
-      deleteTail: "Delete Tail — O(n)",
-      deleteValue: "Delete by Value — O(n)",
-      search: "Search — O(n)",
-      reverse: "Reverse — O(n)",
+      insertAtHead: "Insert at Head",
+      insertAtTail: "Insert at Tail",
+      insertAtIndex: "Insert at Index",
+      deleteHead: "Delete Head",
+      deleteTail: "Delete Tail",
+      deleteValue: "Delete by Value",
+      search: "Search",
+      reverse: "Reverse",
     },
   },
   queue: {
@@ -170,44 +171,7 @@ export const structures = {
       clearDescription: "O(n) · empty the stack",
     },
   },
-  legends: {
-    array: {
-      active: "Active / Accessed",
-      shift: "Shift / Reorder",
-      success: "Inserted / Success",
-      vacant: "Vacant / Memory",
-    },
-    linkedList: {
-      active: "Active / Traversing",
-      newNode: "New node (pending)",
-      relinking: "Relinking",
-      breaking: "Breaking",
-      idleLink: "Idle link",
-    },
-    stack: {
-      active: "TOP / Active",
-      incoming: "Push / Incoming",
-      delete: "Pop / Error",
-    },
-    queue: {
-      front: "Front",
-      rear: "Rear",
-      incoming: "Enqueue / Incoming",
-      outgoing: "Dequeue / Outgoing",
-    },
-    graph: {
-      current: "Current node",
-      frontier: "In queue / stack",
-      visited: "Visited / settled",
-      activeEdge: "Edge being checked",
-      treeEdge: "Selected edge",
-      rejectedEdge: "Discarded edge",
-      structureCurrent: "Current node",
-      structureTarget: "Other node",
-      structureDone: "Found / added",
-      structureRemoved: "Being removed",
-    },
-  },
+
   quickSort: {
     pivotStrategy: "Pivot Strategy",
     pivot: {
@@ -225,11 +189,6 @@ export const structures = {
     array: {
       memoryTitle_one: "Contiguous memory · {{count}} slot",
       memoryTitle_other: "Contiguous memory · {{count}} slots",
-      memoryBlockTitle: "Contiguous memory block",
-      capacityHint_one:
-        "Capacity: {{count}} slot — indices are fixed addresses in the block",
-      capacityHint_other:
-        "Capacity: {{count}} slots — indices are fixed addresses in the block",
     },
     stack: {
       topBadge: "top",
@@ -241,9 +200,6 @@ export const structures = {
       rearPointer: "rear",
       capacitySummary: "QUEUE · {{size}} / {{max}} elements",
       ariaLabel: "Queue with {{size}} of {{max}} elements",
-      frontBadge: "FRONT",
-      rearBadge: "REAR",
-      frontRearBadge: "FRONT",
     },
     graph: {
       ariaLabel: "Graph with {{nodes}} nodes and {{edges}} edges",
@@ -258,8 +214,6 @@ export const structures = {
       portNull: "null",
       portPrev: "prev",
       portNext: "next",
-      circularBackEdgeHint:
-        "The orthogonal back-edge routes tail.next around the list exterior back to head",
     },
   },
 } as const;

@@ -6,6 +6,7 @@ import type {
 } from "../../types/linkedListStructure";
 import { DatasetSetupPanel } from "./DatasetSetupPanel";
 import { Select } from "../ui/Select";
+import { NumberField } from "../ui/NumberField";
 import { sectionLabelClass } from "../ui/sectionLabel";
 
 interface LinkedListSetupPanelProps {
@@ -59,8 +60,14 @@ const OPERATION_LABEL_KEYS = {
   reverse: "linkedList.operations.reverse",
 } as const satisfies Record<LinkedListOperationId, string>;
 
-const compactFieldClass =
-  "w-full rounded-xl border-2 border-surface-variant bg-surface px-3 py-2 font-body-md text-sm focus:border-primary focus:outline-none";
+function operationCost(operation: LinkedListOperationId, listType: LinkedListType): string {
+  const isConstant =
+    operation === "insert-at-head" ||
+    operation === "insert-at-tail" ||
+    operation === "delete-head" ||
+    (operation === "delete-tail" && listType === "doubly");
+  return isConstant ? "O(1)" : "O(n)";
+}
 
 export function LinkedListSetupPanel({
   values,
@@ -88,29 +95,17 @@ export function LinkedListSetupPanel({
     () =>
       OPERATION_IDS.map((id) => ({
         value: id,
-        label: t(OPERATION_LABEL_KEYS[id]),
+        label: `${t(OPERATION_LABEL_KEYS[id])} · ${operationCost(id, listType)}`,
       })),
-    [t],
+    [listType, t],
   );
 
   return (
     <div className="flex flex-col gap-3">
-      <DatasetSetupPanel
-        embedded
-        arraySize={listSize}
-        onArraySizeChange={onListSizeChange}
-        onRandomize={onRandomize}
-        preserveArrayOrder
-        array={values}
-        customInputDescription={t("linkedList.customInputDescription")}
-        arrayPlaceholder="42, 17, 83, 5, 61"
-        onApplyCustomDataset={({ array }) => onApplyCustomDataset(array)}
-      />
-
       <div className="rounded-2xl border-2 border-surface-variant bg-surface-container-lowest p-3 flex flex-col gap-3">
         <div className="flex flex-col gap-1.5">
           <span className={sectionLabelClass}>{t("linkedList.listType")}</span>
-          <div className="grid grid-cols-1 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {LIST_TYPE_IDS.map((id) => {
               const isActive = listType === id;
               return (
@@ -118,11 +113,12 @@ export function LinkedListSetupPanel({
                   key={id}
                   type="button"
                   onClick={() => onListTypeChange(id)}
+                  aria-pressed={isActive}
                   className={[
-                    "rounded-xl border-2 px-3 py-2 text-left text-sm font-semibold transition-colors cursor-pointer",
+                    "rounded-xl btn-3d btn-3d-sm border-2 border-edge px-2 py-2 text-center text-sm font-semibold cursor-pointer",
                     isActive
-                      ? "border-primary bg-primary-fixed text-primary"
-                      : "border-surface-variant bg-surface text-on-surface-variant hover:border-primary/40",
+                      ? "bg-primary-fixed text-on-primary-fixed"
+                      : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-low",
                   ].join(" ")}
                 >
                   {t(LIST_TYPE_LABEL_KEYS[id])}
@@ -146,58 +142,44 @@ export function LinkedListSetupPanel({
         </div>
 
         {needsIndexInput && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="linked-list-operation-index" className={sectionLabelClass}>
-              {t("linkedList.index")}
-            </label>
-            <input
-              id="linked-list-operation-index"
-              type="number"
-              min={0}
-              max={Math.max(values.length, 0)}
-              value={operationIndex}
-              onChange={(event) =>
-                onOperationIndexChange(Number(event.target.value))
-              }
-              className={[compactFieldClass, "no-spinner"].join(" ")}
-            />
-          </div>
+          <NumberField
+            label={t("linkedList.index")}
+            value={operationIndex}
+            min={0}
+            max={values.length}
+            onChange={onOperationIndexChange}
+          />
         )}
 
         {needsValueInput && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="linked-list-operation-value" className={sectionLabelClass}>
-              {t("linkedList.valueToInsert")}
-            </label>
-            <input
-              id="linked-list-operation-value"
-              type="number"
-              value={operationValue}
-              onChange={(event) =>
-                onOperationValueChange(Number(event.target.value))
-              }
-              className={[compactFieldClass, "no-spinner"].join(" ")}
-            />
-          </div>
+          <NumberField
+            label={t("linkedList.valueToInsert")}
+            value={operationValue}
+            onChange={onOperationValueChange}
+          />
         )}
 
         {needsSearchTarget && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="linked-list-search-target" className={sectionLabelClass}>
-              {t("linkedList.searchTarget")}
-            </label>
-            <input
-              id="linked-list-search-target"
-              type="number"
-              value={searchTarget}
-              onChange={(event) =>
-                onSearchTargetChange(Number(event.target.value))
-              }
-              className={[compactFieldClass, "no-spinner"].join(" ")}
-            />
-          </div>
+          <NumberField
+            label={t("linkedList.searchTarget")}
+            value={searchTarget}
+            onChange={onSearchTargetChange}
+          />
         )}
       </div>
+
+      <DatasetSetupPanel
+        embedded
+        sizeLabel={t("linkedList.size")}
+        arraySize={listSize}
+        onArraySizeChange={onListSizeChange}
+        onRandomize={onRandomize}
+        preserveArrayOrder
+        array={values}
+        customInputDescription={t("linkedList.customInputDescription")}
+        arrayPlaceholder="42, 17, 83, 5, 61"
+        onApplyCustomDataset={({ array }) => onApplyCustomDataset(array)}
+      />
     </div>
   );
 }

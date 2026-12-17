@@ -1234,11 +1234,11 @@ export const algorithms = {
     operations: {
       "insert-at-head": "Insertar al inicio",
       "insert-at-tail": "Insertar al final",
-      "insert-at-index": "Insertar en índice",
-      "delete-head": "Eliminar cabeza",
-      "delete-tail": "Eliminar cola",
+      "insert-at-index": "Insertar en un índice",
+      "delete-head": "Eliminar la cabeza",
+      "delete-tail": "Eliminar la cola",
       "delete-value": "Eliminar por valor",
-      search: "Búsqueda",
+      search: "Buscar un valor",
       reverse: "Invertir",
     },
     insertAtHead: {
@@ -1248,23 +1248,20 @@ export const algorithms = {
           "Crear un nuevo nodo y apuntarlo a la antigua cabeza toma tiempo O(1).",
       },
       allocate: {
-        statusTitle: "Asignar nuevo nodo",
-        statusDetail: "Nodo node({{value}}) creado en memoria.",
+        statusTitle: "Crear el nodo nuevo",
         stepMessage:
-          "El nuevo nodo ({{value}}) queda en línea antes de la cabeza actual — aún sin enlazar.",
+          "{{value}} se coloca antes de la cabeza actual, todavía sin enlazar.",
         stepExplanation:
           "La asignación del nodo es O(1). Los punteros se asignan en el siguiente paso.",
       },
       link: {
-        statusTitle: "Enlazar nuevo nodo",
-        statusDetail: "node.next = formerHead",
-        stepMessage: "Conectar {{value}} → {{formerHeadValue}}.",
+        statusTitle: "Enlazar el nodo nuevo",
+        stepMessage: "El next de {{value}} apunta a {{formerHeadValue}}.",
         stepExplanation:
-          "El nuevo nodo apunta a la cabeza anterior. El puntero head se actualiza a continuación.",
+          "El nuevo nodo apunta a la cabeza anterior. En el siguiente paso se actualiza el puntero head.",
       },
       complete: {
-        statusTitle: "Actualizar puntero head",
-        statusDetail: "Puntero head actualizado. Operación finalizada en O(1).",
+        statusTitle: "Actualizar la cabeza",
         stepMessage: "{{value}} es ahora la cabeza de la lista.",
         stepExplanation:
           "La inserción en la cabeza es de tiempo constante para las tres variantes de lista.",
@@ -1275,70 +1272,62 @@ export const algorithms = {
         statusDetail: "Añadir {{value}} después de la cola actual.",
         stepExplanation: {
           circular:
-            "El puntero tail da acceso O(1) — añade y luego reconecta tail.next a head.",
+            "El puntero a la cola da acceso en O(1): se añade el nodo y luego se vuelve a conectar con la cabeza.",
           default:
-            "Un puntero tail explícito hace el append O(1) sin recorrer desde head.",
+            "Con un puntero a la cola, añadir al final es O(1): no hace falta recorrer la lista.",
         },
       },
       allocate: {
-        statusTitle: "Asignar nuevo nodo",
-        statusDetail: "Nodo node({{value}}) creado en memoria.",
+        statusTitle: "Crear el nodo nuevo",
         stepMessage:
-          "El nuevo nodo ({{value}}) queda en línea a la derecha de tail — aún sin enlazar.",
+          "{{value}} se coloca después de la cola, todavía sin enlazar.",
         stepExplanation:
           "La asignación del nodo es O(1). El puntero tail apunta directamente al último nodo actual.",
       },
       link: {
-        statusTitle: "Enlazar nuevo nodo",
-        statusDetail: "tail.next = newNode",
-        stepMessage: "Conectar {{tailValue}} → {{value}}.",
+        statusTitle: "Enlazar el nodo nuevo",
+        stepMessage: "El next de {{tailValue}} apunta a {{value}}.",
         stepExplanation:
-          "Solo cambia el puntero next de tail — sigue siendo O(1), sin recorrido.",
+          "Solo cambia el puntero next de la cola: sigue siendo O(1), sin recorrido.",
       },
       complete: {
-        statusTitle: "Actualizar puntero tail",
-        statusDetail: "El puntero tail ahora referencia el nuevo último nodo.",
+        statusTitle: "Actualizar la cola",
         stepMessage: {
-          circular: "{{value}} es el nuevo tail — next se reconecta a head.",
-          default: "{{value}} es el nuevo tail — next es null.",
+          circular: "{{value}} es la nueva cola y su next vuelve a la cabeza.",
+          default: "{{value}} es la nueva cola y su next es null.",
         },
         stepExplanation: {
           circular:
-            "Las listas circulares establecen newTail.next = head tras avanzar el puntero tail.",
-          default: "null en el puerto next del nuevo tail marca el final de la lista.",
+            "En una lista circular, el next de la nueva cola apunta a la cabeza.",
+          default: "El null en el next de la nueva cola marca el final de la lista.",
         },
       },
     },
     insertAtIndex: {
       intro: {
-        statusDetail: "Insertar {{value}} en el índice {{index}}.",
+        statusDetail: "{{value}} irá en el índice {{index}}.",
         stepExplanation:
           "Recorre hasta el nodo anterior al punto de inserción, luego reenlaza los punteros.",
       },
       traverse: {
+        stepMessage: "prev está en {{value}} y sigue avanzando.",
+        stepExplanation: "Insertar en el índice i requiere i saltos desde la cabeza.",
         statusTitle: "Recorrer hasta el índice {{index}}",
-        statusDetail: "curr en el nodo con valor {{value}}.",
       },
       reachPredecessor: {
-        statusTitle: "Alcanzar predecesor en el índice {{index}}",
-        statusDetail: "curr en el nodo con valor {{value}}.",
+        stepMessage: "prev está en {{value}}: el nodo nuevo va justo después.",
+        statusTitle: "Nodo anterior, en el índice {{index}}",
       },
-      traverseMessage:
-        "Avanza hasta encontrar el hueco de inserción.",
-      traverseExplanation:
-        "La inserción en el índice i requiere i saltos de puntero desde head.",
       splice: {
-        statusTitle: "Empalmar nuevo nodo",
-        statusDetail: "prev.next = newNode; newNode.next = next",
+        statusTitle: "Insertar el nodo nuevo",
         stepMessage:
-          "Insertado {{value}} entre {{prevValue}} y el sucesor.",
+          "{{value}} queda entre {{prevValue}} y el nodo siguiente.",
         stepExplanation:
           "Dos o tres actualizaciones de punteros empalman el nodo en O(1) tras el recorrido.",
       },
       complete: {
         statusTitle: "Inserción completada",
-        statusDetail: "El valor {{value}} queda ahora en el índice {{index}}.",
-        stepMessage: "Inserción intermedia finalizada.",
+        stepMessage: "El nodo ya forma parte de la lista.",
         stepExplanation:
           "El tiempo total es O(n) debido al recorrido hasta el índice.",
       },
@@ -1346,140 +1335,116 @@ export const algorithms = {
     deleteHead: {
       empty: {
         statusTitle: "La lista está vacía",
-        statusDetail: "Nada que eliminar.",
         stepMessage: "La eliminación de la cabeza requiere al menos un nodo.",
         stepExplanation: "La eliminación de la cabeza requiere al menos un nodo.",
       },
       intro: {
-        statusDetail: "Eliminar nodo cabeza ({{value}}).",
+        statusDetail: "Se elimina el primer nodo ({{value}}).",
         stepExplanation:
-          "Avanza head a head.next y descarta el nodo antiguo.",
+          "La cabeza pasa al nodo siguiente y el antiguo se descarta.",
       },
       unlink: {
-        statusTitle: "Desenlazar cabeza",
-        statusDetail: {
-          circularSingle:
-            "Rompe el bucle propio — head y tail pasan a null.",
-          default: "head = head.next",
-        },
+        statusTitle: "Desenlazar la cabeza",
         stepMessage: {
-          circularSingle: "Rompiendo el autoenlace circular en {{value}}.",
-          default: "Rompiendo el enlace de {{value}} al sucesor.",
+          circularSingle: "{{value}} deja de apuntarse a sí mismo.",
+          default: "Se corta el enlace de {{value}} con el nodo siguiente.",
         },
         stepExplanation: {
           circularSingle:
-            "Una lista circular de un nodo limpia head y tail cuando se rompe el bucle.",
+            "Con un solo nodo, al romper el bucle la lista se queda sin cabeza ni cola.",
           circular:
-            "Avanza head primero, luego reconecta tail.next al nuevo head.",
+            "Primero avanza la cabeza; después, la cola se conecta con la nueva.",
           default: "La eliminación de la cabeza es O(1) una vez leído el puntero next.",
         },
       },
       relinkTail: {
-        statusTitle: "Reenlazar tail → head",
-        statusDetail:
-          "tail.next debe apuntar al nuevo head en una lista circular.",
+        statusTitle: "Conectar la cola con la cabeza",
         stepMessage:
-          "Apuntar tail ({{tailValue}}) al nuevo head ({{headValue}}).",
+          "La cola ({{tailValue}}) apunta a la nueva cabeza ({{headValue}}).",
         stepExplanation:
-          "Sin esta actualización, tail.next seguiría referenciando el nodo head eliminado.",
+          "Sin este cambio, la cola seguiría apuntando al nodo eliminado.",
       },
       complete: {
         statusTitle: "Eliminación completada",
-        statusDetail: {
-          circularSingle: "Eliminado {{value}}. La lista queda vacía.",
-          default: "Eliminado {{value}}. Head avanzó en O(1).",
-        },
         stepMessage: {
-          circularSingle: "Head y tail son null — lista circular vaciada.",
-          circular: "Head avanzó y tail.next apunta al nuevo head.",
-          doubly: "El nuevo head tiene prev null — enlace forward intacto.",
-          default: "Head avanzó al siguiente nodo.",
+          circularSingle: "La lista queda vacía, sin cabeza ni cola.",
+          circular: "La cabeza ha avanzado y la cola apunta a la nueva.",
+          doubly: "La nueva cabeza ya no tiene nodo anterior: su prev es null.",
+          default: "La cabeza ha avanzado al nodo siguiente.",
         },
         stepExplanation: {
           circularSingle:
             "Las listas circulares de un solo nodo requieren limpiar ambos puntos de entrada.",
           circular:
-            "tail.next debe seguir al puntero head tras cada eliminación de cabeza.",
+            "Al eliminar la cabeza, la cola siempre tiene que apuntar a la nueva.",
           doubly:
-            "Las listas dobles también limpian el puntero prev del nuevo head a null.",
-          default: "Solo actualizaciones de punteros — no se requiere recorrido.",
+            "En una lista doble también hay que poner a null el prev de la nueva cabeza.",
+          default: "Solo se cambian punteros, sin recorrer la lista.",
         },
       },
     },
     deleteTail: {
       doublyIntro: {
-        statusDetail: "Elimina el último nodo usando tail.prev — O(1).",
+        statusDetail: "Elimina el último nodo a través de tail.prev, en O(1).",
         stepExplanation:
-          "Las listas doblemente enlazadas exponen el predecesor directamente desde el nodo tail.",
+          "Las listas doblemente enlazadas exponen el predecesor directamente desde la cola.",
       },
       singlyIntro: {
         statusDetail: {
-          circular: "Elimina el último nodo en la cadena circular.",
-          default: "Elimina el último nodo en la cadena.",
+          circular: "Elimina el último nodo de la lista circular.",
+          default: "Elimina el último nodo de la lista.",
         },
         stepExplanation:
-          "Las listas simplemente enlazadas deben recorrer desde head hasta el penúltimo nodo — tiempo O(n).",
+          "En una lista simple hay que recorrer desde la cabeza hasta el penúltimo nodo: O(n).",
       },
       accessTail: {
-        statusTitle: "Acceder a tail y predecesor",
-        statusDetail: "tail.prev apunta a {{value}}.",
+        statusTitle: "Ir a la cola y a su anterior",
         stepMessage:
-          "No se necesita recorrido — salta a tail y sigue prev en O(1).",
+          "No hace falta recorrer: desde la cola, prev lleva al nodo anterior en O(1).",
         stepExplanation:
-          "No se necesita recorrido — salta a tail y sigue prev en O(1).",
+          "No hace falta recorrer: desde la cola, prev lleva al nodo anterior en O(1).",
       },
       walk: {
-        statusTitle: "Recorrer desde head",
-        statusDetail: "curr en el nodo {{value}}.",
+        stepMessage: "prev está en {{value}} y avanza hacia la cola.",
+        statusTitle: "Recorrer desde la cabeza",
         stepExplanation:
           "Cada salto cuesta O(1), pero encontrar el penúltimo nodo requiere O(n) saltos.",
       },
       penultimate: {
         statusTitle: "Penúltimo nodo alcanzado",
-        statusDetail: "El nodo {{value}} está antes de tail.",
-        stepMessage: "Detente aquí — este es el nodo cuyo puntero next debe actualizarse.",
+        stepMessage: "Aquí se detiene: es el nodo cuyo puntero next hay que cambiar.",
         stepExplanation:
-          "Las listas simples no pueden eliminar tail en O(1) sin puntero tail y enlaces hacia atrás.",
+          "Sin enlaces hacia atrás, una lista simple no puede eliminar la cola en O(1).",
       },
-      walkMessage: "Avanza curr hacia tail un nodo a la vez.",
       breakLink: {
-        statusTitle: "Romper enlace de tail",
-        statusDetail: {
-          doubly: "Establece penultimate.next = null.",
-          circular: "Establece penultimate.next = head.",
-          default: "Establece penultimate.next = null.",
-        },
+        statusTitle: "Desenlazar la cola",
         stepMessage: {
-          doubly: "Desenlazar {{tailValue}} — penultimate.next pasa a null.",
+          doubly: "Se desenlaza {{tailValue}}: el next del penúltimo pasa a null.",
           circular:
-            "Desenlazar {{tailValue}} — penultimate.next apunta a head.",
-          default: "Desenlazar {{tailValue}} — penultimate.next pasa a null.",
+            "Se desenlaza {{tailValue}}: el next del penúltimo apunta a la cabeza.",
+          default: "Se desenlaza {{tailValue}}: el next del penúltimo pasa a null.",
         },
         stepExplanation: {
           circular:
-            "Las listas circulares simples reconectan el penúltimo nodo a head en lugar de null.",
+            "Las listas circulares simples conectan el penúltimo nodo con la cabeza, en lugar de con null.",
           default:
             "El último nodo se elimina cuando el puntero next de su predecesor pasa a null.",
         },
       },
       complete: {
         statusTitle: "Eliminación completada",
-        statusDetail: {
-          doubly: "Tail eliminado en tiempo O(1).",
-          default: "Tail eliminado y predecesor reenlazado.",
-        },
         stepMessage: {
-          doubly: "penultimate.next es null — nodo tail liberado.",
-          circular: "El penúltimo ahora apunta a head — nodo tail liberado.",
-          default: "penultimate.next es null — nodo tail liberado.",
+          doubly: "El penúltimo es la nueva cola y su next es null.",
+          circular: "El penúltimo es la nueva cola y apunta a la cabeza.",
+          default: "El penúltimo es la nueva cola y su next es null.",
         },
         stepExplanation: {
           doubly:
-            "La eliminación de tail en listas dobles evita el recorrido O(n) requerido en listas simples.",
+            "En una lista doble, eliminar la cola evita el recorrido O(n) de las listas simples.",
           circular:
-            "Las listas circulares reconectan el penúltimo nodo a head.",
+            "Las listas circulares conectan el penúltimo nodo con la cabeza.",
           default:
-            "null en el puerto next del penúltimo marca la nueva terminación de la lista.",
+            "El null en el next del penúltimo marca el nuevo final de la lista.",
         },
       },
     },
@@ -1487,61 +1452,53 @@ export const algorithms = {
       intro: {
         statusDetail: "Elimina el primer nodo con valor {{target}}.",
         stepExplanation:
-          "Recorre mientras rastreas prev para empalmar y extraer el nodo coincidente.",
+          "Se recorre la lista guardando el nodo anterior, para poder saltar el que coincide.",
       },
       empty: {
         statusTitle: "Valor no encontrado",
-        statusDetail: "Lista vacía.",
         stepMessage: "No se puede eliminar {{target}} de una lista vacía.",
         stepExplanation: "La búsqueda y eliminación requieren al menos un nodo.",
       },
       scanning: {
-        statusTitle: "Escaneando nodos",
-        statusDetail: "curr.value = {{value}}",
-        stepMessage: "Avanza curr (y prev) hasta que aparezca el objetivo.",
+        statusTitle: "Recorriendo los nodos",
+        stepMessage: "{{value}} no es {{target}}: se pasa al siguiente nodo.",
         stepExplanation:
           "La eliminación por valor requiere búsqueda O(n) en el peor caso.",
       },
       match: {
         statusTitle: "Coincidencia encontrada",
-        statusDetail: "curr.value = {{value}}",
-        stepMessage: "Empalmar y extraer el nodo con valor {{target}}.",
-        stepExplanation: "Reconecta prev.next para saltar el nodo eliminado.",
+        stepMessage: "Se extrae el nodo con valor {{target}}.",
+        stepExplanation: "El next del nodo anterior salta el nodo eliminado.",
       },
       complete: {
         statusTitle: "Eliminación completada",
-        statusDetail: "Eliminada la primera ocurrencia de {{target}}.",
-        stepMessage: "Punteros reenlazados alrededor del nodo eliminado.",
-        stepExplanation: "El tiempo es O(n) por la búsqueda más O(1) por el empalme.",
+        stepMessage: "Los nodos vecinos ya están conectados entre sí.",
+        stepExplanation: "Buscar el nodo cuesta O(n); quitarlo, O(1).",
       },
       notFound: {
         statusTitle: "Valor no encontrado",
-        statusDetail: "Ningún nodo almacena {{target}}.",
         stepMessage: "Recorrido finalizado sin coincidencia.",
-        stepExplanation: "Se inspeccionó cada nodo — objetivo ausente.",
+        stepExplanation: "Se han revisado todos los nodos y ninguno coincide.",
       },
     },
     search: {
       intro: {
         statusDetail: "Buscar el valor {{target}}.",
         stepExplanation:
-          "Recorre nodo a nodo — no hay acceso aleatorio por índice.",
+          "Se avanza nodo a nodo: una lista no permite ir directamente a un índice.",
       },
       compare: {
-        statusTitle: "Comparar en el nodo {{index}}",
-        statusDetail: "curr.value = {{value}}",
-        stepMessage: "Avanza curr a lo largo de los punteros next.",
-        stepExplanation: "Escaneo lineal — peor caso O(n).",
+        statusTitle: "Comparar en el índice {{index}}",
+        stepMessage: "{{value}} no es {{target}}: se pasa al siguiente nodo.",
+        stepExplanation: "Es un recorrido lineal: O(n) en el peor caso.",
       },
       found: {
         statusTitle: "Objetivo encontrado",
-        statusDetail: "curr.value = {{value}}",
-        stepMessage: "Coincidencia en el índice de nodo {{index}}.",
+        stepMessage: "Coincidencia en el índice {{index}}.",
         stepExplanation: "La búsqueda se detiene en el primer nodo coincidente.",
       },
       notFound: {
         statusTitle: "Objetivo no encontrado",
-        statusDetail: "{{target}} no está en la lista.",
         stepMessage: "Se visitó cada nodo.",
         stepExplanation: "El coste de búsqueda es O(n) cuando el valor está ausente.",
       },
@@ -1550,61 +1507,44 @@ export const algorithms = {
       intro: {
         statusDetail: {
           trivial: "Invierte la dirección del puntero de cada nodo.",
-          default: "Invierte la lista enlazada en el lugar.",
+          default: "Invierte la lista sin crear otra.",
         },
         stepExplanation: {
           trivial: "Las listas con cero o un nodo ya están invertidas.",
           default:
-            "Rastrea prev, curr y temp mientras inviertes cada puntero next un nodo a la vez.",
+            "prev, curr y temp guardan la posición mientras se invierte el next de cada nodo.",
         },
       },
       trivialComplete: {
         statusTitle: "Nada que invertir",
-        statusDetail: "Lista sin cambios.",
-        stepMessage: "Inversión completada trivialmente.",
-        stepExplanation: "Itera solo cuando existen al menos dos nodos.",
+        stepMessage: "La lista se queda igual.",
+        stepExplanation: "Solo hay algo que invertir a partir de dos nodos.",
       },
-      breakLink: {
-        statusTitle: "Paso {{step}}: romper curr → next",
-        statusDetail: {
-          withPrev:
-            "Desconecta {{value}} de su sucesor — next pasa a null.",
-          head: "Desconecta head de su sucesor — next pasa a null.",
-        },
-        stepMessage:
-          "curr en {{value}}. El enlace hacia adelante se corta antes de reenlazar a prev.",
+      saveNext: {
+        statusTitle: "Guardar el siguiente de {{value}}",
+        stepMessage: "temp guarda el next de {{value}} antes de cambiarlo.",
         stepExplanation:
-          "Un null explícito marca la terminación mientras se rompe el enlace hacia adelante anterior.",
+          "Sin esa copia, al cambiar el enlace se perdería el resto de la lista.",
       },
       relink: {
-        statusTitle: "Paso {{step}}: reenlazar {{value}} hacia atrás",
-        statusDetail: {
-          withPrev:
-            "curr.next apunta ahora a {{prevValue}}.",
-          head: "Head apunta ahora a null — el antiguo primer enlace quedó invertido.",
-        },
-        stepMessage: "Enlace hacia adelante eliminado; enlace hacia atrás establecido.",
+        statusTitle: "{{value}} apunta hacia atrás",
+        stepMessage: "El enlace de {{value}} ya va en sentido contrario.",
         stepExplanation:
-          "Avanza prev ← curr y curr ← temp tras cada inversión.",
+          "Después, prev pasa a curr y curr pasa a temp, y se repite con el siguiente nodo.",
       },
       complete: {
         statusTitle: "Inversión completada",
-        statusDetail: {
-          circular:
-            "Orden visual invertido — head → sucesor y tail → head restaurados.",
-          default: "Orden visual invertido — nuevo head al inicio.",
-        },
         stepMessage: {
           circular:
-            "Cada nodo enlaza hacia adelante; tail cierra el bucle de vuelta a head.",
+            "Todos los enlaces están invertidos y la cola vuelve a cerrar el bucle con la cabeza.",
           default:
-            "Los nodos se reordenan de izquierda a derecha según la cadena de punteros invertida.",
+            "Los nodos se muestran en su nuevo orden, de la cabeza a la cola.",
         },
         stepExplanation: {
           circular:
-            "Las listas circulares nunca terminan en null — tail.next debe apuntar al nuevo head.",
+            "Una lista circular nunca termina en null: la cola apunta a la nueva cabeza.",
           default:
-            "La antigua cola pasa a ser head; la cuadrícula refleja ahora el orden natural de recorrido.",
+            "La antigua cola es ahora la cabeza. El coste total es O(n).",
         },
       },
     },

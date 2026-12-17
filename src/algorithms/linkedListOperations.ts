@@ -51,10 +51,9 @@ interface StepBuildOptions {
   phase: LinkedListPhase;
   operation: LinkedListOperationId;
   statusTitle: string;
-  statusDetail: string;
   stepMessage: string;
   stepExplanation: string;
-  codeLine: number;
+  codeKey: string;
   pointers?: LinkedListPointer[];
   found?: boolean;
   nodeHighlights?: Record<string, LinkedListNodeHighlight>;
@@ -192,34 +191,6 @@ function connectionKey(
   return `${sourceId}:${label}:${targetId}`;
 }
 
-function pushNextConnection(
-  list: InternalList,
-  connections: LinkedListConnection[],
-  connectionIds: Set<string>,
-  connectionStates: Record<string, LinkedListConnectionState>,
-  sourceId: string,
-  targetId: string,
-  defaultState: LinkedListConnectionState,
-): void {
-  if (!list.nodes.has(sourceId) || !list.nodes.has(targetId)) {
-    return;
-  }
-
-  const key = connectionKey(sourceId, targetId, "next");
-  if (connectionIds.has(key)) {
-    return;
-  }
-
-  connectionIds.add(key);
-  connections.push({
-    id: key,
-    sourceId,
-    targetId,
-    label: "next",
-    state: connectionStates[key] ?? defaultState,
-  });
-}
-
 function buildConnections(
   list: InternalList,
   connectionStates: Record<string, LinkedListConnectionState> = {},
@@ -283,33 +254,6 @@ function buildConnections(
       label: link.label,
       state: connectionStates[key] ?? link.state ?? "idle",
     });
-  }
-
-  if (list.type === "circular" && list.headId && order.length > 1) {
-    const ordered = order.filter((id) => list.nodes.has(id));
-
-    for (let index = 0; index < ordered.length - 1; index += 1) {
-      pushNextConnection(
-        list,
-        connections,
-        connectionIds,
-        connectionStates,
-        ordered[index]!,
-        ordered[index + 1]!,
-        "idle",
-      );
-    }
-
-    const tailFromOrder = ordered[ordered.length - 1]!;
-    pushNextConnection(
-      list,
-      connections,
-      connectionIds,
-      connectionStates,
-      tailFromOrder,
-      list.headId,
-      "active",
-    );
   }
 
   return connections;
@@ -420,10 +364,9 @@ function createStep(
     ),
     operation: options.operation,
     statusTitle: options.statusTitle,
-    statusDetail: options.statusDetail,
     stepMessage: options.stepMessage,
     stepExplanation: options.stepExplanation,
-    codeLine: options.codeLine,
+    codeKey: options.codeKey,
     pointers: options.pointers ?? [],
     found: options.found ?? false,
   };
@@ -446,16 +389,15 @@ function introStep(
   operation: LinkedListOperationId,
   detail: string,
   message: string,
-  codeLine: number,
+  codeKey: string,
 ): LinkedListOperationStep {
   return createStep(list, {
     phase: "intro",
     operation,
     statusTitle: operationLabel(operation),
-    statusDetail: detail,
-    stepMessage: message,
+    stepMessage: detail,
     stepExplanation: message,
-    codeLine,
+    codeKey,
     pointers: list.headId ? [pointerAt("head", list.headId)] : [],
   });
 }
@@ -473,7 +415,7 @@ export function generateInsertAtHeadSteps(
       "insert-at-head",
       t("linkedListOperations.insertAtHead.intro.statusDetail", { value }),
       t("linkedListOperations.insertAtHead.intro.stepExplanation"),
-      2,
+      "start",
     ),
   ];
 
@@ -492,16 +434,13 @@ export function generateInsertAtHeadSteps(
       phase: "insert",
       operation: "insert-at-head",
       statusTitle: t("linkedListOperations.insertAtHead.allocate.statusTitle"),
-      statusDetail: t("linkedListOperations.insertAtHead.allocate.statusDetail", {
-        value,
-      }),
       stepMessage: t("linkedListOperations.insertAtHead.allocate.stepMessage", {
         value,
       }),
       stepExplanation: t(
         "linkedListOperations.insertAtHead.allocate.stepExplanation",
       ),
-      codeLine: 2,
+      codeKey: "allocate",
       pointers: formerHeadId ? [pointerAt("head", formerHeadId)] : [],
       nodeHighlights: { [newId]: "creating" },
       inlinePending: [{ id: newId, placement: "before-head" }],
@@ -521,7 +460,6 @@ export function generateInsertAtHeadSteps(
         phase: "relink",
         operation: "insert-at-head",
         statusTitle: t("linkedListOperations.insertAtHead.link.statusTitle"),
-        statusDetail: t("linkedListOperations.insertAtHead.link.statusDetail"),
         stepMessage: t("linkedListOperations.insertAtHead.link.stepMessage", {
           value,
           formerHeadValue: working.nodes.get(formerHeadId)!.value,
@@ -529,7 +467,7 @@ export function generateInsertAtHeadSteps(
         stepExplanation: t(
           "linkedListOperations.insertAtHead.link.stepExplanation",
         ),
-        codeLine: 3,
+        codeKey: "link",
         pointers: formerHeadId ? [pointerAt("head", formerHeadId)] : [],
         nodeHighlights: { [newId]: "inserted" },
         inlinePending: [{ id: newId, placement: "before-head" }],
@@ -550,7 +488,7 @@ export function generateInsertAtHeadSteps(
 
   if (working.type === "circular" && working.headId) {
     const tailId = getTailId(working);
-    if (tailId && tailId !== newId) {
+    if (tailId) {
       working.nodes.get(tailId)!.next = working.headId;
     }
   }
@@ -560,14 +498,13 @@ export function generateInsertAtHeadSteps(
       phase: "complete",
       operation: "insert-at-head",
       statusTitle: t("linkedListOperations.insertAtHead.complete.statusTitle"),
-      statusDetail: t("linkedListOperations.insertAtHead.complete.statusDetail"),
       stepMessage: t("linkedListOperations.insertAtHead.complete.stepMessage", {
         value,
       }),
       stepExplanation: t(
         "linkedListOperations.insertAtHead.complete.stepExplanation",
       ),
-      codeLine: 4,
+      codeKey: "update",
       pointers: [pointerAt("head", newId)],
       nodeHighlights: { [newId]: "found" },
       found: true,
@@ -592,7 +529,7 @@ export function generateInsertAtTailSteps(
       listType === "circular"
         ? t("linkedListOperations.insertAtTail.intro.stepExplanation.circular")
         : t("linkedListOperations.insertAtTail.intro.stepExplanation.default"),
-      14,
+      "start",
     ),
   ];
 
@@ -610,16 +547,13 @@ export function generateInsertAtTailSteps(
       phase: "insert",
       operation: "insert-at-tail",
       statusTitle: t("linkedListOperations.insertAtTail.allocate.statusTitle"),
-      statusDetail: t("linkedListOperations.insertAtTail.allocate.statusDetail", {
-        value,
-      }),
       stepMessage: t("linkedListOperations.insertAtTail.allocate.stepMessage", {
         value,
       }),
       stepExplanation: t(
         "linkedListOperations.insertAtTail.allocate.stepExplanation",
       ),
-      codeLine: 14,
+      codeKey: "allocate",
       pointers: [pointerAt("tail", tailId)],
       nodeHighlights: { [newId]: "creating", [tailId]: "accessed" },
       inlinePending: [{ id: newId, placement: "after-tail" }],
@@ -639,13 +573,12 @@ export function generateInsertAtTailSteps(
       phase: "relink",
       operation: "insert-at-tail",
       statusTitle: t("linkedListOperations.insertAtTail.link.statusTitle"),
-      statusDetail: t("linkedListOperations.insertAtTail.link.statusDetail"),
       stepMessage: t("linkedListOperations.insertAtTail.link.stepMessage", {
         tailValue: working.nodes.get(tailId)!.value,
         value,
       }),
       stepExplanation: t("linkedListOperations.insertAtTail.link.stepExplanation"),
-      codeLine: 15,
+      codeKey: "link",
       pointers: [pointerAt("tail", tailId)],
       nodeHighlights: { [newId]: "inserted", [tailId]: "accessed" },
       tailLabelNodeId: tailId,
@@ -662,7 +595,6 @@ export function generateInsertAtTailSteps(
       phase: "complete",
       operation: "insert-at-tail",
       statusTitle: t("linkedListOperations.insertAtTail.complete.statusTitle"),
-      statusDetail: t("linkedListOperations.insertAtTail.complete.statusDetail"),
       stepMessage:
         listType === "circular"
           ? t("linkedListOperations.insertAtTail.complete.stepMessage.circular", {
@@ -675,7 +607,7 @@ export function generateInsertAtTailSteps(
         listType === "circular"
           ? t("linkedListOperations.insertAtTail.complete.stepExplanation.circular")
           : t("linkedListOperations.insertAtTail.complete.stepExplanation.default"),
-      codeLine: 16,
+      codeKey: "update",
       pointers: [pointerAt("tail", newId)],
       nodeHighlights: { [newId]: "found" },
       found: true,
@@ -711,13 +643,12 @@ export function generateInsertAtIndexSteps(
         index,
       }),
       t("linkedListOperations.insertAtIndex.intro.stepExplanation"),
-      8,
+      "start",
     ),
   ];
 
   const working = cloneList(list);
   let prevId = working.headId!;
-  let trackedPrevId: string | null = null;
 
   for (let i = 0; i < index; i += 1) {
     const nodeId = getNodeAtIndex(working, i)!;
@@ -736,16 +667,15 @@ export function generateInsertAtIndexSteps(
           : t("linkedListOperations.insertAtIndex.traverse.statusTitle", {
               index: i,
             }),
-        statusDetail: t("linkedListOperations.insertAtIndex.traverse.statusDetail", {
-          value: nodeValue,
-        }),
-        stepMessage: t("linkedListOperations.insertAtIndex.traverseMessage"),
-        stepExplanation: t("linkedListOperations.insertAtIndex.traverseExplanation"),
-        codeLine: 9,
-        pointers: [
-          pointerAt("curr", nodeId),
-          ...(trackedPrevId ? [pointerAt("prev", trackedPrevId)] : []),
-        ],
+        stepMessage: t(
+          isPredecessor
+            ? "linkedListOperations.insertAtIndex.reachPredecessor.stepMessage"
+            : "linkedListOperations.insertAtIndex.traverse.stepMessage",
+          { value: nodeValue },
+        ),
+        stepExplanation: t("linkedListOperations.insertAtIndex.traverse.stepExplanation"),
+        codeKey: i === 0 ? "first" : "traverse",
+        pointers: [pointerAt("prev", nodeId)],
         nodeHighlights: { [nodeId]: isPredecessor ? "active" : "accessed" },
         connectionStates:
           nextId && i < index - 1
@@ -753,7 +683,6 @@ export function generateInsertAtIndexSteps(
             : {},
       }),
     );
-    trackedPrevId = nodeId;
   }
 
   const newId = createNodeId();
@@ -775,14 +704,13 @@ export function generateInsertAtIndexSteps(
       phase: "relink",
       operation: "insert-at-index",
       statusTitle: t("linkedListOperations.insertAtIndex.splice.statusTitle"),
-      statusDetail: t("linkedListOperations.insertAtIndex.splice.statusDetail"),
       stepMessage: t("linkedListOperations.insertAtIndex.splice.stepMessage", {
         value,
         prevValue: working.nodes.get(prevId)!.value,
       }),
       stepExplanation: t("linkedListOperations.insertAtIndex.splice.stepExplanation"),
-      codeLine: 10,
-      pointers: [pointerAt("prev", prevId), pointerAt("temp", newId)],
+      codeKey: "splice",
+      pointers: [pointerAt("prev", prevId), pointerAt("node", newId)],
       nodeHighlights: { [newId]: "inserted", [prevId]: "active" },
       connectionStates: {
         [connectionKey(prevId, newId, "next")]: "relinking",
@@ -795,14 +723,10 @@ export function generateInsertAtIndexSteps(
       phase: "complete",
       operation: "insert-at-index",
       statusTitle: t("linkedListOperations.insertAtIndex.complete.statusTitle"),
-      statusDetail: t("linkedListOperations.insertAtIndex.complete.statusDetail", {
-        value,
-        index,
-      }),
       stepMessage: t("linkedListOperations.insertAtIndex.complete.stepMessage"),
       stepExplanation: t("linkedListOperations.insertAtIndex.complete.stepExplanation"),
-      codeLine: 11,
-      pointers: [pointerAt("temp", newId)],
+      codeKey: "done",
+      pointers: [pointerAt("node", newId)],
       nodeHighlights: { [newId]: "found" },
       found: true,
     }),
@@ -823,10 +747,9 @@ export function generateDeleteHeadSteps(
         phase: "not-found",
         operation: "delete-head",
         statusTitle: t("linkedListOperations.deleteHead.empty.statusTitle"),
-        statusDetail: t("linkedListOperations.deleteHead.empty.statusDetail"),
         stepMessage: t("linkedListOperations.deleteHead.empty.stepMessage"),
         stepExplanation: t("linkedListOperations.deleteHead.empty.stepExplanation"),
-        codeLine: 18,
+        codeKey: "empty",
       }),
     ];
   }
@@ -839,7 +762,7 @@ export function generateDeleteHeadSteps(
       "delete-head",
       t("linkedListOperations.deleteHead.intro.statusDetail", { value: headValue }),
       t("linkedListOperations.deleteHead.intro.stepExplanation"),
-      18,
+      "start",
     ),
   ];
 
@@ -858,9 +781,6 @@ export function generateDeleteHeadSteps(
       phase: "delete",
       operation: "delete-head",
       statusTitle: t("linkedListOperations.deleteHead.unlink.statusTitle"),
-      statusDetail: isCircularSingle
-        ? t("linkedListOperations.deleteHead.unlink.statusDetail.circularSingle")
-        : t("linkedListOperations.deleteHead.unlink.statusDetail.default"),
       stepMessage: isCircularSingle
         ? t("linkedListOperations.deleteHead.unlink.stepMessage.circularSingle", {
             value: headValue,
@@ -876,7 +796,7 @@ export function generateDeleteHeadSteps(
               )
             : t("linkedListOperations.deleteHead.unlink.stepExplanation.circular")
           : t("linkedListOperations.deleteHead.unlink.stepExplanation.default"),
-      codeLine: 19,
+      codeKey: isCircularSingle ? "single" : "unlink",
       pointers:
         isCircularSingle || !nextId
           ? [pointerAt("head", headId)]
@@ -895,15 +815,13 @@ export function generateDeleteHeadSteps(
       working.nodes.delete(headId);
 
       if (tailId && working.headId) {
-        const staleTailNextKey = connectionKey(tailId, headId, "next");
-        const newTailNextKey = connectionKey(tailId, working.headId, "next");
+        working.nodes.get(tailId)!.next = working.headId;
 
         steps.push(
           createStep(working, {
             phase: "relink",
             operation: "delete-head",
             statusTitle: t("linkedListOperations.deleteHead.relinkTail.statusTitle"),
-            statusDetail: t("linkedListOperations.deleteHead.relinkTail.statusDetail"),
             stepMessage: t("linkedListOperations.deleteHead.relinkTail.stepMessage", {
               tailValue: working.nodes.get(tailId)!.value,
               headValue: working.nodes.get(working.headId)!.value,
@@ -911,7 +829,7 @@ export function generateDeleteHeadSteps(
             stepExplanation: t(
               "linkedListOperations.deleteHead.relinkTail.stepExplanation",
             ),
-            codeLine: 20,
+            codeKey: "relinkTail",
             pointers: [
               pointerAt("tail", tailId),
               pointerAt("head", working.headId),
@@ -921,21 +839,10 @@ export function generateDeleteHeadSteps(
               [working.headId]: "accessed",
             },
             connectionStates: {
-              [staleTailNextKey]: "breaking",
-              [newTailNextKey]: "relinking",
+              [connectionKey(tailId, working.headId, "next")]: "relinking",
             },
-            additionalConnections: [
-              {
-                sourceId: tailId,
-                targetId: working.headId,
-                label: "next",
-                state: "relinking",
-              },
-            ],
           }),
         );
-
-        working.nodes.get(tailId)!.next = working.headId;
       }
     }
   } else {
@@ -951,13 +858,6 @@ export function generateDeleteHeadSteps(
       phase: "complete",
       operation: "delete-head",
       statusTitle: t("linkedListOperations.deleteHead.complete.statusTitle"),
-      statusDetail: isCircularSingle
-        ? t("linkedListOperations.deleteHead.complete.statusDetail.circularSingle", {
-            value: headValue,
-          })
-        : t("linkedListOperations.deleteHead.complete.statusDetail.default", {
-            value: headValue,
-          }),
       stepMessage: isCircularSingle
         ? t("linkedListOperations.deleteHead.complete.stepMessage.circularSingle")
         : working.type === "circular"
@@ -972,7 +872,7 @@ export function generateDeleteHeadSteps(
           : working.type === "doubly"
             ? t("linkedListOperations.deleteHead.complete.stepExplanation.doubly")
             : t("linkedListOperations.deleteHead.complete.stepExplanation.default"),
-      codeLine: working.type === "circular" && !isCircularSingle ? 21 : 20,
+      codeKey: isCircularSingle ? "single" : "done",
       pointers: working.headId ? [pointerAt("head", working.headId)] : [],
       nodeHighlights: working.headId ? { [working.headId]: "found" } : {},
       nodePortOverrides:
@@ -1019,7 +919,7 @@ function generateDeleteTailDoublySteps(list: InternalList): LinkedListOperationS
       "delete-tail",
       t("linkedListOperations.deleteTail.doublyIntro.statusDetail"),
       t("linkedListOperations.deleteTail.doublyIntro.stepExplanation"),
-      22,
+      "start",
     ),
   ];
 
@@ -1034,12 +934,9 @@ function generateDeleteTailDoublySteps(list: InternalList): LinkedListOperationS
       phase: "delete",
       operation: "delete-tail",
       statusTitle: t("linkedListOperations.deleteTail.accessTail.statusTitle"),
-      statusDetail: t("linkedListOperations.deleteTail.accessTail.statusDetail", {
-        value: working.nodes.get(prevId)!.value,
-      }),
       stepMessage: t("linkedListOperations.deleteTail.accessTail.stepMessage"),
       stepExplanation: t("linkedListOperations.deleteTail.accessTail.stepExplanation"),
-      codeLine: 23,
+      codeKey: "access",
       pointers: [pointerAt("tail", tailId), pointerAt("prev", prevId)],
       nodeHighlights: { [tailId]: "active", [prevId]: "accessed" },
     }),
@@ -1053,12 +950,11 @@ function generateDeleteTailDoublySteps(list: InternalList): LinkedListOperationS
       phase: "delete",
       operation: "delete-tail",
       statusTitle: t("linkedListOperations.deleteTail.breakLink.statusTitle"),
-      statusDetail: t("linkedListOperations.deleteTail.breakLink.statusDetail.doubly"),
       stepMessage: t("linkedListOperations.deleteTail.breakLink.stepMessage.doubly", {
         tailValue: working.nodes.get(tailId)!.value,
       }),
       stepExplanation: t("linkedListOperations.deleteTail.breakLink.stepExplanation.default"),
-      codeLine: 24,
+      codeKey: "break",
       pointers: [pointerAt("tail", tailId), pointerAt("prev", prevId)],
       nodeHighlights: { [tailId]: "deleted", [prevId]: "active" },
       connectionStates: {
@@ -1079,10 +975,9 @@ function generateDeleteTailDoublySteps(list: InternalList): LinkedListOperationS
       phase: "complete",
       operation: "delete-tail",
       statusTitle: t("linkedListOperations.deleteTail.complete.statusTitle"),
-      statusDetail: t("linkedListOperations.deleteTail.complete.statusDetail.doubly"),
       stepMessage: t("linkedListOperations.deleteTail.complete.stepMessage.doubly"),
       stepExplanation: t("linkedListOperations.deleteTail.complete.stepExplanation.doubly"),
-      codeLine: 25,
+      codeKey: "done",
       pointers: [pointerAt("tail", prevId)],
       nodeHighlights: { [prevId]: "found" },
       found: true,
@@ -1106,7 +1001,7 @@ function generateDeleteTailSinglySteps(list: InternalList): LinkedListOperationS
         ? t("linkedListOperations.deleteTail.singlyIntro.statusDetail.circular")
         : t("linkedListOperations.deleteTail.singlyIntro.statusDetail.default"),
       t("linkedListOperations.deleteTail.singlyIntro.stepExplanation"),
-      22,
+      "start",
     ),
   ];
 
@@ -1125,24 +1020,17 @@ function generateDeleteTailSinglySteps(list: InternalList): LinkedListOperationS
         statusTitle: isPenultimate
           ? t("linkedListOperations.deleteTail.penultimate.statusTitle")
           : t("linkedListOperations.deleteTail.walk.statusTitle"),
-        statusDetail: isPenultimate
-          ? t("linkedListOperations.deleteTail.penultimate.statusDetail", {
-              value: nodeValue,
-            })
-          : t("linkedListOperations.deleteTail.walk.statusDetail", {
-              value: nodeValue,
-            }),
         stepMessage: isPenultimate
           ? t("linkedListOperations.deleteTail.penultimate.stepMessage")
-          : t("linkedListOperations.deleteTail.walkMessage"),
+          : t("linkedListOperations.deleteTail.walk.stepMessage", { value: nodeValue }),
         stepExplanation: isPenultimate
           ? t("linkedListOperations.deleteTail.penultimate.stepExplanation")
           : t("linkedListOperations.deleteTail.walk.stepExplanation"),
-        codeLine: 23,
-        pointers: [pointerAt("curr", nodeId)],
+        codeKey: isPenultimate ? "penultimate" : index === 0 ? "first" : "traverse",
+        pointers: [pointerAt("prev", nodeId)],
         nodeHighlights: {
           [nodeId]: isPenultimate ? "active" : "accessed",
-          ...(isPenultimate ? { [tailId]: "comparing" } : {}),
+          ...(isPenultimate ? { [tailId]: "active" } : {}),
         },
         connectionStates: isPenultimate
           ? { [connectionKey(nodeId, tailId, "next")]: "traversing" }
@@ -1159,10 +1047,6 @@ function generateDeleteTailSinglySteps(list: InternalList): LinkedListOperationS
       phase: "delete",
       operation: "delete-tail",
       statusTitle: t("linkedListOperations.deleteTail.breakLink.statusTitle"),
-      statusDetail:
-        working.type === "circular"
-          ? t("linkedListOperations.deleteTail.breakLink.statusDetail.circular")
-          : t("linkedListOperations.deleteTail.breakLink.statusDetail.default"),
       stepMessage:
         working.type === "circular"
           ? t("linkedListOperations.deleteTail.breakLink.stepMessage.circular", {
@@ -1175,7 +1059,7 @@ function generateDeleteTailSinglySteps(list: InternalList): LinkedListOperationS
         working.type === "circular"
           ? t("linkedListOperations.deleteTail.breakLink.stepExplanation.circular")
           : t("linkedListOperations.deleteTail.breakLink.stepExplanation.default"),
-      codeLine: 24,
+      codeKey: "break",
       pointers: [pointerAt("prev", prevId), pointerAt("tail", tailId)],
       nodeHighlights: { [prevId]: "active", [tailId]: "deleted" },
       connectionStates: { [penultimateNextKey]: "breaking" },
@@ -1197,7 +1081,6 @@ function generateDeleteTailSinglySteps(list: InternalList): LinkedListOperationS
       phase: "complete",
       operation: "delete-tail",
       statusTitle: t("linkedListOperations.deleteTail.complete.statusTitle"),
-      statusDetail: t("linkedListOperations.deleteTail.complete.statusDetail.default"),
       stepMessage:
         working.type === "circular"
           ? t("linkedListOperations.deleteTail.complete.stepMessage.circular")
@@ -1206,7 +1089,7 @@ function generateDeleteTailSinglySteps(list: InternalList): LinkedListOperationS
         working.type === "circular"
           ? t("linkedListOperations.deleteTail.complete.stepExplanation.circular")
           : t("linkedListOperations.deleteTail.complete.stepExplanation.default"),
-      codeLine: 25,
+      codeKey: "done",
       pointers: [pointerAt("tail", prevId)],
       nodeHighlights: { [prevId]: "found" },
       found: true,
@@ -1229,7 +1112,7 @@ export function generateDeleteValueSteps(
       "delete-value",
       t("linkedListOperations.deleteValue.intro.statusDetail", { target }),
       t("linkedListOperations.deleteValue.intro.stepExplanation"),
-      26,
+      "start",
     ),
   ];
 
@@ -1239,12 +1122,11 @@ export function generateDeleteValueSteps(
         phase: "not-found",
         operation: "delete-value",
         statusTitle: t("linkedListOperations.deleteValue.empty.statusTitle"),
-        statusDetail: t("linkedListOperations.deleteValue.empty.statusDetail"),
         stepMessage: t("linkedListOperations.deleteValue.empty.stepMessage", {
           target,
         }),
         stepExplanation: t("linkedListOperations.deleteValue.empty.stepExplanation"),
-        codeLine: 26,
+        codeKey: "empty",
       }),
     );
     return steps;
@@ -1270,21 +1152,21 @@ export function generateDeleteValueSteps(
         statusTitle: isMatch
           ? t("linkedListOperations.deleteValue.match.statusTitle")
           : t("linkedListOperations.deleteValue.scanning.statusTitle"),
-        statusDetail: t("linkedListOperations.deleteValue.scanning.statusDetail", {
-          value: node.value,
-        }),
         stepMessage: isMatch
           ? t("linkedListOperations.deleteValue.match.stepMessage", { target })
-          : t("linkedListOperations.deleteValue.scanning.stepMessage"),
+          : t("linkedListOperations.deleteValue.scanning.stepMessage", {
+              value: node.value,
+              target,
+            }),
         stepExplanation: isMatch
           ? t("linkedListOperations.deleteValue.match.stepExplanation")
           : t("linkedListOperations.deleteValue.scanning.stepExplanation"),
-        codeLine: isMatch ? 28 : 27,
+        codeKey: isMatch ? "match" : "scan",
         pointers: [
-          ...(prevId ? [pointerAt("prev", prevId)] : []),
+          ...(prevId && listType !== "doubly" ? [pointerAt("prev", prevId)] : []),
           pointerAt("curr", currId),
         ],
-        nodeHighlights: { [currId]: isMatch ? "deleted" : "comparing" },
+        nodeHighlights: { [currId]: isMatch ? "deleted" : "active" },
         connectionStates:
           prevId && isMatch
             ? {
@@ -1326,12 +1208,13 @@ export function generateDeleteValueSteps(
           phase: "complete",
           operation: "delete-value",
           statusTitle: t("linkedListOperations.deleteValue.complete.statusTitle"),
-          statusDetail: t("linkedListOperations.deleteValue.complete.statusDetail", {
-            target,
-          }),
           stepMessage: t("linkedListOperations.deleteValue.complete.stepMessage"),
           stepExplanation: t("linkedListOperations.deleteValue.complete.stepExplanation"),
-          codeLine: 29,
+          codeKey: deletingCircularSingle
+            ? "only"
+            : prevId || working.type === "circular"
+              ? "splice"
+              : "spliceHead",
           pointers: working.headId ? [pointerAt("head", working.headId)] : [],
           found: true,
         }),
@@ -1351,12 +1234,9 @@ export function generateDeleteValueSteps(
       phase: "not-found",
       operation: "delete-value",
       statusTitle: t("linkedListOperations.deleteValue.notFound.statusTitle"),
-      statusDetail: t("linkedListOperations.deleteValue.notFound.statusDetail", {
-        target,
-      }),
       stepMessage: t("linkedListOperations.deleteValue.notFound.stepMessage"),
       stepExplanation: t("linkedListOperations.deleteValue.notFound.stepExplanation"),
-      codeLine: 29,
+      codeKey: "notFound",
     }),
   );
   return steps;
@@ -1375,7 +1255,7 @@ export function generateSearchSteps(
       "search",
       t("linkedListOperations.search.intro.statusDetail", { target }),
       t("linkedListOperations.search.intro.stepExplanation"),
-      5,
+      "start",
     ),
   ];
 
@@ -1398,18 +1278,18 @@ export function generateSearchSteps(
         statusTitle: isMatch
           ? t("linkedListOperations.search.found.statusTitle")
           : t("linkedListOperations.search.compare.statusTitle", { index }),
-        statusDetail: t("linkedListOperations.search.compare.statusDetail", {
-          value: node.value,
-        }),
         stepMessage: isMatch
           ? t("linkedListOperations.search.found.stepMessage", { index })
-          : t("linkedListOperations.search.compare.stepMessage"),
+          : t("linkedListOperations.search.compare.stepMessage", {
+              value: node.value,
+              target,
+            }),
         stepExplanation: isMatch
           ? t("linkedListOperations.search.found.stepExplanation")
           : t("linkedListOperations.search.compare.stepExplanation"),
-        codeLine: isMatch ? 7 : 6,
+        codeKey: isMatch ? "found" : "compare",
         pointers: [pointerAt("curr", currId)],
-        nodeHighlights: { [currId]: isMatch ? "found" : "comparing" },
+        nodeHighlights: { [currId]: isMatch ? "found" : "active" },
         connectionStates:
           node.next && !isMatch
             ? { [connectionKey(currId, node.next, "next")]: "traversing" }
@@ -1430,12 +1310,9 @@ export function generateSearchSteps(
       phase: "not-found",
       operation: "search",
       statusTitle: t("linkedListOperations.search.notFound.statusTitle"),
-      statusDetail: t("linkedListOperations.search.notFound.statusDetail", {
-        target,
-      }),
       stepMessage: t("linkedListOperations.search.notFound.stepMessage"),
       stepExplanation: t("linkedListOperations.search.notFound.stepExplanation"),
-      codeLine: 7,
+      codeKey: "notFound",
     }),
   );
   return steps;
@@ -1457,16 +1334,15 @@ export function generateReverseSteps(
         "reverse",
         t("linkedListOperations.reverse.intro.statusDetail.trivial"),
         t("linkedListOperations.reverse.intro.stepExplanation.trivial"),
-        30,
+        "start",
       ),
       createStep(list, {
         phase: "complete",
         operation: "reverse",
         statusTitle: t("linkedListOperations.reverse.trivialComplete.statusTitle"),
-        statusDetail: t("linkedListOperations.reverse.trivialComplete.statusDetail"),
         stepMessage: t("linkedListOperations.reverse.trivialComplete.stepMessage"),
         stepExplanation: t("linkedListOperations.reverse.trivialComplete.stepExplanation"),
-        codeLine: 30,
+        codeKey: "done",
         found: true,
       }),
     ];
@@ -1478,14 +1354,14 @@ export function generateReverseSteps(
       "reverse",
       t("linkedListOperations.reverse.intro.statusDetail.default"),
       t("linkedListOperations.reverse.intro.stepExplanation.default"),
-      30,
+      "start",
     ),
   ];
 
   const working = cloneList(list);
-  let prevId: string | null = null;
+  // In a circular list, what comes before the head is the tail.
+  let prevId = working.type === "circular" ? getTailId(working) : null;
   let currId = working.headId;
-  let stepIndex = 0;
   const traversalLimit = getTraversalLimit(working);
 
   for (let hop = 0; hop < traversalLimit && currId; hop += 1) {
@@ -1503,19 +1379,14 @@ export function generateReverseSteps(
         phase: "relink",
         operation: "reverse",
         displayOrder,
-        statusTitle: t("linkedListOperations.reverse.breakLink.statusTitle", {
-          step: stepIndex + 1,
-        }),
-        statusDetail: prevId
-          ? t("linkedListOperations.reverse.breakLink.statusDetail.withPrev", {
-              value: node.value,
-            })
-          : t("linkedListOperations.reverse.breakLink.statusDetail.head"),
-        stepMessage: t("linkedListOperations.reverse.breakLink.stepMessage", {
+        statusTitle: t("linkedListOperations.reverse.saveNext.statusTitle", {
           value: node.value,
         }),
-        stepExplanation: t("linkedListOperations.reverse.breakLink.stepExplanation"),
-        codeLine: 31,
+        stepMessage: t("linkedListOperations.reverse.saveNext.stepMessage", {
+          value: node.value,
+        }),
+        stepExplanation: t("linkedListOperations.reverse.saveNext.stepExplanation"),
+        codeKey: "save",
         pointers: [
           ...(prevId ? [pointerAt("prev", prevId)] : []),
           pointerAt("curr", currId),
@@ -1526,10 +1397,7 @@ export function generateReverseSteps(
           ...(prevId ? { [prevId]: "accessed" } : {}),
         },
         connectionStates: {
-          ...(forwardKey ? { [forwardKey]: "breaking" } : {}),
-        },
-        nodePortOverrides: {
-          [currId]: { nextIsNull: true },
+          ...(forwardKey ? { [forwardKey]: "traversing" } : {}),
         },
       }),
     );
@@ -1548,17 +1416,13 @@ export function generateReverseSteps(
         operation: "reverse",
         displayOrder,
         statusTitle: t("linkedListOperations.reverse.relink.statusTitle", {
-          step: stepIndex + 1,
           value: node.value,
         }),
-        statusDetail: prevId
-          ? t("linkedListOperations.reverse.relink.statusDetail.withPrev", {
-              prevValue: working.nodes.get(prevId)!.value,
-            })
-          : t("linkedListOperations.reverse.relink.statusDetail.head"),
-        stepMessage: t("linkedListOperations.reverse.relink.stepMessage"),
+        stepMessage: t("linkedListOperations.reverse.relink.stepMessage", {
+          value: node.value,
+        }),
         stepExplanation: t("linkedListOperations.reverse.relink.stepExplanation"),
-        codeLine: 32,
+        codeKey: "flip",
         pointers: [
           ...(prevId ? [pointerAt("prev", prevId)] : []),
           pointerAt("curr", currId),
@@ -1576,7 +1440,6 @@ export function generateReverseSteps(
 
     prevId = currId;
     currId = nextId;
-    stepIndex += 1;
 
     if (list.type === "circular" && currId === list.headId) {
       break;
@@ -1585,28 +1448,12 @@ export function generateReverseSteps(
 
   working.headId = prevId;
 
-  if (working.type === "circular" && working.headId) {
-    relinkCircularTailToHead(working);
-  }
-
-  const reversedDisplayOrder = [...displayOrder].reverse();
-  const circularCompletePortOverrides =
-    working.type === "circular"
-      ? Object.fromEntries(
-          reversedDisplayOrder.map((id) => [id, { nextIsNull: false }]),
-        )
-      : undefined;
-
   steps.push(
     createStep(working, {
       phase: "complete",
       operation: "reverse",
-      displayOrder: reversedDisplayOrder,
+      displayOrder: [...displayOrder].reverse(),
       statusTitle: t("linkedListOperations.reverse.complete.statusTitle"),
-      statusDetail:
-        working.type === "circular"
-          ? t("linkedListOperations.reverse.complete.statusDetail.circular")
-          : t("linkedListOperations.reverse.complete.statusDetail.default"),
       stepMessage:
         working.type === "circular"
           ? t("linkedListOperations.reverse.complete.stepMessage.circular")
@@ -1615,10 +1462,9 @@ export function generateReverseSteps(
         working.type === "circular"
           ? t("linkedListOperations.reverse.complete.stepExplanation.circular")
           : t("linkedListOperations.reverse.complete.stepExplanation.default"),
-      codeLine: 33,
+      codeKey: "done",
       pointers: working.headId ? [pointerAt("head", working.headId)] : [],
       nodeHighlights: working.headId ? { [working.headId]: "found" } : {},
-      nodePortOverrides: circularCompletePortOverrides,
       found: true,
     }),
   );

@@ -127,15 +127,15 @@ export const pages = {
   linkedList: {
     title: "Lista enlazada",
     description:
-      "Nodos con punteros en variantes simple, doble y circular con operaciones O(1) en la cabeza.",
+      "Nodos unidos por punteros, en versión simple, doble y circular. Insertar al inicio siempre es O(1).",
     complexity: {
       time: {
-        title: "Complejidad basada en punteros",
-        text: "Con punteros a cabeza y cola, insertar en cabeza y cola es O(1). Eliminar en cabeza también es O(1). Eliminar en cola sigue siendo O(n) en listas simples; las dobles logran O(1). Búsqueda, acceso por índice e invertir siguen siendo O(n).",
+        title: "Depende de la posición",
+        text: "Con punteros head y tail, insertar en los extremos y eliminar la cabeza es O(1). Eliminar la cola es O(1) en una lista doble y O(n) en las demás. Buscar, llegar a un índice o invertir la lista es O(n).",
       },
       space: {
-        title: "Sobrecarga de nodos",
-        text: "Cada nodo almacena un valor más puntero(s). Las listas dobles usan espacio extra para enlaces previos pero permiten recorrido O(1) hacia atrás.",
+        title: "Espacio lineal, más los punteros",
+        text: "Cada nodo guarda un valor y uno o dos punteros. Las listas dobles ocupan más, pero se pueden recorrer en los dos sentidos.",
       },
     },
   },
