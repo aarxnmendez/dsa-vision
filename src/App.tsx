@@ -98,7 +98,6 @@ function App() {
           <Routes>
             <Route path={APP_ROUTES.catalog} element={<CatalogPage />} />
             <Route path={APP_ROUTES.cheatSheet} element={<CheatSheetPage />} />
-            <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
             <Route element={<LessonFrame />}>
               <Route path={APP_ROUTES.array} element={<ArrayPage />} />
               <Route path={APP_ROUTES.linkedList} element={<LinkedListPage />} />
@@ -143,6 +142,7 @@ function App() {
               <Route path={APP_ROUTES.insertionSort} element={<InsertionSortPage />} />
               <Route path={APP_ROUTES.mergeSort} element={<MergeSortPage />} />
               <Route path={APP_ROUTES.quickSort} element={<QuickSortPage />} />
+              <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
