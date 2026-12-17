@@ -1,53 +1,32 @@
 export const catalog = {
-  hero: {
-    title: "Explora y visualiza algoritmos",
+  home: {
+    eyebrow: "Algoritmos, paso a paso",
+    titleStart: "Aprende algoritmos",
+    titleHighlight: "viéndolos funcionar",
     subtitle:
-      "Domina estructuras de datos y algoritmos con visualizadores interactivos y gamificados. Aprendizaje táctil.",
-    bigOLink: "¿Nuevo en Big-O? Lee la guía de notación",
+      "Una ruta guiada de lecciones interactivas. Cada paso está explicado, puedes usar tus propios datos y el código es real: Python, JavaScript, Java y C.",
+    start: "Empezar la ruta",
+    continue: "Continuar: {{title}}",
+    demoAria: "Ordenación por selección funcionando como ejemplo",
+    demoPause: "Pausar el ejemplo",
+    demoPlay: "Reproducir el ejemplo",
+    demoOpen: "Abrir la lección de ordenación por selección",
+    routeTitle: "La ruta",
+    routeSubtitle:
+      "De Big-O a caminos mínimos. Síguela en orden o salta directamente a cualquier lección.",
+    lessons_one: "{{count}} lección",
+    lessons_other: "{{count}} lecciones",
+    soon: "Pronto",
+    cheatSheetLink: "Tabla de complejidades",
   },
-  search: {
-    placeholder: "Buscar algoritmos (ej. Búsqueda binaria)...",
-    ariaLabel: "Buscar algoritmos",
-  },
-  filters: {
-    all: "Todos",
-    dataStructures: "Estructuras de datos",
-    arrays: "Arrays",
-    searching: "Búsqueda",
-    sorting: "Ordenación",
-    trees: "Árboles",
-    graphs: "Grafos",
-    ariaLabel: "Filtrar por categoría",
-  },
-  sections: {
-    dataStructures: { title: "Estructuras de datos" },
-    searching: { title: "Algoritmos de búsqueda" },
-    sorting: { title: "Algoritmos de ordenación" },
-    graphs: { title: "Algoritmos de grafos" },
-  },
-  resume: {
-    ariaLabel: "Retomar tu último visualizador",
-    label: "Continúa donde lo dejaste",
-    action: "Continuar",
-    dismiss: "Cerrar",
-  },
-  upcoming: {
-    title: "Próximamente",
-    items: {
-      hashTables: {
-        title: "Tablas hash",
-        description: "Funciones hash, colisiones y búsquedas O(1) en promedio.",
-      },
-      trees: {
-        title: "Árboles",
-        description: "Árboles binarios de búsqueda y recorridos.",
-      },
-    },
-  },
-  view: {
-    ariaLabel: "Vista del catálogo",
-    cards: "Tarjetas",
-    table: "Tabla comparativa",
+  cheatSheet: {
+    backToLesson: "Volver a {{lesson}}",
+    backToHome: "Volver a la portada",
+    eyebrow: "Chuleta",
+    title: "Complejidades de un vistazo",
+    subtitle:
+      "El tiempo y la memoria de cada estructura y algoritmo de la ruta, en una sola página. Pulsa un nombre para abrir su lección.",
+    bigOLink: "¿Aún no sabes leer O(n)? Empieza por la lección de Big-O",
   },
   table: {
     structuresTitle: "Estructuras de datos",
@@ -97,25 +76,25 @@ export const catalog = {
     array: {
       title: "Array",
       description:
-        "Bloque de memoria contigua con acceso O(1) por índice y desplazamientos O(n) al insertar/eliminar.",
+        "Elementos seguidos en memoria: leer por índice es O(1), insertar o eliminar en medio es O(n).",
       complexity: "O(1)–O(n)",
     },
     "linked-list": {
       title: "Lista enlazada",
       description:
-        "Nodos con punteros que soportan variantes simple, doble y circular con operaciones O(1) en la cabeza.",
+        "Nodos unidos por punteros, en versión simple, doble y circular.",
       complexity: "O(1)–O(n)",
     },
     stack: {
       title: "Pila",
       description:
-        "Pila LIFO con apilar, desapilar y consultar tope en O(1). Capacidad limitada provoca desbordamiento.",
+        "El último en entrar es el primero en salir (LIFO).",
       complexity: "O(1)–O(n)",
     },
     queue: {
       title: "Cola",
       description:
-        "Cola FIFO con encolar, desencolar y consultar frente en O(1). Base conceptual para búsqueda en anchura.",
+        "El primero en entrar es el primero en salir (FIFO).",
       complexity: "O(1)",
     },
     graph: {
@@ -127,37 +106,37 @@ export const catalog = {
     "binary-search": {
       title: "Búsqueda binaria",
       description:
-        "Encuentra un elemento en un array ordenado dividiendo repetidamente el intervalo de búsqueda.",
+        "Encuentra un valor en un array ordenado descartando la mitad en cada paso.",
       complexity: "O(log n)",
     },
     "sequential-search": {
       title: "Búsqueda secuencial",
       description:
-        "Recorre desde el primer índice hasta el último hasta encontrar el objetivo o agotar el array.",
+        "Mira los elementos uno a uno hasta encontrar el objetivo o llegar al final.",
       complexity: "O(n)",
     },
     "selection-sort": {
       title: "Ordenación por selección",
       description:
-        "Selecciona repetidamente el menor de la porción no ordenada y lo intercambia a su posición.",
+        "Busca el menor de los que quedan y lo intercambia a su posición.",
       complexity: "O(n²)",
     },
     "insertion-sort": {
       title: "Ordenación por inserción",
       description:
-        "Construye un prefijo ordenado insertando cada elemento en su posición con desplazamientos hacia la derecha.",
+        "Inserta cada elemento en su sitio dentro de la parte ya ordenada.",
       complexity: "O(n²)",
     },
     "merge-sort": {
-      title: "Ordenación por Fusión",
+      title: "Ordenación por fusión",
       description:
-        "Divide el array de forma recursiva y fusiona mitades ordenadas con una fusión estable.",
+        "Parte el array por la mitad una y otra vez y fusiona las mitades ya ordenadas.",
       complexity: "O(n log n)",
     },
     "quick-sort": {
-      title: "Ordenación Rápida",
+      title: "Ordenación rápida",
       description:
-        "Particiona alrededor de un pivote y ordena sub-arrays recursivamente con divide y vencerás.",
+        "Reparte los elementos a los lados de un pivote y repite con cada lado.",
       complexity: "O(n log n)",
     },
     bfs: {
@@ -196,14 +175,5 @@ export const catalog = {
         "Caminos más cortos desde un nodo en un grafo con pesos no negativos, usando una cola de prioridad.",
       complexity: "O((V + E) log V)",
     },
-  },
-  cheatSheet: {
-    backToLesson: "Volver a {{lesson}}",
-    backToHome: "Volver a la portada",
-    eyebrow: "Chuleta",
-    title: "Complejidades de un vistazo",
-    subtitle:
-      "El tiempo y la memoria de cada estructura y algoritmo de la ruta, en una sola página. Pulsa un nombre para abrir su lección.",
-    bigOLink: "¿Aún no sabes leer O(n)? Empieza por la lección de Big-O",
   },
 } as const;

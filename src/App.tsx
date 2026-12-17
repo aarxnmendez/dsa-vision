@@ -9,7 +9,7 @@ import { ErrorBoundary } from "./components/layout/ErrorBoundary";
 import { LessonFrame } from "./components/layout/LessonFrame";
 import { ScrollManager } from "./components/layout/ScrollManager";
 import { RouteLoadingFallback } from "./components/layout/RouteLoadingFallback";
-import { CatalogPage } from "./pages/CatalogPage";
+import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { canonicalPath } from "./utils/canonicalPath";
 
@@ -96,7 +96,7 @@ function App() {
       <ErrorBoundary resetKey={location.pathname}>
         <Suspense fallback={<RouteLoadingFallback />}>
           <Routes>
-            <Route path={APP_ROUTES.catalog} element={<CatalogPage />} />
+            <Route path={APP_ROUTES.catalog} element={<HomePage />} />
             <Route path={APP_ROUTES.cheatSheet} element={<CheatSheetPage />} />
             <Route element={<LessonFrame />}>
               <Route path={APP_ROUTES.array} element={<ArrayPage />} />

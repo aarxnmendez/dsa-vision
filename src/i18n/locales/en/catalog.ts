@@ -1,53 +1,32 @@
 export const catalog = {
-  hero: {
-    title: "Explore & Visualize Algorithms",
+  home: {
+    eyebrow: "Algorithms, step by step",
+    titleStart: "Learn algorithms",
+    titleHighlight: "by watching them run",
     subtitle:
-      "Master Data Structures and Algorithms with interactive, gamified visualizers. Learning made tactile.",
-    bigOLink: "New to Big-O? Read the notation guide",
+      "A guided route of interactive lessons. Every step is explained, you can use your own data, and the code is real: Python, JavaScript, Java and C.",
+    start: "Start the route",
+    continue: "Continue: {{title}}",
+    demoAria: "Selection sort running as an example",
+    demoPause: "Pause the example",
+    demoPlay: "Play the example",
+    demoOpen: "Open the selection sort lesson",
+    routeTitle: "The route",
+    routeSubtitle:
+      "From Big-O to shortest paths. Follow it in order or jump straight to any lesson.",
+    lessons_one: "{{count}} lesson",
+    lessons_other: "{{count}} lessons",
+    soon: "Soon",
+    cheatSheetLink: "Complexity table",
   },
-  search: {
-    placeholder: "Search algorithms (e.g. Binary Search)...",
-    ariaLabel: "Search algorithms",
-  },
-  filters: {
-    all: "All",
-    dataStructures: "Data Structures",
-    arrays: "Arrays",
-    searching: "Searching",
-    sorting: "Sorting",
-    trees: "Trees",
-    graphs: "Graphs",
-    ariaLabel: "Filter by category",
-  },
-  sections: {
-    dataStructures: { title: "Data Structures" },
-    searching: { title: "Searching Algorithms" },
-    sorting: { title: "Sorting Algorithms" },
-    graphs: { title: "Graph Algorithms" },
-  },
-  resume: {
-    ariaLabel: "Resume your last visualizer",
-    label: "Pick up where you left off",
-    action: "Continue",
-    dismiss: "Dismiss",
-  },
-  upcoming: {
-    title: "Coming soon",
-    items: {
-      hashTables: {
-        title: "Hash Tables",
-        description: "Hash functions, collisions, and O(1) average lookups.",
-      },
-      trees: {
-        title: "Trees",
-        description: "Binary search trees and traversals.",
-      },
-    },
-  },
-  view: {
-    ariaLabel: "Catalog view",
-    cards: "Cards",
-    table: "Compare table",
+  cheatSheet: {
+    backToLesson: "Back to {{lesson}}",
+    backToHome: "Back to the home page",
+    eyebrow: "Cheat sheet",
+    title: "Complexity at a glance",
+    subtitle:
+      "Time and memory for every data structure and algorithm on the route, on one page. Click a name to open its lesson.",
+    bigOLink: "Not sure how to read O(n) yet? Start with the Big-O lesson",
   },
   table: {
     structuresTitle: "Data structures",
@@ -157,7 +136,7 @@ export const catalog = {
     "quick-sort": {
       title: "Quicksort",
       description:
-        "Partition around a pivot and recursively sort sub-arrays using divide-and-conquer.",
+        "Partition around a pivot and recursively sort subarrays using divide-and-conquer.",
       complexity: "O(n log n)",
     },
     bfs: {
@@ -196,14 +175,5 @@ export const catalog = {
         "Shortest paths from one node in a graph with non-negative weights, using a priority queue.",
       complexity: "O((V + E) log V)",
     },
-  },
-  cheatSheet: {
-    backToLesson: "Back to {{lesson}}",
-    backToHome: "Back to the home page",
-    eyebrow: "Cheat sheet",
-    title: "Complexity at a glance",
-    subtitle:
-      "Time and memory for every data structure and algorithm on the route, on one page. Click a name to open its lesson.",
-    bigOLink: "Not sure how to read O(n) yet? Start with the Big-O lesson",
   },
 } as const;

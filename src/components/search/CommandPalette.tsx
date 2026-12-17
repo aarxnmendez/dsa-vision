@@ -3,25 +3,28 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { CATEGORY_ICON_NAMES } from "../../constants/categoryIcons";
 import { algorithms } from "../../data/algorithms";
-import {
-  isAlgorithmAvailable,
-  type AvailableAlgorithmMeta,
-} from "../../types/algorithm";
+import { APP_ROUTES, type AppRoute } from "../../constants/routes";
+import { BIG_O_LESSON_ID } from "../../data/course";
+import { isAlgorithmAvailable } from "../../types/algorithm";
 import { normalizeText } from "../../utils/catalogFilter";
 import { findLastVisitedId, readVisitHistory } from "../../utils/visitHistory";
 import {
   RESUME_NAVIGATION_STATE,
   hasSnapshot,
 } from "../../utils/visualizerSnapshot";
-import { Icon } from "../ui/Icon";
+import { Icon, type IconName } from "../ui/Icon";
 
 interface PaletteEntry {
-  algorithm: AvailableAlgorithmMeta;
+  key: string;
+  route: AppRoute;
   title: string;
   description: string;
-  complexity: string;
+  icon: IconName;
+  /** Other words that find this entry. */
+  keywords: string;
+  complexity?: string;
   /** Opens the visualizer with its last saved data instead of fresh data. */
-  resume: boolean;
+  resume?: boolean;
 }
 
 interface CommandPaletteProps {
@@ -30,8 +33,9 @@ interface CommandPaletteProps {
 
 const LISTBOX_ID = "command-palette-listbox";
 
-function entryKey(entry: PaletteEntry): string {
-  return `${entry.algorithm.id}${entry.resume ? "-resume" : ""}`;
+/** Writes a complexity the way people type it: "O(n²)", "o(n^2)" and "n2" all match. */
+function compactComplexity(text: string): string {
+  return text.normalize("NFKC").toLowerCase().replace(/[\s^]/g, "");
 }
 
 function matchRank(
@@ -45,11 +49,19 @@ function matchRank(
   if (title.includes(query)) {
     return 1;
   }
-  if (normalizeText(entry.algorithm.tags.join(" ")).includes(query)) {
+  if (normalizeText(entry.keywords).includes(query)) {
     return 2;
   }
   if (normalizeText(entry.description).includes(query)) {
     return 3;
+  }
+  const complexityQuery = compactComplexity(query);
+  if (
+    entry.complexity &&
+    complexityQuery.length > 1 &&
+    compactComplexity(entry.complexity).includes(complexityQuery)
+  ) {
+    return 4;
   }
   return null;
 }
@@ -72,26 +84,47 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
   });
 
   const entries = useMemo<PaletteEntry[]>(() => {
-    const base = algorithms.filter(isAlgorithmAvailable).map((algorithm) => ({
-      algorithm,
+    const lessons: PaletteEntry[] = algorithms.filter(isAlgorithmAvailable).map((algorithm) => ({
+      key: algorithm.id,
+      route: algorithm.route,
       title: tCatalog(`algorithms.${algorithm.id}.title`, {
         defaultValue: algorithm.title,
       }),
       description: tCatalog(`algorithms.${algorithm.id}.description`, {
         defaultValue: algorithm.description,
       }),
+      icon: CATEGORY_ICON_NAMES[algorithm.category],
+      keywords: algorithm.tags.join(" "),
       complexity: tCatalog(`algorithms.${algorithm.id}.complexity`, {
         defaultValue: algorithm.complexity,
       }),
-      resume: false,
     }));
+    const base: PaletteEntry[] = [
+      {
+        key: BIG_O_LESSON_ID,
+        route: APP_ROUTES.bigONotation,
+        title: t("course.bigOLesson"),
+        description: t("palette.bigODescription"),
+        icon: "gauge",
+        keywords: t("palette.bigOKeywords"),
+      },
+      ...lessons,
+      {
+        key: "cheat-sheet",
+        route: APP_ROUTES.cheatSheet,
+        title: tCatalog("cheatSheet.title"),
+        description: t("palette.cheatSheetDescription"),
+        icon: "table",
+        keywords: t("palette.cheatSheetKeywords"),
+      },
+    ];
 
     const normalizedQuery = normalizeText(query.trim());
     if (normalizedQuery.length === 0) {
-      const resumeEntry = base.find(
-        (entry) => entry.algorithm.id === lastVisitedId,
-      );
-      return resumeEntry ? [{ ...resumeEntry, resume: true }, ...base] : base;
+      const resumeEntry = base.find((entry) => entry.key === lastVisitedId);
+      return resumeEntry
+        ? [{ ...resumeEntry, key: `${resumeEntry.key}-resume`, resume: true }, ...base]
+        : base;
     }
 
     return base
@@ -102,7 +135,7 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
       )
       .sort((left, right) => left.rank - right.rank)
       .map((item) => item.entry);
-  }, [lastVisitedId, query, tCatalog]);
+  }, [lastVisitedId, query, t, tCatalog]);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement;
@@ -126,7 +159,7 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
 
   const select = (entry: PaletteEntry) => {
     navigate(
-      entry.algorithm.route,
+      entry.route,
       entry.resume ? { state: RESUME_NAVIGATION_STATE } : undefined,
     );
     onClose();
@@ -176,7 +209,7 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh]"
+      className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh] short:pt-3"
       onKeyDown={handleKeyDown}
     >
       <div
@@ -189,7 +222,7 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
         role="dialog"
         aria-modal="true"
         aria-label={t("palette.title")}
-        className="palette-panel relative w-full max-w-xl overflow-hidden rounded-2xl border-2 border-surface-variant border-b-4 bg-surface-container-lowest shadow-[0_24px_64px_rgba(0,0,0,0.25)]"
+        className="palette-panel relative w-full max-w-xl overflow-hidden rounded-2xl border-2 border-edge bg-surface-container-lowest shadow-[6px_6px_0_var(--color-edge-shadow)]"
       >
         <div className="flex items-center gap-3 border-b-2 border-surface-variant px-4">
           <Icon
@@ -205,7 +238,7 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
             aria-controls={LISTBOX_ID}
             aria-autocomplete="list"
             aria-activedescendant={
-              activeEntry ? `palette-option-${entryKey(activeEntry)}` : undefined
+              activeEntry ? `palette-option-${activeEntry.key}` : undefined
             }
             value={query}
             onChange={(event) => {
@@ -218,13 +251,19 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
             spellCheck={false}
             className="min-w-0 flex-1 bg-transparent py-4 font-body-lg text-body-lg text-on-surface placeholder:text-on-surface-variant focus:outline-none"
           />
-          <kbd className="shrink-0 rounded-md border border-surface-variant bg-surface-container px-2 py-0.5 font-body-md text-xs font-semibold text-on-surface-variant">
-            esc
-          </kbd>
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={onClose}
+            aria-label={t("palette.hints.close")}
+            className="-mr-2 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+          >
+            <Icon name="close" filled={false} />
+          </button>
         </div>
 
         {entries.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-on-surface-variant">
+          <p role="status" className="px-4 py-8 text-center text-sm text-on-surface-variant">
             {t("palette.empty", { query: query.trim() })}
           </p>
         ) : (
@@ -233,14 +272,14 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
             id={LISTBOX_ID}
             role="listbox"
             aria-label={t("palette.listLabel")}
-            className="max-h-[50vh] overflow-y-auto p-2"
+            className="max-h-[50dvh] overflow-y-auto overscroll-contain p-2"
           >
             {entries.map((entry, index) => {
               const isActive = index === activeIndex;
               return (
                 <li
-                  key={entryKey(entry)}
-                  id={`palette-option-${entryKey(entry)}`}
+                  key={entry.key}
+                  id={`palette-option-${entry.key}`}
                   role="option"
                   aria-selected={isActive}
                   onMouseMove={() => setActiveIndex(index)}
@@ -254,10 +293,7 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
                     className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-container text-lg text-primary"
                     aria-hidden="true"
                   >
-                    <Icon
-                      name={CATEGORY_ICON_NAMES[entry.algorithm.category]}
-                      filled={false}
-                    />
+                    <Icon name={entry.icon} filled={false} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-on-surface">
@@ -269,19 +305,21 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
                         : entry.description}
                     </span>
                   </span>
-                  <span className="shrink-0 rounded-full bg-surface-container px-2 py-0.5 text-xs font-bold text-on-surface-variant">
-                    {entry.complexity}
-                  </span>
+                  {entry.complexity && (
+                    <span className="shrink-0 rounded-full bg-surface-container px-2 py-0.5 text-xs font-bold text-on-surface-variant">
+                      {entry.complexity}
+                    </span>
+                  )}
                 </li>
               );
             })}
           </ul>
         )}
 
-        <div className="flex items-center justify-end gap-4 border-t-2 border-surface-variant bg-surface-container-low px-4 py-2 text-xs text-on-surface-variant">
+        <div className="hidden items-center justify-end gap-4 border-t-2 border-surface-variant bg-surface-container-low px-4 py-2 text-xs text-on-surface-variant [@media(pointer:fine)]:flex">
           <span>↑↓ {t("palette.hints.navigate")}</span>
           <span>↵ {t("palette.hints.open")}</span>
-          <span>esc {t("palette.hints.close")}</span>
+          <span>Esc {t("palette.hints.close")}</span>
         </div>
       </div>
     </div>
