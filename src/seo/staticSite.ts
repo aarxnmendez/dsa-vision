@@ -5,6 +5,7 @@ import { es } from "../i18n/locales/es";
 import {
   getLessonIndex,
   getPageSeo,
+  previewImagePath,
   PUBLISHED_PATHS,
   type PageSeo,
 } from "./pageSeo";
@@ -185,6 +186,13 @@ function llmsText(): string {
   );
 
   return lines.join("\n");
+}
+
+/** Every image the pages' link previews point at, as paths inside the build folder. */
+export function previewImages(): string[] {
+  return PUBLISHED_PATHS.flatMap((path) =>
+    SUPPORTED_LOCALES.map((locale) => previewImagePath(path, locale).slice(1)),
+  );
 }
 
 export function buildStaticSite(template: string): StaticFile[] {

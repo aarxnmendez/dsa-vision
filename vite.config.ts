@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, runnerImport, type Plugin } from 'vite'
@@ -9,12 +9,14 @@ const root = dirname(fileURLToPath(import.meta.url))
 
 interface StaticSiteModule {
   buildStaticSite: (template: string) => { fileName: string; content: string }[]
+  previewImages: () => string[]
 }
 
 /**
  * After the build, writes one HTML page per address and language with its own
  * title, description and links, plus the 404 page, the sitemap and llms.txt.
  * The texts come from the app itself (src/seo), so they never drift apart.
+ * Stops the build when a page has no link preview image yet.
  */
 function staticPages(): Plugin {
   let outDir = ''
@@ -36,6 +38,16 @@ function staticPages(): Plugin {
         const target = resolve(outDir, file.fileName)
         await mkdir(dirname(target), { recursive: true })
         await writeFile(target, file.content)
+      }
+
+      const missing: string[] = []
+      for (const image of module.previewImages()) {
+        await access(resolve(outDir, image)).catch(() => missing.push(`public/${image}`))
+      }
+      if (missing.length > 0) {
+        throw new Error(
+          `Missing link preview images: ${missing.join(', ')}. Run pnpm generate:previews.`,
+        )
       }
     },
   }

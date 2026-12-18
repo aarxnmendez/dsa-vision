@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "generate:icons": "node scripts/generate-icons.mjs",
     "generate:og-image": "node scripts/generate-og-image.mjs",
+    "generate:previews": "node scripts/generate-previews.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

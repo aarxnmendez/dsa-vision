@@ -116,4 +116,11 @@ export const seo = {
     lessonsHeading: "Lessons",
     otherLanguage: "Leer en español",
   },
+  /** The image link previews show: its description, and the labels drawn on it. */
+  previewImage: {
+    homeAlt: "DSAVision. Learn algorithms by watching them run.",
+    lessonAlt: "{lesson} step by step in DSAVision",
+    time: "Time",
+    space: "Space",
+  },
 } as const;

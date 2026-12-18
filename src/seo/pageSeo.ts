@@ -46,7 +46,8 @@ export const PUBLISHED_PATHS: readonly AppRoute[] = [
 ];
 
 const OG_LOCALES: Record<AppLocale, string> = { en: "en_US", es: "es_ES" };
-const IMAGE_ALT = "DSAVision. Learn algorithms by watching them run.";
+/** The site's cover, made by scripts/generate-og-image.mjs. */
+const COVER_IMAGE = "/og-image.png";
 
 export interface PageAlternate {
   hreflang: string;
@@ -96,6 +97,18 @@ function absoluteUrl(path: string, locale: AppLocale): string {
 
 function isPublishedPath(path: string): path is AppRoute {
   return (PUBLISHED_PATHS as readonly string[]).includes(path);
+}
+
+/**
+ * Where the image a link preview shows lives, inside `public`: the cover for the English
+ * home, and a picture of the page in its language for the rest, made by
+ * scripts/generate-previews.mjs.
+ */
+export function previewImagePath(path: AppRoute, locale: AppLocale): string {
+  if (path === APP_ROUTES.catalog) {
+    return locale === "en" ? COVER_IMAGE : `/og/${locale}/home.png`;
+  }
+  return `/og/${locale}${path}.png`;
 }
 
 function lessonTitle(lessonId: string, locale: AppLocale): string {
@@ -181,8 +194,8 @@ export function getPageSeo(path: string, locale: AppLocale): PageSeo {
     locale,
     ogLocale: OG_LOCALES[locale],
     ogLocaleAlternate: OG_LOCALES[otherLocale],
-    imageUrl: `${seo.siteUrl}/og-image.png`,
-    imageAlt: IMAGE_ALT,
+    imageUrl: `${seo.siteUrl}${COVER_IMAGE}`,
+    imageAlt: seo.previewImage.homeAlt,
   };
 
   if (!isPublishedPath(path)) {
@@ -212,6 +225,11 @@ export function getPageSeo(path: string, locale: AppLocale): PageSeo {
 
   return {
     ...shared,
+    imageUrl: `${seo.siteUrl}${previewImagePath(path, locale)}`,
+    imageAlt:
+      path === APP_ROUTES.catalog
+        ? seo.previewImage.homeAlt
+        : seo.previewImage.lessonAlt.replace("{lesson}", heading),
     path,
     title: plain(title),
     description: plain(description),
