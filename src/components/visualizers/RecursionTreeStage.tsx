@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { RecursionTreeLink, RecursionTreeNode } from "../../types/recursionTree";
+import { motionMs } from "../../utils/pieceMotion";
 import { layoutRecursionTree } from "../../utils/recursionTreeLayout";
 import { InfiniteCanvas } from "./InfiniteCanvas";
 import { RecursionTreeVisualizer } from "./RecursionTreeVisualizer";
@@ -13,6 +14,7 @@ interface RecursionTreeStageProps {
   sceneKey: string;
   isFocused: boolean;
   onFocusChange: (focused: boolean, byKeyboard?: boolean) => void;
+  stepTransitionMs?: number;
 }
 
 export function RecursionTreeStage({
@@ -22,6 +24,7 @@ export function RecursionTreeStage({
   sceneKey,
   isFocused,
   onFocusChange,
+  stepTransitionMs = 200,
 }: RecursionTreeStageProps) {
   const layout = useMemo(() => layoutRecursionTree(nodes, links), [links, nodes]);
   const activeNode = activeNodeId ? layout.nodes.get(activeNodeId) : undefined;
@@ -36,7 +39,12 @@ export function RecursionTreeStage({
       isFocused={isFocused}
       onFocusChange={onFocusChange}
     >
-      <RecursionTreeVisualizer nodes={nodes} links={links} layout={layout} />
+      <RecursionTreeVisualizer
+        nodes={nodes}
+        links={links}
+        layout={layout}
+        motionMs={motionMs(stepTransitionMs)}
+      />
     </InfiniteCanvas>
   );
 }

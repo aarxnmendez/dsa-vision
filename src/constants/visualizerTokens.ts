@@ -77,7 +77,7 @@ export const SORT_BAR_FILL_CLASS: Record<SortBarHighlight, string> = {
 
 export const BINARY_SEARCH_CELL_STYLES: Record<CellHighlight, string> = {
   default: PIECE_STATE_CLASS.idle,
-  eliminated: [PIECE_STATE_CLASS.idle, "opacity-50"].join(" "),
+  eliminated: [PIECE_STATE_CLASS.idle, "scale-90 opacity-50"].join(" "),
   comparing: [PIECE_STATE_CLASS.compare, PIECE_LIFT_CLASS].join(" "),
   found: [PIECE_STATE_CLASS.done, PIECE_LIFT_CLASS].join(" "),
   sorted: PIECE_STATE_CLASS.done,

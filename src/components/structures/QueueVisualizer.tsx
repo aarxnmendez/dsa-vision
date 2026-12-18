@@ -10,6 +10,8 @@ import {
   STRUCTURE_TITLE_CLASS,
 } from "../../constants/visualizerTokens";
 import { useFollowActive } from "../../hooks/useFollowActive";
+import { useStepMotion } from "../../hooks/useStepMotion";
+import { leave, motionMs, pop, shake, slideFrom, slideIn } from "../../utils/pieceMotion";
 import { ChevronIcon } from "../ui/ChevronIcon";
 
 interface QueueVisualizerProps {
@@ -32,6 +34,8 @@ const HIGHLIGHT_CLASS: Record<QueueItemHighlight, string | null> = {
   clearing: PIECE_STATE_CLASS.pivot,
   removed: "scale-95 opacity-0",
 };
+
+const highlightOf = (highlight: QueueItemHighlight) => highlight;
 
 function itemClass(item: QueueItemState): string {
   const role = item.isFront ? "current" : item.isRear ? "done" : "idle";
@@ -102,6 +106,36 @@ export function QueueVisualizer({
   const shownSlot = activeSlot === -1 ? undefined : activeSlot;
   useFollowActive(containerRef, shownSlot);
 
+  /*
+   * Elements come in by the rear, on the right, and leave by the front, on the left; when
+   * one leaves, it flies off up and to the left, and the rest move up a slot in a wave once
+   * it has made room. Both fit in the step, so they end before the next one.
+   */
+  const itemCount = items.filter(Boolean).length;
+  const itemRef = useStepMotion(
+    new Map(
+      items.flatMap((item) => (item ? [[item.id, item.highlightState] as const] : [])),
+    ),
+    highlightOf,
+    (element, highlight, previous, key, shift) => {
+      const duration = motionMs(stepTransitionMs);
+      if (shift) {
+        const order = Math.max(items.findIndex((item) => item?.id === key), 0);
+        const share = itemCount > 1 ? order / (itemCount - 1) : 0;
+        slideFrom(element, shift.dx, shift.dy, duration * 0.6, duration * (0.3 + 0.25 * share));
+      } else if (previous === undefined) {
+        slideIn(element, duration);
+      } else if (highlight === "peeking") {
+        pop(element, duration);
+      } else if (highlight === "clearing") {
+        shake(element, duration);
+      }
+    },
+    ({ element, rect }) => {
+      leave(element, rect, { x: -60, y: -64, rotate: -12, scale: 0.9 }, motionMs(stepTransitionMs) * 0.75);
+    },
+  );
+
   return (
     <div
       ref={containerRef}
@@ -148,6 +182,7 @@ export function QueueVisualizer({
                   />
                 )}
                 <div
+                  ref={item ? itemRef(item.id) : undefined}
                   className={[
                     "flex size-full items-center justify-center rounded-lg text-[11px] font-black tabular-nums transition-all sm:rounded-xl sm:text-base",
                     item ? `${PIECE_BASE_CLASS} ${itemClass(item)}` : PIECE_GHOST_CLASS,

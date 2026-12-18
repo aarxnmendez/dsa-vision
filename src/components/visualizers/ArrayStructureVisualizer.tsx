@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useFollowActive } from "../../hooks/useFollowActive";
+import { useStepMotion } from "../../hooks/useStepMotion";
+import { celebrate, dropIn, flyFrom, motionMs, pop, shake } from "../../utils/pieceMotion";
 import type { ArrayStructureCellState } from "../../types/arrayStructure";
 import type { ArrayPointer } from "../../types/visualizer";
 import {
@@ -48,6 +50,15 @@ function PointerLabel({ pointer }: { pointer: ArrayPointer }) {
   );
 }
 
+interface CellMotionState {
+  value: number | null;
+  highlight: ArrayStructureCellState["highlight"];
+  pointer: ArrayPointer["id"] | null;
+}
+
+const cellSignature = ({ value, highlight, pointer }: CellMotionState) =>
+  `${value}|${highlight}|${pointer}`;
+
 export function ArrayStructureVisualizer({
   cells,
   capacity,
@@ -66,6 +77,39 @@ export function ArrayStructureVisualizer({
   const containerRef = useRef<HTMLDivElement>(null);
   const activeIndex = pointers[0]?.index;
   useFollowActive(containerRef, activeIndex);
+
+  const cellStates = new Map<string, CellMotionState>(
+    displayCells.map((cell, index) => [
+      String(index),
+      {
+        value: cell.value,
+        highlight: cell.highlight,
+        pointer: pointers.find((pointer) => pointer.index === index)?.id ?? null,
+      },
+    ]),
+  );
+  const sourceIndex = displayCells.findIndex((cell) => cell.highlight === "shift-source");
+  const cellRef = useStepMotion(cellStates, cellSignature, (element, cell, previous) => {
+    const duration = motionMs(stepTransitionMs);
+    const valueChanged = previous !== undefined && previous.value !== cell.value;
+    if (cell.highlight === "shift-target" && valueChanged) {
+      const source = containerRef.current?.querySelector(`[data-cell="${sourceIndex}"]`);
+      if (source) {
+        flyFrom(element, source.getBoundingClientRect(), duration);
+      }
+    } else if (cell.highlight === "inserted" && valueChanged) {
+      dropIn(element, duration);
+    } else if (cell.highlight === "deleted" && previous?.highlight !== "deleted") {
+      shake(element, duration);
+    } else if (cell.highlight === "found" && previous?.highlight !== "found") {
+      celebrate(element, duration);
+    } else if (
+      (cell.highlight === "accessed" || cell.highlight === "comparing" || cell.pointer) &&
+      (previous?.highlight !== cell.highlight || previous.pointer !== cell.pointer)
+    ) {
+      pop(element, duration);
+    }
+  });
 
   return (
     <div ref={containerRef} className="flex w-full min-w-0 flex-col items-center">
@@ -88,6 +132,8 @@ export function ArrayStructureVisualizer({
                 <div className="relative">
                   {pointer && <PointerLabel pointer={pointer} />}
                   <div
+                    ref={cellRef(String(index))}
+                    data-cell={index}
                     className={cellAppearance(cell, pointer)}
                     style={{ transitionDuration: `${stepTransitionMs}ms` }}
                   >

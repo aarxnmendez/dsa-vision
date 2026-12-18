@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useFollowActive } from "../../hooks/useFollowActive";
+import { useStepMotion } from "../../hooks/useStepMotion";
+import { dropIn, leave, motionMs, pop, shake } from "../../utils/pieceMotion";
 import type { StackItemHighlight, StackItemState } from "../../types/stackStructure";
 import {
   PIECE_BASE_CLASS,
@@ -27,6 +29,8 @@ const HIGHLIGHT_CLASS: Record<StackItemHighlight, string | null> = {
   removed: "-translate-y-4 opacity-0",
 };
 
+const highlightOf = (highlight: StackItemHighlight) => highlight;
+
 function blockClass(item: StackItemState): string {
   return (
     HIGHLIGHT_CLASS[item.highlightState] ??
@@ -45,6 +49,32 @@ export function StackVisualizer({
   const { t } = useTranslation("structures");
   const containerRef = useRef<HTMLDivElement>(null);
   useFollowActive(containerRef, items.length);
+
+  /*
+   * A pushed block falls in through the open top and a popped one flies out of it; new
+   * data piles up block by block.
+   */
+  const blockRef = useStepMotion(
+    new Map(items.map((item) => [item.id, item.highlightState])),
+    highlightOf,
+    (element, highlight, previous, key) => {
+      const duration = motionMs(stepTransitionMs);
+      if (previous === undefined) {
+        const opening = containerRef.current?.getBoundingClientRect().top ?? 0;
+        const fall = element.getBoundingClientRect().top - opening + 24;
+        const slot = items.findIndex((item) => item.id === key);
+        dropIn(element, duration, Math.max(fall, 48), slot * duration * 0.15);
+      } else if (highlight === "peeking") {
+        pop(element, duration);
+      } else if (highlight === "clearing") {
+        shake(element, duration);
+      }
+    },
+    ({ element, rect }) => {
+      const opening = containerRef.current?.getBoundingClientRect().top ?? rect.top;
+      leave(element, rect, { y: opening - rect.top - 90, rotate: -10 }, motionMs(stepTransitionMs));
+    },
+  );
 
   return (
     <div
@@ -72,6 +102,7 @@ export function StackVisualizer({
               className="relative flex min-h-0 flex-[1_1_0px]"
             >
               <div
+                ref={blockRef(item.id)}
                 className={`flex w-full items-center justify-center rounded-lg text-base font-black tabular-nums max-sm:text-[clamp(11px,2dvh,16px)] max-sm:leading-none short:text-[11px] short:leading-none transition-all ${PIECE_BASE_CLASS} ${blockClass(item)}`}
                 style={{ transitionDuration: `${stepTransitionMs}ms` }}
               >

@@ -1,9 +1,12 @@
 import { useTranslation } from "react-i18next";
+import { useStepMotion } from "../../hooks/useStepMotion";
 import type {
   ArrayCellState,
   ArrayPointer,
+  CellHighlight,
   PointerId,
 } from "../../types/visualizer";
+import { celebrate, motionMs, pop, sink } from "../../utils/pieceMotion";
 import {
   ARRAY_INDEX_LABEL_CLASS,
   BINARY_SEARCH_CELL_STYLES,
@@ -62,6 +65,8 @@ function PointerStack({ ids }: { ids: PointerId[] }) {
   );
 }
 
+const highlightOf = (highlight: CellHighlight) => highlight;
+
 export function ArrayVisualizer({
   cells,
   pointers,
@@ -74,6 +79,30 @@ export function ArrayVisualizer({
   const hasLongValues = cells.some((cell) => String(cell.value).length > 3);
   const valueSize = hasLongValues ? "text-[11px] sm:text-sm" : "text-sm sm:text-base";
   const pointerRoom = `${pointerSlots * POINTER_CHIP_REM + POINTER_ARROW_REM}rem`;
+
+  /* The probed cell hops, the found one jumps for joy and a discarded one sinks. */
+  // Discarded cells sink in a ripple that starts next to the range still searched.
+  const liveIndexes = cells.flatMap((cell, index) => (cell.highlight === "eliminated" ? [] : [index]));
+  const liveLow = liveIndexes[0] ?? cells.length;
+  const liveHigh = liveIndexes.at(-1) ?? -1;
+  const rippleSpan = Math.max(liveLow, cells.length - 1 - liveHigh, 1);
+
+  const cellRef = useStepMotion(
+    new Map(cells.map((cell, index) => [String(index), cell.highlight])),
+    highlightOf,
+    (element, highlight, _previous, key) => {
+      const duration = motionMs(stepTransitionMs);
+      if (highlight === "found") {
+        celebrate(element, duration);
+      } else if (highlight === "comparing") {
+        pop(element, duration);
+      } else if (highlight === "eliminated") {
+        const index = Number(key);
+        const distance = index < liveLow ? liveLow - index : index - liveHigh;
+        sink(element, duration, ((distance - 1) / rippleSpan) * duration * 0.3);
+      }
+    },
+  );
 
   return (
     <div className="flex w-full min-w-0 flex-col items-center gap-2 sm:gap-4 short:gap-1">
@@ -105,6 +134,7 @@ export function ArrayVisualizer({
                 <div className="relative w-full">
                   {ids.length > 0 && <PointerStack ids={ids} />}
                   <div
+                    ref={cellRef(String(index))}
                     className={[
                       "flex aspect-square w-full items-center justify-center rounded-lg transition-all sm:rounded-xl",
                       VISUALIZER_CELL_BASE_CLASS,

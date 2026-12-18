@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import type {
   LinkedListConnection,
   LinkedListConnectionState,
+  LinkedListNodeHighlight,
   LinkedListNodeState,
   LinkedListPointer,
   LinkedListType,
@@ -14,6 +15,8 @@ import {
   STRUCTURE_TITLE_CLASS,
 } from "../../constants/visualizerTokens";
 import { useFollowActive } from "../../hooks/useFollowActive";
+import { useStepMotion } from "../../hooks/useStepMotion";
+import { celebrate, dropIn, leave, motionMs, pop, shake } from "../../utils/pieceMotion";
 import {
   layoutLinkedList,
   linkedListLinkPath,
@@ -75,6 +78,7 @@ function LinkedListNode({
   layout,
   isActive,
   stepTransitionMs,
+  motionRef,
 }: {
   node: LinkedListNodeState;
   hasPrev: boolean;
@@ -83,6 +87,7 @@ function LinkedListNode({
   layout: LinkedListLayout;
   isActive: boolean;
   stepTransitionMs: number;
+  motionRef: (element: HTMLElement | null) => (() => void) | undefined;
 }) {
   const { t } = useTranslation("structures");
   const { nodeWidth, nodeHeight, isDense } = layout;
@@ -96,6 +101,7 @@ function LinkedListNode({
 
   return (
     <div
+      ref={motionRef}
       data-active={isActive || undefined}
       className="absolute scroll-my-8 transition-all"
       style={{
@@ -133,6 +139,8 @@ function LinkedListNode({
   );
 }
 
+const highlightOf = (highlight: LinkedListNodeHighlight) => highlight;
+
 export function LinkedListStructureVisualizer({
   listType,
   nodes,
@@ -166,6 +174,30 @@ export function LinkedListStructureVisualizer({
   const activeId = nodes.findLast((node) => node.highlightState !== "default")?.id;
 
   useFollowActive(containerRef, activeId);
+
+  /*
+   * A created node drops into place, a visited one hops, and a deleted one shakes and then
+   * falls out of the list.
+   */
+  const nodeRef = useStepMotion(
+    new Map(nodes.map((node) => [node.id, node.highlightState])),
+    highlightOf,
+    (element, highlight, previous) => {
+      const duration = motionMs(stepTransitionMs);
+      if (previous === undefined || highlight === "creating") {
+        dropIn(element, duration, 40);
+      } else if (highlight === "found") {
+        celebrate(element, duration);
+      } else if (highlight === "deleted") {
+        shake(element, duration);
+      } else if (highlight === "active" || highlight === "accessed" || highlight === "inserted") {
+        pop(element, duration);
+      }
+    },
+    ({ element, rect }) => {
+      leave(element, rect, { y: 70, rotate: 12, scale: 0.7 }, motionMs(stepTransitionMs));
+    },
+  );
 
   const headId = nodes.find((node) => node.isHead)?.id;
   const tailId = nodes.find((node) => node.isTail)?.id;
@@ -248,6 +280,7 @@ export function LinkedListStructureVisualizer({
                       layout={layout}
                 isActive={node.id === activeId}
                       stepTransitionMs={stepTransitionMs}
+                      motionRef={nodeRef(node.id)}
                     />
                   )
                 );

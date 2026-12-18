@@ -10,6 +10,7 @@ import { ExplanationPanelShell } from "../components/panels/ExplanationPanelShel
 import { StatusCard } from "../components/panels/StatusCard";
 import { CanvasFocusView } from "../components/visualizers/CanvasFocusView";
 import { RecursionTreeStage } from "../components/visualizers/RecursionTreeStage";
+import { getStepTransitionMs } from "../constants/player";
 import { Legend } from "../components/ui/Legend";
 import { VisualizerIdleStatus } from "../components/visualizers/VisualizerIdleStatus";
 import { useCanvasFocus } from "../hooks/useCanvasFocus";
@@ -73,6 +74,7 @@ export function QuickSortPage() {
       sceneKey={visualizer.array.join()}
       isFocused={isFocused}
       onFocusChange={onFocusChange}
+      stepTransitionMs={getStepTransitionMs(visualizer.speed)}
     />
   );
 
