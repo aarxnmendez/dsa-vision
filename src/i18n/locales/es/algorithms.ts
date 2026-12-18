@@ -579,12 +579,6 @@ export const algorithms = {
     },
   },
   stackOperations: {
-    operations: {
-      push: "Apilar",
-      pop: "Desapilar",
-      peek: "Consultar la cima",
-      clear: "Vaciar",
-    },
     push: {
       intro: {
         statusTitle: "Apilar {{value}}",
@@ -710,12 +704,6 @@ export const algorithms = {
     },
   },
   queueOperations: {
-    operations: {
-      enqueue: "Encolar",
-      dequeue: "Desencolar",
-      peek: "Consultar el frente",
-      clear: "Vaciar",
-    },
     enqueue: {
       intro: {
         statusTitle: "Encolar {{value}}",

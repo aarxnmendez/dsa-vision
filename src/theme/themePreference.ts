@@ -23,14 +23,6 @@ export function getStoredTheme(): AppTheme | null {
   }
 }
 
-export function getSystemTheme(): AppTheme {
-  if (typeof window === "undefined" || !window.matchMedia) {
-    return "light";
-  }
-
-  return window.matchMedia(DARK_QUERY).matches ? "dark" : "light";
-}
-
 export function getActiveTheme(): AppTheme {
   if (typeof document === "undefined") {
     return "light";

@@ -46,8 +46,6 @@ export function useAlgorithmExplanation(
   );
 }
 
-export type PageMetaKey = ExplanationKey | "quickSort";
-
 export function usePageMeta(pageKey: ExplanationKey) {
   const { t, i18n } = useTranslation("pages");
 

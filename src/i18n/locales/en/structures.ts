@@ -4,7 +4,6 @@ export const structures = {
     operation: "Operation",
     operationAria: "Array operation",
     index: "Index",
-    value: "Value",
     valueToInsert: "Value to Insert",
     searchTarget: "Search Target",
     operations: {
@@ -25,7 +24,6 @@ export const structures = {
     listType: "List Type",
     operation: "Operation",
     operationAria: "Linked list operation",
-    value: "Value",
     valueToInsert: "Value to Insert",
     index: "Index",
     searchTarget: "Search Target",
@@ -158,8 +156,6 @@ export const structures = {
     stackOperation: "Stack Operation",
     valueToPush: "Value to Push",
     capacityLoaded: "Capacity: {{loaded}} / {{max}} elements loaded.",
-    operation: "Operation",
-    value: "Value",
     operations: {
       push: "Push",
       pushDescription: "O(1) · add to the top",

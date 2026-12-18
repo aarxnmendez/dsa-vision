@@ -85,9 +85,6 @@ export const BINARY_SEARCH_CELL_STYLES: Record<CellHighlight, string> = {
   swapping: PIECE_STATE_CLASS.compare,
 };
 
-/** Element being moved during a shift. */
-export const ARRAY_STRUCTURE_SHIFT_GLOW = PIECE_LIFT_CLASS;
-
 /** Slot an element is moving out of. */
 export const ARRAY_STRUCTURE_SHIFT_SOURCE_GLOW = "opacity-80";
 

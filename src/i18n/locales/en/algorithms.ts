@@ -547,12 +547,6 @@ export const algorithms = {
     },
   },
   stackOperations: {
-    operations: {
-      push: "Push",
-      pop: "Pop",
-      peek: "Peek",
-      clear: "Clear",
-    },
     push: {
       intro: {
         statusTitle: "Push {{value}}",
@@ -675,12 +669,6 @@ export const algorithms = {
     },
   },
   queueOperations: {
-    operations: {
-      enqueue: "Enqueue",
-      dequeue: "Dequeue",
-      peek: "Peek",
-      clear: "Clear",
-    },
     enqueue: {
       intro: {
         statusTitle: "Enqueue {{value}}",

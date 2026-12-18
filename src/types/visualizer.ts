@@ -27,9 +27,3 @@ export type SortBarHighlight =
   | "comparing"
   | "swapping"
   | "pivot";
-
-export interface SortBarState {
-  index: number;
-  value: number;
-  highlight: SortBarHighlight;
-}

@@ -118,11 +118,6 @@ function introStep(
   });
 }
 
-function operationLabel(operation: StackOperationId): string {
-  const t = getAlgorithmT();
-  return t(`stackOperations.operations.${operation}`);
-}
-
 export function generatePushSteps(
   values: number[],
   value: number,
@@ -489,8 +484,4 @@ export function generateStackOperationSteps(
 
 export function operationNeedsValueInput(operation: StackOperationId): boolean {
   return operation === "push";
-}
-
-export function getOperationLabel(operation: StackOperationId): string {
-  return operationLabel(operation);
 }

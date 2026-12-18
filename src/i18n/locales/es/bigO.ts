@@ -88,7 +88,6 @@ export const bigO = {
     },
     dominant: {
       total: "Trabajo total",
-      share: "{{share}} del trabajo",
       verdict: "Término dominante",
     },
     curves: {

@@ -42,8 +42,5 @@ export type VisualizerRoute =
   | typeof APP_ROUTES.mergeSort
   | typeof APP_ROUTES.quickSort;
 
-/** @deprecated Use APP_ROUTES */
-export const ROUTE_PATHS = APP_ROUTES;
-
 /** Section of the home page that lists the whole learning route. */
 export const HOME_ROUTE_SECTION_ID = "route";

@@ -5,7 +5,6 @@ export const structures = {
     operation: "Operación",
     operationAria: "Operación de array",
     index: "Índice",
-    value: "Valor",
     valueToInsert: "Valor a insertar",
     searchTarget: "Objetivo de búsqueda",
     operations: {
@@ -26,7 +25,6 @@ export const structures = {
     listType: "Tipo de lista",
     operation: "Operación",
     operationAria: "Operación de lista enlazada",
-    value: "Valor",
     valueToInsert: "Valor a insertar",
     index: "Índice",
     searchTarget: "Objetivo de búsqueda",
@@ -159,8 +157,6 @@ export const structures = {
     stackOperation: "Operación de pila",
     valueToPush: "Valor a apilar",
     capacityLoaded: "Capacidad: {{loaded}} / {{max}} elementos cargados.",
-    operation: "Operación",
-    value: "Valor",
     operations: {
       push: "Apilar",
       pushDescription: "O(1) · añadir a la cima",

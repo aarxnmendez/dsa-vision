@@ -11,8 +11,6 @@ export type AlgorithmCategory =
 
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 
-export type AlgorithmAvailability = "available" | "coming-soon";
-
 interface AlgorithmMetaBase {
   id: string;
   title: string;
