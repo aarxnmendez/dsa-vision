@@ -537,6 +537,13 @@
   .lesson-cta {
     animation: sheet-panel-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
+
+  /* Lesson guide: the lit area slides from one part of the screen to the next. */
+  .guide-hole {
+    transition-property: x, y, width, height, rx;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }
 
 /* Tactile range input: inked track, filled progress and a raised thumb. */

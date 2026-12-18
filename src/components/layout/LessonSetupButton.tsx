@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { guideTarget } from "../guide/guideSteps";
 import { Icon } from "../ui/Icon";
 import { useLessonSetup } from "./lessonSetup";
 
@@ -28,6 +29,7 @@ export function LessonSetupButton({ onOpen }: LessonSetupButtonProps) {
   return (
     <button
       id={setup.toggleId}
+      {...guideTarget("data")}
       type="button"
       onClick={handleClick}
       aria-expanded={setup.isOpen}

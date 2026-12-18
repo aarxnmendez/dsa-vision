@@ -217,7 +217,11 @@ export function BigONotationPage() {
   const paragraphs = t(`chapters.${chapter}.body`).split("\n\n");
 
   return (
-    <VisualizerLayout title={t("title")} description={t("description")}>
+    <VisualizerLayout
+      title={t("title")}
+      description={t("description")}
+      guideVariant="chapters"
+    >
       <AlgorithmPageShell
         longNarrationKey={chapter}
         hero={

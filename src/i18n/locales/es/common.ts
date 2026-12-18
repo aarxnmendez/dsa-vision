@@ -124,6 +124,53 @@ export const common = {
       animate: "animar",
     },
   },
+  guide: {
+    open: "Ver la guía de la lección",
+    offer: {
+      title: "¿Primera vez aquí?",
+      text: "Mira en {{steps}} pasos rápidos cómo funciona la pantalla de la lección.",
+      start: "Ver la guía",
+      dismiss: "Ahora no",
+    },
+    progress: "Guía · {{current}} de {{total}}",
+    skip: "Saltar",
+    back: "Atrás",
+    next: "Siguiente",
+    finish: "Entendido",
+    close: "Cerrar la guía",
+    steps: {
+      stage: {
+        title: "Míralo funcionar",
+        text: "Aquí se dibuja cada paso del algoritmo y los colores indican qué está haciendo. En la pestaña Teoría tienes la explicación completa.",
+      },
+      controls: {
+        title: "Ve a tu ritmo",
+        text: "Pulsa Reproducir para verlo seguido o avanza paso a paso con las flechas. Cada paso viene explicado en su tarjeta.",
+      },
+      code: {
+        title: "El código, línea a línea",
+        text: "En cada paso se resalta la línea que se está ejecutando, en Python, JavaScript, Java, C o pseudocódigo.",
+      },
+      data: {
+        title: "Prueba con tus datos",
+        text: "Cambia la entrada y mira cómo se comporta el algoritmo con ella.",
+      },
+    },
+    chapters: {
+      stage: {
+        title: "Cada idea, en acción",
+        text: "Cada capítulo tiene su propio dibujo interactivo para ver cómo crece el trabajo. En la pestaña Teoría tienes una referencia rápida para repasar.",
+      },
+      controls: {
+        title: "Ve a tu ritmo",
+        text: "Usa estos controles para verlo cambiar y las flechas para pasar de capítulo.",
+      },
+      code: {
+        title: "La idea en código",
+        text: "Cada capítulo trae un trozo de código corto, con la parte importante resaltada.",
+      },
+    },
+  },
   player: {
     speed: "Velocidad",
     play: "Reproducir",

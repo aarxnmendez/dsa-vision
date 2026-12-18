@@ -16,6 +16,7 @@ import {
 import type { PlayerControlsPart } from "../../controls/PlayerControls";
 import { KeyboardHint } from "../../controls/KeyboardHint";
 import { NextLessonLink } from "../../course/NextLessonLink";
+import { guideTarget } from "../../guide/guideSteps";
 import { Icon } from "../../ui/Icon";
 
 export interface BigOLessonControlsProps {
@@ -186,7 +187,10 @@ export function BigOLessonControls({
   );
 
   return (
-    <div className="tactile-card flex w-full items-center gap-2 rounded-2xl bg-surface-container-lowest p-2 sm:gap-3">
+    <div
+      {...guideTarget("controls")}
+      className="tactile-card flex w-full items-center gap-2 rounded-2xl bg-surface-container-lowest p-2 sm:gap-3"
+    >
       {control.kind === "size" && (
         <>
           {playButton(t("controls.animate"))}

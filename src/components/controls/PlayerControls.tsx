@@ -13,6 +13,7 @@ import {
   keepsSpaceKey,
 } from "../../utils/keyboard";
 import { NextLessonLink } from "../course/NextLessonLink";
+import { guideTarget } from "../guide/guideSteps";
 import { useLessonSetup } from "../layout/lessonSetup";
 import { LessonSetupButton } from "../layout/LessonSetupButton";
 import { Icon } from "../ui/Icon";
@@ -261,7 +262,10 @@ export function PlayerControls({
       : t("player.play");
 
   return (
-    <div className="tactile-card flex w-full items-center gap-2 rounded-2xl bg-surface-container-lowest p-2 max-sm:flex-wrap max-sm:justify-between sm:gap-3">
+    <div
+      {...(part === "bar" ? guideTarget("controls") : {})}
+      className="tactile-card flex w-full items-center gap-2 rounded-2xl bg-surface-container-lowest p-2 max-sm:flex-wrap max-sm:justify-between sm:gap-3"
+    >
       {showsArrows && previousButton}
 
       {showsSetup && <LessonSetupButton onOpen={isPlaying ? onPause : undefined} />}

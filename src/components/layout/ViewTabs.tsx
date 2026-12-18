@@ -1,9 +1,16 @@
 import type { KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { wasFocusedByPointer } from "../../utils/keyboard";
+import { guideTarget, type GuideTarget } from "../guide/guideSteps";
 import { Icon, type IconName } from "../ui/Icon";
 
 export type LessonView = "visual" | "code" | "theory";
+
+/** Tabs the lesson guide points at: the code on a phone, the theory everywhere. */
+const GUIDE_TABS: Partial<Record<LessonView, GuideTarget>> = {
+  code: "tab-code",
+  theory: "tab-theory",
+};
 
 const VIEW_ICONS: Record<LessonView, IconName> = {
   visual: "eye",
@@ -70,12 +77,14 @@ export function ViewTabs<View extends LessonView>({
     >
       {views.map((view) => {
         const isSelected = view === value;
+        const guideTab = GUIDE_TABS[view];
         return (
           <button
             key={view}
             type="button"
             role="tab"
             id={`${idPrefix}-tab-${view}`}
+            {...(guideTab ? guideTarget(guideTab) : {})}
             aria-selected={isSelected}
             aria-controls={`${idPrefix}-panel-${view}`}
             tabIndex={isSelected ? 0 : -1}

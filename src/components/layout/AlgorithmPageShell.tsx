@@ -12,6 +12,7 @@ import { useLocation } from "react-router-dom";
 import { DESKTOP_QUERY, SHORT_QUERY } from "../../constants/layout";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import type { PlayerControlsPart } from "../controls/PlayerControls";
+import { guideTarget, useIsGuideOpen } from "../guide/guideSteps";
 import { returnsToTheory } from "../../utils/lessonOrigin";
 import { useLessonSetup } from "./lessonSetup";
 import { LessonSetupPanel } from "./LessonSetupPanel";
@@ -75,6 +76,8 @@ export function AlgorithmPageShell({
   const [trackedPath, setTrackedPath] = useState(pathname);
   const needsStage = Boolean(playerControls.props.isPlaying || setup?.isOpen);
   const [neededStage, setNeededStage] = useState(needsStage);
+  const isGuideOpen = useIsGuideOpen();
+  const [wasGuideOpen, setWasGuideOpen] = useState(isGuideOpen);
 
   // A lesson that reuses this page (BFS → DFS) opens on its stage again.
   if (trackedPath !== pathname) {
@@ -89,6 +92,15 @@ export function AlgorithmPageShell({
     if (needsStage) {
       setStageView("visual");
       setMobileView((view) => (view === "theory" ? "visual" : view));
+    }
+  }
+
+  // The guide starts on the stage, with the narration and the player in sight.
+  if (wasGuideOpen !== isGuideOpen) {
+    setWasGuideOpen(isGuideOpen);
+    if (isGuideOpen) {
+      setStageView("visual");
+      setMobileView("visual");
     }
   }
 
@@ -122,6 +134,7 @@ export function AlgorithmPageShell({
   const narration = (
     <section
       ref={narrationRef}
+      {...guideTarget("narration")}
       aria-label={t("aria.stepStatus")}
       data-title-only={isTitleOnly || undefined}
       className={[
@@ -151,6 +164,7 @@ export function AlgorithmPageShell({
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(19rem,24rem)] gap-4 px-5 pb-5 pt-3 2xl:grid-cols-[minmax(0,1fr)_28rem]">
         <div className="flex min-h-0 min-w-0 flex-col gap-3">
           <section
+            {...guideTarget("stage")}
             aria-label={t("aria.algorithmVisualization")}
             className="tactile-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-surface-container-lowest"
           >
@@ -206,6 +220,7 @@ export function AlgorithmPageShell({
           >
             {narration}
             <section
+              {...guideTarget("code")}
               aria-label={t("lesson.views.code")}
               className="tactile-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-surface-container-lowest"
             >
@@ -240,6 +255,7 @@ export function AlgorithmPageShell({
           className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-3 pb-3 sm:px-4 short:contents"
         >
           <section
+            {...guideTarget("stage")}
             role="tabpanel"
             id={`${idPrefix}-panel-visual`}
             aria-labelledby={`${idPrefix}-tab-visual`}

@@ -124,6 +124,53 @@ export const common = {
       animate: "animate",
     },
   },
+  guide: {
+    open: "Show the lesson guide",
+    offer: {
+      title: "First time here?",
+      text: "See how the lesson screen works in {{steps}} quick steps.",
+      start: "Show me",
+      dismiss: "Not now",
+    },
+    progress: "Guide · {{current}} of {{total}}",
+    skip: "Skip",
+    back: "Back",
+    next: "Next",
+    finish: "Got it",
+    close: "Close the guide",
+    steps: {
+      stage: {
+        title: "Watch it run",
+        text: "Each step of the algorithm is drawn here, and the colors show what it is doing. The Theory tab has the full explanation.",
+      },
+      controls: {
+        title: "Go at your own pace",
+        text: "Press Play to watch it all, or move one step at a time with the arrows. Each step is explained in its card.",
+      },
+      code: {
+        title: "The code, line by line",
+        text: "The line that is running is highlighted at every step, in Python, JavaScript, Java, C or pseudocode.",
+      },
+      data: {
+        title: "Try your own data",
+        text: "Change the input and watch how the algorithm behaves with it.",
+      },
+    },
+    chapters: {
+      stage: {
+        title: "Each idea, in action",
+        text: "Every chapter has its own interactive drawing that shows how the work grows. The Theory tab has a quick reference to review.",
+      },
+      controls: {
+        title: "Go at your own pace",
+        text: "Use these controls to see it change, and the arrows to move between chapters.",
+      },
+      code: {
+        title: "The idea in code",
+        text: "Each chapter comes with a short piece of code, with the part that matters highlighted.",
+      },
+    },
+  },
   player: {
     speed: "Speed",
     play: "Play",
