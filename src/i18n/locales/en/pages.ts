@@ -137,7 +137,6 @@ export const pages = {
   },
   queue: {
     title: "Queue",
-    seoTitle: "Queue Data Structure",
     description:
       "FIFO structure with O(1) enqueue, dequeue, and peek. Bounded capacity triggers overflow on enqueue.",
     complexity: {
@@ -154,7 +153,6 @@ export const pages = {
   },
   graph: {
     title: "Graph",
-    seoTitle: "Graph Data Structure: Adjacency List vs Matrix",
     description:
       "Nodes joined by edges. Compare how an adjacency list and an adjacency matrix store them and what each operation costs.",
     complexity: {
@@ -172,7 +170,6 @@ export const pages = {
   },
   bfs: {
     title: "Breadth-First Search (BFS)",
-    seoTitle: "Breadth-First Search (BFS) Visualizer",
     description:
       "Explore a graph layer by layer with a queue. BFS finds the path with the fewest edges from the start node.",
     complexity: {
@@ -188,7 +185,6 @@ export const pages = {
   },
   dfs: {
     title: "Depth-First Search (DFS)",
-    seoTitle: "Depth-First Search (DFS) Visualizer",
     description:
       "Follow each path as deep as possible, then backtrack. DFS uses recursion, so the call stack holds the current path.",
     complexity: {
@@ -204,7 +200,6 @@ export const pages = {
   },
   topologicalSort: {
     title: "Topological Sort",
-    seoTitle: "Topological Sort (Kahn's Algorithm) Visualizer",
     description:
       "Order the nodes of a directed acyclic graph so every edge points forward, using in-degrees and a queue (Kahn's algorithm).",
     complexity: {
@@ -220,7 +215,6 @@ export const pages = {
   },
   kruskal: {
     title: "Kruskal's Algorithm",
-    seoTitle: "Kruskal's Minimum Spanning Tree Visualizer",
     description:
       "Build a minimum spanning tree by taking edges from lightest to heaviest and skipping any that would close a cycle.",
     complexity: {
@@ -236,7 +230,6 @@ export const pages = {
   },
   prim: {
     title: "Prim's Algorithm",
-    seoTitle: "Prim's Minimum Spanning Tree Visualizer",
     description:
       "Grow a minimum spanning tree from a start node, always adding the cheapest edge that leaves the tree.",
     complexity: {
@@ -252,7 +245,6 @@ export const pages = {
   },
   dijkstra: {
     title: "Dijkstra's Algorithm",
-    seoTitle: "Dijkstra's Shortest Path Visualizer",
     description:
       "Find the shortest path from one node to every other node in a graph with non-negative weights, using a priority queue.",
     complexity: {

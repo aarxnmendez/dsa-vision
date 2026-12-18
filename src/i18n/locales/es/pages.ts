@@ -141,7 +141,6 @@ export const pages = {
   },
   queue: {
     title: "Cola",
-    seoTitle: "Estructura de Datos Cola",
     description:
       "El primero en entrar es el primero en salir (FIFO). Encolar, desencolar y consultar el frente es O(1).",
     complexity: {
@@ -158,7 +157,6 @@ export const pages = {
   },
   graph: {
     title: "Grafo",
-    seoTitle: "Estructura de datos grafo: lista y matriz de adyacencia",
     description:
       "Nodos unidos por aristas. Compara cómo los guardan una lista y una matriz de adyacencia y cuánto cuesta cada operación.",
     complexity: {
@@ -176,7 +174,6 @@ export const pages = {
   },
   bfs: {
     title: "Búsqueda en anchura (BFS)",
-    seoTitle: "Visualizador de búsqueda en anchura (BFS)",
     description:
       "Recorre un grafo por capas con una cola. BFS encuentra el camino con menos aristas desde el nodo inicial.",
     complexity: {
@@ -192,7 +189,6 @@ export const pages = {
   },
   dfs: {
     title: "Búsqueda en profundidad (DFS)",
-    seoTitle: "Visualizador de búsqueda en profundidad (DFS)",
     description:
       "Sigue cada camino tan lejos como pueda y luego retrocede. DFS usa recursión, así que la pila de llamadas guarda el camino actual.",
     complexity: {
@@ -208,7 +204,6 @@ export const pages = {
   },
   topologicalSort: {
     title: "Ordenación topológica",
-    seoTitle: "Visualizador de ordenación topológica (algoritmo de Kahn)",
     description:
       "Ordena los nodos de un grafo dirigido acíclico para que todas las aristas apunten hacia delante, usando grados de entrada y una cola (algoritmo de Kahn).",
     complexity: {
@@ -224,7 +219,6 @@ export const pages = {
   },
   kruskal: {
     title: "Algoritmo de Kruskal",
-    seoTitle: "Visualizador del árbol de expansión mínima de Kruskal",
     description:
       "Construye un árbol de expansión mínima tomando aristas de la más ligera a la más pesada y descartando las que cerrarían un ciclo.",
     complexity: {
@@ -240,7 +234,6 @@ export const pages = {
   },
   prim: {
     title: "Algoritmo de Prim",
-    seoTitle: "Visualizador del árbol de expansión mínima de Prim",
     description:
       "Hace crecer un árbol de expansión mínima desde un nodo inicial, añadiendo siempre la arista más barata que sale del árbol.",
     complexity: {
@@ -256,7 +249,6 @@ export const pages = {
   },
   dijkstra: {
     title: "Algoritmo de Dijkstra",
-    seoTitle: "Visualizador de caminos más cortos de Dijkstra",
     description:
       "Encuentra el camino más corto desde un nodo a todos los demás en un grafo con pesos no negativos, usando una cola de prioridad.",
     complexity: {

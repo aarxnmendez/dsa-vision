@@ -1,26 +1,119 @@
+/**
+ * Títulos y descripciones para buscadores y vistas previas de enlaces. Los títulos
+ * no pasan de 60 caracteres con el sufijo ni las descripciones de 160.
+ */
 export const seo = {
   siteUrl: "https://www.dsavision.dev",
-  catalog: {
-    title: "DSAVision - Visualizador interactivo de algoritmos y estructuras de datos",
+  titleSuffix: " | DSAVision",
+  home: {
+    title: "DSAVision - Algoritmos y estructuras de datos paso a paso",
     description:
-      "Domina estructuras de datos y algoritmos con visualizadores interactivos. Practica la búsqueda binaria, la ordenación rápida, la ordenación por fusión, BFS, Dijkstra y más.",
-    ogTitle: "DSAVision - Visualizador interactivo de algoritmos y estructuras de datos",
-    ogDescription:
-      "Domina estructuras de datos y algoritmos con visualizadores interactivos. Practica la búsqueda binaria, la ordenación rápida, la ordenación por fusión, BFS, Dijkstra y más.",
+      "Aprende estructuras de datos y algoritmos viéndolos funcionar: lecciones interactivas paso a paso con código en Python, JavaScript, Java y C.",
   },
-  bigO: {
-    title: "Notación Big-O",
-    description:
-      "Aprende la notación Big-O con capítulos interactivos: contar operaciones, curvas de crecimiento, mejor y peor caso, memoria extra y un test final.",
-  },
-  cheatSheet: {
-    title: "Chuleta de complejidad Big-O",
-    description:
-      "Tabla de complejidad temporal y espacial de arrays, listas enlazadas, pilas, colas, búsqueda, ordenación y grafos, con enlace a cada lección interactiva.",
+  pages: {
+    bigO: {
+      title: "Notación Big-O: complejidad de algoritmos",
+      description:
+        "Aprende la notación Big-O de forma interactiva: cuenta operaciones, compara curvas de crecimiento, mejor y peor caso y memoria extra, y ponte a prueba.",
+    },
+    cheatSheet: {
+      title: "Chuleta Big-O: complejidad temporal y espacial",
+      description:
+        "Complejidad temporal y espacial de arrays, listas enlazadas, pilas, colas, búsqueda, ordenación y grafos, con una lección interactiva para cada uno.",
+    },
+    array: {
+      title: "Array (arreglo): visualizador paso a paso",
+      description:
+        "Mira cómo un array lee, inserta y elimina elementos paso a paso, por qué acceder por índice es O(1) y por qué insertar en medio desplaza a los demás.",
+    },
+    linkedList: {
+      title: "Listas enlazadas: simple, doble y circular",
+      description:
+        "Inserta, elimina y busca en listas enlazadas simples, dobles y circulares paso a paso, viendo cambiar cada puntero con el código al lado.",
+    },
+    stack: {
+      title: "Pila (stack): visualizador paso a paso",
+      description:
+        "Apila, desapila y consulta la cima paso a paso. Mira por qué todo es O(1) y qué pasa al desbordarse, con código en Python, JavaScript, Java y C.",
+    },
+    queue: {
+      title: "Cola (queue): visualizador paso a paso",
+      description:
+        "Encola, desencola y consulta el frente paso a paso. Mira por qué todo es O(1) y cómo una cola guía la búsqueda en anchura, con código real.",
+    },
+    sequentialSearch: {
+      title: "Búsqueda secuencial (lineal) paso a paso",
+      description:
+        "Mira cómo la búsqueda secuencial compara cada elemento con el objetivo, paso a paso, con la línea de código resaltada en Python, JavaScript, Java y C.",
+    },
+    binarySearch: {
+      title: "Búsqueda binaria paso a paso",
+      description:
+        "Mira cómo la búsqueda binaria parte un array ordenado por la mitad hasta dar con el objetivo, paso a paso y con el código resaltado. Usa tus números.",
+    },
+    selectionSort: {
+      title: "Selection sort: ordenación por selección",
+      description:
+        "Mira cómo la ordenación por selección busca el mínimo y lo lleva a su sitio, paso a paso, con cada comparación explicada y código en Python, Java y C.",
+    },
+    insertionSort: {
+      title: "Insertion sort: ordenación por inserción",
+      description:
+        "Mira cómo la ordenación por inserción coloca cada elemento en la parte ordenada, paso a paso, con cada comparación explicada y código en Python, Java y C.",
+    },
+    mergeSort: {
+      title: "Merge sort: ordenación por fusión paso a paso",
+      description:
+        "Mira cómo merge sort divide el array y fusiona las mitades ordenadas, paso a paso, con el árbol de recursión y el código en Python, JavaScript, Java y C.",
+    },
+    quickSort: {
+      title: "Quicksort: ordenación rápida paso a paso",
+      description:
+        "Mira cómo quicksort reparte el array alrededor de un pivote, paso a paso, con el árbol de recursión y el código en Python, JavaScript, Java y C.",
+    },
+    graph: {
+      title: "Grafos: lista y matriz de adyacencia",
+      description:
+        "Crea tu propio grafo y compara cómo lo guardan una lista y una matriz de adyacencia, y cuánto cuesta añadir, quitar y buscar aristas en cada una.",
+    },
+    bfs: {
+      title: "Búsqueda en anchura (BFS) paso a paso",
+      description:
+        "Mira cómo la búsqueda en anchura recorre un grafo por capas con una cola y encuentra el camino con menos aristas, paso a paso y con código real.",
+    },
+    dfs: {
+      title: "Búsqueda en profundidad (DFS) paso a paso",
+      description:
+        "Mira cómo la búsqueda en profundidad sigue cada camino hasta el fondo y retrocede, paso a paso, con la pila de llamadas y el código junto al grafo.",
+    },
+    topologicalSort: {
+      title: "Ordenación topológica (algoritmo de Kahn)",
+      description:
+        "Mira cómo el algoritmo de Kahn ordena un grafo dirigido acíclico con grados de entrada y una cola, paso a paso y con la línea de código resaltada.",
+    },
+    kruskal: {
+      title: "Kruskal: árbol de expansión mínima paso a paso",
+      description:
+        "Mira cómo el algoritmo de Kruskal construye un árbol de expansión mínima con las aristas más ligeras, sin cerrar ciclos, paso a paso y con union-find.",
+    },
+    prim: {
+      title: "Prim: árbol de expansión mínima paso a paso",
+      description:
+        "Mira cómo el algoritmo de Prim hace crecer un árbol de expansión mínima desde un nodo, añadiendo siempre la arista más barata, paso a paso y con código.",
+    },
+    dijkstra: {
+      title: "Algoritmo de Dijkstra paso a paso",
+      description:
+        "Mira cómo el algoritmo de Dijkstra encuentra el camino más corto a cada nodo con una cola de prioridad, paso a paso y con código en Python, Java y C.",
+    },
   },
   notFound: {
     title: "Página no encontrada",
     description: "La dirección no corresponde a ninguna página de DSAVision.",
   },
-  titleSuffix: " | DSAVision",
+  /** Texto que leen buscadores y herramientas de IA antes de que arranque la app. */
+  fallback: {
+    lessonsHeading: "Lecciones",
+    otherLanguage: "Read in English",
+  },
 } as const;

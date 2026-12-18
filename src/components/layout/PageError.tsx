@@ -1,11 +1,15 @@
 import { useTranslation } from "react-i18next";
 import { APP_ROUTES } from "../../constants/routes";
+import { resolveAppLocale } from "../../i18n/localePreference";
+import { localizePath } from "../../i18n/localeRoutes";
 import { Icon } from "../ui/Icon";
 import { MESSAGE_ACTION_CLASS, PageMessage } from "./PageMessage";
 
 /** Both ways out load the app again: after a failed download its modules cannot recover. */
 export function PageError() {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
+  // This page can show outside the router, so the home address is built by hand.
+  const homeHref = localizePath(APP_ROUTES.catalog, resolveAppLocale(i18n.language));
 
   return (
     <PageMessage title={t("pageError.title")} detail={t("pageError.detail")}>
@@ -18,7 +22,7 @@ export function PageError() {
         {t("pageError.reload")}
       </button>
       <a
-        href={APP_ROUTES.catalog}
+        href={homeHref}
         className={`${MESSAGE_ACTION_CLASS} bg-surface-container-lowest text-on-surface hover:bg-surface-container-low`}
       >
         {t("pageError.home")}

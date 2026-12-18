@@ -1,26 +1,119 @@
+/**
+ * Titles and descriptions for search engines and link previews. Titles stay under
+ * 60 characters with the suffix and descriptions under 160, so results do not cut them.
+ */
 export const seo = {
   siteUrl: "https://www.dsavision.dev",
-  catalog: {
-    title: "DSAVision - Interactive Algorithm & Data Structure Visualizer",
+  titleSuffix: " | DSAVision",
+  home: {
+    title: "DSAVision - Data Structures & Algorithms Visualizer",
     description:
-      "DSAVision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more.",
-    ogTitle: "DSAVision - Interactive Algorithm & Data Structure Visualizer",
-    ogDescription:
-      "DSAVision is an interactive platform for mastering Data Structures and Algorithms through real-time visualizers. Practice Binary Search, Quicksort, Linear Search, Merge Sort, and more.",
+      "Learn data structures and algorithms by watching them run: interactive step-by-step lessons with code in Python, JavaScript, Java and C.",
   },
-  bigO: {
-    title: "Big-O Notation",
-    description:
-      "Learn Big-O notation through interactive chapters: counting operations, growth curves, best and worst cases, extra memory and a final quiz.",
-  },
-  cheatSheet: {
-    title: "Big-O Cheat Sheet",
-    description:
-      "Time and space complexity of arrays, linked lists, stacks, queues, searching, sorting and graph algorithms, linked to each interactive lesson.",
+  pages: {
+    bigO: {
+      title: "Big-O Notation Visualizer: Time Complexity",
+      description:
+        "Learn Big-O notation interactively: count operations, compare growth curves, best and worst cases and extra memory, then check yourself with a quiz.",
+    },
+    cheatSheet: {
+      title: "Big-O Cheat Sheet: Time and Space Complexity",
+      description:
+        "Time and space complexity of arrays, linked lists, stacks, queues, searching, sorting and graph algorithms, linked to an interactive lesson for each.",
+    },
+    array: {
+      title: "Array Data Structure Visualizer",
+      description:
+        "See how an array reads, inserts and deletes elements step by step, why index access is O(1) and why inserting in the middle shifts everything after it.",
+    },
+    linkedList: {
+      title: "Linked List Visualizer: Singly, Doubly, Circular",
+      description:
+        "Insert, delete and search in singly, doubly and circular linked lists step by step, watching every pointer change with the code next to it.",
+    },
+    stack: {
+      title: "Stack Data Structure Visualizer (LIFO)",
+      description:
+        "Push, pop and peek on a stack step by step. See why every operation is O(1) and what happens on overflow, with code in Python, JavaScript, Java and C.",
+    },
+    queue: {
+      title: "Queue Data Structure Visualizer (FIFO)",
+      description:
+        "Enqueue, dequeue and peek on a queue step by step. See why each operation is O(1) and how a queue drives breadth-first search, with real code.",
+    },
+    sequentialSearch: {
+      title: "Linear Search Visualizer, Step by Step",
+      description:
+        "Watch linear search compare each element with the target, step by step, with the running line of code highlighted in Python, JavaScript, Java and C.",
+    },
+    binarySearch: {
+      title: "Binary Search Visualizer, Step by Step",
+      description:
+        "Watch binary search halve a sorted array until it finds the target, step by step, with the running line of code highlighted. Use your own numbers.",
+    },
+    selectionSort: {
+      title: "Selection Sort Visualizer, Step by Step",
+      description:
+        "Watch selection sort find the minimum and swap it into place, step by step, with every comparison explained and the code in Python, JavaScript, Java and C.",
+    },
+    insertionSort: {
+      title: "Insertion Sort Visualizer, Step by Step",
+      description:
+        "Watch insertion sort shift each element into the sorted part, step by step, with every comparison explained and the code in Python, JavaScript, Java and C.",
+    },
+    mergeSort: {
+      title: "Merge Sort Visualizer, Step by Step",
+      description:
+        "Watch merge sort split the array and merge the sorted halves, step by step, with the recursion tree and the code in Python, JavaScript, Java and C.",
+    },
+    quickSort: {
+      title: "Quicksort Visualizer, Step by Step",
+      description:
+        "Watch quicksort partition the array around a pivot, step by step, with the recursion and the running line of code in Python, JavaScript, Java and C.",
+    },
+    graph: {
+      title: "Graph Data Structure: Adjacency List vs Matrix",
+      description:
+        "Build your own graph and compare how an adjacency list and an adjacency matrix store it, and what adding, removing and finding edges costs in each.",
+    },
+    bfs: {
+      title: "Breadth-First Search (BFS) Visualizer",
+      description:
+        "Watch breadth-first search explore a graph layer by layer with a queue and find the path with the fewest edges, step by step, with real code.",
+    },
+    dfs: {
+      title: "Depth-First Search (DFS) Visualizer",
+      description:
+        "Watch depth-first search follow each path as deep as it can and backtrack, step by step, with the call stack and the code next to the graph.",
+    },
+    topologicalSort: {
+      title: "Topological Sort (Kahn's Algorithm) Visualizer",
+      description:
+        "Watch Kahn's algorithm order a directed acyclic graph using in-degrees and a queue, step by step, with the running line of code highlighted.",
+    },
+    kruskal: {
+      title: "Kruskal's Minimum Spanning Tree Visualizer",
+      description:
+        "Watch Kruskal's algorithm build a minimum spanning tree from the lightest edges, skipping those that close a cycle, step by step with union-find.",
+    },
+    prim: {
+      title: "Prim's Minimum Spanning Tree Visualizer",
+      description:
+        "Watch Prim's algorithm grow a minimum spanning tree from one node, always adding the cheapest edge that leaves the tree, step by step with real code.",
+    },
+    dijkstra: {
+      title: "Dijkstra's Shortest Path Visualizer",
+      description:
+        "Watch Dijkstra's algorithm find the shortest path to every node with a priority queue, step by step, with the code in Python, JavaScript, Java and C.",
+    },
   },
   notFound: {
     title: "Page not found",
     description: "This address does not match any page of DSAVision.",
   },
-  titleSuffix: " | DSAVision",
+  /** Text that search engines and AI tools read before the app starts. */
+  fallback: {
+    lessonsHeading: "Lessons",
+    otherLanguage: "Leer en español",
+  },
 } as const;

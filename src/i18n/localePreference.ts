@@ -39,10 +39,6 @@ export function setStoredLocalePreference(locale: AppLocale): void {
   }
 }
 
-export function getPreferredLocale(): AppLocale {
-  return getStoredLocalePreference() ?? getBrowserLocale();
-}
-
 export function resolveAppLocale(language: string): AppLocale {
   return language.startsWith("es") ? "es" : "en";
 }

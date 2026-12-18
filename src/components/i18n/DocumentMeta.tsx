@@ -1,32 +1,8 @@
 import { useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
-import { APP_ROUTES, type AppRoute } from "../../constants/routes";
 import { resolveAppLocale } from "../../i18n/localePreference";
-import type { ExplanationKey } from "../../hooks/useAlgorithmExplanation";
-
-/** Pages without an entry here, other than the home page, do not exist. */
-const PAGE_SEO_KEYS: Partial<Record<AppRoute, ExplanationKey | "bigO" | "cheatSheet">> = {
-  [APP_ROUTES.array]: "array",
-  [APP_ROUTES.linkedList]: "linkedList",
-  [APP_ROUTES.stack]: "stack",
-  [APP_ROUTES.queue]: "queue",
-  [APP_ROUTES.graph]: "graph",
-  [APP_ROUTES.bfs]: "bfs",
-  [APP_ROUTES.dfs]: "dfs",
-  [APP_ROUTES.topologicalSort]: "topologicalSort",
-  [APP_ROUTES.kruskal]: "kruskal",
-  [APP_ROUTES.prim]: "prim",
-  [APP_ROUTES.dijkstra]: "dijkstra",
-  [APP_ROUTES.binarySearch]: "binarySearch",
-  [APP_ROUTES.sequentialSearch]: "sequentialSearch",
-  [APP_ROUTES.selectionSort]: "selectionSort",
-  [APP_ROUTES.insertionSort]: "insertionSort",
-  [APP_ROUTES.mergeSort]: "mergeSort",
-  [APP_ROUTES.quickSort]: "quickSort",
-  [APP_ROUTES.bigONotation]: "bigO",
-  [APP_ROUTES.cheatSheet]: "cheatSheet",
-};
+import { getPageSeo } from "../../seo/pageSeo";
 
 function upsertMeta(
   selector: string,
@@ -46,104 +22,95 @@ function upsertMeta(
   element.setAttribute("content", content);
 }
 
-function upsertLink(rel: string, href: string) {
-  const selector = `link[rel="${rel}"]:not([hreflang])`;
+/** Sets a link, or removes it when the page should not have one. */
+function upsertLink(selector: string, attributes: Record<string, string>, href: string | null) {
   let element = document.head.querySelector<HTMLLinkElement>(selector);
 
+  if (href === null) {
+    element?.remove();
+    return;
+  }
   if (!element) {
     element = document.createElement("link");
-    element.setAttribute("rel", rel);
+    Object.entries(attributes).forEach(([key, value]) => {
+      element!.setAttribute(key, value);
+    });
     document.head.appendChild(element);
   }
 
   element.setAttribute("href", href);
 }
 
+/**
+ * Keeps the head in step with the page while the app runs. The build writes the
+ * same values into every static page, so crawlers that do not run scripts agree.
+ */
 export function DocumentMeta() {
   const { pathname } = useLocation();
   const { i18n } = useTranslation();
-  const { t: tSeo } = useTranslation("seo");
-  const { t: tPages } = useTranslation("pages");
   const locale = resolveAppLocale(i18n.language);
 
   useLayoutEffect(() => {
-    const siteUrl = tSeo("siteUrl");
-    const ogImageUrl = `${siteUrl}/og-image.png`;
-    const canonicalUrl =
-      pathname === "/"
-        ? `${siteUrl}/`
-        : `${siteUrl}${pathname}`;
+    const page = getPageSeo(pathname, locale);
+    const isPublished = page.path !== null;
 
-    let title: string = tSeo("catalog.title");
-    let description: string = tSeo("catalog.description");
-    let ogTitle: string = tSeo("catalog.ogTitle");
-    let ogDescription: string = tSeo("catalog.ogDescription");
-
-    const pageKey = PAGE_SEO_KEYS[pathname as AppRoute];
-    const isMissingPage = !pageKey && pathname !== APP_ROUTES.catalog;
-
-    if (pageKey === "bigO" || pageKey === "cheatSheet") {
-      title = `${tSeo(`${pageKey}.title`)}${tSeo("titleSuffix")}`;
-      description = tSeo(`${pageKey}.description`);
-      ogTitle = title;
-      ogDescription = description;
-    } else if (pageKey) {
-      const pageTitle = tPages(`${pageKey}.seoTitle`, {
-        defaultValue: tPages(`${pageKey}.title`),
-      });
-      title = `${pageTitle}${tSeo("titleSuffix")}`;
-      description = tPages(`${pageKey}.description`);
-      ogTitle = title;
-      ogDescription = description;
-    } else if (isMissingPage) {
-      title = `${tSeo("notFound.title")}${tSeo("titleSuffix")}`;
-      description = tSeo("notFound.description");
-      ogTitle = title;
-      ogDescription = description;
-    }
-
-    document.title = title;
+    document.title = page.title;
     document.documentElement.lang = locale;
 
-    upsertMeta('meta[name="description"]', { name: "description" }, description);
-    // The host answers every address with the app, so missing pages must say so here.
-    upsertMeta(
-      'meta[name="robots"]',
-      { name: "robots" },
-      isMissingPage ? "noindex" : "index, follow",
-    );
-    upsertMeta('meta[property="og:title"]', { property: "og:title" }, ogTitle);
+    upsertMeta('meta[name="description"]', { name: "description" }, page.description);
+    // The host answers unknown addresses with this app too, so missing pages say so here.
+    upsertMeta('meta[name="robots"]', { name: "robots" }, page.robots);
+    upsertMeta('meta[property="og:title"]', { property: "og:title" }, page.title);
     upsertMeta(
       'meta[property="og:description"]',
       { property: "og:description" },
-      ogDescription,
+      page.description,
     );
-    upsertMeta('meta[property="og:url"]', { property: "og:url" }, canonicalUrl);
+    upsertMeta('meta[property="og:url"]', { property: "og:url" }, page.url);
+    upsertMeta('meta[property="og:image"]', { property: "og:image" }, page.imageUrl);
+    upsertMeta('meta[property="og:locale"]', { property: "og:locale" }, page.ogLocale);
     upsertMeta(
-      'meta[property="og:image"]',
-      { property: "og:image" },
-      ogImageUrl,
+      'meta[property="og:locale:alternate"]',
+      { property: "og:locale:alternate" },
+      page.ogLocaleAlternate,
     );
-    upsertMeta(
-      'meta[property="og:locale"]',
-      { property: "og:locale" },
-      locale === "es" ? "es_ES" : "en_US",
-    );
-    upsertMeta('meta[name="twitter:title"]', { name: "twitter:title" }, ogTitle);
+    upsertMeta('meta[name="twitter:title"]', { name: "twitter:title" }, page.title);
     upsertMeta(
       'meta[name="twitter:description"]',
       { name: "twitter:description" },
-      ogDescription,
+      page.description,
     );
-    upsertMeta('meta[name="twitter:url"]', { name: "twitter:url" }, canonicalUrl);
-    upsertMeta(
-      'meta[name="twitter:image"]',
-      { name: "twitter:image" },
-      ogImageUrl,
-    );
+    upsertMeta('meta[name="twitter:url"]', { name: "twitter:url" }, page.url);
+    upsertMeta('meta[name="twitter:image"]', { name: "twitter:image" }, page.imageUrl);
 
-    upsertLink("canonical", canonicalUrl);
-  }, [i18n.language, locale, pathname, tPages, tSeo]);
+    upsertLink(
+      'link[rel="canonical"]',
+      { rel: "canonical" },
+      isPublished ? page.url : null,
+    );
+    for (const hreflang of ["en", "es", "x-default"]) {
+      const alternate = page.alternates.find((item) => item.hreflang === hreflang);
+      upsertLink(
+        `link[rel="alternate"][hreflang="${hreflang}"]`,
+        { rel: "alternate", hreflang },
+        alternate?.href ?? null,
+      );
+    }
+
+    let schema = document.head.querySelector<HTMLScriptElement>(
+      'script[type="application/ld+json"]',
+    );
+    if (!page.jsonLd) {
+      schema?.remove();
+    } else {
+      if (!schema) {
+        schema = document.createElement("script");
+        schema.type = "application/ld+json";
+        document.head.appendChild(schema);
+      }
+      schema.textContent = JSON.stringify(page.jsonLd);
+    }
+  }, [locale, pathname]);
 
   return null;
 }

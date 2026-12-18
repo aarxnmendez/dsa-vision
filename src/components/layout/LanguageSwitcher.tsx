@@ -1,10 +1,13 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import { localizePath } from "../../i18n/localeRoutes";
 import {
   resolveAppLocale,
   setStoredLocalePreference,
   type AppLocale,
 } from "../../i18n/localePreference";
+import { getAppHistory } from "../i18n/appHistory";
 import { Icon } from "../ui/Icon";
 
 /** Each language is named in itself, so it is recognisable whatever is active. */
@@ -16,6 +19,7 @@ const LANGUAGES: { code: AppLocale; name: string }[] = [
 /** Globe button that opens a short menu with the available languages. */
 export function LanguageSwitcher() {
   const { i18n, t } = useTranslation("common");
+  const location = useLocation();
   const currentLanguage = resolveAppLocale(i18n.language);
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -52,7 +56,11 @@ export function LanguageSwitcher() {
       return;
     }
     setStoredLocalePreference(language);
-    void i18n.changeLanguage(language);
+    // Same page in the other language; the router switches the texts with the address.
+    getAppHistory().replace(
+      `${localizePath(location.pathname, language)}${location.search}${location.hash}`,
+      location.state,
+    );
   };
 
   const handleMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
