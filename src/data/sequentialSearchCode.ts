@@ -42,14 +42,14 @@ export const sequentialSearchCode: CodeBundle = buildBundle({
     es: [
       "BÚSQUEDA_LINEAL(A, objetivo)",
       ["    PARA i DESDE 0 HASTA longitud(A) - 1", "init"],
-      ["        SI A[i] = objetivo", "compare"],
+      ["        SI A[i] == objetivo", "compare"],
       ["            DEVOLVER i", "found"],
       ["    DEVOLVER -1  // no encontrado", "notFound"],
     ],
     en: [
       "LINEAR_SEARCH(A, target)",
       ["    FOR i FROM 0 TO length(A) - 1", "init"],
-      ["        IF A[i] = target", "compare"],
+      ["        IF A[i] == target", "compare"],
       ["            RETURN i", "found"],
       ["    RETURN -1  // not found", "notFound"],
     ],
