@@ -94,7 +94,10 @@ export function CommandPalette({ onClose }: CommandPaletteProps) {
         defaultValue: algorithm.description,
       }),
       icon: CATEGORY_ICON_NAMES[algorithm.category],
-      keywords: algorithm.tags.join(" "),
+      // "priority-queue" is found both as it is written and as "priority queue".
+      keywords: [...algorithm.tags, ...algorithm.tags.map((tag) => tag.replaceAll("-", " "))].join(
+        " ",
+      ),
       complexity: tCatalog(`algorithms.${algorithm.id}.complexity`, {
         defaultValue: algorithm.complexity,
       }),
