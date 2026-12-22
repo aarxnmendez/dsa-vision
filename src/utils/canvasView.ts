@@ -25,6 +25,12 @@ interface FrameOptions {
   follow?: { x: number; y: number };
 }
 
+/** Top right end of something in the world that the buttons must not cover. */
+export interface WorldItem {
+  right: number;
+  top: number;
+}
+
 export const MIN_SCALE = 0.25;
 export const MAX_SCALE = 3;
 /** Below this scale the text is too small to read, so part of the world is left out. */
@@ -84,6 +90,42 @@ export function frameWorld(
     (full.y < topCornerHeight || bottom > viewport.height - bottomCornerHeight);
 
   return touchesButtons ? frame(cornerWidth) : full;
+}
+
+/** Smallest space around a world that already comes with its own margin. */
+const TIGHT_EDGE_INSET = 6;
+
+/**
+ * View for a small canvas that uses all of it, beside the buttons of its top right corner
+ * and not below them. Null if something would end up under them, or too small to read.
+ */
+export function frameBesideCorner(
+  viewport: Size,
+  world: Size,
+  corner: Size,
+  items: WorldItem[],
+  maxScale: number,
+): CanvasView | null {
+  const fitted = Math.min(
+    (viewport.width - 2 * TIGHT_EDGE_INSET) / world.width,
+    (viewport.height - 2 * TIGHT_EDGE_INSET) / world.height,
+    maxScale,
+  );
+
+  // A little smaller, the world may get past the buttons.
+  for (let scale = fitted; scale >= READABLE_SCALE; scale *= 0.96) {
+    const y = (viewport.height - world.height * scale) / 2;
+    const centeredX = (viewport.width - world.width * scale) / 2;
+    const besideCorner = items.filter((item) => y + item.top * scale < corner.height);
+    const x = Math.min(
+      centeredX,
+      ...besideCorner.map((item) => viewport.width - corner.width - item.right * scale),
+    );
+    if (x >= TIGHT_EDGE_INSET) {
+      return { x, y, scale };
+    }
+  }
+  return null;
 }
 
 /** Zooms by a factor while a point of the viewport stays still. */

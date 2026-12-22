@@ -10,7 +10,14 @@ import {
 import { useTranslation } from "react-i18next";
 import { SHORT_QUERY } from "../../constants/layout";
 import { CANVAS_TOGGLE_ID } from "../../hooks/useCanvasFocus";
-import { clampScale, frameWorld, zoomAt, type CanvasView } from "../../utils/canvasView";
+import {
+  clampScale,
+  frameBesideCorner,
+  frameWorld,
+  zoomAt,
+  type CanvasView,
+  type WorldItem,
+} from "../../utils/canvasView";
 import { isMacPlatform } from "../../utils/platform";
 import { Icon, type IconName } from "../ui/Icon";
 
@@ -21,6 +28,8 @@ interface InfiniteCanvasProps {
   /** Point of the world that matters now; kept in sight when the world does not fit. */
   followX?: number;
   followY?: number;
+  /** With them, a small canvas can use the space beside its buttons too. */
+  items?: WorldItem[];
   /** Identifies the data on stage. New data is framed again, even after a manual zoom. */
   sceneKey: string;
   isFocused: boolean;
@@ -45,6 +54,8 @@ const TOP_CORNER_HEIGHT = 64;
 /** Canvases narrower than `@md`, and phones in landscape, drop the zoom column: two buttons share the top strip. */
 const COMPACT_WIDTH = 448;
 const COMPACT_STRIP_HEIGHT = 44;
+/** The two buttons of a compact canvas, with a little air around them. */
+const COMPACT_CORNER = { width: 108, height: 58 };
 const BOTTOM_CORNER_HEIGHT = 150;
 /** Height of the card with the current step, over a full-screen canvas. */
 const STEP_CARD_HEIGHT = 76;
@@ -93,6 +104,7 @@ export function InfiniteCanvas({
   worldHeight,
   followX,
   followY,
+  items,
   sceneKey,
   isFocused,
   onFocusChange,
@@ -115,27 +127,28 @@ export function InfiniteCanvas({
       const size = { width: viewport.clientWidth, height: viewport.clientHeight };
       const isCompact =
         size.width < COMPACT_WIDTH || window.matchMedia(SHORT_QUERY).matches;
-      setView({
-        ...frameWorld(
-          size,
-          { width: worldWidth, height: worldHeight },
-          {
-            maxScale: isFocused ? MAX_FOCUSED_FIT_SCALE : MAX_FIT_SCALE,
-            topInset: isFocused ? STEP_CARD_HEIGHT : isCompact ? COMPACT_STRIP_HEIGHT : 0,
-            bottomInset: isFocused && !isCompact ? LEGEND_HEIGHT : 0,
-            cornerWidth: isCompact ? 0 : CORNER_WIDTH,
-            topCornerHeight: TOP_CORNER_HEIGHT,
-            bottomCornerHeight: BOTTOM_CORNER_HEIGHT,
-            follow:
-              followX !== undefined && followY !== undefined
-                ? { x: followX, y: followY }
-                : undefined,
-          },
-        ),
-        glides,
-      });
+      const world = { width: worldWidth, height: worldHeight };
+      const besideButtons =
+        items && isCompact && !isFocused
+          ? frameBesideCorner(size, world, COMPACT_CORNER, items, MAX_FIT_SCALE)
+          : null;
+      const framed =
+        besideButtons ??
+        frameWorld(size, world, {
+          maxScale: isFocused ? MAX_FOCUSED_FIT_SCALE : MAX_FIT_SCALE,
+          topInset: isFocused ? STEP_CARD_HEIGHT : isCompact ? COMPACT_STRIP_HEIGHT : 0,
+          bottomInset: isFocused && !isCompact ? LEGEND_HEIGHT : 0,
+          cornerWidth: isCompact ? 0 : CORNER_WIDTH,
+          topCornerHeight: TOP_CORNER_HEIGHT,
+          bottomCornerHeight: BOTTOM_CORNER_HEIGHT,
+          follow:
+            followX !== undefined && followY !== undefined
+              ? { x: followX, y: followY }
+              : undefined,
+        });
+      setView({ ...framed, glides });
     },
-    [followX, followY, isFocused, worldHeight, worldWidth],
+    [followX, followY, isFocused, items, worldHeight, worldWidth],
   );
 
   // Frames the world before it paints, and again whenever it grows.
