@@ -199,6 +199,131 @@ export const explanations = {
       "Colas de mensajes entre servicios y cualquier proceso que respete el orden de llegada.",
     ],
   },
+  binarySearchTree: {
+    howItWorks:
+      "Un árbol binario de búsqueda (BST) guarda cada valor en un nodo con hasta dos hijos. La regla es siempre la misma: todo lo que cuelga a la izquierda de un nodo es menor que él, y todo lo que cuelga a la derecha es mayor. Para buscar se empieza en la raíz y cada comparación dice por qué lado seguir, como en la búsqueda binaria. Insertar es buscar hasta encontrar un hueco. Eliminar tiene tres casos, según si el nodo tiene cero, uno o dos hijos.",
+    keyConcepts: [
+      "La altura (h) es el número de niveles. Es lo que cuesta casi todo: cada operación baja por un solo camino.",
+      "Árbol equilibrado: la altura es de unos log n niveles. Con un millón de nodos bastan unas 20 comparaciones.",
+      "Árbol degenerado: si los valores entran ya ordenados, cada nodo cuelga del anterior y el árbol es una lista.",
+      "Sucesor: el valor que va justo después de otro. Si hay hijo derecho, es el menor de esa rama.",
+      "Eliminar con dos hijos: se copia el sucesor en el nodo y luego se quita el sucesor, que tiene un hijo como mucho.",
+      "Recorrido inorden: izquierda, nodo, derecha. Da los valores ordenados.",
+    ],
+    complexityRows: [
+      { label: "Buscar", value: "O(log n) de media, O(n) en el peor caso" },
+      { label: "Insertar", value: "O(log n) de media, O(n) en el peor caso" },
+      { label: "Eliminar", value: "O(log n) de media, O(n) en el peor caso" },
+      { label: "Mínimo / máximo", value: "O(h)" },
+      { label: "Recorrerlo en orden", value: "O(n)" },
+      { label: "Espacio", value: "O(n), más los enlaces" },
+    ],
+    whenToUse: [
+      "Cuando se insertan y eliminan valores sin parar y a la vez hace falta tenerlos ordenados.",
+      "Para buscar el mínimo, el máximo, el siguiente valor o todos los de un rango.",
+      "Si los datos pueden llegar ordenados, mejor un árbol que se equilibra solo, como el AVL o el rojo-negro.",
+      "Si solo importa saber si un valor está, una tabla hash suele ser más rápida.",
+    ],
+  },
+  treeTraversals: {
+    howItWorks:
+      "Recorrer un árbol es visitar todos sus nodos una vez. Hay dos maneras de hacerlo. En profundidad, la función se llama a sí misma con cada hijo y baja hasta el fondo antes de volver; según cuándo se visita el nodo, el recorrido es preorden (antes que los hijos), inorden (entre el izquierdo y el derecho) o postorden (después de los dos). Por niveles, una cola guarda los nodos pendientes y el árbol se visita de arriba abajo.",
+    keyConcepts: [
+      "Inorden (izquierda, nodo, derecha): en un árbol de búsqueda da los valores ordenados.",
+      "Preorden (nodo, izquierda, derecha): los padres van antes que los hijos. Sirve para copiar un árbol o guardarlo.",
+      "Postorden (izquierda, derecha, nodo): los hijos van antes que el padre. Sirve para liberar memoria o calcular alturas y tamaños.",
+      "Por niveles: de arriba abajo y de izquierda a derecha. Es la búsqueda en anchura (BFS) en un árbol.",
+      "La pila de llamadas hace el trabajo de recordar por dónde volver. También se puede escribir con un bucle y una pila propia.",
+    ],
+    complexityRows: [
+      { label: "Tiempo", value: "O(n) en los cuatro" },
+      { label: "Espacio en profundidad", value: "O(h): la pila de llamadas" },
+      { label: "Espacio por niveles", value: "O(n): la cola" },
+      { label: "h en un árbol equilibrado", value: "O(log n)" },
+      { label: "h en un árbol degenerado", value: "O(n)" },
+    ],
+    whenToUse: [
+      "Inorden: sacar los valores de un árbol de búsqueda en orden, o buscar el k-ésimo menor.",
+      "Preorden: copiar, guardar o imprimir la estructura de un árbol, como un índice o un árbol de carpetas.",
+      "Postorden: borrar un árbol, sumar el tamaño de las carpetas o evaluar una expresión.",
+      "Por niveles: encontrar el nodo más cercano a la raíz o trabajar nivel a nivel.",
+    ],
+  },
+  avlTree: {
+    howItWorks:
+      "Un árbol AVL es un árbol binario de búsqueda con una regla más: en cada nodo, las alturas de los dos lados se diferencian como mucho en un nivel. Se busca, se inserta y se elimina igual que en un árbol de búsqueda normal. Después, al volver hacia la raíz, se comprueba cada nodo del camino, y si alguno se ha desequilibrado se arregla con una o dos rotaciones. Su nombre viene de sus autores, Adelson-Velski y Landis, que lo publicaron en 1962.",
+    keyConcepts: [
+      "Factor de equilibrio: altura izquierda menos altura derecha. Tiene que ser −1, 0 o +1.",
+      "Rotación: un hijo sube, su padre baja y el subárbol que había entre los dos cambia de padre. El orden no se altera.",
+      "Caso izquierda-izquierda o derecha-derecha: el peso está por fuera y basta una rotación.",
+      "Caso izquierda-derecha o derecha-izquierda: el peso está por dentro. Se rota primero el hijo y después el nodo.",
+      "Cada nodo guarda su altura, así que conocer su equilibrio es O(1).",
+      "Los árboles rojo-negro siguen una idea parecida, con un equilibrio menos estricto y menos rotaciones.",
+    ],
+    complexityRows: [
+      { label: "Buscar", value: "O(log n)" },
+      { label: "Insertar", value: "O(log n), con 2 rotaciones como mucho" },
+      { label: "Eliminar", value: "O(log n), con hasta O(log n) rotaciones" },
+      { label: "Una rotación", value: "O(1)" },
+      { label: "Altura", value: "Menos de 1,45 · log n" },
+      { label: "Espacio", value: "O(n)" },
+    ],
+    whenToUse: [
+      "Cuando los datos pueden llegar ordenados y un árbol normal acabaría siendo una lista.",
+      "Cuando se busca mucho más de lo que se modifica: es más bajo que un rojo-negro.",
+      "Cuando hace falta que ninguna operación sea lenta, ni siquiera en el peor caso.",
+      "En la práctica, muchas bibliotecas usan rojo-negros (TreeMap en Java, std::map en C++), que rotan menos al modificar.",
+    ],
+  },
+  heap: {
+    howItWorks:
+      "Un montículo (heap) es un árbol binario con dos reglas. La primera, que es completo: se llena nivel a nivel y sin huecos, así que cabe en un array sin guardar enlaces. La segunda, que cada padre va por delante de sus hijos: es mayor o igual en un montículo de máximos, y menor o igual en uno de mínimos. Por eso la cima siempre es el valor más importante. Al insertar, el valor entra al final y sube hasta su sitio. Al extraer la cima, el último valor ocupa su lugar y se hunde.",
+    keyConcepts: [
+      "Índices: el padre de i está en (i − 1) / 2, sin decimales, y sus hijos, en 2i + 1 y 2i + 2.",
+      "Subir: un valor recién insertado se intercambia con su padre mientras vaya por delante de él.",
+      "Hundir: un valor se intercambia con el hijo que va por delante, el mayor o el menor, hasta que ninguno lo supera.",
+      "No está ordenado: solo se sabe cómo va cada padre respecto a sus hijos, no los hermanos entre sí.",
+      "Construir: hundir los nodos desde el último con hijos hasta la raíz convierte cualquier array en un montículo en O(n).",
+    ],
+    complexityRows: [
+      { label: "Leer la cima", value: "O(1)" },
+      { label: "Insertar", value: "O(log n)" },
+      { label: "Extraer la cima", value: "O(log n)" },
+      { label: "Construir desde un array", value: "O(n)" },
+      { label: "Buscar otro valor", value: "O(n)" },
+      { label: "Espacio", value: "O(n)" },
+    ],
+    whenToUse: [
+      "Colas de prioridad: atender siempre lo más urgente, como hacen los planificadores de tareas.",
+      "Algoritmos que piden el mínimo una y otra vez, como Dijkstra o Prim.",
+      "Quedarse con los k mayores de muchos datos sin ordenarlos todos.",
+      "Si hay que buscar cualquier valor, o recorrerlos en orden, va mejor un árbol de búsqueda.",
+      "Ya viene hecho en muchos lenguajes: heapq en Python y PriorityQueue en Java, los dos de mínimos.",
+    ],
+  },
+  heapSort: {
+    howItWorks:
+      "La ordenación por montículo (heapsort) tiene dos fases. En la primera convierte el array en un montículo de máximos, hundiendo los nodos desde el último con hijos hasta la raíz. En la segunda intercambia la cima, que es el mayor valor, con el último del montículo: ese valor ya está en su sitio, el montículo pierde un elemento y la nueva cima se hunde. Al repetirlo, la parte ordenada crece desde el final hasta ocupar todo el array.",
+    keyConcepts: [
+      "Dos partes en un mismo array: el montículo a la izquierda y lo ya ordenado a la derecha.",
+      "Montículo de máximos: para ordenar de menor a mayor se saca el mayor, que va al final.",
+      "Es una selección con un truco: en vez de buscar el máximo en O(n), el montículo lo tiene siempre en la cima.",
+      "Hundir: tras cada intercambio, la nueva cima baja por un solo camino, O(log n).",
+    ],
+    complexityRows: [
+      { label: "Mejor caso", value: "O(n log n)" },
+      { label: "Caso promedio", value: "O(n log n)" },
+      { label: "Peor caso", value: "O(n log n)" },
+      { label: "Espacio", value: "O(1)" },
+      { label: "Estabilidad", value: "Inestable" },
+    ],
+    whenToUse: [
+      "Cuando hace falta asegurar O(n log n) sin usar memoria extra.",
+      "Como red de seguridad de la ordenación rápida: introsort cambia a este método si la recursión se alarga demasiado.",
+      "Cuando solo se necesitan los k mayores: basta con parar tras k extracciones.",
+      "En la práctica, la ordenación rápida suele ganarle, porque recorre la memoria seguida y aprovecha mejor la caché.",
+    ],
+  },
   graph: {
     howItWorks:
       "Un grafo es un conjunto de nodos (vértices) unidos por aristas. Las aristas pueden ser dirigidas (un solo sentido) o no dirigidas (ambos sentidos), y pueden llevar un peso, como una distancia o un coste. Una lista de adyacencia guarda, para cada nodo, la lista de sus vecinos. Una matriz de adyacencia es una cuadrícula V × V donde la celda [u][v] dice si hay arista de u a v, o su peso.",

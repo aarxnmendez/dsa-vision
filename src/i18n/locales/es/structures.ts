@@ -148,6 +148,77 @@ export const structures = {
       shortestPaths: "Caminos más cortos",
     },
   },
+  tree: {
+    operation: "Operación",
+    operations: {
+      search: "Buscar",
+      insert: "Insertar",
+      delete: "Eliminar",
+      min: "Mínimo",
+      max: "Máximo",
+    },
+    value: {
+      search: "Valor a buscar",
+      insert: "Valor a insertar",
+      delete: "Valor a eliminar",
+    },
+    apply: "Aplicar al árbol",
+    applyHint:
+      "El resultado pasa a ser el árbol de partida, de {{min}} a {{max}} nodos. Así puedes encadenar operaciones.",
+    size: "Número de nodos",
+    customInputDescription:
+      "Los valores se insertan en el orden en que los escribas. Los repetidos se ignoran.",
+    traversal: {
+      title: "Recorrido",
+      inorder: "Inorden",
+      preorder: "Preorden",
+      postorder: "Postorden",
+      level: "Por niveles",
+      rule: {
+        inorder: "Izquierda, nodo, derecha",
+        preorder: "Nodo, izquierda, derecha",
+        postorder: "Izquierda, derecha, nodo",
+        level: "De arriba abajo",
+      },
+    },
+    order: {
+      title: "Orden de inserción",
+      random: "Aleatorio",
+      sorted: "Ordenado",
+      hint: {
+        bst: "Insertar los valores ya ordenados es el peor caso: el árbol acaba siendo una lista.",
+        avl: "Aunque los valores lleguen ordenados, el árbol se mantiene equilibrado.",
+      },
+    },
+    heap: {
+      kind: "Tipo de montículo",
+      kinds: { max: "De máximos", min: "De mínimos" },
+      kindHint: {
+        max: "El mayor valor está siempre en la cima.",
+        min: "El menor valor está siempre en la cima.",
+      },
+      operations: {
+        insert: "Insertar",
+        extract: "Extraer la cima",
+        peek: "Leer la cima",
+        build: "Construir",
+      },
+      apply: "Aplicar al montículo",
+      applyHint:
+        "El resultado pasa a ser el montículo de partida, de {{min}} a {{max}} nodos. Así puedes encadenar operaciones.",
+      customInputDescription:
+        "Con tus valores se forma un montículo. Al construir, se parte de ellos en el orden en que los escribas.",
+      array: "El array",
+      work: "Comparaciones: {{comparisons}} · Intercambios: {{swaps}}",
+    },
+    stats: {
+      nodes: "Nodos (n)",
+      height: "Altura (h)",
+      minHeight: "mínima {{height}}",
+      comparisons: "Comparaciones",
+      rotations: "Rotaciones",
+    },
+  },
   stack: {
     statusReturnedValue: "Valor devuelto: {{value}}",
     statusTopIndex: "Índice de la cima: {{index}}",
@@ -200,6 +271,11 @@ export const structures = {
     },
     graph: {
       ariaLabel: "Grafo con {{nodes}} nodos y {{edges}} aristas",
+    },
+    tree: {
+      ariaLabel_one: "Árbol binario con {{count}} nodo",
+      ariaLabel_other: "Árbol binario con {{count}} nodos",
+      empty: "El árbol está vacío",
     },
     linkedList: {
       singlyTitle: "Lista simple: valor + next",

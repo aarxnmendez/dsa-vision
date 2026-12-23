@@ -199,6 +199,131 @@ export const explanations = {
       "Rate limiting, message brokers, and any workload that must preserve arrival order.",
     ],
   },
+  binarySearchTree: {
+    howItWorks:
+      "A binary search tree (BST) keeps each value in a node with up to two children. The rule is always the same: everything below a node to the left is smaller, and everything to the right is larger. A search starts at the root and each comparison tells which side to follow, like binary search. Inserting means searching until a gap shows up. Deleting has three cases, depending on whether the node has zero, one or two children.",
+    keyConcepts: [
+      "The height (h) is the number of levels. It is what almost everything costs: each operation goes down a single path.",
+      "Balanced tree: the height is about log n levels. With a million nodes, some 20 comparisons are enough.",
+      "Degenerate tree: if values go in already sorted, each node hangs from the previous one and the tree is a list.",
+      "Successor: the value that comes right after another. If there is a right child, it is the smallest of that branch.",
+      "Deleting with two children: copy the successor into the node, then take out the successor, which has one child at most.",
+      "Inorder traversal: left, node, right. It gives the values in sorted order.",
+    ],
+    complexityRows: [
+      { label: "Search", value: "O(log n) on average, O(n) worst case" },
+      { label: "Insert", value: "O(log n) on average, O(n) worst case" },
+      { label: "Delete", value: "O(log n) on average, O(n) worst case" },
+      { label: "Minimum / maximum", value: "O(h)" },
+      { label: "Walk it in order", value: "O(n)" },
+      { label: "Space", value: "O(n), plus the links" },
+    ],
+    whenToUse: [
+      "When values are inserted and deleted all the time and you also need them in order.",
+      "To find the minimum, the maximum, the next value or everything in a range.",
+      "If the data may arrive sorted, use a tree that balances itself, such as an AVL or red-black tree.",
+      "If all you need is to know whether a value is there, a hash table is usually faster.",
+    ],
+  },
+  treeTraversals: {
+    howItWorks:
+      "Traversing a tree means visiting each of its nodes once. There are two ways to do it. Depth first, the function calls itself with each child and goes all the way down before coming back; depending on when the node is visited, the traversal is preorder (before its children), inorder (between the left and the right one) or postorder (after both). Level by level, a queue keeps the pending nodes and the tree is visited from top to bottom.",
+    keyConcepts: [
+      "Inorder (left, node, right): in a search tree it gives the values in sorted order.",
+      "Preorder (node, left, right): parents go before children. It is used to copy a tree or save it.",
+      "Postorder (left, right, node): children go before their parent. It is used to free memory or work out heights and sizes.",
+      "Level order: from top to bottom and from left to right. It is breadth-first search (BFS) on a tree.",
+      "The call stack does the job of remembering the way back. It can also be written with a loop and a stack of your own.",
+    ],
+    complexityRows: [
+      { label: "Time", value: "O(n) for all four" },
+      { label: "Depth-first space", value: "O(h): the call stack" },
+      { label: "Level-order space", value: "O(n): the queue" },
+      { label: "h in a balanced tree", value: "O(log n)" },
+      { label: "h in a degenerate tree", value: "O(n)" },
+    ],
+    whenToUse: [
+      "Inorder: get the values of a search tree in order, or find the k-th smallest.",
+      "Preorder: copy, save or print the structure of a tree, such as an outline or a folder tree.",
+      "Postorder: delete a tree, add up folder sizes or evaluate an expression.",
+      "Level order: find the node closest to the root, or work one level at a time.",
+    ],
+  },
+  avlTree: {
+    howItWorks:
+      "An AVL tree is a binary search tree with one more rule: at every node, the heights of its two sides differ by one level at most. Search, insert and delete work as in a plain search tree. Then, on the way back to the root, each node on the path is checked, and any that has gone out of balance is fixed with one or two rotations. It is named after its authors, Adelson-Velsky and Landis, who published it in 1962.",
+    keyConcepts: [
+      "Balance factor: left height minus right height. It has to be −1, 0 or +1.",
+      "Rotation: a child goes up, its parent goes down and the subtree between them changes parent. The order stays the same.",
+      "Left-left or right-right case: the weight is on the outside and one rotation is enough.",
+      "Left-right or right-left case: the weight is on the inside. First rotate the child, then the node.",
+      "Each node keeps its height, so working out its balance is O(1).",
+      "Red-black trees follow a similar idea, with looser balance and fewer rotations.",
+    ],
+    complexityRows: [
+      { label: "Search", value: "O(log n)" },
+      { label: "Insert", value: "O(log n), with 2 rotations at most" },
+      { label: "Delete", value: "O(log n), with up to O(log n) rotations" },
+      { label: "One rotation", value: "O(1)" },
+      { label: "Height", value: "Under 1.45 · log n" },
+      { label: "Space", value: "O(n)" },
+    ],
+    whenToUse: [
+      "When data may arrive sorted and a plain tree would turn into a list.",
+      "When you search far more often than you change it: it is lower than a red-black tree.",
+      "When no operation can be slow, not even in the worst case.",
+      "In practice, many libraries use red-black trees (TreeMap in Java, std::map in C++), which rotate less when they change.",
+    ],
+  },
+  heap: {
+    howItWorks:
+      "A heap is a binary tree with two rules. First, it is complete: it fills up level by level with no gaps, so it fits in an array with no links to store. Second, every parent goes ahead of its children: it is larger or equal in a max-heap, and smaller or equal in a min-heap. That is why the top is always the most important value. When inserting, the value goes in at the end and climbs to its place. When extracting the top, the last value takes its place and sinks.",
+    keyConcepts: [
+      "Indices: the parent of i is at (i − 1) / 2, rounded down, and its children are at 2i + 1 and 2i + 2.",
+      "Sift up: a value just inserted swaps places with its parent while it goes ahead of it.",
+      "Sift down: a value swaps places with the child that goes ahead, the larger or the smaller one, until neither does.",
+      "It is not sorted: you only know how each parent compares with its children, not how siblings compare with each other.",
+      "Build: sinking the nodes from the last one with children up to the root turns any array into a heap in O(n).",
+    ],
+    complexityRows: [
+      { label: "Read the top", value: "O(1)" },
+      { label: "Insert", value: "O(log n)" },
+      { label: "Extract the top", value: "O(log n)" },
+      { label: "Build from an array", value: "O(n)" },
+      { label: "Search for another value", value: "O(n)" },
+      { label: "Space", value: "O(n)" },
+    ],
+    whenToUse: [
+      "Priority queues: always serve the most urgent item, as task schedulers do.",
+      "Algorithms that ask for the minimum again and again, such as Dijkstra or Prim.",
+      "Keeping the k largest of many values without sorting them all.",
+      "If you need to search for any value, or go through them in order, a search tree is a better fit.",
+      "Many languages already include one: heapq in Python and PriorityQueue in Java, both min-heaps.",
+    ],
+  },
+  heapSort: {
+    howItWorks:
+      "Heap sort has two phases. In the first one it turns the array into a max-heap, sinking the nodes from the last one with children up to the root. In the second one it swaps the top, which is the largest value, with the last element of the heap: that value is now in its place, the heap loses one element and the new top sinks. By repeating this, the sorted part grows from the end until it takes up the whole array.",
+    keyConcepts: [
+      "Two parts in one array: the heap on the left and what is already sorted on the right.",
+      "Max-heap: to sort from smallest to largest, the largest is taken out and goes to the end.",
+      "It is selection sort with a trick: instead of searching for the maximum in O(n), the heap always has it on top.",
+      "Sift down: after each swap, the new top goes down a single path, O(log n).",
+    ],
+    complexityRows: [
+      { label: "Best case", value: "O(n log n)" },
+      { label: "Average case", value: "O(n log n)" },
+      { label: "Worst case", value: "O(n log n)" },
+      { label: "Space", value: "O(1)" },
+      { label: "Stability", value: "Unstable" },
+    ],
+    whenToUse: [
+      "When you need guaranteed O(n log n) with no extra memory.",
+      "As a safety net for quicksort: introsort switches to it when the recursion gets too deep.",
+      "When you only need the k largest: just stop after k extractions.",
+      "In practice quicksort usually beats it, because it goes through memory in order and makes better use of the cache.",
+    ],
+  },
   graph: {
     howItWorks:
       "A graph is a set of nodes (vertices) joined by edges. Edges can be directed (one way) or undirected (both ways), and can carry a weight such as a distance or a cost. An adjacency list keeps, for every node, the list of its neighbors. An adjacency matrix is a V × V grid where the cell [u][v] says whether there is an edge from u to v, or its weight.",

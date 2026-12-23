@@ -147,6 +147,77 @@ export const structures = {
       shortestPaths: "Shortest paths",
     },
   },
+  tree: {
+    operation: "Operation",
+    operations: {
+      search: "Search",
+      insert: "Insert",
+      delete: "Delete",
+      min: "Minimum",
+      max: "Maximum",
+    },
+    value: {
+      search: "Value to search for",
+      insert: "Value to insert",
+      delete: "Value to delete",
+    },
+    apply: "Apply to the tree",
+    applyHint:
+      "The result becomes the starting tree, from {{min}} to {{max}} nodes, so you can chain operations.",
+    size: "Number of nodes",
+    customInputDescription:
+      "Values are inserted in the order you type them. Repeated ones are ignored.",
+    traversal: {
+      title: "Traversal",
+      inorder: "Inorder",
+      preorder: "Preorder",
+      postorder: "Postorder",
+      level: "Level order",
+      rule: {
+        inorder: "Left, node, right",
+        preorder: "Node, left, right",
+        postorder: "Left, right, node",
+        level: "From top to bottom",
+      },
+    },
+    order: {
+      title: "Insertion order",
+      random: "Random",
+      sorted: "Sorted",
+      hint: {
+        bst: "Inserting values that are already sorted is the worst case: the tree turns into a list.",
+        avl: "Even when values arrive sorted, the tree stays balanced.",
+      },
+    },
+    heap: {
+      kind: "Kind of heap",
+      kinds: { max: "Max-heap", min: "Min-heap" },
+      kindHint: {
+        max: "The largest value is always at the top.",
+        min: "The smallest value is always at the top.",
+      },
+      operations: {
+        insert: "Insert",
+        extract: "Extract the top",
+        peek: "Read the top",
+        build: "Build",
+      },
+      apply: "Apply to the heap",
+      applyHint:
+        "The result becomes the starting heap, from {{min}} to {{max}} nodes, so you can chain operations.",
+      customInputDescription:
+        "Your values are arranged into a heap. Building one starts from them in the order you type them.",
+      array: "The array",
+      work: "Comparisons: {{comparisons}} · Swaps: {{swaps}}",
+    },
+    stats: {
+      nodes: "Nodes (n)",
+      height: "Height (h)",
+      minHeight: "minimum {{height}}",
+      comparisons: "Comparisons",
+      rotations: "Rotations",
+    },
+  },
   stack: {
     statusReturnedValue: "Returned value: {{value}}",
     statusTopIndex: "Top index: {{index}}",
@@ -199,6 +270,11 @@ export const structures = {
     },
     graph: {
       ariaLabel: "Graph with {{nodes}} nodes and {{edges}} edges",
+    },
+    tree: {
+      ariaLabel_one: "Binary tree with {{count}} node",
+      ariaLabel_other: "Binary tree with {{count}} nodes",
+      empty: "The tree is empty",
     },
     linkedList: {
       singlyTitle: "Singly linked: value + next",

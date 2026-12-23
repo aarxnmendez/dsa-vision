@@ -19,7 +19,12 @@ export type ExplanationKey =
   | "topologicalSort"
   | "kruskal"
   | "prim"
-  | "dijkstra";
+  | "dijkstra"
+  | "binarySearchTree"
+  | "treeTraversals"
+  | "avlTree"
+  | "heap"
+  | "heapSort";
 
 export function useAlgorithmExplanation(
   key: ExplanationKey,

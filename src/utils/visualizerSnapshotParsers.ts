@@ -18,6 +18,14 @@ import type {
 } from "../types/linkedListStructure";
 import type { QueueOperationId } from "../types/queueStructure";
 import { QUEUE_MAX_CAPACITY } from "../types/queueStructure";
+import {
+  TREE_MAX_SIZE,
+  TREE_MIN_SIZE,
+  type HeapKind,
+  type HeapOperationId,
+  type SearchTreeOperationId,
+  type TraversalOrder,
+} from "../types/tree";
 import type { StackOperationId } from "../types/stackStructure";
 import { STACK_MAX_CAPACITY } from "../types/stackStructure";
 import type { QueueDataset } from "./randomQueue";
@@ -251,6 +259,95 @@ export function parseQuickSortSnapshot(raw: unknown): QuickSortSnapshot | null {
   const pivotStrategy = asOneOf(asRecord(raw)?.pivotStrategy, PIVOT_STRATEGIES);
 
   return sort && pivotStrategy ? { ...sort, pivotStrategy } : null;
+}
+
+/** Values of a heap: as many as a tree can have, repeated ones included. */
+function asHeapValues(raw: unknown): number[] | null {
+  const values = asNumberArray(raw);
+  return values && values.length >= TREE_MIN_SIZE && values.length <= TREE_MAX_SIZE
+    ? values
+    : null;
+}
+
+/** Values of a search tree: the same, with none repeated. */
+function asTreeValues(raw: unknown): number[] | null {
+  const values = asHeapValues(raw);
+  return values && new Set(values).size === values.length ? values : null;
+}
+
+const SEARCH_TREE_OPERATION_IDS: readonly SearchTreeOperationId[] = [
+  "search",
+  "insert",
+  "delete",
+  "min",
+  "max",
+];
+
+export interface SearchTreeSnapshot {
+  values: number[];
+  operation: SearchTreeOperationId;
+  value: number;
+}
+
+export function parseSearchTreeSnapshot(raw: unknown): SearchTreeSnapshot | null {
+  const root = asRecord(raw);
+  const values = asTreeValues(root?.values);
+  const operation = asOneOf(root?.operation, SEARCH_TREE_OPERATION_IDS);
+  const value = asNumber(root?.value);
+
+  return values && operation && value !== null ? { values, operation, value } : null;
+}
+
+const TRAVERSAL_ORDERS: readonly TraversalOrder[] = [
+  "inorder",
+  "preorder",
+  "postorder",
+  "level",
+];
+
+export interface TraversalSnapshot {
+  values: number[];
+  order: TraversalOrder;
+}
+
+export function parseTraversalSnapshot(raw: unknown): TraversalSnapshot | null {
+  const root = asRecord(raw);
+  const values = asTreeValues(root?.values);
+  const order = asOneOf(root?.order, TRAVERSAL_ORDERS);
+
+  return values && order ? { values, order } : null;
+}
+
+const HEAP_KINDS: readonly HeapKind[] = ["max", "min"];
+
+const HEAP_OPERATION_IDS: readonly HeapOperationId[] = ["insert", "extract", "peek", "build"];
+
+export interface HeapSnapshot {
+  values: number[];
+  kind: HeapKind;
+  operation: HeapOperationId;
+  value: number;
+}
+
+export function parseHeapSnapshot(raw: unknown): HeapSnapshot | null {
+  const root = asRecord(raw);
+  const values = asHeapValues(root?.values);
+  const kind = asOneOf(root?.kind, HEAP_KINDS);
+  const operation = asOneOf(root?.operation, HEAP_OPERATION_IDS);
+  const value = asNumber(root?.value);
+
+  return values && kind && operation && value !== null
+    ? { values, kind, operation, value }
+    : null;
+}
+
+export interface HeapSortSnapshot {
+  values: number[];
+}
+
+export function parseHeapSortSnapshot(raw: unknown): HeapSortSnapshot | null {
+  const values = asHeapValues(asRecord(raw)?.values);
+  return values && { values };
 }
 
 export interface GraphSnapshot {

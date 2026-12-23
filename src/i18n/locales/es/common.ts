@@ -66,6 +66,8 @@ export const common = {
       "Elige un nodo inicial o un grafo aleatorio nuevo en «Datos» y pulsa Reproducir o la flecha de paso siguiente.",
     graphStructure:
       "Elige una operación y una representación en «Datos» y pulsa Reproducir o la flecha de paso siguiente.",
+    tree:
+      "Elige una operación en «Datos» y pulsa Reproducir o la flecha de paso siguiente.",
     graphHint: "Aleatorizar crea un grafo conexo nuevo con el número de nodos elegido.",
   },
   course: {
@@ -271,5 +273,14 @@ export const common = {
     shortestPath: "Camino más corto",
     min: "Mín",
     heldKey: "Clave apartada",
+    targetOrSuccessor: "Objetivo / sucesor",
+    waiting: "En espera",
+    unbalanced: "Desequilibrado",
+    heavySide: "Lado que pesa",
+    foundOrRotated: "Nuevo / rotado",
+    maximum: "Mayor que queda",
+    movingValue: "Se mueve",
+    settledSubtree: "Ya es un montículo",
+    foundOrNew: "Encontrado / nuevo",
   },
 } as const;

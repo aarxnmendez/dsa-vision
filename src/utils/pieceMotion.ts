@@ -316,3 +316,95 @@ export function leave(
   const remove = () => ghost.remove();
   animation.finished.then(remove, remove);
 }
+
+/** Leaves a copy of a piece of a drawing at a point of `svg`, on top of everything. */
+function ghostAt(
+  element: SVGGElement,
+  svg: SVGSVGElement,
+  { x, y }: { x: number; y: number },
+): { ghost: SVGGElement; remove: () => void } {
+  const slot = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  slot.setAttribute("transform", `translate(${x} ${y})`);
+  slot.setAttribute("aria-hidden", "true");
+  const ghost = element.cloneNode(true) as SVGGElement;
+  slot.append(ghost);
+  svg.append(slot);
+  return { ghost, remove: () => slot.remove() };
+}
+
+/**
+ * The same way out for a piece of a drawing: a copy of it, left at `point` of `svg`,
+ * shrinks and falls out of the board, or rises off it to make room for another piece on
+ * its way there. `element` is the detached piece.
+ */
+export function vanish(
+  element: SVGGElement,
+  svg: SVGSVGElement,
+  point: { x: number; y: number },
+  direction: "up" | "down",
+  durationMs: number,
+): void {
+  if (!canAnimate()) {
+    return;
+  }
+  const { ghost, remove } = ghostAt(element, svg, point);
+  const way =
+    direction === "up"
+      ? [
+          { transform: "translateY(0) scale(1)", opacity: 1, filter: LIFTED_SHADOW, easing: SETTLE },
+          { transform: "translateY(-46px) scale(0.7)", opacity: 0, filter: LIFTED_SHADOW },
+        ]
+      : [
+          { transform: "translateY(0) scale(1)", opacity: 1, filter: LIFTED_SHADOW, easing: RISE },
+          { transform: "translateY(-8px) scale(1.05)", opacity: 1, offset: 0.25, easing: FALL },
+          { transform: "translateY(30px) scale(0.5)", opacity: 0, filter: LIFTED_SHADOW },
+        ];
+  const animation = ghost.animate(way, {
+    // Out of the way before the other one lands.
+    duration: direction === "up" ? durationMs * 0.7 : withLanding(durationMs),
+    fill: "forwards",
+  });
+  animation.finished.then(remove, remove);
+}
+
+/**
+ * A copy of a piece of a drawing flies to another one, which takes its value: `value`, the
+ * text of the piece it lands on, shows up when it arrives.
+ */
+export function carryTo(
+  element: SVGGElement,
+  svg: SVGSVGElement,
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  value: SVGElement,
+  durationMs: number,
+): void {
+  if (!canAnimate()) {
+    return;
+  }
+  const { ghost, remove } = ghostAt(element, svg, from);
+  const [dx, dy] = [to.x - from.x, to.y - from.y];
+  const animation = ghost.animate(
+    [
+      { transform: "translate(0, 0) scale(1)", filter: LIFTED_SHADOW, easing: "ease-in-out" },
+      {
+        transform: `translate(${dx / 2}px, ${dy / 2 - 22}px) scale(1.08)`,
+        filter: LIFTED_SHADOW,
+        offset: 0.5,
+        easing: "ease-in-out",
+      },
+      {
+        transform: `translate(${dx}px, ${dy}px) scale(0.92)`,
+        opacity: 1,
+        filter: LIFTED_SHADOW,
+        offset: 0.9,
+      },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.92)`, opacity: 0 },
+    ],
+    { duration: withLanding(durationMs), fill: "forwards" },
+  );
+  value.animate([{ opacity: 0 }, { opacity: 0, offset: 0.85 }, { opacity: 1 }], {
+    duration: withLanding(durationMs),
+  });
+  animation.finished.then(remove, remove);
+}

@@ -1,4 +1,7 @@
+import { treeAlgorithms } from "./treeAlgorithms";
+
 export const algorithms = {
+  ...treeAlgorithms,
   binarySearch: {
     notFound: {
       statusTitle: "{{target}} no está en el array",

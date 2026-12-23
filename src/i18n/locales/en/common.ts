@@ -66,6 +66,8 @@ export const common = {
       "Pick a start node or a new random graph under “Data”, then press Play or the next-step arrow.",
     graphStructure:
       "Pick an operation and a representation under “Data”, then press Play or the next-step arrow.",
+    tree:
+      "Pick an operation in “Data” and press Play or the next-step arrow.",
     graphHint: "Randomize builds a new connected graph with the selected number of nodes.",
   },
   course: {
@@ -270,5 +272,14 @@ export const common = {
     shortestPath: "Shortest path",
     min: "Min",
     heldKey: "Held key",
+    targetOrSuccessor: "Target / successor",
+    waiting: "Waiting",
+    unbalanced: "Unbalanced",
+    heavySide: "Heavy side",
+    foundOrRotated: "New / rotated",
+    maximum: "Largest left",
+    movingValue: "Moving",
+    settledSubtree: "Already a heap",
+    foundOrNew: "Found / new",
   },
 } as const;

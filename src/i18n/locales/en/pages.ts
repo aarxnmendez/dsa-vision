@@ -151,6 +151,82 @@ export const pages = {
       },
     },
   },
+  binarySearchTree: {
+    title: "Binary Search Tree",
+    description:
+      "Every node keeps smaller values to its left and larger ones to its right, so each comparison rules out a whole branch.",
+    complexity: {
+      time: {
+        title: "It depends on the height",
+        text: "Search, insert and delete go down a single path: O(h). In a balanced tree the height is log n; if the values arrived sorted, the tree is a list and the height is n.",
+      },
+      space: {
+        title: "Linear space",
+        text: "Each value takes a node with two links: O(n). The recursive versions also use O(h) of stack.",
+      },
+    },
+  },
+  treeTraversals: {
+    title: "Tree Traversals",
+    description:
+      "Four ways to visit every node: inorder, preorder and postorder with the call stack, and level by level with a queue.",
+    complexity: {
+      time: {
+        title: "Linear time",
+        text: "Each node is visited exactly once, whatever the order and the shape of the tree: O(n).",
+      },
+      space: {
+        title: "What waits its turn",
+        text: "The call stack holds the path from the root, O(h). The queue of a level-order traversal can hold a whole level, which in a full tree is half of the nodes: O(n).",
+      },
+    },
+  },
+  avlTree: {
+    title: "AVL Tree",
+    description:
+      "A search tree that balances itself: after each change, it rotates the nodes whose two sides differ by more than one level.",
+    complexity: {
+      time: {
+        title: "Guaranteed logarithmic time",
+        text: "The height never goes over about 1.44 · log n, so search, insert and delete are O(log n) in the worst case too.",
+      },
+      space: {
+        title: "Linear space",
+        text: "Besides its value and its two links, each node keeps its height: O(n) in total.",
+      },
+    },
+  },
+  heap: {
+    title: "Heap",
+    description:
+      "A complete tree stored in an array, with the largest or the smallest value always at hand. It is the usual way to build a priority queue.",
+    complexity: {
+      time: {
+        title: "Logarithmic time",
+        text: "When inserting or extracting, a value goes up or down a single path, and a complete tree has about log₂ n levels. Reading the top is O(1).",
+      },
+      space: {
+        title: "Linear space",
+        text: "All it needs is the array with the n values. The tree comes from the indices, with no links to store.",
+      },
+    },
+  },
+  heapSort: {
+    title: "Heap Sort",
+    description:
+      "Turns the array into a max-heap and keeps moving its top to the end until everything is sorted.",
+    customInputHint: "Enter values in any order. Heap Sort will sort them in place.",
+    complexity: {
+      time: {
+        title: "Log-linear time, always",
+        text: "Building the heap is O(n) and each of the n − 1 extractions costs O(log n). The total is O(n log n) in the worst case too.",
+      },
+      space: {
+        title: "Constant space",
+        text: "The heap and the sorted part share the same array: it only takes a few variables.",
+      },
+    },
+  },
   graph: {
     title: "Graph",
     description:

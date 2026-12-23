@@ -155,6 +155,83 @@ export const pages = {
       },
     },
   },
+  binarySearchTree: {
+    title: "Árbol binario de búsqueda",
+    description:
+      "Cada nodo tiene los valores menores a la izquierda y los mayores a la derecha, así que cada comparación descarta una rama entera.",
+    complexity: {
+      time: {
+        title: "Depende de la altura",
+        text: "Buscar, insertar y eliminar bajan por un solo camino: O(h). Con el árbol equilibrado la altura es log n; si los valores llegaron ordenados, el árbol es una lista y la altura es n.",
+      },
+      space: {
+        title: "Espacio lineal",
+        text: "Cada valor ocupa un nodo con dos enlaces: O(n). Las versiones recursivas usan además O(h) de pila.",
+      },
+    },
+  },
+  treeTraversals: {
+    title: "Recorridos de árboles",
+    description:
+      "Cuatro formas de visitar todos los nodos: inorden, preorden y postorden con la pila de llamadas, y por niveles con una cola.",
+    complexity: {
+      time: {
+        title: "Tiempo lineal",
+        text: "Cada nodo se visita exactamente una vez, sea cual sea el orden y la forma del árbol: O(n).",
+      },
+      space: {
+        title: "Lo que espera su turno",
+        text: "La pila de llamadas guarda el camino desde la raíz, O(h). La cola del recorrido por niveles puede llegar a guardar un nivel entero, que en un árbol lleno es la mitad de los nodos: O(n).",
+      },
+    },
+  },
+  avlTree: {
+    title: "Árbol AVL",
+    description:
+      "Un árbol de búsqueda que se equilibra solo: tras cada cambio, rota los nodos cuyos dos lados difieren en más de un nivel.",
+    complexity: {
+      time: {
+        title: "Tiempo logarítmico garantizado",
+        text: "La altura nunca pasa de unas 1,44 · log n, así que buscar, insertar y eliminar son O(log n) también en el peor caso.",
+      },
+      space: {
+        title: "Espacio lineal",
+        text: "Cada nodo guarda, además de su valor y sus dos enlaces, su altura: O(n) en total.",
+      },
+    },
+  },
+  heap: {
+    title: "Montículo",
+    description:
+      "Un árbol completo guardado en un array, con el mayor o el menor valor siempre a mano. Es la forma habitual de hacer una cola de prioridad.",
+    complexity: {
+      time: {
+        title: "Tiempo logarítmico",
+        text: "Al insertar o extraer, un valor sube o baja por un solo camino, y un árbol completo tiene unos log₂ n niveles. Leer la cima es O(1).",
+      },
+      space: {
+        title: "Espacio lineal",
+        text: "Solo hace falta el array con los n valores. El árbol sale de los índices, sin guardar ningún enlace.",
+      },
+    },
+  },
+  heapSort: {
+    title: "Ordenación por montículo",
+    description:
+      "Convierte el array en un montículo de máximos y va llevando la cima al final, hasta que todo queda ordenado.",
+    customInputHint:
+      "Introduce valores en cualquier orden. La ordenación por montículo los ordenará en el propio array.",
+    complexity: {
+      time: {
+        title: "Tiempo log-lineal siempre",
+        text: "Construir el montículo es O(n) y cada una de las n − 1 extracciones cuesta O(log n). El total es O(n log n) también en el peor caso.",
+      },
+      space: {
+        title: "Espacio constante",
+        text: "El montículo y la parte ordenada comparten el mismo array: solo hacen falta unas pocas variables.",
+      },
+    },
+  },
   graph: {
     title: "Grafo",
     description:
