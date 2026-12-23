@@ -11,7 +11,7 @@ export interface AlgorithmComplexityRow {
   average: string;
   worst: string;
   space: string;
-  /** null when stability does not apply (searching). */
+  /** null when stability does not apply (searching and traversals). */
   stable: boolean | null;
 }
 
@@ -43,6 +43,27 @@ export const STRUCTURE_COMPLEXITY: Record<string, StructureComplexityRow> = {
     search: "O(n)",
     insert: "O(1)",
     remove: "O(1)",
+    space: "O(n)",
+  },
+  "binary-search-tree": {
+    access: "O(n)",
+    search: "O(log n)",
+    insert: "O(log n)",
+    remove: "O(log n)",
+    space: "O(n)",
+  },
+  "avl-tree": {
+    access: "O(n)",
+    search: "O(log n)",
+    insert: "O(log n)",
+    remove: "O(log n)",
+    space: "O(n)",
+  },
+  heap: {
+    access: "O(n)",
+    search: "O(n)",
+    insert: "O(log n)",
+    remove: "O(log n)",
     space: "O(n)",
   },
 };
@@ -89,6 +110,20 @@ export const ALGORITHM_COMPLEXITY: Record<string, AlgorithmComplexityRow> = {
     worst: "O(n²)",
     space: "O(log n)",
     stable: false,
+  },
+  "heap-sort": {
+    best: "O(n log n)",
+    average: "O(n log n)",
+    worst: "O(n log n)",
+    space: "O(1)",
+    stable: false,
+  },
+  "tree-traversals": {
+    best: "O(n)",
+    average: "O(n)",
+    worst: "O(n)",
+    space: "O(n)",
+    stable: null,
   },
 };
 

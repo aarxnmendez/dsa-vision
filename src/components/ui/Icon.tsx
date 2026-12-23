@@ -3,7 +3,6 @@ import {
   ArrowDownUp,
   ArrowRight,
   ArrowUpRight,
-  ArrowLeftRight,
   BookText,
   ChevronLeft,
   ChevronRight,
@@ -19,6 +18,7 @@ import {
   Gauge,
   Globe,
   Lightbulb,
+  ListTree,
   Maximize2,
   Menu,
   Minimize2,
@@ -73,10 +73,10 @@ const iconMap = {
   shuffle: Shuffle,
   sliders: SlidersHorizontal,
   sort: ArrowDownUp,
-  sync_alt: ArrowLeftRight,
   table: Table2,
   theory: BookText,
   timer: Timer,
+  tree: ListTree,
 } as const satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof iconMap;

@@ -55,6 +55,24 @@ const GraphAlgorithmPage = lazy(() =>
     default: module.GraphAlgorithmPage,
   })),
 );
+const SearchTreePage = lazy(() =>
+  import("./pages/SearchTreePage").then((module) => ({
+    default: module.SearchTreePage,
+  })),
+);
+const TreeTraversalsPage = lazy(() =>
+  import("./pages/TreeTraversalsPage").then((module) => ({
+    default: module.TreeTraversalsPage,
+  })),
+);
+const HeapPage = lazy(() =>
+  import("./pages/HeapPage").then((module) => ({ default: module.HeapPage })),
+);
+const HeapSortPage = lazy(() =>
+  import("./pages/HeapSortPage").then((module) => ({
+    default: module.HeapSortPage,
+  })),
+);
 const InsertionSortPage = lazy(() =>
   import("./pages/InsertionSortPage").then((module) => ({
     default: module.InsertionSortPage,
@@ -142,6 +160,17 @@ function App() {
               <Route path={APP_ROUTES.insertionSort} element={<InsertionSortPage />} />
               <Route path={APP_ROUTES.mergeSort} element={<MergeSortPage />} />
               <Route path={APP_ROUTES.quickSort} element={<QuickSortPage />} />
+              <Route
+                path={APP_ROUTES.binarySearchTree}
+                element={<SearchTreePage key="bst" kind="bst" />}
+              />
+              <Route path={APP_ROUTES.treeTraversals} element={<TreeTraversalsPage />} />
+              <Route
+                path={APP_ROUTES.avlTree}
+                element={<SearchTreePage key="avl" kind="avl" />}
+              />
+              <Route path={APP_ROUTES.heap} element={<HeapPage />} />
+              <Route path={APP_ROUTES.heapSort} element={<HeapSortPage />} />
               <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />

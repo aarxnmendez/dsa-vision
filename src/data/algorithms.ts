@@ -61,6 +61,45 @@ export const algorithms: AlgorithmMeta[] = [
     route: APP_ROUTES.queue,
   },
   {
+    id: "binary-search-tree",
+    title: "Binary Search Tree",
+    description:
+      "Ordered tree where every comparison goes one level down. Search, insert, and delete cost its height.",
+    complexity: "O(log n)–O(n)",
+    complexityVariant: "tertiary",
+    difficulty: "intermediate",
+    category: "trees",
+    tags: ["bst", "binary-search-tree", "trees", "tree", "arbol", "arboles", "data-structures"],
+    availability: "available",
+    route: APP_ROUTES.binarySearchTree,
+  },
+  {
+    id: "avl-tree",
+    title: "AVL Tree",
+    description:
+      "Search tree that rotates after each change to keep itself balanced, so every operation is O(log n).",
+    complexity: "O(log n)",
+    complexityVariant: "success",
+    difficulty: "advanced",
+    category: "trees",
+    tags: ["avl", "avl-tree", "balanced", "rotation", "rotations", "bst", "trees", "tree", "arbol", "equilibrado", "rotaciones"],
+    availability: "available",
+    route: APP_ROUTES.avlTree,
+  },
+  {
+    id: "heap",
+    title: "Heap",
+    description:
+      "Complete tree stored in an array that keeps its largest or smallest value on top. The usual way to build a priority queue.",
+    complexity: "O(log n)",
+    complexityVariant: "success",
+    difficulty: "intermediate",
+    category: "trees",
+    tags: ["heap", "binary-heap", "max-heap", "min-heap", "priority-queue", "heapify", "trees", "tree", "monticulo", "cola-de-prioridad", "arbol"],
+    availability: "available",
+    route: APP_ROUTES.heap,
+  },
+  {
     id: "graph",
     title: "Graph",
     description:
@@ -165,6 +204,32 @@ export const algorithms: AlgorithmMeta[] = [
     tags: ["quick-sort", "quicksort", "sorting", "arrays", "divide-and-conquer"],
     availability: "available",
     route: APP_ROUTES.quickSort,
+  },
+  {
+    id: "heap-sort",
+    title: "Heap Sort",
+    description:
+      "Build a max-heap and move its top to the end until the array is sorted. O(n log n) always, with no extra memory.",
+    complexity: "O(n log n)",
+    complexityVariant: "success",
+    difficulty: "intermediate",
+    category: "sorting",
+    tags: ["heap-sort", "heapsort", "heap", "sorting", "trees", "tree", "arrays", "monticulo", "ordenacion"],
+    availability: "available",
+    route: APP_ROUTES.heapSort,
+  },
+  {
+    id: "tree-traversals",
+    title: "Tree Traversals",
+    description:
+      "Visit every node of a tree inorder, preorder, postorder, or level by level, with a call stack or a queue.",
+    complexity: "O(n)",
+    complexityVariant: "tertiary",
+    difficulty: "intermediate",
+    category: "trees",
+    tags: ["traversal", "inorder", "preorder", "postorder", "level-order", "trees", "tree", "recorridos", "arbol", "recursion"],
+    availability: "available",
+    route: APP_ROUTES.treeTraversals,
   },
   {
     id: "bfs",

@@ -30,7 +30,7 @@ export const catalog = {
   },
   table: {
     structuresTitle: "Estructuras de datos",
-    algorithmsTitle: "Algoritmos de búsqueda y ordenación",
+    algorithmsTitle: "Algoritmos de búsqueda, ordenación y recorrido",
     name: "Nombre",
     access: "Acceso",
     search: "Búsqueda",
@@ -69,6 +69,9 @@ export const catalog = {
       array: "Array: insertar y eliminar al final es O(1); en medio hay que desplazar elementos, O(n).",
       linkedList: "Lista enlazada: insertar y eliminar es O(1) en la cabeza. Llegar a cualquier otra posición es O(n).",
       stackQueue: "Pila y cola: solo la cima o el frente son accesibles directamente (consultar es O(1)); leer un elemento cualquiera es O(n).",
+      searchTrees:
+        "Árbol binario de búsqueda: los costes son de media. Si los valores llegan ordenados acaba siendo una lista y pasan a O(n); el árbol AVL asegura O(log n) siempre.",
+      heap: "Montículo: solo la cima es accesible directamente, y eliminar es extraerla. Cualquier otro valor hay que buscarlo, O(n).",
     },
   },
   emptyResults: "Ningún algoritmo coincide con tu búsqueda.",
@@ -102,6 +105,36 @@ export const catalog = {
       description:
         "Nodos y aristas como lista o matriz de adyacencia: construye tu grafo y compara costes.",
       complexity: "O(1)–O(V²)",
+    },
+    "binary-search-tree": {
+      title: "Árbol binario de búsqueda",
+      description:
+        "Menores a la izquierda y mayores a la derecha: cada comparación descarta una rama entera.",
+      complexity: "O(log n)–O(n)",
+    },
+    "tree-traversals": {
+      title: "Recorridos de árboles",
+      description:
+        "Inorden, preorden, postorden y por niveles: cuatro formas de visitar todos los nodos de un árbol.",
+      complexity: "O(n)",
+    },
+    "avl-tree": {
+      title: "Árbol AVL",
+      description:
+        "Un árbol de búsqueda que se equilibra solo con rotaciones, así que nunca acaba siendo una lista.",
+      complexity: "O(log n)",
+    },
+    heap: {
+      title: "Montículo",
+      description:
+        "Un árbol completo guardado en un array, con el mayor o el menor valor siempre en la cima.",
+      complexity: "O(log n)",
+    },
+    "heap-sort": {
+      title: "Ordenación por montículo",
+      description:
+        "Convierte el array en un montículo y va llevando la cima al final, hasta que todo queda ordenado.",
+      complexity: "O(n log n)",
     },
     "binary-search": {
       title: "Búsqueda binaria",

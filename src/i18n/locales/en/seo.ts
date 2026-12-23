@@ -19,7 +19,7 @@ export const seo = {
     cheatSheet: {
       title: "Big-O Cheat Sheet: Time and Space Complexity",
       description:
-        "Time and space complexity of arrays, linked lists, stacks, queues, searching, sorting and graph algorithms, linked to an interactive lesson for each.",
+        "Time and space complexity of arrays, linked lists, stacks, queues, trees, heaps, searching, sorting and graph algorithms, linked to an interactive lesson for each.",
     },
     array: {
       title: "Array Data Structure Visualizer",
@@ -70,6 +70,31 @@ export const seo = {
       title: "Quicksort Visualizer, Step by Step",
       description:
         "Watch quicksort partition the array around a pivot, step by step, with the recursion and the running line of code in Python, JavaScript, Java and C.",
+    },
+    binarySearchTree: {
+      title: "Binary Search Tree Visualizer, Step by Step",
+      description:
+        "Search, insert and delete in a binary search tree step by step: the three deletion cases, how height sets the cost, and code in Python, Java and C.",
+    },
+    treeTraversals: {
+      title: "Tree Traversal Visualizer: Inorder to BFS",
+      description:
+        "Walk a binary tree inorder, preorder, postorder and level by level, step by step, with the call stack or queue in sight and the code in four languages.",
+    },
+    avlTree: {
+      title: "AVL Tree Visualizer: Rotations Step by Step",
+      description:
+        "Insert into and delete from an AVL tree and watch it balance itself with single and double rotations, with the balance factor of every node in sight.",
+    },
+    heap: {
+      title: "Heap Visualizer: Insert and Extract Step by Step",
+      description:
+        "Insert, extract the top and build a max-heap or a min-heap, and watch every swap both in the tree and in the array that stores it.",
+    },
+    heapSort: {
+      title: "Heap Sort Visualizer: Step by Step",
+      description:
+        "Watch heap sort turn the array into a heap and move its top to the end again and again, in the tree and in the array, with code in Python, JavaScript, Java and C.",
     },
     graph: {
       title: "Graph Data Structure: Adjacency List vs Matrix",

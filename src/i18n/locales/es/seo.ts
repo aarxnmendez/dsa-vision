@@ -19,7 +19,7 @@ export const seo = {
     cheatSheet: {
       title: "Chuleta Big-O: complejidad temporal y espacial",
       description:
-        "Complejidad temporal y espacial de arrays, listas enlazadas, pilas, colas, búsqueda, ordenación y grafos, con una lección interactiva para cada uno.",
+        "Complejidad temporal y espacial de arrays, listas enlazadas, pilas, colas, árboles, montículos, búsqueda, ordenación y grafos, con una lección interactiva para cada uno.",
     },
     array: {
       title: "Array (arreglo): visualizador paso a paso",
@@ -70,6 +70,31 @@ export const seo = {
       title: "Quicksort: ordenación rápida paso a paso",
       description:
         "Mira cómo quicksort reparte el array alrededor de un pivote, paso a paso, con el árbol de recursión y el código en Python, JavaScript, Java y C.",
+    },
+    binarySearchTree: {
+      title: "Árbol binario de búsqueda (BST) paso a paso",
+      description:
+        "Busca, inserta y elimina en un árbol binario de búsqueda paso a paso, con los tres casos de borrado, la altura a la vista y código en Python, Java y C.",
+    },
+    treeTraversals: {
+      title: "Recorridos de árboles: inorden, preorden…",
+      description:
+        "Recorre un árbol binario en inorden, preorden, postorden y por niveles, paso a paso, con la pila de llamadas o la cola a la vista y código real.",
+    },
+    avlTree: {
+      title: "Árbol AVL: rotaciones paso a paso",
+      description:
+        "Inserta y elimina en un árbol AVL y mira cómo se equilibra con rotaciones simples y dobles, paso a paso, con el factor de equilibrio de cada nodo.",
+    },
+    heap: {
+      title: "Montículo (heap): inserción y extracción paso a paso",
+      description:
+        "Inserta, extrae la cima y construye un montículo de máximos o de mínimos, y mira cada intercambio a la vez en el árbol y en el array que lo guarda.",
+    },
+    heapSort: {
+      title: "Heapsort: ordenación por montículo paso a paso",
+      description:
+        "Mira cómo heapsort convierte el array en un montículo y lleva la cima al final una y otra vez, en el árbol y en el array, con código en Python, JavaScript, Java y C.",
     },
     graph: {
       title: "Grafos: lista y matriz de adyacencia",

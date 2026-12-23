@@ -39,6 +39,11 @@ const STEP_SHARE = {
   "/insertion-sort": 0.5,
   "/merge-sort": 0.55,
   "/quick-sort": 0.5,
+  "/binary-search-tree": 0.6,
+  "/tree-traversals": 0.55,
+  "/avl-tree": 0.7,
+  "/heap": 0.6,
+  "/heap-sort": 0.6,
 };
 /** Big-O moves through chapters instead: its preview shows the growth curves. */
 const CHAPTER = { "/big-o-notation": 3 };

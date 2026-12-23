@@ -9,6 +9,6 @@ export const CATEGORY_ICON_NAMES: Record<
   "data-structures": "database",
   searching: "search",
   sorting: "sort",
-  trees: "sync_alt",
+  trees: "tree",
   graphs: "graph",
 };

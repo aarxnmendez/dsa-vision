@@ -17,6 +17,11 @@ export const APP_ROUTES = {
   mergeSort: "/merge-sort",
   quickSort: "/quick-sort",
   sequentialSearch: "/sequential-search",
+  binarySearchTree: "/binary-search-tree",
+  treeTraversals: "/tree-traversals",
+  avlTree: "/avl-tree",
+  heap: "/heap",
+  heapSort: "/heap-sort",
   bigONotation: "/big-o-notation",
   cheatSheet: "/big-o-cheat-sheet",
 } as const;
@@ -40,7 +45,12 @@ export type VisualizerRoute =
   | typeof APP_ROUTES.selectionSort
   | typeof APP_ROUTES.insertionSort
   | typeof APP_ROUTES.mergeSort
-  | typeof APP_ROUTES.quickSort;
+  | typeof APP_ROUTES.quickSort
+  | typeof APP_ROUTES.binarySearchTree
+  | typeof APP_ROUTES.treeTraversals
+  | typeof APP_ROUTES.avlTree
+  | typeof APP_ROUTES.heap
+  | typeof APP_ROUTES.heapSort;
 
 /** Section of the home page that lists the whole learning route. */
 export const HOME_ROUTE_SECTION_ID = "route";

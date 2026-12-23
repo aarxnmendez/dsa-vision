@@ -30,7 +30,7 @@ export const catalog = {
   },
   table: {
     structuresTitle: "Data structures",
-    algorithmsTitle: "Search and sorting algorithms",
+    algorithmsTitle: "Search, sorting and traversal algorithms",
     name: "Name",
     access: "Access",
     search: "Search",
@@ -69,6 +69,9 @@ export const catalog = {
       array: "Array: insert and delete at the end are O(1); in the middle they shift elements, O(n).",
       linkedList: "Linked list: insert and delete are O(1) at the head. Reaching any other position is O(n).",
       stackQueue: "Stack and queue: only the top or front is directly reachable (peek is O(1)); reading an arbitrary element is O(n).",
+      searchTrees:
+        "Binary search tree: these are average costs. If the values arrive sorted it turns into a list and they become O(n); an AVL tree guarantees O(log n) every time.",
+      heap: "Heap: only the top is directly reachable, and deleting means extracting it. Any other value has to be searched for, O(n).",
     },
   },
   emptyResults: "No algorithms match your search.",
@@ -102,6 +105,36 @@ export const catalog = {
       description:
         "Nodes and edges as an adjacency list or matrix: build your own graph and compare costs.",
       complexity: "O(1)–O(V²)",
+    },
+    "binary-search-tree": {
+      title: "Binary Search Tree",
+      description:
+        "Smaller values to the left, larger to the right: each comparison rules out a whole branch.",
+      complexity: "O(log n)–O(n)",
+    },
+    "tree-traversals": {
+      title: "Tree Traversals",
+      description:
+        "Inorder, preorder, postorder and level order: four ways to visit every node of a tree.",
+      complexity: "O(n)",
+    },
+    "avl-tree": {
+      title: "AVL Tree",
+      description:
+        "A search tree that balances itself with rotations, so it never turns into a list.",
+      complexity: "O(log n)",
+    },
+    heap: {
+      title: "Heap",
+      description:
+        "A complete tree stored in an array, with the largest or the smallest value always on top.",
+      complexity: "O(log n)",
+    },
+    "heap-sort": {
+      title: "Heap Sort",
+      description:
+        "Turns the array into a heap and keeps moving its top to the end until everything is sorted.",
+      complexity: "O(n log n)",
     },
     "binary-search": {
       title: "Binary Search",

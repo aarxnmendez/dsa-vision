@@ -89,10 +89,10 @@ export const common = {
       linearStructures: "Estructuras lineales",
       searching: "Búsqueda",
       sorting: "Ordenación",
+      trees: "Árboles y montículos",
       graphs: "Grafos",
     },
     upcoming: {
-      trees: "Árboles y montículos",
       hashing: "Tablas hash y conjuntos",
       techniques: "Voraces y programación dinámica",
     },
