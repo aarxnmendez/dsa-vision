@@ -1,26 +1,15 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { DATA_SETUP_ICON } from "../../constants/copy";
 import { getStepTransitionMs } from "../../constants/player";
 import type { CodeBundle } from "../../data/codeBundle";
-import {
-  useAlgorithmExplanation,
-  usePageMeta,
-  type ExplanationKey,
-} from "../../hooks/useAlgorithmExplanation";
+import type { ExplanationKey } from "../../hooks/useAlgorithmExplanation";
 import { useCanvasFocus } from "../../hooks/useCanvasFocus";
 import { useLegend, type LegendId } from "../../hooks/useLegend";
 import type { TreePlayer } from "../../hooks/useTreePlayer";
-import { PlayerControls } from "../controls/PlayerControls";
-import { AlgorithmPageShell } from "../layout/AlgorithmPageShell";
-import { VisualizerLayout } from "../layout/VisualizerLayout";
-import { AlgorithmExplanationContent } from "../panels/AlgorithmExplanationContent";
-import { CodePanel } from "../panels/CodePanel";
-import { ExplanationPanelShell } from "../panels/ExplanationPanelShell";
-import { StatusCard } from "../panels/StatusCard";
+import { lessonPlayerControls } from "../controls/lessonPlayerControls";
+import { LessonView } from "../layout/LessonView";
 import { Legend } from "../ui/Legend";
 import { CanvasFocusView } from "../visualizers/CanvasFocusView";
-import { VisualizerIdleStatus } from "../visualizers/VisualizerIdleStatus";
 import { TreeStage } from "./TreeStage";
 
 interface TreeLessonViewProps {
@@ -35,18 +24,8 @@ interface TreeLessonViewProps {
 }
 
 /** The page of a lesson about trees: the tree on a canvas, its code and its theory. */
-export function TreeLessonView({
-  lessonKey,
-  player,
-  code,
-  timeComplexity,
-  spaceComplexity,
-  panels,
-  setupPanel,
-}: TreeLessonViewProps) {
+export function TreeLessonView({ lessonKey, player, panels, ...lesson }: TreeLessonViewProps) {
   const { t } = useTranslation("common");
-  const pageMeta = usePageMeta(lessonKey);
-  const explanation = useAlgorithmExplanation(lessonKey);
   const canvas = useCanvasFocus();
   const legend = <Legend items={useLegend(lessonKey)} />;
   const { currentStep } = player;
@@ -64,24 +43,6 @@ export function TreeLessonView({
     />
   );
 
-  const playerControls = (
-    <PlayerControls
-      currentIndex={player.currentIndex}
-      totalSteps={player.totalSteps}
-      isPlaying={player.isPlaying}
-      speed={player.speed}
-      canGoBack={player.canGoBack}
-      canGoForward={player.canGoForward}
-      onNext={player.onNext}
-      onPrev={player.onPrev}
-      onPlay={player.onPlay}
-      onPause={player.onPause}
-      onReset={player.onReset}
-      onSpeedChange={player.setSpeed}
-      onSeek={player.onSeek}
-    />
-  );
-
   if (canvas.isFocused) {
     return (
       <CanvasFocusView
@@ -90,58 +51,20 @@ export function TreeLessonView({
         panels={panels}
         title={currentStep?.statusTitle}
         detail={currentStep?.statusDetail}
-        playerControls={playerControls}
+        playerControls={lessonPlayerControls(player)}
       />
     );
   }
 
   return (
-    <VisualizerLayout
-      title={pageMeta.title}
-      description={pageMeta.description}
-      timeComplexity={timeComplexity}
-      spaceComplexity={spaceComplexity}
-      timeComplexityInfo={pageMeta.timeComplexityInfo}
-      spaceComplexityInfo={pageMeta.spaceComplexityInfo}
-      leftPanelSectionLabel={t("dataSetup.label")}
-      leftPanelSectionIcon={DATA_SETUP_ICON}
-      leftPanel={setupPanel}
-    >
-      <AlgorithmPageShell
-        heroLegend={legend}
-        hero={
-          <div className="flex min-h-0 w-full flex-1 flex-col gap-3 short:flex-row">
-            {stage}
-            {panels}
-          </div>
-        }
-        statusSection={
-          currentStep ? (
-            <StatusCard
-              title={currentStep.statusTitle}
-              detail={currentStep.statusDetail}
-              isSuccess={currentStep.isComplete}
-              isError={currentStep.isError}
-            />
-          ) : (
-            <VisualizerIdleStatus message={t("idle.tree")} />
-          )
-        }
-        codeColumn={
-          <CodePanel
-            code={code}
-            activeKey={currentStep?.codeKey}
-            stepExplanation={currentStep?.stepExplanation}
-            showStepFooter
-          />
-        }
-        explanationColumn={
-          <ExplanationPanelShell>
-            <AlgorithmExplanationContent {...explanation} />
-          </ExplanationPanelShell>
-        }
-        playerControls={playerControls}
-      />
-    </VisualizerLayout>
+    <LessonView
+      lessonKey={lessonKey}
+      player={player}
+      legend={legend}
+      stage={stage}
+      panels={panels}
+      idleMessage={t("idle.tree")}
+      {...lesson}
+    />
   );
 }
