@@ -10,25 +10,27 @@ interface ParseArrayOptions {
   minElements: number;
   maxElements: number;
   preserveOrder?: boolean;
+  /** Lowest value allowed, when the lesson has its own. */
+  valueMin?: number;
 }
 
 const INTEGER_PATTERN = /^-?\d+$/;
 
-function isWithinLimits(value: number): boolean {
-  return value >= MIN_DATA_VALUE && value <= MAX_DATA_VALUE;
+function isWithinLimits(value: number, min = MIN_DATA_VALUE): boolean {
+  return value >= min && value <= MAX_DATA_VALUE;
 }
 
-function valueRangeError(): string {
+function valueRangeError(min = MIN_DATA_VALUE): string {
   return i18n.t("validation.valueRange", {
     ns: "common",
-    min: MIN_DATA_VALUE,
+    min,
     max: MAX_DATA_VALUE,
   });
 }
 
 export function parseCustomArrayInput(
   input: string,
-  { minElements, maxElements, preserveOrder = false }: ParseArrayOptions,
+  { minElements, maxElements, preserveOrder = false, valueMin }: ParseArrayOptions,
 ): { array: number[] } | { error: string } {
   const tokens = input.split(/[,;\s]+/).filter(Boolean);
 
@@ -48,8 +50,8 @@ export function parseCustomArrayInput(
   }
 
   const values = tokens.map(Number);
-  if (!values.every(isWithinLimits)) {
-    return { error: valueRangeError() };
+  if (!values.every((value) => isWithinLimits(value, valueMin))) {
+    return { error: valueRangeError(valueMin) };
   }
 
   return { array: preserveOrder ? values : values.sort((a, b) => a - b) };

@@ -2,31 +2,30 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
-import {
-  parseCustomArrayInput,
-  parseOptionalTarget,
-  type CustomDatasetPayload,
-} from "../../utils/customInput";
-import { sectionLabelClass } from "../ui/sectionLabel";
 import { buttonLabelClass } from "../ui/buttonLabel";
 import { Icon } from "../ui/Icon";
+import { sectionLabelClass } from "../ui/sectionLabel";
 
-interface CustomInputModalProps {
-  initialValues: string;
-  initialTarget?: string;
-  showTargetInput?: boolean;
-  preserveArrayOrder?: boolean;
-  minElements: number;
-  maxElements: number;
-  description?: string;
-  arrayPlaceholder?: string;
-  onClose: () => void;
-  onApply: (payload: CustomDatasetPayload) => void;
+/** One text box of the dialog. */
+interface CustomInputField {
+  label: string;
+  hint?: string;
+  placeholder?: string;
+  initial: string;
 }
 
-interface FormError {
-  field: "values" | "target";
+export interface CustomInputError {
+  /** Position of the field that has to be corrected. */
+  field: number;
   message: string;
+}
+
+interface CustomInputDialogProps {
+  description?: string;
+  fields: readonly CustomInputField[];
+  onClose: () => void;
+  /** Applies what was typed, one text per field, or says what is wrong with it. */
+  onSubmit: (texts: string[]) => CustomInputError | null;
 }
 
 function inputClass(hasError: boolean): string {
@@ -36,31 +35,24 @@ function inputClass(hasError: boolean): string {
   ].join(" ");
 }
 
-export function CustomInputModal({
-  initialValues,
-  initialTarget = "",
-  showTargetInput = false,
-  preserveArrayOrder = false,
-  minElements,
-  maxElements,
+/** Dialog to type the data of a lesson. It closes once the data is accepted. */
+export function CustomInputDialog({
   description,
-  arrayPlaceholder = "4, 10, 18, 23, 42, 55",
+  fields,
   onClose,
-  onApply,
-}: CustomInputModalProps) {
+  onSubmit,
+}: CustomInputDialogProps) {
   const { t } = useTranslation("common");
   const id = useId();
   const dialogRef = useRef<HTMLFormElement>(null);
-  const valuesInputRef = useRef<HTMLInputElement>(null);
-  const targetInputRef = useRef<HTMLInputElement>(null);
-  const [valuesInput, setValuesInput] = useState(initialValues);
-  const [targetInput, setTargetInput] = useState(initialTarget);
-  const [error, setError] = useState<FormError | null>(null);
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const [texts, setTexts] = useState(() => fields.map((field) => field.initial));
+  const [error, setError] = useState<CustomInputError | null>(null);
   useFocusTrap(dialogRef);
 
   useEffect(() => {
-    valuesInputRef.current?.focus();
-    valuesInputRef.current?.select();
+    inputRefs.current[0]?.focus();
+    inputRefs.current[0]?.select();
   }, []);
 
   useEffect(() => {
@@ -84,34 +76,14 @@ export function CustomInputModal({
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    const values = parseCustomArrayInput(valuesInput, {
-      minElements,
-      maxElements,
-      preserveOrder: preserveArrayOrder,
-    });
-    if ("error" in values) {
-      setError({ field: "values", message: values.error });
-      valuesInputRef.current?.focus();
+    const problem = onSubmit(texts);
+    if (problem) {
+      setError(problem);
+      inputRefs.current[problem.field]?.focus();
       return;
     }
-
-    const target = showTargetInput ? parseOptionalTarget(targetInput) : {};
-    if ("error" in target) {
-      setError({ field: "target", message: target.error });
-      targetInputRef.current?.focus();
-      return;
-    }
-
-    onApply({ array: values.array, target: target.target });
     onClose();
   };
-
-  const errorFor = (field: FormError["field"]) =>
-    error?.field === field && (
-      <p id={`${id}-${field}-error`} role="alert" className="text-sm font-semibold text-error">
-        {error.message}
-      </p>
-    );
 
   return createPortal(
     <div
@@ -157,61 +129,47 @@ export function CustomInputModal({
           </button>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <label htmlFor={`${id}-values`} className={sectionLabelClass}>
-            {t("dataSetup.arrayValues")}
-          </label>
-          <input
-            id={`${id}-values`}
-            ref={valuesInputRef}
-            type="text"
-            autoComplete="off"
-            spellCheck={false}
-            value={valuesInput}
-            onChange={(event) => {
-              setValuesInput(event.target.value);
-              setError(null);
-            }}
-            placeholder={arrayPlaceholder}
-            aria-invalid={error?.field === "values"}
-            aria-describedby={
-              error?.field === "values" ? `${id}-values-error` : `${id}-values-hint`
-            }
-            className={inputClass(error?.field === "values")}
-          />
-          {errorFor("values") || (
-            <p id={`${id}-values-hint`} className="text-sm text-on-surface-variant">
-              {t("dataSetup.arrayValuesHint", { min: minElements, max: maxElements })}
-            </p>
-          )}
-        </div>
-
-        {showTargetInput && (
-          <div className="flex flex-col gap-2">
-            <label htmlFor={`${id}-target`} className={sectionLabelClass}>
-              {t("dataSetup.targetOptional")}
-            </label>
-            <input
-              id={`${id}-target`}
-              ref={targetInputRef}
-              type="text"
-              autoComplete="off"
-              spellCheck={false}
-              value={targetInput}
-              onChange={(event) => {
-                setTargetInput(event.target.value);
-                setError(null);
-              }}
-              placeholder={t("dataSetup.targetPlaceholder")}
-              aria-invalid={error?.field === "target"}
-              aria-describedby={
-                error?.field === "target" ? `${id}-target-error` : undefined
-              }
-              className={inputClass(error?.field === "target")}
-            />
-            {errorFor("target")}
-          </div>
-        )}
+        {fields.map((field, index) => {
+          const message = error?.field === index ? error.message : null;
+          const noteId = `${id}-${index}-note`;
+          return (
+            <div key={field.label} className="flex flex-col gap-2">
+              <label htmlFor={`${id}-${index}`} className={sectionLabelClass}>
+                {field.label}
+              </label>
+              <input
+                id={`${id}-${index}`}
+                ref={(element) => {
+                  inputRefs.current[index] = element;
+                }}
+                type="text"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                value={texts[index]}
+                onChange={(event) => {
+                  setTexts(texts.map((text, other) => (other === index ? event.target.value : text)));
+                  setError(null);
+                }}
+                placeholder={field.placeholder}
+                aria-invalid={message !== null}
+                aria-describedby={message !== null || field.hint ? noteId : undefined}
+                className={inputClass(message !== null)}
+              />
+              {message !== null ? (
+                <p id={noteId} role="alert" className="text-sm font-semibold text-error">
+                  {message}
+                </p>
+              ) : (
+                field.hint && (
+                  <p id={noteId} className="text-sm text-on-surface-variant">
+                    {field.hint}
+                  </p>
+                )
+              )}
+            </div>
+          );
+        })}
 
         <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row">
           <button
