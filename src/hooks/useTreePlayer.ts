@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import type { TreeFrame, TreeSceneSize, TreeStep } from "../types/tree";
 import { treeLevelEnds } from "../utils/treeGeometry";
-import { usePlayerControls } from "./usePlayerControls";
+import { useStepPlayer } from "./useStepPlayer";
 
 interface UseTreePlayerOptions<Step extends TreeStep> {
   steps: Step[];
@@ -19,22 +19,13 @@ export function useTreePlayer<Step extends TreeStep>({
   idleFrame,
   sceneKey,
 }: UseTreePlayerOptions<Step>) {
-  const player = usePlayerControls({ totalSteps: steps.length, dataKey: sceneKey });
-  const currentStep = player.currentIndex >= 0 ? steps[player.currentIndex] : undefined;
+  const player = useStepPlayer({ steps, sceneKey });
   const levelEnds = useMemo(
     () => treeLevelEnds([idleFrame, ...steps.map((step) => step.frame)]),
     [idleFrame, steps],
   );
 
-  return {
-    ...player,
-    totalSteps: steps.length,
-    currentStep,
-    size,
-    levelEnds,
-    idleFrame,
-    sceneKey,
-  };
+  return { ...player, size, levelEnds, idleFrame };
 }
 
 export type TreePlayer = ReturnType<typeof useTreePlayer>;

@@ -1,5 +1,6 @@
 import type { PieceState } from "../constants/visualizerTokens";
 import type { GraphStructureItem } from "./graph";
+import type { NarratedStep } from "./visualizer";
 
 /** Place in the drawing of a tree: a column, from left to right, and a depth. */
 export interface TreeSlot {
@@ -57,7 +58,7 @@ export interface TreeSceneSize {
   levels: number;
 }
 
-export interface TreeStep {
+export interface TreeStep extends NarratedStep {
   frame: TreeFrame;
   /** Nodes of the tree and levels it takes, which is its height. */
   nodeCount: number;
@@ -65,13 +66,6 @@ export interface TreeStep {
   comparisons: number;
   /** Rotations made so far, in a tree that balances itself. */
   rotations: number;
-  statusTitle: string;
-  statusDetail: string;
-  stepExplanation: string;
-  /** Instruction to highlight in the code panel. */
-  codeKey: string;
-  isComplete: boolean;
-  isError: boolean;
 }
 
 /** The steps of a lesson, and the room they take. */

@@ -9,7 +9,7 @@ import type {
 } from "../types/tree";
 import { heapSlots, parentIndex } from "../utils/heap";
 import { minTreeHeight } from "../utils/randomTree";
-import { describeStep, type TreeStepText } from "./treeRecorder";
+import { describeStep, type StepText } from "./stepText";
 
 /** What stands out in a step, by index of the array. */
 interface HeapHighlight {
@@ -71,7 +71,7 @@ export class HeapRecorder {
     this.size = this.items.length;
   }
 
-  push(text: TreeStepText, highlight: HeapHighlight = {}): void {
+  push(text: StepText, highlight: HeapHighlight = {}): void {
     this.steps.push({
       frame: this.frame(highlight),
       cells: this.cells(highlight),

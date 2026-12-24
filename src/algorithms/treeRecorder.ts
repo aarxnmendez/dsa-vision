@@ -8,27 +8,7 @@ import type {
   TreeStep,
 } from "../types/tree";
 import type { BinaryTree, TreeLink, TreeSide } from "../utils/binaryTree";
-
-export interface TreeStepText {
-  title: string;
-  detail: string;
-  explanation: string;
-  codeKey: string;
-  isComplete?: boolean;
-  isError?: boolean;
-}
-
-/** The part of a step that is told in words, the same in every kind of tree. */
-export function describeStep(text: TreeStepText) {
-  return {
-    statusTitle: text.title,
-    statusDetail: text.detail,
-    stepExplanation: text.explanation,
-    codeKey: text.codeKey,
-    isComplete: text.isComplete ?? false,
-    isError: text.isError ?? false,
-  };
-}
+import { describeStep, type StepText } from "./stepText";
 
 /** A value that goes down the tree, always beside the node it is compared with. */
 interface TreeToken extends TreeSlot {
@@ -135,7 +115,7 @@ export class TreeRecorder<Extra extends object = object> {
     return link ? this.levelOf(link.parentId) + 1 : 0;
   }
 
-  push(text: TreeStepText, ...[extra]: object extends Extra ? [Extra?] : [Extra]): void {
+  push(text: StepText, ...[extra]: object extends Extra ? [Extra?] : [Extra]): void {
     this.steps.push({
       frame: this.frame(),
       nodeCount: this.tree.size,

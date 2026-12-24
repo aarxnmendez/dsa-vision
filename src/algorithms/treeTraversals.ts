@@ -2,7 +2,8 @@ import { getAlgorithmT } from "../i18n/index";
 import type { GraphStructureItem } from "../types/graph";
 import type { TraversalOrder, TreeLessonSteps, TraversalStep } from "../types/tree";
 import { buildSearchTree, type BinaryTree } from "../utils/binaryTree";
-import { TreeRecorder, type TreeStepText } from "./treeRecorder";
+import type { StepText } from "./stepText";
+import { TreeRecorder } from "./treeRecorder";
 
 type AlgorithmT = ReturnType<typeof getAlgorithmT>;
 type DepthFirstOrder = Exclude<TraversalOrder, "level">;
@@ -28,7 +29,7 @@ class TraversalRecorder extends TreeRecorder<Pick<TraversalStep, "structure" | "
   }
 
   /** `activeId` is the node in play; `activeItem`, the one that stands out in the list. */
-  pushStep(text: TreeStepText, activeId: string | null, activeItem = activeId): void {
+  pushStep(text: StepText, activeId: string | null, activeItem = activeId): void {
     this.tones.clear();
     this.waiting.forEach((id) => this.tones.set(id, "queued"));
     this.visited.forEach((id) => this.tones.set(id, "done"));
