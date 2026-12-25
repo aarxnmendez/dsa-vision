@@ -74,6 +74,19 @@ export const algorithms: AlgorithmMeta[] = [
     route: APP_ROUTES.hashTable,
   },
   {
+    id: "open-addressing",
+    title: "Open Addressing",
+    description:
+      "A hash table with no lists: linear probing, double hashing, and why deleting leaves a mark.",
+    complexity: "O(1)–O(n)",
+    complexityVariant: "success",
+    difficulty: "intermediate",
+    category: "data-structures",
+    tags: ["open-addressing", "linear-probing", "double-hashing", "probing", "tombstone", "clustering", "hash-table", "hashing", "collision", "data-structures", "direccionamiento-abierto", "sondeo-lineal", "doble-hash", "tabla-hash", "colision"],
+    availability: "available",
+    route: APP_ROUTES.openAddressing,
+  },
+  {
     id: "binary-search-tree",
     title: "Binary Search Tree",
     description:

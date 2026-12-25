@@ -21,6 +21,7 @@ export type ExplanationKey =
   | "prim"
   | "dijkstra"
   | "hashTable"
+  | "openAddressing"
   | "binarySearchTree"
   | "treeTraversals"
   | "avlTree"

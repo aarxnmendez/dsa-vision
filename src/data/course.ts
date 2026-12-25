@@ -70,6 +70,7 @@ export const COURSE_MODULES: readonly CourseModule[] = [
     id: "hashing",
     lessons: [
       { id: "hash-table", route: APP_ROUTES.hashTable },
+      { id: "open-addressing", route: APP_ROUTES.openAddressing },
     ],
   },
   {

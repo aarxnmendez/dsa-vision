@@ -35,6 +35,7 @@ const PAGE_KEYS: Record<Exclude<AppRoute, typeof APP_ROUTES.catalog>, PageKey> =
   [APP_ROUTES.mergeSort]: "mergeSort",
   [APP_ROUTES.quickSort]: "quickSort",
   [APP_ROUTES.hashTable]: "hashTable",
+  [APP_ROUTES.openAddressing]: "openAddressing",
   [APP_ROUTES.binarySearchTree]: "binarySearchTree",
   [APP_ROUTES.treeTraversals]: "treeTraversals",
   [APP_ROUTES.avlTree]: "avlTree",

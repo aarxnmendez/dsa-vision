@@ -105,6 +105,13 @@ const LEGENDS = {
     { key: "insertedOrFound", state: "done" },
     { key: "removed", state: "pivot" },
   ],
+  openAddressing: [
+    { key: "searchedKey", state: "queued" },
+    { key: "currentSlot", state: "current" },
+    { key: "checked", state: "compare" },
+    { key: "insertedOrFound", state: "done" },
+    { key: "removed", state: "pivot" },
+  ],
   bfs: [
     { key: "currentNode", state: "current", shape: "node" },
     { key: "inQueue", state: "queued", shape: "node" },

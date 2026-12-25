@@ -60,6 +60,11 @@ const HashTablePage = lazy(() =>
     default: module.HashTablePage,
   })),
 );
+const OpenAddressingPage = lazy(() =>
+  import("./pages/OpenAddressingPage").then((module) => ({
+    default: module.OpenAddressingPage,
+  })),
+);
 const SearchTreePage = lazy(() =>
   import("./pages/SearchTreePage").then((module) => ({
     default: module.SearchTreePage,
@@ -166,6 +171,7 @@ function App() {
               <Route path={APP_ROUTES.mergeSort} element={<MergeSortPage />} />
               <Route path={APP_ROUTES.quickSort} element={<QuickSortPage />} />
               <Route path={APP_ROUTES.hashTable} element={<HashTablePage />} />
+              <Route path={APP_ROUTES.openAddressing} element={<OpenAddressingPage />} />
               <Route
                 path={APP_ROUTES.binarySearchTree}
                 element={<SearchTreePage key="bst" kind="bst" />}

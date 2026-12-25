@@ -17,7 +17,14 @@ import {
   HASH_MIN_ENTRIES,
   HASH_MIN_VALUE,
   type HashPair,
+  OPEN_CAPACITY,
+  OPEN_MAX_KEYS,
+  OPEN_MIN_KEY,
+  OPEN_MIN_KEYS,
   type HashTableOperationId,
+  type OpenAddressingOperationId,
+  type ProbingKind,
+  type SlotContent,
 } from "../types/hashing";
 import type {
   LinkedListOperationId,
@@ -38,6 +45,7 @@ import { STACK_MAX_CAPACITY } from "../types/stackStructure";
 import { MAX_DATA_VALUE } from "../constants/dataLimits";
 import { cleanHashKey } from "./customInput";
 import { capacityFor } from "./hashTable";
+import { keysOf, probePath } from "./openAddressing";
 import type { QueueDataset } from "./randomQueue";
 import type { RandomArrayDataset } from "./randomArray";
 import type { RandomLinkedListDataset } from "./randomLinkedList";
@@ -409,6 +417,44 @@ export function parseHashTableSnapshot(raw: unknown): HashTableSnapshot | null {
   return isPossible && Number.isInteger(Math.log2(capacity))
     ? { pairs: pairs as HashPair[], capacity, operation, ...target }
     : null;
+}
+
+const OPEN_OPERATION_IDS: readonly OpenAddressingOperationId[] = ["insert", "search", "delete"];
+const PROBING_KINDS: readonly ProbingKind[] = ["linear", "double"];
+
+export interface OpenAddressingSnapshot {
+  slots: SlotContent[];
+  kind: ProbingKind;
+  operation: OpenAddressingOperationId;
+  key: number;
+}
+
+function asOpenKey(raw: unknown): number | null {
+  const key = asNumber(raw);
+  return key !== null && Number.isInteger(key) && key >= OPEN_MIN_KEY && key <= MAX_DATA_VALUE
+    ? key
+    : null;
+}
+
+export function parseOpenAddressingSnapshot(raw: unknown): OpenAddressingSnapshot | null {
+  const root = asRecord(raw);
+  const kind = asOneOf(root?.kind, PROBING_KINDS);
+  const operation = asOneOf(root?.operation, OPEN_OPERATION_IDS);
+  const key = asOpenKey(root?.key);
+  if (!Array.isArray(root?.slots) || root.slots.length !== OPEN_CAPACITY) {
+    return null;
+  }
+
+  const slots = root.slots.map((slot) => (slot === "deleted" ? slot : asOpenKey(slot)));
+  const keys = keysOf(slots);
+  if (!kind || !operation || key === null || keys.length < OPEN_MIN_KEYS || keys.length > OPEN_MAX_KEYS) {
+    return null;
+  }
+  // Every key has to be where a search for it would end.
+  const isReachable = slots.every(
+    (slot, index) => typeof slot !== "number" || probePath(slots, slot, kind).at(-1) === index,
+  );
+  return isReachable ? { slots, kind, operation, key } : null;
 }
 
 export interface GraphSnapshot {
