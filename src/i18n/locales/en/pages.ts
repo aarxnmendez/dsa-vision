@@ -151,6 +151,51 @@ export const pages = {
       },
     },
   },
+  hashTable: {
+    title: "Hash Table",
+    description:
+      "Stores pairs of keys and values, and finds any of them with one calculation: the hash function says which bucket it is in.",
+    complexity: {
+      time: {
+        title: "Constant on average",
+        text: "The hash function leads straight to the bucket, so put, get and remove are O(1) on average. If every key landed in the same bucket, all of them would have to be walked: O(n).",
+      },
+      space: {
+        title: "Linear space",
+        text: "It stores the n pairs and the buckets. As the table grows along with the data, that is always O(n) in total.",
+      },
+    },
+  },
+  openAddressing: {
+    title: "Open Addressing",
+    description:
+      "A hash table with no lists: if the slot of a key is taken, another one is found inside the same table.",
+    complexity: {
+      time: {
+        title: "Constant if there is room",
+        text: "As long as there is enough free space, one or two slots are looked at: O(1) on average. As it fills up the paths get longer and, in the worst case, the whole table is looked at: O(n).",
+      },
+      space: {
+        title: "Linear space",
+        text: "Everything is in a single array, with no lists or pointers. It has a few more slots than keys, so it takes O(n).",
+      },
+    },
+  },
+  set: {
+    title: "Set",
+    description:
+      "A collection with no repeated values that knows at once whether it has one. It removes duplicates and combines two groups.",
+    complexity: {
+      time: {
+        title: "One question per value",
+        text: "Knowing whether a value is in the set is O(1) on average, so walking n values and asking for each one is O(n). The union goes through both sets: O(n + m).",
+      },
+      space: {
+        title: "Linear space",
+        text: "The set that comes out stores each value once at most: O(n), or O(n + m) in the union.",
+      },
+    },
+  },
   binarySearchTree: {
     title: "Binary Search Tree",
     description:

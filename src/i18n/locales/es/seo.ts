@@ -71,6 +71,21 @@ export const seo = {
       description:
         "Mira cómo quicksort reparte el array alrededor de un pivote, paso a paso, con el árbol de recursión y el código en Python, JavaScript, Java y C.",
     },
+    hashTable: {
+      title: "Tabla hash (hash map) paso a paso",
+      description:
+        "Guarda, busca y elimina en una tabla hash paso a paso: la función hash, las colisiones, la carga y cómo crece, con código en Python, JavaScript, Java y C.",
+    },
+    openAddressing: {
+      title: "Direccionamiento abierto: sondeo lineal y doble hash",
+      description:
+        "Resuelve colisiones sin listas, paso a paso: sondeo lineal, doble hash y por qué borrar deja una marca, con código en Python, JavaScript, Java y C.",
+    },
+    set: {
+      title: "Conjuntos (set): unión, intersección y diferencia",
+      description:
+        "Quita repetidos y calcula la unión, la intersección y la diferencia de dos conjuntos paso a paso, con código en Python, JavaScript, Java, C y pseudocódigo.",
+    },
     binarySearchTree: {
       title: "Árbol binario de búsqueda (BST) paso a paso",
       description:

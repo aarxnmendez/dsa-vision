@@ -69,6 +69,8 @@ export const catalog = {
       array: "Array: insert and delete at the end are O(1); in the middle they shift elements, O(n).",
       linkedList: "Linked list: insert and delete are O(1) at the head. Reaching any other position is O(n).",
       stackQueue: "Stack and queue: only the top or front is directly reachable (peek is O(1)); reading an arbitrary element is O(n).",
+      hashTables:
+        "Hash tables and sets: these are average costs. If many keys collide they become O(n), and there is no access by position: for that they have to be walked.",
       searchTrees:
         "Binary search tree: these are average costs. If the values arrive sorted it turns into a list and they become O(n); an AVL tree guarantees O(log n) every time.",
       heap: "Heap: only the top is directly reachable, and deleting means extracting it. Any other value has to be searched for, O(n).",
@@ -105,6 +107,24 @@ export const catalog = {
       description:
         "Nodes and edges as an adjacency list or matrix: build your own graph and compare costs.",
       complexity: "O(1)–O(V²)",
+    },
+    "hash-table": {
+      title: "Hash Table",
+      description:
+        "Key and value pairs spread over buckets: one calculation says where each one is.",
+      complexity: "O(1)–O(n)",
+    },
+    "open-addressing": {
+      title: "Open Addressing",
+      description:
+        "A hash table with no lists: if the slot is taken, it jumps to another one.",
+      complexity: "O(1)–O(n)",
+    },
+    set: {
+      title: "Set",
+      description:
+        "Values with no repeats: remove duplicates, union, intersection and difference.",
+      complexity: "O(n)",
     },
     "binary-search-tree": {
       title: "Binary Search Tree",

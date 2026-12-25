@@ -155,6 +155,51 @@ export const pages = {
       },
     },
   },
+  hashTable: {
+    title: "Tabla hash",
+    description:
+      "Guarda parejas clave y valor, y encuentra cualquiera con una cuenta: la función hash dice en qué cubo está.",
+    complexity: {
+      time: {
+        title: "Constante de media",
+        text: "La función hash lleva directamente al cubo, así que guardar, buscar y eliminar son O(1) de media. Si todas las claves cayeran en el mismo cubo habría que recorrerlas: O(n).",
+      },
+      space: {
+        title: "Espacio lineal",
+        text: "Se guardan las n parejas y los cubos. Como la tabla crece a la vez que los datos, siempre son O(n) en total.",
+      },
+    },
+  },
+  openAddressing: {
+    title: "Direccionamiento abierto",
+    description:
+      "Una tabla hash sin listas: si la casilla de una clave está ocupada, se busca otra dentro de la misma tabla.",
+    complexity: {
+      time: {
+        title: "Constante si hay sitio",
+        text: "Mientras quede bastante espacio libre, se miran una o dos casillas: O(1) de media. Al llenarse, los caminos se alargan, y en el peor caso se mira la tabla entera: O(n).",
+      },
+      space: {
+        title: "Espacio lineal",
+        text: "Todo está en un solo array, sin listas ni punteros. Tiene algunas casillas más que claves, así que ocupa O(n).",
+      },
+    },
+  },
+  set: {
+    title: "Conjunto",
+    description:
+      "Una colección sin repetidos que sabe al momento si tiene un valor. Quita duplicados y combina dos grupos.",
+    complexity: {
+      time: {
+        title: "Una pregunta por valor",
+        text: "Saber si un valor está en el conjunto es O(1) de media, así que recorrer n valores preguntando por cada uno es O(n). La unión pasa por los dos conjuntos: O(n + m).",
+      },
+      space: {
+        title: "Espacio lineal",
+        text: "El conjunto que se obtiene guarda, como mucho, cada valor una vez: O(n), u O(n + m) en la unión.",
+      },
+    },
+  },
   binarySearchTree: {
     title: "Árbol binario de búsqueda",
     description:

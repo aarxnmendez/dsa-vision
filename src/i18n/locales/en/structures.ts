@@ -218,6 +218,80 @@ export const structures = {
       rotations: "Rotations",
     },
   },
+  hashing: {
+    operation: "Operation",
+    averageCost: "O(1) on average",
+    apply: "Apply to the table",
+    function: "Hash function",
+    functionHint: "Turns a key into the number of its bucket.",
+    load: "Load",
+    limit: "Limit: {{limit}}",
+    open: {
+      operations: { insert: "Insert", search: "Search", delete: "Delete" },
+      key: { insert: "Key to insert", search: "Key to search", delete: "Key to delete" },
+      kind: { title: "If the slot is taken", linear: "The next one", double: "Double hashing" },
+      kindHint: {
+        linear: "Linear probing: it moves on one by one.",
+        double: "A second hash function gives the jump of each key.",
+      },
+      applyHint:
+        "The result becomes the starting table, from {{min}} to {{max}} keys. Delete one and then search for another: you will see what the mark is for.",
+      size: "Number of keys",
+      customInputDescription:
+        "Keys go in the order you type them. Try 5, 16, 27 and 38: they all start in slot 5.",
+      home: "Slot:",
+      stride: "Jump:",
+      hint: {
+        linear: "Gives the slot of each key. If it is taken, the next one is tried.",
+        double: "Gives the slot of each key, and a second one gives the jump if it is taken.",
+      },
+      marks_one: "{{count}} deletion mark",
+      marks_other: "{{count}} deletion marks",
+    },
+    set: {
+      operations: {
+        unique: "Remove repeats",
+        union: "Union",
+        intersection: "Intersection",
+        difference: "Difference",
+      },
+      notes: {
+        unique: "Each value, only once",
+        union: "In A, in B or in both",
+        intersection: "In A and also in B",
+        difference: "In A but not in B",
+      },
+      list: "List",
+      result: "Set",
+      listSize: "Values in the list",
+      setSize: "Values in each set",
+      listDescription: "Type a list with some repeated value, to see how it gets skipped.",
+      pairDescription:
+        "Put some value in both sets. If you repeat one inside the same set, it only counts once.",
+      setA: "Set A",
+      setB: "Set B",
+      work: "What it costs",
+      withSet: "With a set",
+      withList: "With lists",
+      questions_one: "{{count}} question",
+      questions_other: "{{count}} questions",
+      comparisons_one: "{{count}} comparison",
+      comparisons_other: "{{count}} comparisons",
+    },
+    table: {
+      operations: { put: "Put", get: "Get", remove: "Remove" },
+      key: "Key",
+      keyHint: "Up to {{max}} plain letters.",
+      value: "Value",
+      applyHint:
+        "The result becomes the starting table, from {{min}} to {{max}} pairs. That way you can chain operations.",
+      size: "Number of pairs",
+      customInputDescription:
+        "Each pair is a key and its value. Try “stop” and “pots”: they have the same letters, so they always collide.",
+      customInputLabel: "Pairs as key: value",
+      customInputHint: "Between {{min}} and {{max}}, separated by commas. The value is optional.",
+    },
+  },
   stack: {
     statusReturnedValue: "Returned value: {{value}}",
     statusTopIndex: "Top index: {{index}}",
@@ -275,6 +349,18 @@ export const structures = {
       ariaLabel_one: "Binary tree with {{count}} node",
       ariaLabel_other: "Binary tree with {{count}} nodes",
       empty: "The tree is empty",
+    },
+    hashTable: {
+      ariaLabel_one: "Hash table with {{capacity}} buckets and {{count}} pair",
+      ariaLabel_other: "Hash table with {{capacity}} buckets and {{count}} pairs",
+    },
+    slots: {
+      ariaLabel_one: "Table with {{capacity}} slots and {{count}} key",
+      ariaLabel_other: "Table with {{capacity}} slots and {{count}} keys",
+    },
+    set: {
+      ariaLabel_one: "{{operation}}: the result has {{count}} value",
+      ariaLabel_other: "{{operation}}: the result has {{count}} values",
     },
     linkedList: {
       singlyTitle: "Singly linked: value + next",

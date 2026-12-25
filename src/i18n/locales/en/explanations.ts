@@ -199,6 +199,84 @@ export const explanations = {
       "Rate limiting, message brokers, and any workload that must preserve arrival order.",
     ],
   },
+  hashTable: {
+    howItWorks:
+      "A hash table stores pairs of keys and values in an array of buckets. To know which bucket a key goes in there is no searching, only a calculation. The hash function turns the key into a number, and the remainder of dividing it by the number of buckets is the index. If two keys land in the same bucket there is a collision, and both are kept in a list inside it. When there are too many pairs for its buckets, the table grows: it doubles them and places every key again.",
+    keyConcepts: [
+      "Hash function: it always gives the same number for the same key, and has to spread different keys well.",
+      "Collision: two keys in the same bucket. They cannot be fully avoided, so the table has to deal with them.",
+      "Chaining: each bucket holds a list with everything that lands in it. This is what this lesson does.",
+      "Load: pairs divided by buckets. Over 0.75 the table doubles its size, just like HashMap in Java.",
+      "Amortized cost: growing is O(n), but it happens so rarely that each insertion comes to O(1).",
+      "Adding up letters is easy to follow, but “stop” and “pots” always collide. Real functions take the order into account too.",
+    ],
+    complexityRows: [
+      { label: "Put", value: "O(1) on average, O(n) in the worst case" },
+      { label: "Get", value: "O(1) on average, O(n) in the worst case" },
+      { label: "Remove", value: "O(1) on average, O(n) in the worst case" },
+      { label: "Grow", value: "O(n), spread over the insertions" },
+      { label: "Walk through all of it", value: "O(n)" },
+      { label: "Space", value: "O(n)" },
+    ],
+    whenToUse: [
+      "To look things up by a name or an identifier instead of a position: users, prices, caches.",
+      "To count how many times each thing appears, or remember what has already been worked out.",
+      "If you need the data in order, or the smallest and the largest, a search tree is a better fit.",
+      "Almost every language comes with one: dict in Python, Map in JavaScript and HashMap in Java.",
+    ],
+  },
+  openAddressing: {
+    howItWorks:
+      "With open addressing each slot holds a single key, inside the array itself. The hash function gives the slot to start from. If another key has taken it, it jumps to another one, and then to another, always in the same order: that is probing. A search follows the same path until it reaches the key or an empty slot. Deleting cannot empty the slot, because that would cut the path of other keys: it leaves a mark.",
+    keyConcepts: [
+      "Linear probing: if the slot is taken, try the next one. It is the simplest and the one that makes the most of the cache.",
+      "Clustering: with linear probing, taken slots pile up in groups, and the longer a group is, the more likely it is to grow.",
+      "Double hashing: a second function gives the jump of each key, so the ones that collide take different paths.",
+      "Deletion mark, or tombstone: it says there was a key there. A search goes past it, and an insertion can use the place.",
+      "Marks make paths longer too. When there are many, the table is built again without them.",
+      "The table never fills up: it usually grows when it is somewhere between half and three quarters full.",
+    ],
+    complexityRows: [
+      { label: "Insert", value: "O(1) on average, O(n) in the worst case" },
+      { label: "Search", value: "O(1) on average, O(n) in the worst case" },
+      { label: "Delete", value: "O(1) on average, O(n) in the worst case" },
+      { label: "Linear probing, half full", value: "About 1.5 slots if the key is there and 2.5 if not" },
+      { label: "Linear probing, 90% full", value: "About 5.5 slots if it is there and 50 if not" },
+      { label: "Space", value: "O(n)" },
+    ],
+    whenToUse: [
+      "With small keys and few deletions: as everything is in one array, the processor reads it very fast.",
+      "When memory matters: there is no need for pointers or separate lists.",
+      "If a lot gets deleted, or there is no telling how many keys there will be, the lists of the previous lesson are less trouble.",
+      "It is what Python dictionaries and sets have inside, and so do the hash tables of Rust.",
+    ],
+  },
+  set: {
+    howItWorks:
+      "A set stores values with no repeats and no order. Inside it is a hash table that only has keys, so knowing whether it holds a value is a calculation and not a search. Everything else is built on that question. To remove repeats, it is asked for each value of the list before adding it. For the intersection and the difference, one set is walked and the other one is asked.",
+    keyConcepts: [
+      "Membership: asking whether a value is there is O(1) on average. A list has to be walked: O(n).",
+      "No repeats: adding a value that is already there changes nothing.",
+      "No order: there is no first or last, and no way to ask for the value at a position.",
+      "Union (A ∪ B): what is in one, in the other or in both.",
+      "Intersection (A ∩ B): only what is in both. It is best to walk the smaller one.",
+      "Difference (A − B): what is in A and not in B. It is the only one of the three where the order matters.",
+    ],
+    complexityRows: [
+      { label: "Ask, add or remove", value: "O(1) on average, O(n) in the worst case" },
+      { label: "Remove repeats from a list", value: "O(n) on average" },
+      { label: "Union", value: "O(n + m) on average" },
+      { label: "Intersection", value: "O(min(n, m)) if the smaller one is walked" },
+      { label: "Difference", value: "O(n) on average" },
+      { label: "The same with lists", value: "O(n²) or O(n · m)" },
+    ],
+    whenToUse: [
+      "To remember what has already been seen. It is what BFS and DFS do with the visited nodes.",
+      "To remove duplicates, or to know if there are any without comparing everything with everything.",
+      "To compare two groups: friends in common, missing permissions, new files.",
+      "Python has it built in with the operators |, & and −, and JavaScript with the union, intersection and difference methods of Set.",
+    ],
+  },
   binarySearchTree: {
     howItWorks:
       "A binary search tree (BST) keeps each value in a node with up to two children. The rule is always the same: everything below a node to the left is smaller, and everything to the right is larger. A search starts at the root and each comparison tells which side to follow, like binary search. Inserting means searching until a gap shows up. Deleting has three cases, depending on whether the node has zero, one or two children.",

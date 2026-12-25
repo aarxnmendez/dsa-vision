@@ -69,6 +69,8 @@ export const catalog = {
       array: "Array: insertar y eliminar al final es O(1); en medio hay que desplazar elementos, O(n).",
       linkedList: "Lista enlazada: insertar y eliminar es O(1) en la cabeza. Llegar a cualquier otra posición es O(n).",
       stackQueue: "Pila y cola: solo la cima o el frente son accesibles directamente (consultar es O(1)); leer un elemento cualquiera es O(n).",
+      hashTables:
+        "Tablas hash y conjuntos: los costes son de media. Si muchas claves chocan pasan a O(n), y no hay acceso por posición: para eso hay que recorrerlos.",
       searchTrees:
         "Árbol binario de búsqueda: los costes son de media. Si los valores llegan ordenados acaba siendo una lista y pasan a O(n); el árbol AVL asegura O(log n) siempre.",
       heap: "Montículo: solo la cima es accesible directamente, y eliminar es extraerla. Cualquier otro valor hay que buscarlo, O(n).",
@@ -105,6 +107,24 @@ export const catalog = {
       description:
         "Nodos y aristas como lista o matriz de adyacencia: construye tu grafo y compara costes.",
       complexity: "O(1)–O(V²)",
+    },
+    "hash-table": {
+      title: "Tabla hash",
+      description:
+        "Parejas clave y valor repartidas en cubos: una cuenta dice dónde está cada una.",
+      complexity: "O(1)–O(n)",
+    },
+    "open-addressing": {
+      title: "Direccionamiento abierto",
+      description:
+        "Una tabla hash sin listas: si la casilla está ocupada, se salta a otra.",
+      complexity: "O(1)–O(n)",
+    },
+    set: {
+      title: "Conjunto",
+      description:
+        "Valores sin repetidos: quitar duplicados, unión, intersección y diferencia.",
+      complexity: "O(n)",
     },
     "binary-search-tree": {
       title: "Árbol binario de búsqueda",

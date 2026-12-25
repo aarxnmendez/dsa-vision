@@ -199,6 +199,84 @@ export const explanations = {
       "Colas de mensajes entre servicios y cualquier proceso que respete el orden de llegada.",
     ],
   },
+  hashTable: {
+    howItWorks:
+      "Una tabla hash guarda parejas de clave y valor en un array de cubos. Para saber en qué cubo va una clave no se busca: se calcula. La función hash convierte la clave en un número, y el resto de dividirlo entre el número de cubos da el índice. Si dos claves caen en el mismo cubo hay una colisión, y las dos se guardan en una lista dentro de él. Cuando hay demasiadas parejas para los cubos que tiene, la tabla crece: dobla los cubos y vuelve a colocar cada clave.",
+    keyConcepts: [
+      "Función hash: da siempre el mismo número para la misma clave, y tiene que repartir bien las distintas.",
+      "Colisión: dos claves en el mismo cubo. No se pueden evitar del todo, así que hay que saber resolverlas.",
+      "Encadenamiento: cada cubo guarda una lista con todo lo que cae en él. Es lo que hace esta lección.",
+      "Carga: parejas entre cubos. Al pasar de 0,75 la tabla dobla su tamaño, igual que HashMap en Java.",
+      "Coste amortizado: crecer es O(n), pero pasa tan pocas veces que cada inserción sale a O(1).",
+      "Sumar letras es fácil de seguir, pero «amor» y «roma» chocan siempre. Las funciones de verdad también tienen en cuenta el orden.",
+    ],
+    complexityRows: [
+      { label: "Guardar", value: "O(1) de media, O(n) en el peor caso" },
+      { label: "Buscar", value: "O(1) de media, O(n) en el peor caso" },
+      { label: "Eliminar", value: "O(1) de media, O(n) en el peor caso" },
+      { label: "Crecer", value: "O(n), repartido entre las inserciones" },
+      { label: "Recorrerla entera", value: "O(n)" },
+      { label: "Espacio", value: "O(n)" },
+    ],
+    whenToUse: [
+      "Para buscar por un nombre o un identificador en vez de por una posición: usuarios, precios, cachés.",
+      "Para contar cuántas veces aparece cada cosa, o recordar lo que ya se ha calculado.",
+      "Si hacen falta los datos en orden, o el menor y el mayor, va mejor un árbol de búsqueda.",
+      "Ya viene hecha en casi todos los lenguajes: dict en Python, Map en JavaScript y HashMap en Java.",
+    ],
+  },
+  openAddressing: {
+    howItWorks:
+      "En el direccionamiento abierto cada casilla guarda una sola clave, dentro del propio array. La función hash da la casilla en la que empezar. Si está ocupada por otra clave, se salta a otra, y luego a otra, siempre en el mismo orden: eso es sondear. Para buscar se repite el mismo camino hasta dar con la clave o con una casilla vacía. Al borrar no se puede vaciar la casilla, porque cortaría el camino de otras claves: se deja una marca.",
+    keyConcepts: [
+      "Sondeo lineal: si la casilla está ocupada, se prueba la siguiente. Es el más sencillo y el que mejor aprovecha la memoria caché.",
+      "Agrupamiento: con sondeo lineal, las casillas ocupadas se juntan en grupos, y cuanto más largo es uno, más fácil es que crezca.",
+      "Doble hash: una segunda función da el salto de cada clave, así que las que chocan toman caminos distintos.",
+      "Marca de borrado: indica que ahí hubo una clave. Una búsqueda pasa de largo, y una inserción puede usar el sitio.",
+      "Las marcas también alargan los caminos. Cuando hay muchas, se vuelve a construir la tabla sin ellas.",
+      "La tabla nunca se llena: suele crecer al pasar de entre la mitad y tres cuartos de su tamaño.",
+    ],
+    complexityRows: [
+      { label: "Insertar", value: "O(1) de media, O(n) en el peor caso" },
+      { label: "Buscar", value: "O(1) de media, O(n) en el peor caso" },
+      { label: "Borrar", value: "O(1) de media, O(n) en el peor caso" },
+      { label: "Sondeo lineal con media tabla ocupada", value: "Unas 1,5 casillas si la clave está y 2,5 si no" },
+      { label: "Sondeo lineal con el 90 % ocupado", value: "Unas 5,5 casillas si está y 50 si no" },
+      { label: "Espacio", value: "O(n)" },
+    ],
+    whenToUse: [
+      "Con claves pequeñas y pocas eliminaciones: al estar todo en un array, el procesador lo lee muy rápido.",
+      "Cuando la memoria importa: no hacen falta punteros ni listas aparte.",
+      "Si se borra mucho, o no se sabe cuántas claves habrá, las listas de la lección anterior dan menos problemas.",
+      "Es lo que hay dentro de los diccionarios y conjuntos de Python, y de las tablas de Rust.",
+    ],
+  },
+  set: {
+    howItWorks:
+      "Un conjunto guarda valores sin repetidos y sin orden. Por dentro es una tabla hash que solo tiene claves, así que saber si un valor está dentro es una cuenta y no una búsqueda. Esa pregunta es la base de todo lo demás. Para quitar repetidos se pregunta por cada valor de la lista antes de añadirlo. Para la intersección y la diferencia se recorre un conjunto y se le pregunta al otro.",
+    keyConcepts: [
+      "Pertenencia: preguntar si un valor está es O(1) de media. En una lista hay que recorrerla: O(n).",
+      "Sin repetidos: añadir un valor que ya está no cambia nada.",
+      "Sin orden: no hay primero ni último, y no se puede pedir el valor de una posición.",
+      "Unión (A ∪ B): lo que está en uno, en el otro o en los dos.",
+      "Intersección (A ∩ B): solo lo que está en los dos. Conviene recorrer el más pequeño.",
+      "Diferencia (A − B): lo que está en A y no en B. Es la única de las tres en la que importa el orden.",
+    ],
+    complexityRows: [
+      { label: "Preguntar, añadir o quitar", value: "O(1) de media, O(n) en el peor caso" },
+      { label: "Quitar repetidos de una lista", value: "O(n) de media" },
+      { label: "Unión", value: "O(n + m) de media" },
+      { label: "Intersección", value: "O(min(n, m)) si se recorre el menor" },
+      { label: "Diferencia", value: "O(n) de media" },
+      { label: "Lo mismo con listas", value: "O(n²) u O(n · m)" },
+    ],
+    whenToUse: [
+      "Para recordar lo que ya se ha visto. Es lo que hacen BFS y DFS con los nodos visitados.",
+      "Para quitar duplicados, o saber si los hay sin comparar todos con todos.",
+      "Para comparar dos grupos: contactos en común, permisos que faltan, archivos nuevos.",
+      "Python lo trae con los operadores |, & y −, y JavaScript, con los métodos union, intersection y difference de Set.",
+    ],
+  },
   binarySearchTree: {
     howItWorks:
       "Un árbol binario de búsqueda (BST) guarda cada valor en un nodo con hasta dos hijos. La regla es siempre la misma: todo lo que cuelga a la izquierda de un nodo es menor que él, y todo lo que cuelga a la derecha es mayor. Para buscar se empieza en la raíz y cada comparación dice por qué lado seguir, como en la búsqueda binaria. Insertar es buscar hasta encontrar un hueco. Eliminar tiene tres casos, según si el nodo tiene cero, uno o dos hijos.",

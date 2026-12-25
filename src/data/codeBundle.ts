@@ -71,3 +71,22 @@ export function selectCode(
 ): CompiledCode {
   return language === "pseudocode" ? bundle.pseudocode[locale] : bundle[language];
 }
+
+/** What a program declares before its functions, for the languages that need it. */
+export type CodeHeader = Partial<Omit<CodeSource, "pseudocode">>;
+
+/** Several functions in one program. In C, the ones that are called have to go first. */
+export function joinSources(sources: readonly CodeSource[], header: CodeHeader = {}): CodeSource {
+  const join = (pick: (source: CodeSource) => CodeLine[], order = sources) =>
+    order.flatMap((source, index) => (index === 0 ? pick(source) : ["", ...pick(source)]));
+  return {
+    python: [...(header.python ?? []), ...join((source) => source.python)],
+    javascript: [...(header.javascript ?? []), ...join((source) => source.javascript)],
+    java: [...(header.java ?? []), ...join((source) => source.java)],
+    c: [...(header.c ?? []), ...join((source) => source.c, [...sources].reverse())],
+    pseudocode: {
+      es: join((source) => source.pseudocode.es),
+      en: join((source) => source.pseudocode.en),
+    },
+  };
+}

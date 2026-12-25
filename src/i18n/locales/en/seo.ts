@@ -71,6 +71,21 @@ export const seo = {
       description:
         "Watch quicksort partition the array around a pivot, step by step, with the recursion and the running line of code in Python, JavaScript, Java and C.",
     },
+    hashTable: {
+      title: "Hash Table Visualizer: Hash Map Step by Step",
+      description:
+        "Put, get and remove in a hash table step by step: the hash function, collisions with chaining, the load factor and resizing, with code in four languages.",
+    },
+    openAddressing: {
+      title: "Open Addressing: Linear Probing and Double Hashing",
+      description:
+        "Resolve hash collisions without lists, step by step: linear probing, double hashing and why deleting leaves a tombstone, with code in four languages.",
+    },
+    set: {
+      title: "Set Operations: Union, Intersection and Difference",
+      description:
+        "Remove duplicates and work out the union, intersection and difference of two sets step by step, with code in Python, JavaScript, Java, C and pseudocode.",
+    },
     binarySearchTree: {
       title: "Binary Search Tree Visualizer, Step by Step",
       description:

@@ -219,6 +219,80 @@ export const structures = {
       rotations: "Rotaciones",
     },
   },
+  hashing: {
+    operation: "Operación",
+    averageCost: "O(1) de media",
+    apply: "Aplicar a la tabla",
+    function: "Función hash",
+    functionHint: "Convierte una clave en el número de su cubo.",
+    load: "Carga",
+    limit: "Límite: {{limit}}",
+    open: {
+      operations: { insert: "Insertar", search: "Buscar", delete: "Borrar" },
+      key: { insert: "Clave a insertar", search: "Clave a buscar", delete: "Clave a borrar" },
+      kind: { title: "Si la casilla está ocupada", linear: "La siguiente", double: "Doble hash" },
+      kindHint: {
+        linear: "Sondeo lineal: se avanza de una en una.",
+        double: "Una segunda función hash da el salto de cada clave.",
+      },
+      applyHint:
+        "El resultado pasa a ser la tabla de partida, de {{min}} a {{max}} claves. Borra una y busca después otra: verás para qué sirve la marca.",
+      size: "Número de claves",
+      customInputDescription:
+        "Las claves se insertan en el orden en el que las escribas. Prueba con 5, 16, 27 y 38: todas empiezan en la casilla 5.",
+      home: "Casilla:",
+      stride: "Salto:",
+      hint: {
+        linear: "Da la casilla de cada clave. Si está ocupada, se prueba la siguiente.",
+        double: "Da la casilla de cada clave, y una segunda da el salto si está ocupada.",
+      },
+      marks_one: "{{count}} marca de borrado",
+      marks_other: "{{count}} marcas de borrado",
+    },
+    set: {
+      operations: {
+        unique: "Quitar repetidos",
+        union: "Unión",
+        intersection: "Intersección",
+        difference: "Diferencia",
+      },
+      notes: {
+        unique: "Cada valor, una sola vez",
+        union: "En A, en B o en los dos",
+        intersection: "En A y también en B",
+        difference: "En A pero no en B",
+      },
+      list: "Lista",
+      result: "Conjunto",
+      listSize: "Valores de la lista",
+      setSize: "Valores de cada conjunto",
+      listDescription: "Escribe una lista con algún valor repetido, para ver cómo se salta.",
+      pairDescription:
+        "Pon algún valor en los dos conjuntos. Si repites uno dentro del mismo, solo cuenta una vez.",
+      setA: "Conjunto A",
+      setB: "Conjunto B",
+      work: "Lo que cuesta",
+      withSet: "Con un conjunto",
+      withList: "Con listas",
+      questions_one: "{{count}} pregunta",
+      questions_other: "{{count}} preguntas",
+      comparisons_one: "{{count}} comparación",
+      comparisons_other: "{{count}} comparaciones",
+    },
+    table: {
+      operations: { put: "Guardar", get: "Buscar", remove: "Eliminar" },
+      key: "Clave",
+      keyHint: "Hasta {{max}} letras, sin tildes ni eñes.",
+      value: "Valor",
+      applyHint:
+        "El resultado pasa a ser la tabla de partida, de {{min}} a {{max}} parejas. Así puedes encadenar operaciones.",
+      size: "Número de parejas",
+      customInputDescription:
+        "Cada pareja es una clave y su valor. Prueba con «amor» y «roma»: tienen las mismas letras, así que siempre chocan.",
+      customInputLabel: "Parejas clave: valor",
+      customInputHint: "Entre {{min}} y {{max}}, separadas por comas. El valor es opcional.",
+    },
+  },
   stack: {
     statusReturnedValue: "Valor devuelto: {{value}}",
     statusTopIndex: "Índice de la cima: {{index}}",
@@ -276,6 +350,18 @@ export const structures = {
       ariaLabel_one: "Árbol binario con {{count}} nodo",
       ariaLabel_other: "Árbol binario con {{count}} nodos",
       empty: "El árbol está vacío",
+    },
+    hashTable: {
+      ariaLabel_one: "Tabla hash de {{capacity}} cubos con {{count}} pareja",
+      ariaLabel_other: "Tabla hash de {{capacity}} cubos con {{count}} parejas",
+    },
+    slots: {
+      ariaLabel_one: "Tabla de {{capacity}} casillas con {{count}} clave",
+      ariaLabel_other: "Tabla de {{capacity}} casillas con {{count}} claves",
+    },
+    set: {
+      ariaLabel_one: "{{operation}}: el resultado tiene {{count}} valor",
+      ariaLabel_other: "{{operation}}: el resultado tiene {{count}} valores",
     },
     linkedList: {
       singlyTitle: "Lista simple: valor + next",
