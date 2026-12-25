@@ -12,6 +12,13 @@ import type {
   GraphOrderMode,
 } from "../types/graph";
 import type { ArrayOperationId } from "../types/arrayStructure";
+import {
+  HASH_MAX_ENTRIES,
+  HASH_MIN_ENTRIES,
+  HASH_MIN_VALUE,
+  type HashPair,
+  type HashTableOperationId,
+} from "../types/hashing";
 import type {
   LinkedListOperationId,
   LinkedListType,
@@ -28,6 +35,9 @@ import {
 } from "../types/tree";
 import type { StackOperationId } from "../types/stackStructure";
 import { STACK_MAX_CAPACITY } from "../types/stackStructure";
+import { MAX_DATA_VALUE } from "../constants/dataLimits";
+import { cleanHashKey } from "./customInput";
+import { capacityFor } from "./hashTable";
 import type { QueueDataset } from "./randomQueue";
 import type { RandomArrayDataset } from "./randomArray";
 import type { RandomLinkedListDataset } from "./randomLinkedList";
@@ -348,6 +358,57 @@ export interface HeapSortSnapshot {
 export function parseHeapSortSnapshot(raw: unknown): HeapSortSnapshot | null {
   const values = asHeapValues(asRecord(raw)?.values);
   return values && { values };
+}
+
+const HASH_TABLE_OPERATION_IDS: readonly HashTableOperationId[] = ["put", "get", "remove"];
+
+function parseHashPair(raw: unknown): HashPair | null {
+  const pair = asRecord(raw);
+  const value = asNumber(pair?.value);
+  const key = pair?.key;
+  return typeof key === "string" &&
+    key !== "" &&
+    key === cleanHashKey(key) &&
+    value !== null &&
+    value >= HASH_MIN_VALUE &&
+    value <= MAX_DATA_VALUE
+    ? { key, value }
+    : null;
+}
+
+export interface HashTableSnapshot {
+  pairs: HashPair[];
+  capacity: number;
+  operation: HashTableOperationId;
+  key: string;
+  value: number;
+}
+
+export function parseHashTableSnapshot(raw: unknown): HashTableSnapshot | null {
+  const root = asRecord(raw);
+  const pairs = Array.isArray(root?.pairs) ? root.pairs.map(parseHashPair) : [];
+  const capacity = asNumber(root?.capacity);
+  const operation = asOneOf(root?.operation, HASH_TABLE_OPERATION_IDS);
+  // What the operation works with is a pair too, with the same limits.
+  const target = parseHashPair(root);
+  if (
+    pairs.length < HASH_MIN_ENTRIES ||
+    pairs.length > HASH_MAX_ENTRIES ||
+    pairs.some((pair) => pair === null) ||
+    new Set(pairs.map((pair) => pair?.key)).size !== pairs.length ||
+    !operation ||
+    !target
+  ) {
+    return null;
+  }
+
+  // A table keeps its buckets when it empties, but never has fewer than it needs.
+  const needed = capacityFor(pairs.length);
+  const isPossible =
+    capacity !== null && capacity >= needed && capacity <= capacityFor(HASH_MAX_ENTRIES);
+  return isPossible && Number.isInteger(Math.log2(capacity))
+    ? { pairs: pairs as HashPair[], capacity, operation, ...target }
+    : null;
 }
 
 export interface GraphSnapshot {

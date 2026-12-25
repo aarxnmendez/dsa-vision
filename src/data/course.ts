@@ -5,10 +5,11 @@ export type CourseModuleId =
   | "linearStructures"
   | "searching"
   | "sorting"
+  | "hashing"
   | "trees"
   | "graphs";
 
-export type UpcomingModuleId = "hashing" | "techniques";
+export type UpcomingModuleId = "techniques";
 
 export interface CourseLesson {
   /** Catalog id, used for titles, visit history and saved snapshots. */
@@ -66,6 +67,12 @@ export const COURSE_MODULES: readonly CourseModule[] = [
     ],
   },
   {
+    id: "hashing",
+    lessons: [
+      { id: "hash-table", route: APP_ROUTES.hashTable },
+    ],
+  },
+  {
     id: "trees",
     lessons: [
       { id: "binary-search-tree", route: APP_ROUTES.binarySearchTree },
@@ -91,7 +98,6 @@ export const COURSE_MODULES: readonly CourseModule[] = [
 
 /** Modules on the roadmap that have no lessons yet. */
 export const UPCOMING_MODULES: readonly UpcomingModuleId[] = [
-  "hashing",
   "techniques",
 ];
 

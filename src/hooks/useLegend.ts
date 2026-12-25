@@ -99,6 +99,12 @@ const LEGENDS = {
     { key: "inPlace", state: "done", shape: "node" },
     { key: "settledSubtree", state: "done", shape: "edge" },
   ],
+  hashTable: [
+    { key: "currentBucket", state: "current" },
+    { key: "comparing", state: "compare" },
+    { key: "insertedOrFound", state: "done" },
+    { key: "removed", state: "pivot" },
+  ],
   bfs: [
     { key: "currentNode", state: "current", shape: "node" },
     { key: "inQueue", state: "queued", shape: "node" },

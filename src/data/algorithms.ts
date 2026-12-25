@@ -61,6 +61,19 @@ export const algorithms: AlgorithmMeta[] = [
     route: APP_ROUTES.queue,
   },
   {
+    id: "hash-table",
+    title: "Hash Table",
+    description:
+      "Key and value pairs in buckets chosen by a hash function. Put, get, and remove are O(1) on average.",
+    complexity: "O(1)–O(n)",
+    complexityVariant: "success",
+    difficulty: "beginner",
+    category: "data-structures",
+    tags: ["hash-table", "hash-map", "hashmap", "dictionary", "dict", "map", "hashing", "collision", "chaining", "load-factor", "rehash", "data-structures", "tabla-hash", "diccionario", "mapa", "colision"],
+    availability: "available",
+    route: APP_ROUTES.hashTable,
+  },
+  {
     id: "binary-search-tree",
     title: "Binary Search Tree",
     description:

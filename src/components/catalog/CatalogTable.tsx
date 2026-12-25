@@ -139,6 +139,7 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
             <li>{t("table.notes.array")}</li>
             <li>{t("table.notes.linkedList")}</li>
             <li>{t("table.notes.stackQueue")}</li>
+            <li>{t("table.notes.hashTables")}</li>
             <li>{t("table.notes.searchTrees")}</li>
             <li>{t("table.notes.heap")}</li>
           </ul>

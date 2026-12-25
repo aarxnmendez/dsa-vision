@@ -94,7 +94,6 @@ export const common = {
       graphs: "Graphs",
     },
     upcoming: {
-      hashing: "Hash tables and sets",
       techniques: "Greedy and dynamic programming",
     },
   },

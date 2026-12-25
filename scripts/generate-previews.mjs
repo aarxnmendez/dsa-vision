@@ -39,6 +39,7 @@ const STEP_SHARE = {
   "/insertion-sort": 0.5,
   "/merge-sort": 0.55,
   "/quick-sort": 0.5,
+  "/hash-table": 0.62,
   "/binary-search-tree": 0.6,
   "/tree-traversals": 0.55,
   "/avl-tree": 0.7,

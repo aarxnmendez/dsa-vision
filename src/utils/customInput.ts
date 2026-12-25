@@ -1,5 +1,6 @@
 import { MAX_DATA_VALUE, MIN_DATA_VALUE } from "../constants/dataLimits";
 import i18n from "../i18n";
+import { HASH_MAX_KEY_LENGTH, HASH_MIN_VALUE, type HashPair } from "../types/hashing";
 
 export interface CustomDatasetPayload {
   array: number[];
@@ -71,4 +72,54 @@ export function parseOptionalTarget(
 
   const target = Number(trimmed);
   return isWithinLimits(target) ? { target } : { error: valueRangeError() };
+}
+
+/** What a key can be made of: letters with the same code in every language of the code panel. */
+export function cleanHashKey(text: string): string {
+  return text.toLowerCase().replace(/[^a-z]/g, "").slice(0, HASH_MAX_KEY_LENGTH);
+}
+
+const HASH_PAIR_PATTERN = /^([a-z]+)(?:\s*[:=]\s*(\d+))?$/i;
+
+/**
+ * Pairs typed as "leo: 23, sara: 45". A key with no value takes its place in the list, and
+ * a repeated one keeps the last value, as the table itself does.
+ */
+export function parseHashPairs(
+  input: string,
+  { minElements, maxElements }: Pick<ParseArrayOptions, "minElements" | "maxElements">,
+): { pairs: HashPair[] } | { error: string } {
+  const tokens = input
+    .split(/[,;\n]+/)
+    .map((token) => token.trim())
+    .filter(Boolean);
+  const pairs = new Map<string, number>();
+
+  for (const [index, token] of tokens.entries()) {
+    const match = HASH_PAIR_PATTERN.exec(token);
+    if (!match) {
+      return { error: i18n.t("validation.invalidPair", { ns: "common" }) };
+    }
+    const key = match[1]!.toLowerCase();
+    if (key.length > HASH_MAX_KEY_LENGTH) {
+      return { error: i18n.t("validation.longKey", { ns: "common", key, max: HASH_MAX_KEY_LENGTH }) };
+    }
+    const value = match[2] === undefined ? index + 1 : Number(match[2]);
+    if (!isWithinLimits(value, HASH_MIN_VALUE)) {
+      return { error: valueRangeError(HASH_MIN_VALUE) };
+    }
+    pairs.set(key, value);
+  }
+
+  if (pairs.size < minElements || pairs.size > maxElements) {
+    return {
+      error: i18n.t("validation.pairCountRange", {
+        ns: "common",
+        min: minElements,
+        max: maxElements,
+        total: pairs.size,
+      }),
+    };
+  }
+  return { pairs: [...pairs].map(([key, value]) => ({ key, value })) };
 }

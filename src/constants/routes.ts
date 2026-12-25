@@ -17,6 +17,7 @@ export const APP_ROUTES = {
   mergeSort: "/merge-sort",
   quickSort: "/quick-sort",
   sequentialSearch: "/sequential-search",
+  hashTable: "/hash-table",
   binarySearchTree: "/binary-search-tree",
   treeTraversals: "/tree-traversals",
   avlTree: "/avl-tree",
@@ -46,6 +47,7 @@ export type VisualizerRoute =
   | typeof APP_ROUTES.insertionSort
   | typeof APP_ROUTES.mergeSort
   | typeof APP_ROUTES.quickSort
+  | typeof APP_ROUTES.hashTable
   | typeof APP_ROUTES.binarySearchTree
   | typeof APP_ROUTES.treeTraversals
   | typeof APP_ROUTES.avlTree

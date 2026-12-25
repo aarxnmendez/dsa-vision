@@ -45,6 +45,13 @@ export const STRUCTURE_COMPLEXITY: Record<string, StructureComplexityRow> = {
     remove: "O(1)",
     space: "O(n)",
   },
+  "hash-table": {
+    access: "O(n)",
+    search: "O(1)",
+    insert: "O(1)",
+    remove: "O(1)",
+    space: "O(n)",
+  },
   "binary-search-tree": {
     access: "O(n)",
     search: "O(log n)",

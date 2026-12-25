@@ -20,6 +20,7 @@ export type ExplanationKey =
   | "kruskal"
   | "prim"
   | "dijkstra"
+  | "hashTable"
   | "binarySearchTree"
   | "treeTraversals"
   | "avlTree"
