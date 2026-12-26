@@ -19,7 +19,7 @@ export const seo = {
     cheatSheet: {
       title: "Chuleta Big-O: complejidad temporal y espacial",
       description:
-        "Complejidad temporal y espacial de arrays, listas enlazadas, pilas, colas, árboles, montículos, búsqueda, ordenación y grafos, con una lección interactiva para cada uno.",
+        "Complejidad temporal y espacial de arrays, listas, pilas, colas, tablas hash, árboles, montículos, búsqueda, ordenación y grafos, con una lección para cada uno.",
     },
     array: {
       title: "Array (arreglo): visualizador paso a paso",

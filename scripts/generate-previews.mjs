@@ -19,8 +19,11 @@ const APP_PORT = 5199;
 const DEBUG_PORT = 9335;
 /** Desktop window the lessons are photographed in; its stage keeps the card's shape. */
 const APP_VIEWPORT = { width: 1180, height: 860 };
-/** The complexity table is photographed narrower, so its text stays readable in the card. */
-const NARROW_VIEWPORT = { width: 800, height: 860 };
+/**
+ * The complexity table is photographed narrower, so its text stays readable in the card, and
+ * in a window tall enough for all its rows.
+ */
+const NARROW_VIEWPORT = { width: 800, height: 1400 };
 const VIEWPORT = { "/big-o-cheat-sheet": NARROW_VIEWPORT };
 const PREVIEW_VIEWPORT = { width: 1200, height: 630 };
 /** Inside of the card in scripts/preview.html, in the pictures' device pixels. */
@@ -216,7 +219,8 @@ async function photographPage(path, locale) {
       box.x -= 12;
       box.y -= 12;
       box.width += 24;
-      box.height = Math.min(box.height + 24, box.width / ${CARD.width / CARD.height});
+      // Down to the last row and its shadow: the notes under the table stay out.
+      box.height = firstTable.getBoundingClientRect().bottom + 22 - box.y;
     }
     const chips = [...document.querySelectorAll("main header button, main [role=banner] button")]
       .map((button) => button.textContent.trim().match(/^O\\(.*\\)/)?.[0])

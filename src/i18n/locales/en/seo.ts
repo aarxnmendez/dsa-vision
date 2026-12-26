@@ -19,7 +19,7 @@ export const seo = {
     cheatSheet: {
       title: "Big-O Cheat Sheet: Time and Space Complexity",
       description:
-        "Time and space complexity of arrays, linked lists, stacks, queues, trees, heaps, searching, sorting and graph algorithms, linked to an interactive lesson for each.",
+        "Time and space complexity of arrays, lists, stacks, queues, hash tables, trees, heaps, searching, sorting and graphs, linked to an interactive lesson for each.",
     },
     array: {
       title: "Array Data Structure Visualizer",
