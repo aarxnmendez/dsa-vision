@@ -2,6 +2,7 @@ import { SUPPORTED_LOCALES, type AppLocale } from "../i18n/localePreference";
 import { localizePath } from "../i18n/localeRoutes";
 import { en } from "../i18n/locales/en";
 import { es } from "../i18n/locales/es";
+import { getLessonTheory, type TheorySection } from "./lessonTheory";
 import {
   getLessonIndex,
   getPageSeo,
@@ -82,7 +83,25 @@ function headTags(page: PageSeo): string {
   return tags.join("\n    ");
 }
 
-/** The page's heading, introduction and links to every lesson, before the app starts. */
+function theorySection({ heading, paragraphs = [], items = [], rows = [] }: TheorySection): string {
+  const list = items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  const table = rows
+    .map(
+      (row) =>
+        `<tr><th scope="row">${escapeHtml(row.label)}</th><td>${escapeHtml(row.value)}</td></tr>`,
+    )
+    .join("");
+
+  return (
+    `<section><h2>${escapeHtml(heading)}</h2>` +
+    paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("") +
+    (list && `<ul>${list}</ul>`) +
+    (table && `<table><tbody>${table}</tbody></table>`) +
+    `</section>`
+  );
+}
+
+/** The page's heading, introduction, theory and links to every lesson, before the app starts. */
 function fallbackContent(page: PageSeo): string {
   const { seo } = RESOURCES[page.locale];
   const otherLocale: AppLocale = page.locale === "en" ? "es" : "en";
@@ -90,6 +109,10 @@ function fallbackContent(page: PageSeo): string {
     .filter((text, index, all) => all.indexOf(text) === index)
     .map((text) => `<p>${escapeHtml(text)}</p>`)
     .join("");
+  const theory =
+    page.path === null
+      ? ""
+      : getLessonTheory(page.path, page.locale).map(theorySection).join("");
   const groups = getLessonIndex(page.locale)
     .map(
       (group) =>
@@ -108,7 +131,7 @@ function fallbackContent(page: PageSeo): string {
 
   return (
     `<div style="${VISUALLY_HIDDEN}">` +
-    `<main><h1>${escapeHtml(page.heading)}</h1>${paragraphs}</main>` +
+    `<main><h1>${escapeHtml(page.heading)}</h1>${paragraphs}${theory}</main>` +
     `<nav aria-label="${escapeHtml(seo.fallback.lessonsHeading)}"><h2>${escapeHtml(seo.fallback.lessonsHeading)}</h2><ul>${groups}</ul></nav>` +
     otherLanguage +
     `</div>`

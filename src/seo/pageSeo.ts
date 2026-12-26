@@ -46,6 +46,15 @@ const PAGE_KEYS: Record<Exclude<AppRoute, typeof APP_ROUTES.catalog>, PageKey> =
   [APP_ROUTES.cheatSheet]: "cheatSheet",
 };
 
+/** Key of a lesson's texts, or null for the pages with texts of their own. */
+export function lessonPageKey(path: AppRoute): LessonPageKey | null {
+  if (path === APP_ROUTES.catalog) {
+    return null;
+  }
+  const key = PAGE_KEYS[path];
+  return key === "bigO" || key === "cheatSheet" ? null : key;
+}
+
 /** Every published page, home first and then in the order of the route. */
 export const PUBLISHED_PATHS: readonly AppRoute[] = [
   APP_ROUTES.catalog,
@@ -94,7 +103,7 @@ export interface LessonGroup {
 }
 
 /** Meta text is read by machines: plain spaces, no line-keeping characters. */
-function plain(text: string): string {
+export function plain(text: string): string {
   return text.replace(/\u00a0/g, " ");
 }
 
