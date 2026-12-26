@@ -22,6 +22,7 @@ export type ExplanationKey =
   | "dijkstra"
   | "hashTable"
   | "openAddressing"
+  | "set"
   | "binarySearchTree"
   | "treeTraversals"
   | "avlTree"

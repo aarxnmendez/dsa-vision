@@ -21,9 +21,14 @@ import {
   OPEN_MAX_KEYS,
   OPEN_MIN_KEY,
   OPEN_MIN_KEYS,
+  SET_LIST_MAX_SIZE,
+  SET_LIST_MIN_SIZE,
+  SET_MAX_SIZE,
+  SET_MIN_SIZE,
   type HashTableOperationId,
   type OpenAddressingOperationId,
   type ProbingKind,
+  type SetOperationId,
   type SlotContent,
 } from "../types/hashing";
 import type {
@@ -455,6 +460,44 @@ export function parseOpenAddressingSnapshot(raw: unknown): OpenAddressingSnapsho
     (slot, index) => typeof slot !== "number" || probePath(slots, slot, kind).at(-1) === index,
   );
   return isReachable ? { slots, kind, operation, key } : null;
+}
+
+const SET_OPERATION_IDS: readonly SetOperationId[] = [
+  "unique",
+  "union",
+  "intersection",
+  "difference",
+];
+
+export interface SetSnapshot {
+  operation: SetOperationId;
+  /** The list whose repeated values are taken out. */
+  list: number[];
+  /** The two sets of the other operations. */
+  first: number[];
+  second: number[];
+}
+
+function asSetValues(raw: unknown, min: number, max: number): number[] | null {
+  const values = asNumberArray(raw);
+  return values &&
+    values.length >= min &&
+    values.length <= max &&
+    values.every((value) => Number.isInteger(value) && Math.abs(value) <= MAX_DATA_VALUE)
+    ? values
+    : null;
+}
+
+export function parseSetSnapshot(raw: unknown): SetSnapshot | null {
+  const root = asRecord(raw);
+  const operation = asOneOf(root?.operation, SET_OPERATION_IDS);
+  const list = asSetValues(root?.list, SET_LIST_MIN_SIZE, SET_LIST_MAX_SIZE);
+  const first = asSetValues(root?.first, SET_MIN_SIZE, SET_MAX_SIZE);
+  const second = asSetValues(root?.second, SET_MIN_SIZE, SET_MAX_SIZE);
+  const areSets = [first, second].every((values) => new Set(values).size === values?.length);
+  return operation && list && first && second && areSets
+    ? { operation, list, first, second }
+    : null;
 }
 
 export interface GraphSnapshot {

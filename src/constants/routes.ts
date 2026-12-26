@@ -19,6 +19,7 @@ export const APP_ROUTES = {
   sequentialSearch: "/sequential-search",
   hashTable: "/hash-table",
   openAddressing: "/open-addressing",
+  set: "/set",
   binarySearchTree: "/binary-search-tree",
   treeTraversals: "/tree-traversals",
   avlTree: "/avl-tree",
@@ -50,6 +51,7 @@ export type VisualizerRoute =
   | typeof APP_ROUTES.quickSort
   | typeof APP_ROUTES.hashTable
   | typeof APP_ROUTES.openAddressing
+  | typeof APP_ROUTES.set
   | typeof APP_ROUTES.binarySearchTree
   | typeof APP_ROUTES.treeTraversals
   | typeof APP_ROUTES.avlTree

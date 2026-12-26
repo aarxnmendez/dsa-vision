@@ -87,6 +87,19 @@ export const algorithms: AlgorithmMeta[] = [
     route: APP_ROUTES.openAddressing,
   },
   {
+    id: "set",
+    title: "Set",
+    description:
+      "Values with no repeats: remove duplicates, and get the union, intersection, and difference of two sets.",
+    complexity: "O(n)",
+    complexityVariant: "success",
+    difficulty: "beginner",
+    category: "data-structures",
+    tags: ["set", "hash-set", "hashset", "membership", "duplicates", "unique", "union", "intersection", "difference", "venn", "data-structures", "conjunto", "repetidos", "duplicados", "interseccion", "diferencia"],
+    availability: "available",
+    route: APP_ROUTES.set,
+  },
+  {
     id: "binary-search-tree",
     title: "Binary Search Tree",
     description:

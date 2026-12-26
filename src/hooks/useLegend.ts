@@ -112,6 +112,11 @@ const LEGENDS = {
     { key: "insertedOrFound", state: "done" },
     { key: "removed", state: "pivot" },
   ],
+  set: [
+    { key: "askedValue", state: "current" },
+    { key: "alreadyInSet", state: "compare" },
+    { key: "keptValue", state: "done" },
+  ],
   bfs: [
     { key: "currentNode", state: "current", shape: "node" },
     { key: "inQueue", state: "queued", shape: "node" },
