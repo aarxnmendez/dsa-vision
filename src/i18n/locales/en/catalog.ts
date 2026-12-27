@@ -16,7 +16,6 @@ export const catalog = {
       "From Big-O to shortest paths. Follow it in order or jump straight to any lesson.",
     lessons_one: "{{count}} lesson",
     lessons_other: "{{count}} lessons",
-    soon: "Soon",
     cheatSheetLink: "Complexity table",
   },
   cheatSheet: {

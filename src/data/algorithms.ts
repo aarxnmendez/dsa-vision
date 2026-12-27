@@ -348,4 +348,17 @@ export const algorithms: AlgorithmMeta[] = [
     availability: "available",
     route: APP_ROUTES.dijkstra,
   },
+  {
+    id: "activity-selection",
+    title: "Activity Selection",
+    description:
+      "Choose as many activities as possible without overlaps. A greedy strategy that works, if the rule is right.",
+    complexity: "O(n log n)",
+    complexityVariant: "tertiary",
+    difficulty: "beginner",
+    category: "techniques",
+    tags: ["activity-selection", "greedy", "interval-scheduling", "intervals", "meetings", "schedule", "voraz", "greedy-algorithm", "seleccion-de-actividades", "intervalos", "horarios", "reuniones"],
+    availability: "available",
+    route: APP_ROUTES.activitySelection,
+  },
 ];

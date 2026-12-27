@@ -27,7 +27,8 @@ export type ExplanationKey =
   | "treeTraversals"
   | "avlTree"
   | "heap"
-  | "heapSort";
+  | "heapSort"
+  | "activitySelection";
 
 export function useAlgorithmExplanation(
   key: ExplanationKey,

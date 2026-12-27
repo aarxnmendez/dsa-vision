@@ -7,9 +7,8 @@ export type CourseModuleId =
   | "sorting"
   | "hashing"
   | "trees"
-  | "graphs";
-
-export type UpcomingModuleId = "techniques";
+  | "graphs"
+  | "techniques";
 
 export interface CourseLesson {
   /** Catalog id, used for titles, visit history and saved snapshots. */
@@ -96,11 +95,12 @@ export const COURSE_MODULES: readonly CourseModule[] = [
       { id: "dijkstra", route: APP_ROUTES.dijkstra },
     ],
   },
-];
-
-/** Modules on the roadmap that have no lessons yet. */
-export const UPCOMING_MODULES: readonly UpcomingModuleId[] = [
-  "techniques",
+  {
+    id: "techniques",
+    lessons: [
+      { id: "activity-selection", route: APP_ROUTES.activitySelection },
+    ],
+  },
 ];
 
 export const COURSE_LESSONS: readonly CourseLesson[] = COURSE_MODULES.flatMap(

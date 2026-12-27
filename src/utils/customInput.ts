@@ -1,6 +1,13 @@
 import { MAX_DATA_VALUE, MIN_DATA_VALUE } from "../constants/dataLimits";
 import i18n from "../i18n";
 import { HASH_MAX_KEY_LENGTH, HASH_MIN_VALUE, type HashPair } from "../types/hashing";
+import {
+  ACTIVITY_MAX_COUNT,
+  ACTIVITY_MAX_HOUR,
+  ACTIVITY_MIN_COUNT,
+  ACTIVITY_MIN_HOUR,
+  type HourRange,
+} from "../types/techniques";
 
 export interface CustomDatasetPayload {
   array: number[];
@@ -132,4 +139,44 @@ export function parseHashPairs(
     };
   }
   return { pairs: [...pairs].map(([key, value]) => ({ key, value })) };
+}
+
+const splitList = (input: string) =>
+  input
+    .split(/[,;\n]+/)
+    .map((token) => token.trim())
+    .filter(Boolean);
+
+function countError(total: number, min: number, max: number): string | null {
+  return total >= min && total <= max
+    ? null
+    : i18n.t("validation.itemCountRange", { ns: "common", min, max, total });
+}
+
+const HOUR_RANGE_PATTERN = /^(\d+)\s*[-–]\s*(\d+)$/;
+
+/** Activities typed as "9-11, 10-12". */
+export function parseHourRanges(input: string): { ranges: HourRange[] } | { error: string } {
+  const matches = splitList(input).map((token) => HOUR_RANGE_PATTERN.exec(token));
+  const ranges: HourRange[] = [];
+
+  for (const match of matches) {
+    if (!match) {
+      return { error: i18n.t("validation.invalidActivity", { ns: "common" }) };
+    }
+    const [start, end] = [Number(match[1]), Number(match[2])];
+    if (start < ACTIVITY_MIN_HOUR || end > ACTIVITY_MAX_HOUR || start >= end) {
+      return {
+        error: i18n.t("validation.invalidHours", {
+          ns: "common",
+          min: ACTIVITY_MIN_HOUR,
+          max: ACTIVITY_MAX_HOUR,
+        }),
+      };
+    }
+    ranges.push({ start, end });
+  }
+
+  const error = countError(ranges.length, ACTIVITY_MIN_COUNT, ACTIVITY_MAX_COUNT);
+  return error ? { error } : { ranges };
 }

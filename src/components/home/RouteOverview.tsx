@@ -1,10 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import {
-  COURSE_MODULES,
-  UPCOMING_MODULES,
-  formatModuleNumber,
-} from "../../data/course";
+import { COURSE_MODULES, formatModuleNumber } from "../../data/course";
 import { useLessonTitle } from "../../hooks/useLessonTitle";
 import { Icon } from "../ui/Icon";
 
@@ -53,24 +49,6 @@ export function RouteOverview() {
           </ul>
         </li>
       ))}
-
-      <li className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-outline-variant p-4">
-        <p className="text-xs font-black uppercase tracking-wider text-on-surface-variant">
-          {t("home.soon")}
-        </p>
-        <ul className="flex flex-col gap-2.5">
-          {UPCOMING_MODULES.map((moduleId, index) => (
-            <li key={moduleId} className="flex items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-outline text-sm font-black tabular-nums text-on-surface-variant">
-                {formatModuleNumber(COURSE_MODULES.length + index + 1)}
-              </span>
-              <span className="text-sm font-bold text-on-surface-variant">
-                {tCommon(`course.upcoming.${moduleId}`)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </li>
     </ol>
   );
 }

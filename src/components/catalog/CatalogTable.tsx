@@ -6,6 +6,7 @@ import {
   GRAPH_COMPLEXITY,
   GRAPH_REPRESENTATION_COMPLEXITY,
   STRUCTURE_COMPLEXITY,
+  TECHNIQUE_COMPLEXITY,
   complexityTone,
 } from "../../data/complexityTable";
 import { isAlgorithmAvailable, type AlgorithmMeta } from "../../types/algorithm";
@@ -79,13 +80,18 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
     (algorithm) => GRAPH_COMPLEXITY[algorithm.id] !== undefined,
   );
 
+  const techniques = algorithms.filter(
+    (algorithm) => TECHNIQUE_COMPLEXITY[algorithm.id] !== undefined,
+  );
+
   const showsGraphStructure = algorithms.some((algorithm) => algorithm.id === "graph");
 
   if (
     !showsGraphStructure &&
     structures.length === 0 &&
     procedures.length === 0 &&
-    graphAlgorithms.length === 0
+    graphAlgorithms.length === 0 &&
+    techniques.length === 0
   ) {
     return (
       <div className="mb-12 py-stack-lg text-center">
@@ -272,6 +278,45 @@ export function CatalogTable({ algorithms }: CatalogTableProps) {
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {techniques.length > 0 && (
+        <section aria-labelledby="table-techniques">
+          <h2
+            id="table-techniques"
+            className="mb-4 border-l-4 border-primary pl-3 text-xl font-black tracking-tight text-on-surface sm:text-2xl"
+          >
+            {t("table.techniquesTitle")}
+          </h2>
+          <div className={wrapperClass}>
+            <table className="w-full border-collapse text-sm">
+              <thead className="border-b-2 border-surface-variant bg-surface-container-low">
+                <tr className="bg-surface-container-low">
+                  <th scope="col" className={`${headCellClass} ${nameColumnClass}`}>{t("table.name")}</th>
+                  <th scope="col" className={headCellClass}>{t("table.time")}</th>
+                  <th scope="col" className={headCellClass}>{t("table.space")}</th>
+                  <th scope="col" className={headCellClass}>{t("table.approach")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-variant">
+                {techniques.map((algorithm) => {
+                  const row = TECHNIQUE_COMPLEXITY[algorithm.id]!;
+                  return (
+                    <tr key={algorithm.id} className={rowClass}>
+                      <NameCell algorithm={algorithm} />
+                      <ComplexityCell value={row.time} />
+                      <ComplexityCell value={row.space} />
+                      <td className={[cellClass, "font-semibold"].join(" ")}>
+                        {t(`table.approaches.${row.approach}`)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-on-surface-variant">{t("table.notes.techniques")}</p>
         </section>
       )}
     </div>

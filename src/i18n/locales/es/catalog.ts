@@ -16,7 +16,6 @@ export const catalog = {
       "De Big-O a caminos mínimos. Síguela en orden o salta directamente a cualquier lección.",
     lessons_one: "{{count}} lección",
     lessons_other: "{{count}} lecciones",
-    soon: "Pronto",
     cheatSheetLink: "Tabla de complejidades",
   },
   cheatSheet: {

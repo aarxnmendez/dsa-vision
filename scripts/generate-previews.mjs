@@ -50,6 +50,7 @@ const STEP_SHARE = {
   "/avl-tree": 0.7,
   "/heap": 0.6,
   "/heap-sort": 0.6,
+  "/activity-selection": 0.7,
 };
 /** Big-O moves through chapters instead: its preview shows the growth curves. */
 const CHAPTER = { "/big-o-notation": 3 };

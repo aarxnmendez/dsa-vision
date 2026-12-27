@@ -117,6 +117,12 @@ const LEGENDS = {
     { key: "alreadyInSet", state: "compare" },
     { key: "keptValue", state: "done" },
   ],
+  activitySelection: [
+    { key: "lookedAt", state: "current" },
+    { key: "clashes", state: "compare" },
+    { key: "chosen", state: "done" },
+    { key: "leftOut", state: "faded" },
+  ],
   bfs: [
     { key: "currentNode", state: "current", shape: "node" },
     { key: "inQueue", state: "queued", shape: "node" },

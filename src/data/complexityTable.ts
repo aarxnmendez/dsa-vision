@@ -165,6 +165,18 @@ export const GRAPH_COMPLEXITY: Record<string, GraphComplexityRow> = {
   dijkstra: { time: "O((V + E) log V)", space: "O(V + E)", graph: "nonNegative" },
 };
 
+export type TechniqueKind = "greedy" | "dynamic";
+
+export interface TechniqueComplexityRow {
+  time: string;
+  space: string;
+  approach: TechniqueKind;
+}
+
+export const TECHNIQUE_COMPLEXITY: Record<string, TechniqueComplexityRow> = {
+  "activity-selection": { time: "O(n log n)", space: "O(n)", approach: "greedy" },
+};
+
 export interface RepresentationComplexityRow {
   addNode: string;
   removeNode: string;
@@ -212,7 +224,7 @@ export function complexityTone(value: string): ComplexityTone {
     value.includes("deg") ||
     value === "O(n)" ||
     value === "O(n log n)" ||
-    /\b[VE]\b/.test(value)
+    /\b[VECWm]\b/.test(value)
   ) {
     return "complexity-tertiary";
   }

@@ -56,6 +56,16 @@ import type { RandomArrayDataset } from "./randomArray";
 import type { RandomLinkedListDataset } from "./randomLinkedList";
 import type { RandomStackDataset } from "./randomStack";
 import {
+  ACTIVITY_MAX_COUNT,
+  ACTIVITY_MAX_HOUR,
+  ACTIVITY_MIN_COUNT,
+  ACTIVITY_MIN_HOUR,
+  type Activity,
+  type ActivityRuleId,
+  type HourRange,
+} from "../types/techniques";
+import { toActivities } from "./activities";
+import {
   asNumber,
   asNumberArray,
   asOneOf,
@@ -498,6 +508,49 @@ export function parseSetSnapshot(raw: unknown): SetSnapshot | null {
   return operation && list && first && second && areSets
     ? { operation, list, first, second }
     : null;
+}
+
+const ACTIVITY_RULES: readonly ActivityRuleId[] = ["end", "start", "shortest"];
+
+export interface ActivitySnapshot {
+  rule: ActivityRuleId;
+  activities: Activity[];
+}
+
+const isWhole = (value: number | null, min: number, max: number): value is number =>
+  value !== null && Number.isInteger(value) && value >= min && value <= max;
+
+/** The records of a list, if it has a number of them that the lesson takes. */
+function asRecords(raw: unknown, min: number, max: number): Record<string, unknown>[] | null {
+  if (!Array.isArray(raw) || raw.length < min || raw.length > max) {
+    return null;
+  }
+  const records = raw.map(asRecord);
+  return records.some((record) => record === null) ? null : (records as Record<string, unknown>[]);
+}
+
+export function parseActivitySnapshot(raw: unknown): ActivitySnapshot | null {
+  const root = asRecord(raw);
+  const rule = asOneOf(root?.rule, ACTIVITY_RULES);
+  const records = asRecords(root?.activities, ACTIVITY_MIN_COUNT, ACTIVITY_MAX_COUNT);
+  if (!rule || !records) {
+    return null;
+  }
+
+  const ranges: HourRange[] = [];
+  for (const record of records) {
+    const start = asNumber(record.start);
+    const end = asNumber(record.end);
+    if (
+      !isWhole(start, ACTIVITY_MIN_HOUR, ACTIVITY_MAX_HOUR) ||
+      !isWhole(end, ACTIVITY_MIN_HOUR, ACTIVITY_MAX_HOUR) ||
+      start >= end
+    ) {
+      return null;
+    }
+    ranges.push({ start, end });
+  }
+  return { rule, activities: toActivities(ranges) };
 }
 
 export interface GraphSnapshot {

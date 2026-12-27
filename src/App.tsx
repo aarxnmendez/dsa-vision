@@ -88,6 +88,11 @@ const HeapSortPage = lazy(() =>
     default: module.HeapSortPage,
   })),
 );
+const ActivitySelectionPage = lazy(() =>
+  import("./pages/ActivitySelectionPage").then((module) => ({
+    default: module.ActivitySelectionPage,
+  })),
+);
 const InsertionSortPage = lazy(() =>
   import("./pages/InsertionSortPage").then((module) => ({
     default: module.InsertionSortPage,
@@ -189,6 +194,10 @@ function App() {
               />
               <Route path={APP_ROUTES.heap} element={<HeapPage />} />
               <Route path={APP_ROUTES.heapSort} element={<HeapSortPage />} />
+              <Route
+                path={APP_ROUTES.activitySelection}
+                element={<ActivitySelectionPage />}
+              />
               <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />

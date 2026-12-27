@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   COURSE_MODULES,
-  UPCOMING_MODULES,
   formatModuleNumber,
   type CourseModuleId,
 } from "../../data/course";
@@ -143,30 +142,6 @@ export function CourseRoute({ onNavigate }: CourseRouteProps) {
           </section>
         );
       })}
-
-      <div className="mt-3 flex flex-col gap-1 border-t-2 border-dashed border-surface-variant pt-3">
-        {UPCOMING_MODULES.map((moduleId, index) => (
-          <p
-            key={moduleId}
-            className="flex items-center gap-2 px-1.5 py-1.5 text-xs font-black uppercase tracking-wider text-on-surface-variant"
-          >
-            <span
-              className={[
-                MODULE_NUMBER_CLASS,
-                "border-dashed border-outline bg-transparent",
-              ].join(" ")}
-            >
-              {formatModuleNumber(COURSE_MODULES.length + index + 1)}
-            </span>
-            <span className="min-w-0 flex-1 leading-tight">
-              {t(`course.upcoming.${moduleId}`)}
-            </span>
-            <span className="rounded-full border border-outline px-1.5 py-0.5 text-[10px] font-bold normal-case tracking-normal">
-              {t("course.soon")}
-            </span>
-          </p>
-        ))}
-      </div>
     </nav>
   );
 }
