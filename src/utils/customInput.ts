@@ -11,27 +11,24 @@ interface ParseArrayOptions {
   minElements: number;
   maxElements: number;
   preserveOrder?: boolean;
-  /** Lowest value allowed, when the lesson has its own. */
+  /** Lowest and largest values allowed, when the lesson has its own. */
   valueMin?: number;
+  valueMax?: number;
 }
 
 const INTEGER_PATTERN = /^-?\d+$/;
 
-function isWithinLimits(value: number, min = MIN_DATA_VALUE): boolean {
-  return value >= min && value <= MAX_DATA_VALUE;
+function isWithinLimits(value: number, min = MIN_DATA_VALUE, max = MAX_DATA_VALUE): boolean {
+  return value >= min && value <= max;
 }
 
-function valueRangeError(min = MIN_DATA_VALUE): string {
-  return i18n.t("validation.valueRange", {
-    ns: "common",
-    min,
-    max: MAX_DATA_VALUE,
-  });
+function valueRangeError(min = MIN_DATA_VALUE, max = MAX_DATA_VALUE): string {
+  return i18n.t("validation.valueRange", { ns: "common", min, max });
 }
 
 export function parseCustomArrayInput(
   input: string,
-  { minElements, maxElements, preserveOrder = false, valueMin }: ParseArrayOptions,
+  { minElements, maxElements, preserveOrder = false, valueMin, valueMax }: ParseArrayOptions,
 ): { array: number[] } | { error: string } {
   const tokens = input.split(/[,;\s]+/).filter(Boolean);
 
@@ -51,11 +48,24 @@ export function parseCustomArrayInput(
   }
 
   const values = tokens.map(Number);
-  if (!values.every((value) => isWithinLimits(value, valueMin))) {
-    return { error: valueRangeError(valueMin) };
+  if (!values.every((value) => isWithinLimits(value, valueMin, valueMax))) {
+    return { error: valueRangeError(valueMin, valueMax) };
   }
 
   return { array: preserveOrder ? values : values.sort((a, b) => a - b) };
+}
+
+/** A field with one whole number, such as an amount. */
+export function parseSingleNumber(
+  input: string,
+  min: number,
+  max: number,
+): { value: number } | { error: string } {
+  const value = Number(input);
+  if (!INTEGER_PATTERN.test(input.trim()) || !isWithinLimits(value, min, max)) {
+    return { error: i18n.t("validation.singleNumber", { ns: "common", min, max }) };
+  }
+  return { value };
 }
 
 export function parseOptionalTarget(

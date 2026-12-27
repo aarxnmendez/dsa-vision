@@ -11,4 +11,5 @@ export const CATEGORY_ICON_NAMES: Record<
   sorting: "sort",
   trees: "tree",
   graphs: "graph",
+  techniques: "puzzle",
 };

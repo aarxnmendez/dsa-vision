@@ -572,4 +572,118 @@ export const explanations = {
       "Backtracking algorithms and Depth-First Search (DFS) graph traversal.",
     ],
   },
+  activitySelection: {
+    howItWorks:
+      "There is one room and several activities, each with a start and an end, and as many as possible have to fit without overlapping. The solution is a greedy strategy: sort them by end time, walk them in that order and take each one that starts once the last one chosen is over. It works because the one that ends first leaves as much time as possible for the rest. With other rules that also look good, such as starting with the shortest, the result can be worse.",
+    keyConcepts: [
+      "Greedy strategy: each step takes what looks best and never goes back.",
+      "The rule is everything: with the end time it is always right, and with the start time or the length it can fail.",
+      "It can be proven: if an optimal solution does not have the one that ends first, its first activity can be swapped for it and it is still optimal.",
+      "One example against a rule is enough to discard it. One example in favor does not prove it.",
+      "An activity can start at the same time another one ends: they do not overlap.",
+    ],
+    complexityRows: [
+      { label: "Sort by end time", value: "O(n log n)" },
+      { label: "Walk and choose", value: "O(n)" },
+      { label: "Total", value: "O(n log n)" },
+      { label: "Space", value: "O(n)" },
+      { label: "Try every combination", value: "O(2ⁿ)" },
+    ],
+    whenToUse: [
+      "To share something only one can use at a time: a room, a machine, a court.",
+      "When what matters is how many activities fit. If each one has a different value, it takes dynamic programming.",
+      "As a model of a greedy strategy: Dijkstra, Prim and Kruskal also take the best at each step.",
+    ],
+  },
+  fibonacci: {
+    howItWorks:
+      "Each Fibonacci number is the sum of the two before it. Written just like that, with recursion, the function calls itself twice and ends up working out the same thing many times: the tree of calls keeps growing. Dynamic programming fixes it by saving each result. It can be done with recursion and a memory (top-down) or without recursion, filling a table from the smallest cases (bottom-up). Either way, each value is worked out only once.",
+    keyConcepts: [
+      "Overlapping subproblems: F(5) needs F(3) twice. It is the sign that dynamic programming helps.",
+      "Memoization: before working something out, check if it is saved, and save it when it is done.",
+      "Bottom-up: a table is filled in an order in which whatever is needed is already there.",
+      "Base cases: F(0) = 0 and F(1) = 1. Without them the recursion would never end.",
+      "Time in exchange for memory: one number is saved for each F, and almost all the work is spared.",
+    ],
+    complexityRows: [
+      { label: "Without a memory", value: "O(2ⁿ) time and O(n) stack" },
+      { label: "With a memory", value: "O(n) time and O(n) space" },
+      { label: "With a table", value: "O(n) time and O(n) space" },
+      { label: "With a table, keeping only the last two", value: "O(n) time and O(1) space" },
+    ],
+    whenToUse: [
+      "When a recursion is called several times with the same data.",
+      "With a memory, if only some of the subproblems are needed or the recursion is already written.",
+      "With a table, if all of them are needed: it uses no stack and it can keep only the last ones.",
+      "Python has it built in: the functools.cache decorator saves the results of a function.",
+    ],
+  },
+  coinChange: {
+    howItWorks:
+      "The goal is to pay an amount with as few coins as possible. The greedy strategy always takes the largest coin that fits: it is fast but, depending on the coins, it can use more than needed or get stuck. Dynamic programming works out the best for each amount, from 0 to the one asked for. For each amount it tries every coin and adds 1 to the best for the rest, which is already in the table. Then it goes all the way back to know which coins they are.",
+    keyConcepts: [
+      "Why greedy fails: to pay 6 with 1, 3 and 4 it takes 4 + 1 + 1, when 3 + 3 is better.",
+      "Optimal substructure: if the best way to pay 6 ends with a 3, the rest is the best way to pay 3.",
+      "The sum in each cell: best[t] is the minimum of best[t − coin] + 1 among the coins that fit.",
+      "Infinity (∞) marks the amounts that cannot be paid.",
+      "The way back: the coin that won is kept next to each cell, and that is how the solution is recovered.",
+    ],
+    complexityRows: [
+      { label: "Greedy, with the coins sorted", value: "O(n + C)" },
+      { label: "Dynamic programming", value: "O(n · C)" },
+      { label: "Space", value: "O(C)" },
+      { label: "n and C", value: "Kinds of coin and amount to pay" },
+    ],
+    whenToUse: [
+      "Greedy, if the coins are known to allow it, such as euros or dollars.",
+      "Dynamic programming, with any other set of coins, stamps or packs of a fixed size.",
+      "To see when a greedy strategy is good enough: if an example makes it fail, all the options have to be compared.",
+    ],
+  },
+  knapsack: {
+    howItWorks:
+      "There is a knapsack that holds a weight and several items, each with its weight and its value. The goal is the most value without going over, and each item goes in whole or not at all: hence the name 0/1. A table is filled in which each row adds an item and each column is a capacity. Each cell has only two options: leave the item out, and it is worth the same as the cell above, or pack it, and it is worth its value plus the best for the kilos that are left. The last cell is the answer.",
+    keyConcepts: [
+      "Two options per cell: without the item or with it. The larger one stays.",
+      "Without it, the cell above is copied. With it, look at the row above, as many columns to the left as the item weighs.",
+      "Always looking at the row above makes sure each item is used once at most.",
+      "Choosing by value, or by value per kilo, is a greedy strategy, and here it can fail.",
+      "The way back: if a cell is different from the one above, that item is in the solution.",
+    ],
+    complexityRows: [
+      { label: "Fill the table", value: "O(n · W)" },
+      { label: "Know which items they are", value: "O(n)" },
+      { label: "Space", value: "O(n · W)" },
+      { label: "Space if only the value matters", value: "O(W), with a single row" },
+      { label: "Try every combination", value: "O(2ⁿ)" },
+    ],
+    whenToUse: [
+      "To share a budget, some time or some room among things that cannot be split.",
+      "If the weights are whole numbers and the capacity is not huge: the table has a column for each unit.",
+      "If things can be split, like a liquid, a greedy strategy by value per kilo is enough.",
+    ],
+  },
+  lcs: {
+    howItWorks:
+      "Given two texts, it looks for the longest series of letters that is in both in the same order, even if they are not next to each other. A table is filled with the letters of one in the rows and those of the other in the columns. If the two letters of a cell are the same, it is worth one more than the one on the diagonal. If they are different, it is worth the larger of the one above and the one on the left. Going back from the last cell recovers the subsequence, and also what each text is missing or has extra. It is the idea behind git diff.",
+    keyConcepts: [
+      "Subsequence: letters in the same order, even with others in between. In a substring they have to be next to each other.",
+      "If they match: diagonal + 1.",
+      "If they do not: the larger of leaving out a letter of the first one (above) and a letter of the second one (left).",
+      "The way back: along the diagonal, the letter is common. Going up it is only in the first one, and going left, only in the second one.",
+      "There may be several of the same length. The table gives one of them.",
+    ],
+    complexityRows: [
+      { label: "Fill the table", value: "O(n · m)" },
+      { label: "The way back", value: "O(n + m)" },
+      { label: "Space", value: "O(n · m)" },
+      { label: "Space if only the length matters", value: "O(min(n, m)), with two rows" },
+      { label: "Try every subsequence", value: "O(2ⁿ · m)" },
+    ],
+    whenToUse: [
+      "To compare two versions of a file, line by line, as diff and git do.",
+      "To measure how similar two DNA strings or two texts are.",
+      "As the base of similar problems, such as the edit distance that spell checkers use.",
+    ],
+  },
 } as const;

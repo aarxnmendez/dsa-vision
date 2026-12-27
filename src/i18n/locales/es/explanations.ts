@@ -572,4 +572,118 @@ export const explanations = {
       "Algoritmos de backtracking y búsqueda en profundidad (DFS).",
     ],
   },
+  activitySelection: {
+    howItWorks:
+      "Hay una sala y varias actividades, cada una con su hora de inicio y de fin, y se quiere que quepan todas las posibles sin que coincidan. La solución es una estrategia voraz: se ordenan por la hora de fin, se recorren en ese orden y se elige cada una que empiece cuando la última elegida ya ha acabado. Funciona porque la que acaba antes deja libre el mayor tiempo posible para las demás. Con otras reglas que también parecen buenas, como empezar por la más corta, el resultado puede ser peor.",
+    keyConcepts: [
+      "Estrategia voraz: en cada paso se elige lo que mejor pinta tiene y no se vuelve atrás.",
+      "La regla lo es todo: con la hora de fin acierta siempre, y con la de inicio o la duración puede fallar.",
+      "Se puede demostrar: si una solución óptima no tiene la que acaba antes, se cambia su primera actividad por ella y sigue siendo óptima.",
+      "Un ejemplo en contra basta para descartar una regla. Un ejemplo a favor no la demuestra.",
+      "Una actividad puede empezar a la misma hora a la que acaba otra: no coinciden.",
+    ],
+    complexityRows: [
+      { label: "Ordenar por la hora de fin", value: "O(n log n)" },
+      { label: "Recorrer y elegir", value: "O(n)" },
+      { label: "Total", value: "O(n log n)" },
+      { label: "Espacio", value: "O(n)" },
+      { label: "Probar todas las combinaciones", value: "O(2ⁿ)" },
+    ],
+    whenToUse: [
+      "Para repartir algo que solo puede usar uno a la vez: una sala, una máquina, una pista.",
+      "Cuando importa cuántas actividades caben. Si cada una tiene un valor distinto, hace falta programación dinámica.",
+      "Como modelo de estrategia voraz: Dijkstra, Prim y Kruskal también eligen lo mejor en cada paso.",
+    ],
+  },
+  fibonacci: {
+    howItWorks:
+      "Cada número de Fibonacci es la suma de los dos anteriores. Escrito tal cual, con recursión, la función se llama a sí misma dos veces y acaba calculando lo mismo muchas veces: el árbol de llamadas crece sin parar. La programación dinámica lo arregla guardando cada resultado. Se puede hacer con recursión y una memoria (de arriba abajo) o sin recursión, rellenando una tabla desde los casos más pequeños (de abajo arriba). En los dos casos, cada valor se calcula una sola vez.",
+    keyConcepts: [
+      "Subproblemas que se repiten: F(5) necesita F(3) dos veces. Es la señal de que la programación dinámica sirve.",
+      "Memoización: antes de calcular se mira si ya está guardado, y al acabar se guarda.",
+      "De abajo arriba: se rellena una tabla en un orden en el que lo que hace falta ya está calculado.",
+      "Casos base: F(0) = 0 y F(1) = 1. Sin ellos la recursión no acabaría.",
+      "Tiempo a cambio de memoria: se guarda un número por cada F y se ahorra casi todo el trabajo.",
+    ],
+    complexityRows: [
+      { label: "Sin memoria", value: "O(2ⁿ) de tiempo y O(n) de pila" },
+      { label: "Con memoria", value: "O(n) de tiempo y O(n) de espacio" },
+      { label: "Con tabla", value: "O(n) de tiempo y O(n) de espacio" },
+      { label: "Con tabla y solo los dos últimos", value: "O(n) de tiempo y O(1) de espacio" },
+    ],
+    whenToUse: [
+      "Cuando una recursión se llama varias veces con los mismos datos.",
+      "Con memoria, si solo hacen falta algunos de los subproblemas o si la recursión ya está escrita.",
+      "Con tabla, si hacen falta todos: no gasta pila y se puede guardar solo lo último.",
+      "Python lo trae hecho: el decorador functools.cache guarda los resultados de una función.",
+    ],
+  },
+  coinChange: {
+    howItWorks:
+      "Se quiere pagar una cantidad con el menor número de monedas. La estrategia voraz coge siempre la más grande que quepa: es rápida, pero según las monedas que haya puede dar más de las necesarias o quedarse atascada. La programación dinámica calcula lo mejor para cada cantidad, de 0 a la que se pide. Para una cantidad prueba con cada moneda y suma 1 a lo mejor del resto, que ya está en la tabla. Después hace el camino de vuelta para saber qué monedas son.",
+    keyConcepts: [
+      "Por qué falla la voraz: para pagar 6 con 1, 3 y 4 coge 4 + 1 + 1, cuando 3 + 3 es mejor.",
+      "Subestructura óptima: si la mejor forma de pagar 6 acaba en un 3, el resto es la mejor forma de pagar 3.",
+      "La cuenta de cada casilla: mejor[t] es el mínimo de mejor[t − moneda] + 1 entre las monedas que caben.",
+      "Infinito (∞) marca las cantidades que no se pueden pagar.",
+      "Camino de vuelta: al lado de cada casilla se apunta la moneda que ganó, y así se recupera la solución.",
+    ],
+    complexityRows: [
+      { label: "Voraz, con las monedas ordenadas", value: "O(n + C)" },
+      { label: "Programación dinámica", value: "O(n · C)" },
+      { label: "Espacio", value: "O(C)" },
+      { label: "n y C", value: "Clases de moneda y cantidad a pagar" },
+    ],
+    whenToUse: [
+      "Voraz, si se sabe que las monedas lo permiten, como los euros o los dólares.",
+      "Programación dinámica, con cualquier otro juego de monedas, sellos o paquetes de tamaño fijo.",
+      "Para entender cuándo vale una estrategia voraz: si aparece un ejemplo en el que falla, hay que comparar todas las opciones.",
+    ],
+  },
+  knapsack: {
+    howItWorks:
+      "Hay una mochila que aguanta un peso y varios objetos, cada uno con su peso y su valor. Se quiere el mayor valor posible sin pasarse, y cada objeto va entero o no va: por eso se llama 0/1. Se rellena una tabla en la que cada fila añade un objeto y cada columna es una capacidad. En cada casilla solo hay dos opciones: dejar el objeto fuera, y vale lo mismo que la de arriba, o meterlo, y vale lo suyo más lo mejor para los kilos que quedan. La última casilla es la respuesta.",
+    keyConcepts: [
+      "Dos opciones por casilla: sin el objeto o con él. Se queda la mayor.",
+      "Sin él se copia la casilla de arriba. Con él se mira la fila de arriba, tantas columnas a la izquierda como pesa.",
+      "Mirar siempre la fila de arriba asegura que cada objeto se use una vez como mucho.",
+      "Elegir por valor o por valor por kilo es una estrategia voraz, y aquí puede fallar.",
+      "Camino de vuelta: si una casilla es distinta de la de arriba, ese objeto está en la solución.",
+    ],
+    complexityRows: [
+      { label: "Rellenar la tabla", value: "O(n · W)" },
+      { label: "Saber qué objetos son", value: "O(n)" },
+      { label: "Espacio", value: "O(n · W)" },
+      { label: "Espacio si solo importa el valor", value: "O(W), con una sola fila" },
+      { label: "Probar todas las combinaciones", value: "O(2ⁿ)" },
+    ],
+    whenToUse: [
+      "Para repartir un presupuesto, un tiempo o un espacio entre cosas que no se pueden partir.",
+      "Si los pesos son enteros y la capacidad no es enorme: la tabla tiene una columna por cada unidad.",
+      "Si las cosas se pueden partir, como un líquido, basta con una estrategia voraz por valor por kilo.",
+    ],
+  },
+  lcs: {
+    howItWorks:
+      "Dados dos textos, se busca la serie de letras más larga que aparece en los dos en el mismo orden, aunque no vayan seguidas. Se rellena una tabla con las letras de uno en las filas y las del otro en las columnas. Si las dos letras de una casilla son iguales, vale uno más que la de la diagonal. Si son distintas, vale la mayor entre la de arriba y la de la izquierda. Al volver desde la última casilla se recupera la subsecuencia, y también lo que le falta o le sobra a cada texto. Es la idea que hay detrás de git diff.",
+    keyConcepts: [
+      "Subsecuencia: letras en el mismo orden, aunque haya otras en medio. En una subcadena tienen que ir seguidas.",
+      "Si coinciden: diagonal + 1.",
+      "Si no coinciden: la mayor entre quitar una letra del primero (arriba) y quitar una del segundo (izquierda).",
+      "Camino de vuelta: en diagonal, la letra es común. Hacia arriba está solo en el primero, y hacia la izquierda, solo en el segundo.",
+      "Puede haber varias igual de largas. La tabla da una de ellas.",
+    ],
+    complexityRows: [
+      { label: "Rellenar la tabla", value: "O(n · m)" },
+      { label: "Camino de vuelta", value: "O(n + m)" },
+      { label: "Espacio", value: "O(n · m)" },
+      { label: "Espacio si solo importa la longitud", value: "O(min(n, m)), con dos filas" },
+      { label: "Probar todas las subsecuencias", value: "O(2ⁿ · m)" },
+    ],
+    whenToUse: [
+      "Para comparar dos versiones de un archivo, línea a línea, como hacen diff y git.",
+      "Para medir cuánto se parecen dos cadenas de ADN o dos textos.",
+      "Como base de otros problemas parecidos, como la distancia de edición, que usan los correctores ortográficos.",
+    ],
+  },
 } as const;

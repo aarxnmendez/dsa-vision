@@ -146,6 +146,31 @@ export const seo = {
       description:
         "Watch Dijkstra's algorithm find the shortest path to every node with a priority queue, step by step, with the code in Python, JavaScript, Java and C.",
     },
+    activitySelection: {
+      title: "Activity Selection: Greedy Algorithm",
+      description:
+        "Watch a greedy algorithm choose the most activities without overlaps, and why other rules fail, step by step and with code in Python, Java and C.",
+    },
+    fibonacci: {
+      title: "Fibonacci: Recursion, Memoization and Table",
+      description:
+        "See the call tree of Fibonacci and how dynamic programming cuts it down by saving results: recursion, memoization and tabulation, step by step.",
+    },
+    coinChange: {
+      title: "Coin Change: Greedy vs Dynamic",
+      description:
+        "Pay an amount with the fewest coins: see when the greedy algorithm fails and how dynamic programming solves it, step by step and with code.",
+    },
+    knapsack: {
+      title: "0/1 Knapsack: Dynamic Programming",
+      description:
+        "Fill the 0/1 knapsack table cell by cell and find out which items go in, step by step, with code in Python, JavaScript, Java and C.",
+    },
+    lcs: {
+      title: "Longest Common Subsequence (LCS)",
+      description:
+        "Fill the LCS table letter by letter and recover what two texts have in common, the idea behind git diff, with code in Python, JavaScript, Java and C.",
+    },
   },
   notFound: {
     title: "Page not found",

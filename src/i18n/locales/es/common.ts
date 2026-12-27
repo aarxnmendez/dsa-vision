@@ -68,6 +68,8 @@ export const common = {
       "Elige una operación y una representación en «Datos» y pulsa Reproducir o la flecha de paso siguiente.",
     tree:
       "Elige una operación en «Datos» y pulsa Reproducir o la flecha de paso siguiente.",
+    techniques:
+      "Elige cómo resolverlo en «Datos» y pulsa Reproducir o la flecha de paso siguiente.",
     graphHint: "Aleatorizar crea un grafo conexo nuevo con el número de nodos elegido.",
   },
   course: {
@@ -92,6 +94,7 @@ export const common = {
       hashing: "Tablas hash y conjuntos",
       trees: "Árboles y montículos",
       graphs: "Grafos",
+      techniques: "Voraces y programación dinámica",
     },
     upcoming: {
       techniques: "Voraces y programación dinámica",
@@ -223,6 +226,14 @@ export const common = {
     longKey: "«{{key}}» es demasiado larga: como mucho, {{max}} letras.",
     pairCountRange: "Introduce entre {{min}} y {{max}} parejas (ahora hay {{total}}).",
     valueRange: "Usa números entre {{min}} y {{max}}.",
+    singleNumber: "Escribe un número entre {{min}} y {{max}}.",
+    invalidActivity: "Escribe cada actividad como inicio-fin, por ejemplo 9-11.",
+    invalidHours: "Usa horas de {{min}} a {{max}}, con el fin después del inicio.",
+    invalidItem: "Escribe cada objeto como peso: valor, por ejemplo 2: 5.",
+    itemLimits: "El peso va de 1 a {{weight}}, y el valor, de 1 a {{value}}.",
+    invalidLetters: "Usa solo letras, sin espacios ni números.",
+    letterCountRange: "Escribe entre {{min}} y {{max}} letras (ahora hay {{total}}).",
+    itemCountRange: "Escribe entre {{min}} y {{max}} (ahora hay {{total}}).",
   },
   complexity: {
     timeLabel: "Complejidad temporal",
@@ -292,5 +303,20 @@ export const common = {
     currentSlot: "Casilla actual",
     checked: "Ya mirada",
     foundOrNew: "Encontrado / nuevo",
+    lookedAt: "Se mira",
+    clashes: "Coincide",
+    chosen: "Elegida",
+    leftOut: "Descartada",
+    runningCall: "Activa",
+    waitingCall: "Espera",
+    solved: "Calculada",
+    repeatedWork: "Repetida",
+    fromMemory: "Guardada",
+    beingFilled: "Casilla actual",
+    cellUsed: "Se usa",
+    inSolution: "Solución",
+    chosenCoin: "Moneda elegida",
+    tooLarge: "No cabe",
+    paidCoin: "Pagada",
   },
 } as const;

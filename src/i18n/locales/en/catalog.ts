@@ -65,6 +65,9 @@ export const catalog = {
       weighted: "Weighted, undirected",
       nonNegative: "Weighted, non-negative (directed or not)",
     },
+    techniquesTitle: "Greedy algorithms and dynamic programming",
+    approach: "Technique",
+    approaches: { greedy: "Greedy", dynamic: "Dynamic programming" },
     notes: {
       array: "Array: insert and delete at the end are O(1); in the middle they shift elements, O(n).",
       linkedList: "Linked list: insert and delete are O(1) at the head. Reaching any other position is O(n).",
@@ -74,6 +77,8 @@ export const catalog = {
       searchTrees:
         "Binary search tree: these are average costs. If the values arrive sorted it turns into a list and they become O(n); an AVL tree guarantees O(log n) every time.",
       heap: "Heap: only the top is directly reachable, and deleting means extracting it. Any other value has to be searched for, O(n).",
+      techniques:
+        "n is the number of activities, coins or items. C is the amount to pay and W, the capacity of the knapsack. In the subsequence, n and m are the letters of each text.",
     },
   },
   emptyResults: "No algorithms match your search.",
@@ -227,6 +232,36 @@ export const catalog = {
       description:
         "Shortest paths from one node in a graph with non-negative weights, using a priority queue.",
       complexity: "O((V + E) log V)",
+    },
+    "activity-selection": {
+      title: "Activity Selection",
+      description:
+        "Choose as many activities as possible without overlaps. A greedy strategy that works, if the rule is right.",
+      complexity: "O(n log n)",
+    },
+    fibonacci: {
+      title: "Fibonacci with Memoization",
+      description:
+        "The tree of calls repeats work, and saving the results makes it disappear.",
+      complexity: "O(2ⁿ)–O(n)",
+    },
+    "coin-change": {
+      title: "Coin Change",
+      description:
+        "Pay with as few coins as possible: greedy sometimes fails and dynamic programming does not.",
+      complexity: "O(n · C)",
+    },
+    knapsack: {
+      title: "0/1 Knapsack",
+      description:
+        "The most value that fits in a knapsack, with a table filled cell by cell.",
+      complexity: "O(n · W)",
+    },
+    "longest-common-subsequence": {
+      title: "Longest Common Subsequence",
+      description:
+        "What two texts have in common, in the same order: the idea behind git diff.",
+      complexity: "O(n · m)",
     },
   },
 } as const;

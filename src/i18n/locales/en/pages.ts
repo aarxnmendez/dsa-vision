@@ -411,4 +411,79 @@ export const pages = {
       pseudocode: "Pseudo",
     },
   },
+  activitySelection: {
+    title: "Activity Selection",
+    description:
+      "One room and several activities: how to choose as many as possible without overlaps. The greedy strategy works, but only with the right rule.",
+    complexity: {
+      time: {
+        title: "The cost of sorting",
+        text: "Sorting by end time is O(n log n), and choosing is walking the list once: O(n). With the shortest-first rule each one has to be compared with all the chosen ones, and it is O(n²).",
+      },
+      space: {
+        title: "Linear space",
+        text: "The sorted list and the list of chosen ones hold all the activities at most: O(n).",
+      },
+    },
+  },
+  fibonacci: {
+    title: "Fibonacci with Memoization",
+    description:
+      "The same calculation in three ways. Saving the results turns a huge tree of calls into just a few: that is the idea of dynamic programming.",
+    complexity: {
+      time: {
+        title: "From exponential to linear",
+        text: "Without a memory, each call makes two more and the work almost doubles with each number: O(2ⁿ). With a memory or a table, each F is worked out once: O(n).",
+      },
+      space: {
+        title: "Linear space",
+        text: "The memory or the table keep one number for each F: O(n). Without a memory it is O(n) too, because of the calls waiting on the stack.",
+      },
+    },
+  },
+  coinChange: {
+    title: "Coin Change",
+    description:
+      "Pay an amount with as few coins as possible. Always taking the largest one looks like a good idea, until it fails.",
+    complexity: {
+      time: {
+        title: "One sum per amount and coin",
+        text: "Dynamic programming tries the n kinds of coin for each amount, from 1 to C: O(n · C). Greedy only goes through the coins and the ones it pays: O(n + C).",
+      },
+      space: {
+        title: "One cell per amount",
+        text: "The table has a cell for each amount up to C: O(C). Greedy only keeps the coins it pays, which are C at most too.",
+      },
+    },
+  },
+  knapsack: {
+    title: "0/1 Knapsack",
+    description:
+      "Which items to pack in a knapsack to carry the most value without going over the weight. Each one goes in whole or not at all.",
+    complexity: {
+      time: {
+        title: "One sum per cell",
+        text: "The table has a row for each of the n items and a column for each kilo up to W, the capacity. Each cell compares two numbers: O(n · W).",
+      },
+      space: {
+        title: "The whole table",
+        text: "All of it is kept to be able to go back and know which items they are: O(n · W). If only the value matters, one row is enough: O(W).",
+      },
+    },
+  },
+  lcs: {
+    title: "Longest Common Subsequence",
+    description:
+      "What two texts have in common, in the same order. It is the idea git diff uses to show what has changed.",
+    complexity: {
+      time: {
+        title: "One sum per cell",
+        text: "The table crosses the n letters of one text with the m of the other, and each cell only looks at three neighbors: O(n · m).",
+      },
+      space: {
+        title: "The whole table",
+        text: "All of it is kept to be able to go back and know which letters they are: O(n · m). If only how many matters, two rows are enough.",
+      },
+    },
+  },
 } as const;

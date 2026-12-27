@@ -7,7 +7,8 @@ export type AlgorithmCategory =
   | "searching"
   | "sorting"
   | "trees"
-  | "graphs";
+  | "graphs"
+  | "techniques";
 
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 

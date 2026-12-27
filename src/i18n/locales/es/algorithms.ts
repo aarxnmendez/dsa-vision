@@ -1,9 +1,11 @@
 import { hashAlgorithms } from "./hashAlgorithms";
+import { techniqueAlgorithms } from "./techniqueAlgorithms";
 import { treeAlgorithms } from "./treeAlgorithms";
 
 export const algorithms = {
   ...treeAlgorithms,
   ...hashAlgorithms,
+  ...techniqueAlgorithms,
   binarySearch: {
     notFound: {
       statusTitle: "{{target}} no está en el array",

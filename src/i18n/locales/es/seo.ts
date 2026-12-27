@@ -146,6 +146,31 @@ export const seo = {
       description:
         "Mira cómo el algoritmo de Dijkstra encuentra el camino más corto a cada nodo con una cola de prioridad, paso a paso y con código en Python, Java y C.",
     },
+    activitySelection: {
+      title: "Selección de actividades: algoritmo voraz",
+      description:
+        "Mira cómo un algoritmo voraz elige el máximo de actividades sin que coincidan, y por qué otras reglas fallan, paso a paso y con código en Python, Java y C.",
+    },
+    fibonacci: {
+      title: "Fibonacci: recursión, memoización y tabla",
+      description:
+        "Mira el árbol de llamadas de Fibonacci y cómo la programación dinámica lo reduce guardando resultados: recursión, memoización y tabla, paso a paso.",
+    },
+    coinChange: {
+      title: "Cambio de monedas: voraz y dinámica",
+      description:
+        "Paga una cantidad con el mínimo de monedas: mira cuándo falla el algoritmo voraz y cómo lo resuelve la programación dinámica, paso a paso y con código.",
+    },
+    knapsack: {
+      title: "Mochila 0/1: programación dinámica",
+      description:
+        "Rellena la tabla de la mochila 0/1 casilla a casilla y recupera qué objetos van dentro, paso a paso y con código en Python, JavaScript, Java y C.",
+    },
+    lcs: {
+      title: "Subsecuencia común más larga (LCS)",
+      description:
+        "Rellena la tabla de la LCS letra a letra y recupera lo que dos textos tienen en común, la idea de git diff, con código en Python, JavaScript, Java y C.",
+    },
   },
   notFound: {
     title: "Página no encontrada",

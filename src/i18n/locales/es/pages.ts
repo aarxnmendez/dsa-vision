@@ -416,4 +416,79 @@ export const pages = {
       pseudocode: "Pseudo",
     },
   },
+  activitySelection: {
+    title: "Selección de actividades",
+    description:
+      "Una sala y varias actividades: cómo elegir el máximo sin que coincidan. La estrategia voraz funciona, pero solo con la regla correcta.",
+    complexity: {
+      time: {
+        title: "Lo que cuesta ordenar",
+        text: "Ordenar por la hora de fin es O(n log n), y elegir es pasar una vez por la lista: O(n). Con la regla de la más corta hay que comparar cada una con todas las elegidas, y es O(n²).",
+      },
+      space: {
+        title: "Espacio lineal",
+        text: "La lista ordenada y la de elegidas tienen, como mucho, todas las actividades: O(n).",
+      },
+    },
+  },
+  fibonacci: {
+    title: "Fibonacci con memoria",
+    description:
+      "El mismo cálculo de tres formas. Guardar los resultados convierte un árbol enorme de llamadas en unas pocas: es la idea de la programación dinámica.",
+    complexity: {
+      time: {
+        title: "De exponencial a lineal",
+        text: "Sin memoria, cada llamada hace otras dos y el trabajo casi se dobla con cada número: O(2ⁿ). Con memoria o con tabla, cada F se calcula una vez: O(n).",
+      },
+      space: {
+        title: "Espacio lineal",
+        text: "La memoria o la tabla guardan un número por cada F: O(n). Sin memoria también es O(n), por las llamadas que esperan en la pila.",
+      },
+    },
+  },
+  coinChange: {
+    title: "Cambio de monedas",
+    description:
+      "Pagar una cantidad con las menos monedas posibles. Coger siempre la más grande parece buena idea, hasta que falla.",
+    complexity: {
+      time: {
+        title: "Una cuenta por cantidad y moneda",
+        text: "La programación dinámica prueba las n clases de moneda en cada cantidad, de 1 a C: O(n · C). La voraz solo pasa por las monedas y por las que paga: O(n + C).",
+      },
+      space: {
+        title: "Una casilla por cantidad",
+        text: "La tabla tiene una casilla por cada cantidad hasta C: O(C). La voraz solo guarda las monedas que paga, que como mucho también son C.",
+      },
+    },
+  },
+  knapsack: {
+    title: "Mochila 0/1",
+    description:
+      "Qué objetos meter en una mochila para llevar el mayor valor sin pasarse de peso. Cada uno va entero o no va.",
+    complexity: {
+      time: {
+        title: "Una cuenta por casilla",
+        text: "La tabla tiene una fila por cada uno de los n objetos y una columna por cada kilo hasta W, la capacidad. En cada casilla se comparan dos números: O(n · W).",
+      },
+      space: {
+        title: "La tabla entera",
+        text: "Se guarda toda para poder volver atrás y saber qué objetos son: O(n · W). Si solo importa el valor, basta con una fila: O(W).",
+      },
+    },
+  },
+  lcs: {
+    title: "Subsecuencia común más larga",
+    description:
+      "Lo que dos textos tienen en común, en el mismo orden. Es la idea que usa git diff para enseñar qué ha cambiado.",
+    complexity: {
+      time: {
+        title: "Una cuenta por casilla",
+        text: "La tabla cruza las n letras de un texto con las m del otro, y en cada casilla solo se miran tres vecinas: O(n · m).",
+      },
+      space: {
+        title: "La tabla entera",
+        text: "Se guarda toda para poder volver atrás y saber qué letras son: O(n · m). Si solo importa cuántas, basta con dos filas.",
+      },
+    },
+  },
 } as const;

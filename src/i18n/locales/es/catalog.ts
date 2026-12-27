@@ -65,6 +65,9 @@ export const catalog = {
       weighted: "Ponderado, no dirigido",
       nonNegative: "Ponderado, pesos no negativos (dirigido o no)",
     },
+    techniquesTitle: "Algoritmos voraces y programación dinámica",
+    approach: "Técnica",
+    approaches: { greedy: "Voraz", dynamic: "Programación dinámica" },
     notes: {
       array: "Array: insertar y eliminar al final es O(1); en medio hay que desplazar elementos, O(n).",
       linkedList: "Lista enlazada: insertar y eliminar es O(1) en la cabeza. Llegar a cualquier otra posición es O(n).",
@@ -74,6 +77,8 @@ export const catalog = {
       searchTrees:
         "Árbol binario de búsqueda: los costes son de media. Si los valores llegan ordenados acaba siendo una lista y pasan a O(n); el árbol AVL asegura O(log n) siempre.",
       heap: "Montículo: solo la cima es accesible directamente, y eliminar es extraerla. Cualquier otro valor hay que buscarlo, O(n).",
+      techniques:
+        "n es el número de actividades, de monedas o de objetos. C es la cantidad a pagar y W, la capacidad de la mochila. En la subsecuencia, n y m son las letras de cada texto.",
     },
   },
   emptyResults: "Ningún algoritmo coincide con tu búsqueda.",
@@ -227,6 +232,36 @@ export const catalog = {
       description:
         "Caminos más cortos desde un nodo en un grafo con pesos no negativos, usando una cola de prioridad.",
       complexity: "O((V + E) log V)",
+    },
+    "activity-selection": {
+      title: "Selección de actividades",
+      description:
+        "Elige el máximo de actividades sin que coincidan. Una estrategia voraz que funciona, si la regla es buena.",
+      complexity: "O(n log n)",
+    },
+    fibonacci: {
+      title: "Fibonacci con memoria",
+      description:
+        "El árbol de llamadas repite trabajo, y al guardar los resultados desaparece.",
+      complexity: "O(2ⁿ)–O(n)",
+    },
+    "coin-change": {
+      title: "Cambio de monedas",
+      description:
+        "Pagar con las menos monedas posibles: la voraz a veces falla y la programación dinámica no.",
+      complexity: "O(n · C)",
+    },
+    knapsack: {
+      title: "Mochila 0/1",
+      description:
+        "El mayor valor que cabe en una mochila, con una tabla que se rellena casilla a casilla.",
+      complexity: "O(n · W)",
+    },
+    "longest-common-subsequence": {
+      title: "Subsecuencia común más larga",
+      description:
+        "Lo que dos textos tienen en común, en el mismo orden: la idea de git diff.",
+      complexity: "O(n · m)",
     },
   },
 } as const;
