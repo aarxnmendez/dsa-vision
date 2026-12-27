@@ -13,10 +13,19 @@ export const catalog = {
     demoOpen: "Abrir la lección de ordenación por selección",
     routeTitle: "La ruta",
     routeSubtitle:
-      "De Big-O a caminos mínimos. Síguela en orden o salta directamente a cualquier lección.",
+      "De Big-O a la programación dinámica. Síguela en orden o salta directamente a cualquier lección.",
     lessons_one: "{{count}} lección",
     lessons_other: "{{count}} lecciones",
     cheatSheetLink: "Tabla de complejidades",
+    cheatSheetText: "Toda la ruta en una página",
+    costs: {
+      constant: "Apilar un valor",
+      logarithmic: "Búsqueda binaria",
+      linear: "Búsqueda secuencial",
+      linearithmic: "Ordenación por fusión",
+      quadratic: "Ordenación por selección",
+      exponential: "Fibonacci sin memoria",
+    },
   },
   cheatSheet: {
     backToLesson: "Volver a {{lesson}}",

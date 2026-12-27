@@ -6,7 +6,7 @@ import { RouteOverview } from "../components/home/RouteOverview";
 import { CatalogLayout } from "../components/layout/CatalogLayout";
 import { Footer } from "../components/layout/Footer";
 import { Icon } from "../components/ui/Icon";
-import { APP_ROUTES, HOME_ROUTE_SECTION_ID } from "../constants/routes";
+import { HOME_ROUTE_SECTION_ID } from "../constants/routes";
 import { algorithms } from "../data/algorithms";
 import { FIRST_LESSON } from "../data/course";
 import { isAlgorithmAvailable } from "../types/algorithm";
@@ -18,9 +18,6 @@ const PRIMARY_CTA_CLASS =
 
 const SECONDARY_CTA_CLASS =
   "btn-3d inline-flex max-w-full items-center gap-2 rounded-2xl border-2 border-edge bg-surface-container-lowest px-5 py-3 text-base font-extrabold text-on-surface hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-
-const SMALL_LINK_CLASS =
-  "btn-3d btn-3d-sm inline-flex items-center gap-2 rounded-xl border-2 border-edge bg-surface-container-lowest px-3.5 py-1.5 text-sm font-bold text-on-surface hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function HomePage() {
   const { t } = useTranslation("catalog");
@@ -78,22 +75,16 @@ export function HomePage() {
       </section>
 
       <section id={HOME_ROUTE_SECTION_ID} aria-labelledby="home-route" className="mb-14 scroll-mt-20 flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <h2
-              id="home-route"
-              className="text-2xl font-black tracking-tight text-on-surface sm:text-3xl"
-            >
-              {t("home.routeTitle")}
-            </h2>
-            <p className="max-w-2xl text-pretty text-sm text-on-surface-variant sm:text-base">
-              {t("home.routeSubtitle")}
-            </p>
-          </div>
-          <Link to={APP_ROUTES.cheatSheet} className={SMALL_LINK_CLASS}>
-            <Icon name="table" className="shrink-0 text-base" filled={false} />
-            {t("home.cheatSheetLink")}
-          </Link>
+        <div className="flex flex-col gap-1">
+          <h2
+            id="home-route"
+            className="text-2xl font-black tracking-tight text-on-surface sm:text-3xl"
+          >
+            {t("home.routeTitle")}
+          </h2>
+          <p className="max-w-2xl text-pretty text-sm text-on-surface-variant sm:text-base">
+            {t("home.routeSubtitle")}
+          </p>
         </div>
         <RouteOverview />
       </section>

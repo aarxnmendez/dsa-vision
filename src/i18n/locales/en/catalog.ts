@@ -13,10 +13,19 @@ export const catalog = {
     demoOpen: "Open the selection sort lesson",
     routeTitle: "The route",
     routeSubtitle:
-      "From Big-O to shortest paths. Follow it in order or jump straight to any lesson.",
+      "From Big-O to dynamic programming. Follow it in order or jump straight to any lesson.",
     lessons_one: "{{count}} lesson",
     lessons_other: "{{count}} lessons",
     cheatSheetLink: "Complexity table",
+    cheatSheetText: "The whole route on one page",
+    costs: {
+      constant: "Pushing onto a stack",
+      logarithmic: "Binary search",
+      linear: "Linear search",
+      linearithmic: "Merge sort",
+      quadratic: "Selection sort",
+      exponential: "Fibonacci without memory",
+    },
   },
   cheatSheet: {
     backToLesson: "Back to {{lesson}}",
