@@ -100,6 +100,7 @@ export const COURSE_MODULES: readonly CourseModule[] = [
     lessons: [
       { id: "activity-selection", route: APP_ROUTES.activitySelection },
       { id: "fibonacci", route: APP_ROUTES.fibonacci },
+      { id: "coin-change", route: APP_ROUTES.coinChange },
     ],
   },
 ];

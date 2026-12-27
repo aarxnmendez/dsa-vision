@@ -29,7 +29,8 @@ export type ExplanationKey =
   | "heap"
   | "heapSort"
   | "activitySelection"
-  | "fibonacci";
+  | "fibonacci"
+  | "coinChange";
 
 export function useAlgorithmExplanation(
   key: ExplanationKey,

@@ -52,6 +52,7 @@ const STEP_SHARE = {
   "/heap-sort": 0.6,
   "/activity-selection": 0.7,
   "/fibonacci": 1,
+  "/coin-change": 1,
 };
 /** Big-O moves through chapters instead: its preview shows the growth curves. */
 const CHAPTER = { "/big-o-notation": 3 };

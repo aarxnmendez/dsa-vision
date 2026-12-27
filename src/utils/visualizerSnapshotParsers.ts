@@ -60,14 +60,21 @@ import {
   ACTIVITY_MAX_HOUR,
   ACTIVITY_MIN_COUNT,
   ACTIVITY_MIN_HOUR,
+  COIN_MAX_AMOUNT,
+  COIN_MAX_KINDS,
+  COIN_MIN_AMOUNT,
+  COIN_MIN_KINDS,
   FIBONACCI_MAX_N,
   FIBONACCI_MIN_N,
   type Activity,
   type ActivityRuleId,
+  type CoinInput,
+  type CoinMode,
   type FibonacciMode,
   type HourRange,
 } from "../types/techniques";
 import { toActivities } from "./activities";
+import { sortCoins } from "./coins";
 import {
   asNumber,
   asNumberArray,
@@ -568,6 +575,27 @@ export function parseFibonacciSnapshot(raw: unknown): FibonacciSnapshot | null {
   const mode = asOneOf(root?.mode, FIBONACCI_MODES);
   const n = asNumber(root?.n);
   return mode && isWhole(n, FIBONACCI_MIN_N, FIBONACCI_MAX_N) ? { mode, n } : null;
+}
+
+const COIN_MODES: readonly CoinMode[] = ["greedy", "dynamic"];
+
+export interface CoinSnapshot extends CoinInput {
+  mode: CoinMode;
+}
+
+export function parseCoinSnapshot(raw: unknown): CoinSnapshot | null {
+  const root = asRecord(raw);
+  const mode = asOneOf(root?.mode, COIN_MODES);
+  const coins = asNumberArray(root?.coins);
+  const amount = asNumber(root?.amount);
+  return mode &&
+    coins &&
+    coins.length >= COIN_MIN_KINDS &&
+    coins.length <= COIN_MAX_KINDS &&
+    coins.every((coin) => isWhole(coin, COIN_MIN_AMOUNT, COIN_MAX_AMOUNT)) &&
+    isWhole(amount, COIN_MIN_AMOUNT, COIN_MAX_AMOUNT)
+    ? { mode, coins: sortCoins(coins), amount }
+    : null;
 }
 
 export interface GraphSnapshot {

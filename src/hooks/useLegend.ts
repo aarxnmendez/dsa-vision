@@ -140,6 +140,11 @@ const LEGENDS = {
     { key: "cellUsed", state: "compare" },
     { key: "inSolution", state: "done" },
   ],
+  coinChange: [
+    { key: "chosenCoin", state: "current" },
+    { key: "tooLarge", state: "faded" },
+    { key: "paidCoin", state: "done" },
+  ],
   bfs: [
     { key: "currentNode", state: "current", shape: "node" },
     { key: "inQueue", state: "queued", shape: "node" },

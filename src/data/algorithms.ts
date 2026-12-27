@@ -374,4 +374,17 @@ export const algorithms: AlgorithmMeta[] = [
     availability: "available",
     route: APP_ROUTES.fibonacci,
   },
+  {
+    id: "coin-change",
+    title: "Coin Change",
+    description:
+      "Pay with as few coins as possible: greedy sometimes fails and dynamic programming does not.",
+    complexity: "O(n · C)",
+    complexityVariant: "tertiary",
+    difficulty: "intermediate",
+    category: "techniques",
+    tags: ["coin-change", "coins", "change", "greedy", "dynamic-programming", "dp", "cambio-de-monedas", "monedas", "voraz", "programacion-dinamica"],
+    availability: "available",
+    route: APP_ROUTES.coinChange,
+  },
 ];

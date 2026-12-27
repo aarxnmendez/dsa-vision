@@ -27,6 +27,7 @@ export const APP_ROUTES = {
   heapSort: "/heap-sort",
   activitySelection: "/activity-selection",
   fibonacci: "/fibonacci",
+  coinChange: "/coin-change",
   bigONotation: "/big-o-notation",
   cheatSheet: "/big-o-cheat-sheet",
 } as const;
@@ -60,7 +61,8 @@ export type VisualizerRoute =
   | typeof APP_ROUTES.heap
   | typeof APP_ROUTES.heapSort
   | typeof APP_ROUTES.activitySelection
-  | typeof APP_ROUTES.fibonacci;
+  | typeof APP_ROUTES.fibonacci
+  | typeof APP_ROUTES.coinChange;
 
 /** Section of the home page that lists the whole learning route. */
 export const HOME_ROUTE_SECTION_ID = "route";
