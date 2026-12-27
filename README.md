@@ -8,7 +8,7 @@
 
 <p align="center">
   Learn data structures and algorithms by watching them run.<br />
-  A guided route of 26 interactive lessons, in English and Spanish.
+  A guided route of 31 interactive lessons, in English and Spanish.
 </p>
 
 <p align="center">
@@ -34,8 +34,7 @@ Follow it in order, or jump straight to what you need.
 | **05 Hash tables and sets** | [Hash table](https://www.dsavision.dev/hash-table) · [Open addressing](https://www.dsavision.dev/open-addressing) (linear probing and double hashing) · [Set](https://www.dsavision.dev/set) (duplicates, union, intersection, difference) |
 | **06 Trees and heaps** | [Binary search tree](https://www.dsavision.dev/binary-search-tree) · [Tree traversals](https://www.dsavision.dev/tree-traversals) (inorder, preorder, postorder, level order) · [AVL tree](https://www.dsavision.dev/avl-tree) · [Heap](https://www.dsavision.dev/heap) (max and min) · [Heap sort](https://www.dsavision.dev/heap-sort) |
 | **07 Graphs** | [Graph](https://www.dsavision.dev/graph) (adjacency list and matrix) · [BFS](https://www.dsavision.dev/bfs) · [DFS](https://www.dsavision.dev/dfs) · [Topological sort](https://www.dsavision.dev/topological-sort) · [Kruskal](https://www.dsavision.dev/kruskal) · [Prim](https://www.dsavision.dev/prim) · [Dijkstra](https://www.dsavision.dev/dijkstra) |
-
-**Coming next:** greedy algorithms and dynamic programming.
+| **08 Greedy and dynamic programming** | [Activity selection](https://www.dsavision.dev/activity-selection) · [Fibonacci with memoization](https://www.dsavision.dev/fibonacci) (recursion, memory, table) · [Coin change](https://www.dsavision.dev/coin-change) (greedy and dynamic programming) · [0/1 knapsack](https://www.dsavision.dev/knapsack) · [Longest common subsequence](https://www.dsavision.dev/longest-common-subsequence) |
 
 There is also a [complexity cheat sheet](https://www.dsavision.dev/big-o-cheat-sheet) that compares everything on one page.
 
@@ -44,7 +43,7 @@ There is also a [complexity cheat sheet](https://www.dsavision.dev/big-o-cheat-s
 - **Go at your own pace.** Play, pause, change the speed, or move one step forward and back.
 - **Use your own data.** Type your own values, generate random ones, or edit the graph.
 - **Read the code as it runs.** The active line is highlighted in Python, JavaScript, Java, C and pseudocode.
-- **See recursion as a tree.** Merge sort and quick sort unfold on a canvas you can pan, zoom and open full screen.
+- **See recursion as a tree.** Merge sort, quick sort and Fibonacci unfold on a canvas you can pan, zoom and open full screen.
 - **Pick up where you left off.** Your last lesson and its data are saved in your browser.
 - **Study anywhere.** Light and dark themes, and a layout made for phones as well as desktops.
 
@@ -66,7 +65,7 @@ The algorithms are separate from the interface. Each one is a plain function tha
 
 1. **Steps.** `src/algorithms/` builds every step: the state of the structure, its explanation and the key of the instruction that runs.
 2. **Code.** `src/data/` holds each snippet in five languages. Lines are tagged with those same keys, so the right line lights up in every language.
-3. **Stage.** `src/components/` draws the current step as bars, cells, linked nodes, buckets, a tree, a graph or a recursion tree.
+3. **Stage.** `src/components/` draws the current step as bars, cells, linked nodes, buckets, a timeline, a table, a tree, a graph or a recursion tree.
 4. **Text.** `src/i18n/` keeps all the copy in English and Spanish, step explanations included.
 
 Built with React 19, TypeScript, Vite, Tailwind CSS v4 and react-i18next. The visualizers are plain SVG and HTML, with no charting or animation library.
