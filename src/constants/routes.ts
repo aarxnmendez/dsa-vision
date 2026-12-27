@@ -29,6 +29,7 @@ export const APP_ROUTES = {
   fibonacci: "/fibonacci",
   coinChange: "/coin-change",
   knapsack: "/knapsack",
+  longestCommonSubsequence: "/longest-common-subsequence",
   bigONotation: "/big-o-notation",
   cheatSheet: "/big-o-cheat-sheet",
 } as const;
@@ -64,7 +65,8 @@ export type VisualizerRoute =
   | typeof APP_ROUTES.activitySelection
   | typeof APP_ROUTES.fibonacci
   | typeof APP_ROUTES.coinChange
-  | typeof APP_ROUTES.knapsack;
+  | typeof APP_ROUTES.knapsack
+  | typeof APP_ROUTES.longestCommonSubsequence;
 
 /** Section of the home page that lists the whole learning route. */
 export const HOME_ROUTE_SECTION_ID = "route";

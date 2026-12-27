@@ -108,6 +108,11 @@ const KnapsackPage = lazy(() =>
     default: module.KnapsackPage,
   })),
 );
+const LcsPage = lazy(() =>
+  import("./pages/LcsPage").then((module) => ({
+    default: module.LcsPage,
+  })),
+);
 const InsertionSortPage = lazy(() =>
   import("./pages/InsertionSortPage").then((module) => ({
     default: module.InsertionSortPage,
@@ -216,6 +221,10 @@ function App() {
               <Route path={APP_ROUTES.fibonacci} element={<FibonacciPage />} />
               <Route path={APP_ROUTES.coinChange} element={<CoinChangePage />} />
               <Route path={APP_ROUTES.knapsack} element={<KnapsackPage />} />
+              <Route
+                path={APP_ROUTES.longestCommonSubsequence}
+                element={<LcsPage />}
+              />
               <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />

@@ -71,6 +71,8 @@ import {
   KNAPSACK_MAX_VALUE,
   KNAPSACK_MIN_CAPACITY,
   KNAPSACK_MIN_ITEMS,
+  LCS_MAX_LETTERS,
+  LCS_MIN_LETTERS,
   type Activity,
   type ActivityRuleId,
   type CoinInput,
@@ -79,6 +81,7 @@ import {
   type HourRange,
   type KnapsackInput,
   type KnapsackItem,
+  type LcsInput,
 } from "../types/techniques";
 import { toActivities } from "./activities";
 import { sortCoins } from "./coins";
@@ -624,6 +627,19 @@ export function parseKnapsackSnapshot(raw: unknown): KnapsackInput | null {
     items.push({ id: itemId(position), weight, value });
   }
   return { items, capacity };
+}
+
+const LCS_TEXT = new RegExp(`^\\p{Lu}{${LCS_MIN_LETTERS},${LCS_MAX_LETTERS}}$`, "u");
+
+export function parseLcsSnapshot(raw: unknown): LcsInput | null {
+  const root = asRecord(raw);
+  const [first, second] = [root?.first, root?.second];
+  return typeof first === "string" &&
+    typeof second === "string" &&
+    LCS_TEXT.test(first) &&
+    LCS_TEXT.test(second)
+    ? { first, second }
+    : null;
 }
 
 export interface GraphSnapshot {

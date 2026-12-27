@@ -10,6 +10,8 @@ import {
   KNAPSACK_MAX_ITEMS,
   KNAPSACK_MAX_VALUE,
   KNAPSACK_MIN_ITEMS,
+  LCS_MAX_LETTERS,
+  LCS_MIN_LETTERS,
   type HourRange,
   type KnapsackItem,
 } from "../types/techniques";
@@ -214,4 +216,23 @@ export function parseKnapsackItems(
 
   const error = countError(items.length, KNAPSACK_MIN_ITEMS, KNAPSACK_MAX_ITEMS);
   return error ? { error } : { items };
+}
+
+/** A word to compare with another, always in upper case. */
+export function parseLetters(input: string): { text: string } | { error: string } {
+  const text = input.trim().normalize("NFC").toUpperCase();
+  if (!/^\p{Lu}*$/u.test(text)) {
+    return { error: i18n.t("validation.invalidLetters", { ns: "common" }) };
+  }
+  if (text.length < LCS_MIN_LETTERS || text.length > LCS_MAX_LETTERS) {
+    return {
+      error: i18n.t("validation.letterCountRange", {
+        ns: "common",
+        min: LCS_MIN_LETTERS,
+        max: LCS_MAX_LETTERS,
+        total: text.length,
+      }),
+    };
+  }
+  return { text };
 }

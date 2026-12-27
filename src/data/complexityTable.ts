@@ -178,6 +178,7 @@ export const TECHNIQUE_COMPLEXITY: Record<string, TechniqueComplexityRow> = {
   fibonacci: { time: "O(n)", space: "O(n)", approach: "dynamic" },
   "coin-change": { time: "O(n · C)", space: "O(C)", approach: "dynamic" },
   knapsack: { time: "O(n · W)", space: "O(n · W)", approach: "dynamic" },
+  "longest-common-subsequence": { time: "O(n · m)", space: "O(n · m)", approach: "dynamic" },
 };
 
 export interface RepresentationComplexityRow {

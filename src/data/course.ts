@@ -102,6 +102,7 @@ export const COURSE_MODULES: readonly CourseModule[] = [
       { id: "fibonacci", route: APP_ROUTES.fibonacci },
       { id: "coin-change", route: APP_ROUTES.coinChange },
       { id: "knapsack", route: APP_ROUTES.knapsack },
+      { id: "longest-common-subsequence", route: APP_ROUTES.longestCommonSubsequence },
     ],
   },
 ];

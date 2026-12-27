@@ -31,7 +31,8 @@ export type ExplanationKey =
   | "activitySelection"
   | "fibonacci"
   | "coinChange"
-  | "knapsack";
+  | "knapsack"
+  | "lcs";
 
 export function useAlgorithmExplanation(
   key: ExplanationKey,

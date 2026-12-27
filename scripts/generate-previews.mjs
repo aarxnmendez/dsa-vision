@@ -54,6 +54,7 @@ const STEP_SHARE = {
   "/fibonacci": 1,
   "/coin-change": 1,
   "/knapsack": 0.6,
+  "/longest-common-subsequence": 1,
 };
 /** Big-O moves through chapters instead: its preview shows the growth curves. */
 const CHAPTER = { "/big-o-notation": 3 };

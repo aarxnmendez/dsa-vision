@@ -400,4 +400,17 @@ export const algorithms: AlgorithmMeta[] = [
     availability: "available",
     route: APP_ROUTES.knapsack,
   },
+  {
+    id: "longest-common-subsequence",
+    title: "Longest Common Subsequence",
+    description:
+      "What two texts have in common, in the same order: the idea behind git diff.",
+    complexity: "O(n · m)",
+    complexityVariant: "tertiary",
+    difficulty: "advanced",
+    category: "techniques",
+    tags: ["lcs", "longest-common-subsequence", "dynamic-programming", "dp", "diff", "git", "strings", "text", "subsecuencia-comun-mas-larga", "subsecuencia", "programacion-dinamica", "textos", "cadenas"],
+    availability: "available",
+    route: APP_ROUTES.longestCommonSubsequence,
+  },
 ];
