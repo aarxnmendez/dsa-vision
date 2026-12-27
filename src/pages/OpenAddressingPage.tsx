@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { OpenAddressingSetupPanel } from "../components/controls/OpenAddressingSetupPanel";
 import { LessonView } from "../components/layout/LessonView";
-import { HashPanels, LoadPanel, ProbePanel } from "../components/structures/HashPanels";
+import { LoadPanel, ProbePanel } from "../components/structures/HashPanels";
 import { OpenAddressingStage } from "../components/structures/OpenAddressingStage";
+import { StagePanels } from "../components/structures/StagePanels";
 import { Legend } from "../components/ui/Legend";
 import { getStepTransitionMs } from "../constants/player";
 import { openAddressingCode } from "../data/openAddressingCode";
@@ -35,14 +36,14 @@ export function OpenAddressingPage() {
         />
       }
       panels={
-        <HashPanels>
+        <StagePanels>
           <ProbePanel formula={step?.formula ?? null} kind={kind} />
           <LoadPanel
             size={cells.filter(({ content }) => typeof content === "number").length}
             marks={cells.filter(({ content }) => content === "deleted").length}
             capacity={cells.length}
           />
-        </HashPanels>
+        </StagePanels>
       }
       setupPanel={
         <OpenAddressingSetupPanel

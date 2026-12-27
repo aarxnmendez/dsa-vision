@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { SetStep } from "../../types/hashing";
-import { HashPanel } from "./HashPanels";
+import { StagePanel } from "./StagePanels";
 
 interface SetWorkPanelProps {
   step?: SetStep;
@@ -31,7 +31,7 @@ export function SetWorkPanel({ step, max }: SetWorkPanelProps) {
 
   return (
     <div className="@container w-full shrink-0 short:w-[38%]">
-      <HashPanel title={t("hashing.set.work")}>
+      <StagePanel title={t("hashing.set.work")}>
         <dl className="flex flex-col gap-1.5">
           {rows.map(({ id, label, amount, note, fill }) => (
             <div
@@ -54,7 +54,7 @@ export function SetWorkPanel({ step, max }: SetWorkPanelProps) {
             </div>
           ))}
         </dl>
-      </HashPanel>
+      </StagePanel>
     </div>
   );
 }

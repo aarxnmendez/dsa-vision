@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { HashTableSetupPanel } from "../components/controls/HashTableSetupPanel";
 import { LessonView } from "../components/layout/LessonView";
-import { HashPanels, HashSumPanel, LoadPanel } from "../components/structures/HashPanels";
+import { HashSumPanel, LoadPanel } from "../components/structures/HashPanels";
 import { HashTableStage } from "../components/structures/HashTableStage";
+import { StagePanels } from "../components/structures/StagePanels";
 import { Legend } from "../components/ui/Legend";
 import { getStepTransitionMs } from "../constants/player";
 import { hashTableCode } from "../data/hashTableCode";
@@ -34,7 +35,7 @@ export function HashTablePage() {
         />
       }
       panels={
-        <HashPanels>
+        <StagePanels>
           <HashSumPanel sum={player.currentStep?.sum ?? null} />
           <LoadPanel
             size={frame.entries.length}
@@ -42,7 +43,7 @@ export function HashTablePage() {
             limit={HASH_MAX_LOAD}
             isChecked={player.currentStep?.isLoadChecked}
           />
-        </HashPanels>
+        </StagePanels>
       }
       setupPanel={
         <HashTableSetupPanel

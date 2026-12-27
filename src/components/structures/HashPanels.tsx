@@ -7,64 +7,20 @@ import {
   type ProbeFormula,
   type ProbingKind,
 } from "../../types/hashing";
-
-interface HashPanelProps {
-  title: string;
-  /** What matters most of the panel, beside its title. */
-  aside?: ReactNode;
-  children: ReactNode;
-}
-
-/** A box under the stage with the arithmetic behind the step. */
-export function HashPanel({ title, aside, children }: HashPanelProps) {
-  return (
-    <section className="flex min-w-0 flex-col gap-1.5 rounded-xl border-2 border-surface-variant bg-surface-container-low p-2 @lg:gap-2 @lg:p-3 short:gap-0.5 short:p-1.5">
-      <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-2 tabular-nums text-on-surface">
-        <h2 className="text-[11px] font-bold leading-tight text-on-surface-variant @lg:uppercase @lg:tracking-wider">
-          {title}
-        </h2>
-        {aside}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-/** Two of those boxes, side by side or, on a low screen, in a column by the stage. */
-export function HashPanels({ children }: { children: ReactNode }) {
-  return (
-    <div className="@container w-full shrink-0 short:w-[38%]">
-      <div className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-2 @lg:gap-3 short:grid-cols-1 short:gap-1.5">
-        {children}
-      </div>
-    </div>
-  );
-}
-
-/** A calculation and its result, which is the place in the table to go to. */
-export function HashFormula({ children, result }: { children: ReactNode; result: number }) {
-  return (
-    <p className="flex items-center gap-1.5 whitespace-nowrap text-xs font-bold @lg:text-sm">
-      {children} =
-      <span className="min-w-6 rounded-md border-2 border-edge bg-state-current px-1 text-center font-black leading-5 text-state-ink">
-        {result}
-      </span>
-    </p>
-  );
-}
+import { PanelFormula, StagePanel } from "./StagePanels";
 
 /** From a key to its bucket, with the codes of its letters. */
 export function HashSumPanel({ sum }: { sum: HashSum | null }) {
   const { t } = useTranslation("structures");
 
   return (
-    <HashPanel
+    <StagePanel
       title={t("hashing.function")}
       aside={
         sum && sum.index !== null ? (
-          <HashFormula result={sum.index}>
+          <PanelFormula result={sum.index}>
             {sum.total} % {sum.capacity}
-          </HashFormula>
+          </PanelFormula>
         ) : null
       }
     >
@@ -90,7 +46,7 @@ export function HashSumPanel({ sum }: { sum: HashSum | null }) {
           </p>
         )}
       </div>
-    </HashPanel>
+    </StagePanel>
   );
 }
 
@@ -99,13 +55,13 @@ export function ProbePanel({ formula, kind }: { formula: ProbeFormula | null; ki
   const { t } = useTranslation("structures");
 
   return (
-    <HashPanel
+    <StagePanel
       title={t("hashing.function")}
       aside={
         formula && formula.from !== null ? (
-          <HashFormula result={formula.index}>
+          <PanelFormula result={formula.index}>
             ({formula.from} + {formula.stride}) % {OPEN_CAPACITY}
-          </HashFormula>
+          </PanelFormula>
         ) : null
       }
     >
@@ -130,7 +86,7 @@ export function ProbePanel({ formula, kind }: { formula: ProbeFormula | null; ki
           </p>
         )}
       </div>
-    </HashPanel>
+    </StagePanel>
   );
 }
 
@@ -164,7 +120,7 @@ export function LoadPanel({
   const share = (part: number) => `${Math.min(part / capacity, 1) * 100}%`;
 
   return (
-    <HashPanel
+    <StagePanel
       title={t("hashing.load")}
       aside={
         <p className="flex items-baseline gap-1.5 whitespace-nowrap">
@@ -200,6 +156,6 @@ export function LoadPanel({
             : t("hashing.limit", { limit: format.format(limit) })}
         </p>
       </div>
-    </HashPanel>
+    </StagePanel>
   );
 }
