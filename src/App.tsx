@@ -93,6 +93,11 @@ const ActivitySelectionPage = lazy(() =>
     default: module.ActivitySelectionPage,
   })),
 );
+const FibonacciPage = lazy(() =>
+  import("./pages/FibonacciPage").then((module) => ({
+    default: module.FibonacciPage,
+  })),
+);
 const InsertionSortPage = lazy(() =>
   import("./pages/InsertionSortPage").then((module) => ({
     default: module.InsertionSortPage,
@@ -198,6 +203,7 @@ function App() {
                 path={APP_ROUTES.activitySelection}
                 element={<ActivitySelectionPage />}
               />
+              <Route path={APP_ROUTES.fibonacci} element={<FibonacciPage />} />
               <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />

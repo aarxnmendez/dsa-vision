@@ -60,8 +60,11 @@ import {
   ACTIVITY_MAX_HOUR,
   ACTIVITY_MIN_COUNT,
   ACTIVITY_MIN_HOUR,
+  FIBONACCI_MAX_N,
+  FIBONACCI_MIN_N,
   type Activity,
   type ActivityRuleId,
+  type FibonacciMode,
   type HourRange,
 } from "../types/techniques";
 import { toActivities } from "./activities";
@@ -551,6 +554,20 @@ export function parseActivitySnapshot(raw: unknown): ActivitySnapshot | null {
     ranges.push({ start, end });
   }
   return { rule, activities: toActivities(ranges) };
+}
+
+const FIBONACCI_MODES: readonly FibonacciMode[] = ["naive", "memo", "table"];
+
+export interface FibonacciSnapshot {
+  mode: FibonacciMode;
+  n: number;
+}
+
+export function parseFibonacciSnapshot(raw: unknown): FibonacciSnapshot | null {
+  const root = asRecord(raw);
+  const mode = asOneOf(root?.mode, FIBONACCI_MODES);
+  const n = asNumber(root?.n);
+  return mode && isWhole(n, FIBONACCI_MIN_N, FIBONACCI_MAX_N) ? { mode, n } : null;
 }
 
 export interface GraphSnapshot {

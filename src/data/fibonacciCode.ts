@@ -1,0 +1,205 @@
+import type { FibonacciMode } from "../types/techniques";
+import {
+  buildBundle,
+  joinSources,
+  type CodeBundle,
+  type CodeHeader,
+  type CodeSource,
+} from "./codeBundle";
+
+const NAIVE: CodeSource = {
+  python: [
+    ["def fib(n):  # O(2ⁿ)", "start"],
+    "    if n < 2:",
+    ["        return n", "base"],
+    ["    first = fib(n - 1)", "first"],
+    ["    second = fib(n - 2)", "second"],
+    ["    return first + second", "sum", "done"],
+  ],
+  javascript: [
+    ["function fib(n) { // O(2ⁿ)", "start"],
+    "  if (n < 2) {",
+    ["    return n;", "base"],
+    "  }",
+    ["  const first = fib(n - 1);", "first"],
+    ["  const second = fib(n - 2);", "second"],
+    ["  return first + second;", "sum", "done"],
+    "}",
+  ],
+  java: [
+    ["static long fib(int n) { // O(2ⁿ)", "start"],
+    "    if (n < 2) {",
+    ["        return n;", "base"],
+    "    }",
+    ["    long first = fib(n - 1);", "first"],
+    ["    long second = fib(n - 2);", "second"],
+    ["    return first + second;", "sum", "done"],
+    "}",
+  ],
+  c: [
+    ["long fib(int n) { // O(2ⁿ)", "start"],
+    "    if (n < 2) {",
+    ["        return n;", "base"],
+    "    }",
+    ["    long first = fib(n - 1);", "first"],
+    ["    long second = fib(n - 2);", "second"],
+    ["    return first + second;", "sum", "done"],
+    "}",
+  ],
+  pseudocode: {
+    es: [
+      ["FIB(n)  // O(2ⁿ)", "start"],
+      "    SI n < 2",
+      ["        DEVOLVER n", "base"],
+      ["    primero = FIB(n - 1)", "first"],
+      ["    segundo = FIB(n - 2)", "second"],
+      ["    DEVOLVER primero + segundo", "sum", "done"],
+    ],
+    en: [
+      ["FIB(n)  // O(2ⁿ)", "start"],
+      "    IF n < 2",
+      ["        RETURN n", "base"],
+      ["    first = FIB(n - 1)", "first"],
+      ["    second = FIB(n - 2)", "second"],
+      ["    RETURN first + second", "sum", "done"],
+    ],
+  },
+};
+
+/** The memory starts with the base cases, so finding them there stops the recursion. */
+const MEMO_HEADER: CodeHeader = {
+  python: ["memo = {0: 0, 1: 1}", ""],
+  javascript: ["const memo = new Map([[0, 0], [1, 1]]);", ""],
+  java: ["static Map<Integer, Long> memo = new HashMap<>(Map.of(0, 0L, 1, 1L));", ""],
+  c: ["long memo[MAX] = {0, 1};", "bool known[MAX] = {true, true};", ""],
+};
+
+const MEMO: CodeSource = {
+  python: [
+    ["def fib(n):  # O(n)", "start"],
+    "    if n in memo:",
+    ["        return memo[n]", "saved"],
+    ["    first = fib(n - 1)", "first"],
+    ["    second = fib(n - 2)", "second"],
+    ["    memo[n] = first + second", "sum"],
+    ["    return memo[n]", "done"],
+  ],
+  javascript: [
+    ["function fib(n) { // O(n)", "start"],
+    "  if (memo.has(n)) {",
+    ["    return memo.get(n);", "saved"],
+    "  }",
+    ["  const first = fib(n - 1);", "first"],
+    ["  const second = fib(n - 2);", "second"],
+    ["  memo.set(n, first + second);", "sum"],
+    ["  return memo.get(n);", "done"],
+    "}",
+  ],
+  java: [
+    ["static long fib(int n) { // O(n)", "start"],
+    "    if (memo.containsKey(n)) {",
+    ["        return memo.get(n);", "saved"],
+    "    }",
+    ["    long first = fib(n - 1);", "first"],
+    ["    long second = fib(n - 2);", "second"],
+    ["    memo.put(n, first + second);", "sum"],
+    ["    return memo.get(n);", "done"],
+    "}",
+  ],
+  c: [
+    ["long fib(int n) { // O(n)", "start"],
+    "    if (known[n]) {",
+    ["        return memo[n];", "saved"],
+    "    }",
+    ["    long first = fib(n - 1);", "first"],
+    ["    long second = fib(n - 2);", "second"],
+    ["    memo[n] = first + second;", "sum"],
+    "    known[n] = true;",
+    ["    return memo[n];", "done"],
+    "}",
+  ],
+  pseudocode: {
+    es: [
+      "memoria = { 0: 0, 1: 1 }",
+      "",
+      ["FIB(n)  // O(n)", "start"],
+      "    SI n está en memoria",
+      ["        DEVOLVER memoria[n]", "saved"],
+      ["    primero = FIB(n - 1)", "first"],
+      ["    segundo = FIB(n - 2)", "second"],
+      ["    memoria[n] = primero + segundo", "sum"],
+      ["    DEVOLVER memoria[n]", "done"],
+    ],
+    en: [
+      "memory = { 0: 0, 1: 1 }",
+      "",
+      ["FIB(n)  // O(n)", "start"],
+      "    IF n is in memory",
+      ["        RETURN memory[n]", "saved"],
+      ["    first = FIB(n - 1)", "first"],
+      ["    second = FIB(n - 2)", "second"],
+      ["    memory[n] = first + second", "sum"],
+      ["    RETURN memory[n]", "done"],
+    ],
+  },
+};
+
+const TABLE: CodeSource = {
+  python: [
+    "def fib(n):  # O(n)",
+    ["    table = [0, 1]", "base"],
+    "    for i in range(2, n + 1):",
+    ["        table.append(table[i - 1] + table[i - 2])", "sum"],
+    ["    return table[n]", "done"],
+  ],
+  javascript: [
+    "function fib(n) { // O(n)",
+    ["  const table = [0, 1];", "base"],
+    "  for (let i = 2; i <= n; i++) {",
+    ["    table[i] = table[i - 1] + table[i - 2];", "sum"],
+    "  }",
+    ["  return table[n];", "done"],
+    "}",
+  ],
+  java: [
+    "static long fib(int n) { // O(n)",
+    "    long[] table = new long[n + 2];",
+    ["    table[1] = 1;", "base"],
+    "    for (int i = 2; i <= n; i++) {",
+    ["        table[i] = table[i - 1] + table[i - 2];", "sum"],
+    "    }",
+    ["    return table[n];", "done"],
+    "}",
+  ],
+  c: [
+    "long fib(int n) { // O(n)",
+    ["    long table[MAX] = {0, 1};", "base"],
+    "    for (int i = 2; i <= n; i++) {",
+    ["        table[i] = table[i - 1] + table[i - 2];", "sum"],
+    "    }",
+    ["    return table[n];", "done"],
+    "}",
+  ],
+  pseudocode: {
+    es: [
+      "FIB(n)  // O(n)",
+      ["    tabla[0] = 0, tabla[1] = 1", "base"],
+      "    PARA i DESDE 2 HASTA n",
+      ["        tabla[i] = tabla[i - 1] + tabla[i - 2]", "sum"],
+      ["    DEVOLVER tabla[n]", "done"],
+    ],
+    en: [
+      "FIB(n)  // O(n)",
+      ["    table[0] = 0, table[1] = 1", "base"],
+      "    FOR i FROM 2 TO n",
+      ["        table[i] = table[i - 1] + table[i - 2]", "sum"],
+      ["    RETURN table[n]", "done"],
+    ],
+  },
+};
+
+export const fibonacciCode: Record<FibonacciMode, CodeBundle> = {
+  naive: buildBundle(NAIVE),
+  memo: buildBundle(joinSources([MEMO], MEMO_HEADER)),
+  table: buildBundle(TABLE),
+};

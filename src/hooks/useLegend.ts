@@ -123,6 +123,23 @@ const LEGENDS = {
     { key: "chosen", state: "done" },
     { key: "leftOut", state: "faded" },
   ],
+  fibonacciNaive: [
+    { key: "runningCall", state: "current" },
+    { key: "waitingCall", state: "queued" },
+    { key: "solved", state: "done" },
+    { key: "repeatedWork", state: "pivot" },
+  ],
+  fibonacciMemo: [
+    { key: "runningCall", state: "current" },
+    { key: "waitingCall", state: "queued" },
+    { key: "solved", state: "done" },
+    { key: "fromMemory", state: "compare" },
+  ],
+  table: [
+    { key: "beingFilled", state: "current" },
+    { key: "cellUsed", state: "compare" },
+    { key: "inSolution", state: "done" },
+  ],
   bfs: [
     { key: "currentNode", state: "current", shape: "node" },
     { key: "inQueue", state: "queued", shape: "node" },

@@ -43,6 +43,7 @@ const PAGE_KEYS: Record<Exclude<AppRoute, typeof APP_ROUTES.catalog>, PageKey> =
   [APP_ROUTES.heap]: "heap",
   [APP_ROUTES.heapSort]: "heapSort",
   [APP_ROUTES.activitySelection]: "activitySelection",
+  [APP_ROUTES.fibonacci]: "fibonacci",
   [APP_ROUTES.bigONotation]: "bigO",
   [APP_ROUTES.cheatSheet]: "cheatSheet",
 };

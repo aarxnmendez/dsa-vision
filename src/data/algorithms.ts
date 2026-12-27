@@ -361,4 +361,17 @@ export const algorithms: AlgorithmMeta[] = [
     availability: "available",
     route: APP_ROUTES.activitySelection,
   },
+  {
+    id: "fibonacci",
+    title: "Fibonacci with Memoization",
+    description:
+      "The tree of calls repeats work, and saving the results makes it disappear.",
+    complexity: "O(2ⁿ)–O(n)",
+    complexityVariant: "warning",
+    difficulty: "beginner",
+    category: "techniques",
+    tags: ["fibonacci", "memoization", "memoizacion", "memoria", "recursion", "recursive", "tabulation", "dynamic-programming", "dp", "top-down", "bottom-up", "programacion-dinamica", "recursividad"],
+    availability: "available",
+    route: APP_ROUTES.fibonacci,
+  },
 ];

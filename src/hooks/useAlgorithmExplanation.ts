@@ -28,7 +28,8 @@ export type ExplanationKey =
   | "avlTree"
   | "heap"
   | "heapSort"
-  | "activitySelection";
+  | "activitySelection"
+  | "fibonacci";
 
 export function useAlgorithmExplanation(
   key: ExplanationKey,
