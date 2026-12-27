@@ -45,6 +45,7 @@ const PAGE_KEYS: Record<Exclude<AppRoute, typeof APP_ROUTES.catalog>, PageKey> =
   [APP_ROUTES.activitySelection]: "activitySelection",
   [APP_ROUTES.fibonacci]: "fibonacci",
   [APP_ROUTES.coinChange]: "coinChange",
+  [APP_ROUTES.knapsack]: "knapsack",
   [APP_ROUTES.bigONotation]: "bigO",
   [APP_ROUTES.cheatSheet]: "cheatSheet",
 };

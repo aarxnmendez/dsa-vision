@@ -103,6 +103,11 @@ const CoinChangePage = lazy(() =>
     default: module.CoinChangePage,
   })),
 );
+const KnapsackPage = lazy(() =>
+  import("./pages/KnapsackPage").then((module) => ({
+    default: module.KnapsackPage,
+  })),
+);
 const InsertionSortPage = lazy(() =>
   import("./pages/InsertionSortPage").then((module) => ({
     default: module.InsertionSortPage,
@@ -210,6 +215,7 @@ function App() {
               />
               <Route path={APP_ROUTES.fibonacci} element={<FibonacciPage />} />
               <Route path={APP_ROUTES.coinChange} element={<CoinChangePage />} />
+              <Route path={APP_ROUTES.knapsack} element={<KnapsackPage />} />
               <Route path={APP_ROUTES.bigONotation} element={<BigONotationPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />

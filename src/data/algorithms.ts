@@ -387,4 +387,17 @@ export const algorithms: AlgorithmMeta[] = [
     availability: "available",
     route: APP_ROUTES.coinChange,
   },
+  {
+    id: "knapsack",
+    title: "0/1 Knapsack",
+    description:
+      "The most value that fits in a knapsack, with a table filled cell by cell.",
+    complexity: "O(n · W)",
+    complexityVariant: "tertiary",
+    difficulty: "advanced",
+    category: "techniques",
+    tags: ["knapsack", "0-1-knapsack", "dynamic-programming", "dp", "optimization", "mochila", "mochila-0-1", "programacion-dinamica", "optimizacion"],
+    availability: "available",
+    route: APP_ROUTES.knapsack,
+  },
 ];

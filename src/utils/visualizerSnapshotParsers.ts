@@ -66,15 +66,23 @@ import {
   COIN_MIN_KINDS,
   FIBONACCI_MAX_N,
   FIBONACCI_MIN_N,
+  KNAPSACK_MAX_CAPACITY,
+  KNAPSACK_MAX_ITEMS,
+  KNAPSACK_MAX_VALUE,
+  KNAPSACK_MIN_CAPACITY,
+  KNAPSACK_MIN_ITEMS,
   type Activity,
   type ActivityRuleId,
   type CoinInput,
   type CoinMode,
   type FibonacciMode,
   type HourRange,
+  type KnapsackInput,
+  type KnapsackItem,
 } from "../types/techniques";
 import { toActivities } from "./activities";
 import { sortCoins } from "./coins";
+import { itemId } from "./knapsack";
 import {
   asNumber,
   asNumberArray,
@@ -596,6 +604,26 @@ export function parseCoinSnapshot(raw: unknown): CoinSnapshot | null {
     isWhole(amount, COIN_MIN_AMOUNT, COIN_MAX_AMOUNT)
     ? { mode, coins: sortCoins(coins), amount }
     : null;
+}
+
+export function parseKnapsackSnapshot(raw: unknown): KnapsackInput | null {
+  const root = asRecord(raw);
+  const capacity = asNumber(root?.capacity);
+  const records = asRecords(root?.items, KNAPSACK_MIN_ITEMS, KNAPSACK_MAX_ITEMS);
+  if (!records || !isWhole(capacity, KNAPSACK_MIN_CAPACITY, KNAPSACK_MAX_CAPACITY)) {
+    return null;
+  }
+
+  const items: KnapsackItem[] = [];
+  for (const [position, record] of records.entries()) {
+    const weight = asNumber(record.weight);
+    const value = asNumber(record.value);
+    if (!isWhole(weight, 1, KNAPSACK_MAX_CAPACITY) || !isWhole(value, 1, KNAPSACK_MAX_VALUE)) {
+      return null;
+    }
+    items.push({ id: itemId(position), weight, value });
+  }
+  return { items, capacity };
 }
 
 export interface GraphSnapshot {

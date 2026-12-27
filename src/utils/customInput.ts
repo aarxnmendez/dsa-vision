@@ -6,7 +6,12 @@ import {
   ACTIVITY_MAX_HOUR,
   ACTIVITY_MIN_COUNT,
   ACTIVITY_MIN_HOUR,
+  KNAPSACK_MAX_CAPACITY,
+  KNAPSACK_MAX_ITEMS,
+  KNAPSACK_MAX_VALUE,
+  KNAPSACK_MIN_ITEMS,
   type HourRange,
+  type KnapsackItem,
 } from "../types/techniques";
 
 export interface CustomDatasetPayload {
@@ -179,4 +184,34 @@ export function parseHourRanges(input: string): { ranges: HourRange[] } | { erro
 
   const error = countError(ranges.length, ACTIVITY_MIN_COUNT, ACTIVITY_MAX_COUNT);
   return error ? { error } : { ranges };
+}
+
+const KNAPSACK_ITEM_PATTERN = /^(\d+)\s*[:=]\s*(\d+)$/;
+
+/** Items typed as "2: 5, 3: 6", the weight and then the value. */
+export function parseKnapsackItems(
+  input: string,
+): { items: Omit<KnapsackItem, "id">[] } | { error: string } {
+  const matches = splitList(input).map((token) => KNAPSACK_ITEM_PATTERN.exec(token));
+  const items: Omit<KnapsackItem, "id">[] = [];
+
+  for (const match of matches) {
+    if (!match) {
+      return { error: i18n.t("validation.invalidItem", { ns: "common" }) };
+    }
+    const [weight, value] = [Number(match[1]), Number(match[2])];
+    if (weight < 1 || weight > KNAPSACK_MAX_CAPACITY || value < 1 || value > KNAPSACK_MAX_VALUE) {
+      return {
+        error: i18n.t("validation.itemLimits", {
+          ns: "common",
+          weight: KNAPSACK_MAX_CAPACITY,
+          value: KNAPSACK_MAX_VALUE,
+        }),
+      };
+    }
+    items.push({ weight, value });
+  }
+
+  const error = countError(items.length, KNAPSACK_MIN_ITEMS, KNAPSACK_MAX_ITEMS);
+  return error ? { error } : { items };
 }

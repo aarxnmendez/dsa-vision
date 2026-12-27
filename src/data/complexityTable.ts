@@ -177,6 +177,7 @@ export const TECHNIQUE_COMPLEXITY: Record<string, TechniqueComplexityRow> = {
   "activity-selection": { time: "O(n log n)", space: "O(n)", approach: "greedy" },
   fibonacci: { time: "O(n)", space: "O(n)", approach: "dynamic" },
   "coin-change": { time: "O(n · C)", space: "O(C)", approach: "dynamic" },
+  knapsack: { time: "O(n · W)", space: "O(n · W)", approach: "dynamic" },
 };
 
 export interface RepresentationComplexityRow {
