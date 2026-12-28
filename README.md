@@ -70,6 +70,22 @@ The algorithms are separate from the interface. Each one is a plain function tha
 
 Built with React 19, TypeScript, Vite, Tailwind CSS v4 and react-i18next. The visualizers are plain SVG and HTML, with no charting or animation library.
 
+## Tests
+
+Since every algorithm is a function that takes data and returns steps, the tests need no browser. They run each lesson many times with random data and check three things:
+
+- **The result is right.** Sorts are compared with JavaScript's own sort, hash tables with a `Map`, sets with a `Set`, and what the greedy and dynamic programming lessons find with every possible answer. AVL trees have to stay balanced and spanning trees have to be minimal.
+- **Every step lights a line of code** in Python, JavaScript, Java, C and pseudocode.
+- **Every text exists** in English and Spanish, with all its gaps filled in.
+
+The random data comes from a fixed seed, so a failure can always be repeated.
+
+```bash
+pnpm install
+pnpm test
+VITE_TEST_SEED=2 pnpm test   # the same checks with other data
+```
+
 ## Author
 
 Made by **Aarón Méndez**: [portfolio](https://aaronmendez.es) · [GitHub](https://github.com/aarxnmendez) · [LinkedIn](https://www.linkedin.com/in/aaronmendezz)
